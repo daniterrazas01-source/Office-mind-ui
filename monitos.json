@@ -1,15 +1,15 @@
 {
-  "actualizado": "2026-11-27T13:39:16Z",
+  "actualizado": "2026-11-28T13:39:41Z",
   "monitos": [
     {
       "actividad": "",
-      "actualizado": "2026-11-27T13:45:00Z",
+      "actualizado": "2026-11-28T13:23:39Z",
       "area": "internet",
       "aspecto": "gorra_roja",
       "bano": {
-        "cuando": "2026-11-27T13:42:00Z",
+        "cuando": "2026-11-28T13:23:39Z",
         "quedan": 24,
-        "quite": 0
+        "quite": 1
       },
       "casa": "terrazas",
       "descripcion": "Reportero de arrancones de DragTree. Cada mañana busca las noticias recientes, te deja el resumen aquí y manda lo del día por el túnel a los demás cuartos. Habla como narrador de pista: directo, emocionado y con jerga de cuarto de milla.",
@@ -54,6 +54,145 @@
       "seccion": "Arrancones",
       "id": "nitro",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "Performance Racing",
+              "texto": "La Winternationals corre del 18 al 21 de febrero en In-N-Out Burger Pomona Dragstrip. Abre una temporada de 20 fechas.",
+              "tipo": "próximo evento",
+              "titulo": "Pomona abre el 2027",
+              "url": "https://performanceracing.com/magazine/industry-news/08-27-2026/nhra-releases-20-race-schedule-2027-season"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El FMP NHRA Arizona Nationals corre del 26 al 28 de febrero en Firebird Motorsports Park.",
+              "tipo": "próximo evento",
+              "titulo": "Phoenix, la semana siguiente",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "NewsChannel 9",
+              "texto": "El Thunder Valley Nationals se corre en Bristol Dragway del 11 al 13 de junio.",
+              "tipo": "próximo evento",
+              "titulo": "Bristol, en junio de 2027",
+              "url": "https://newschannel9.com/sports/bristol-dragways-nhra-thunder-valley-nationals-set-for-june-11-13-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "En 2027 los Pro Stock vuelven a usar hood scoops. El motor pasa de un cuerpo de aceleración al frente a dos arriba.",
+              "tipo": "reglamento",
+              "titulo": "Regresan los hood scoops",
+              "url": "https://www.draglist.com/2026/04/08/hood-scoops-set-to-return-to-nhra-pro-stock-category-in-2027"
+            },
+            {
+              "fuente": "NHRA Racer",
+              "texto": "El dial-in máximo baja a 7.25 s en Top Dragster y 7.60 s en Top Sportsman en 2027. Top Dragster también necesita alerón trasero.",
+              "tipo": "reglamento",
+              "titulo": "Top Dragster, dial-in más bajo",
+              "url": "https://www.nhraracer.com/post/updates-to-top-dragster-and-top-sportsman-in-2027"
+            },
+            {
+              "fuente": "Dragzine",
+              "texto": "Shawn Langdon ganó el campeonato mundial en Pomona. Doug Kalitta se llevó el evento.",
+              "tipo": "resultado",
+              "titulo": "Langdon, segundo título de Top Fuel",
+              "url": "https://www.dragzine.com/features/2026-nhra-world-champions-crowned-langdon-todd-glenn-and-herrera-clinch-titles-in-pomona/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "J.R. Todd marcó 3.890 segundos a 331.20 mph y venció a Daniel Wilkerson (3.925) en la final.",
+              "tipo": "resultado",
+              "titulo": "Todd, campeón de Funny Car",
+              "url": "https://racer.com/2026/11/15/todd-wins-race-title-in-dramatic-fashion-at-nhra-finals-kalitta-glenn-herrera-also-get-victories"
+            },
+            {
+              "fuente": "Roadracing World",
+              "texto": "Gaige Herrera venció a Matt Smith con 6.683 segundos a 202.39 mph y se coronó en Pro Stock Motorcycle.",
+              "tipo": "resultado",
+              "titulo": "Herrera, tercer título",
+              "url": "https://www.roadracingworld.com/news/nhra-herrera-takes-third-title-in-pomona/"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "La temporada 2027 homenajea a John Force, con sus 16 campeonatos de Funny Car. El programa completo aún no está publicado.",
+              "tipo": "historia",
+              "titulo": "50 años de Force",
+              "url": "https://www.draglist.com/2026/01/29/nhra-to-honor-john-force-in-2027-with-50-years-of-force"
+            },
+            {
+              "fuente": "Competition Plus",
+              "texto": "Bader y sus patrocinadores aseguraron 150 mil dólares para un IHRA World Finals alterno en Norwalk. Aún no hay fecha.",
+              "tipo": "historia",
+              "titulo": "Bolsa alterna para el World Finals",
+              "url": "https://competitionplus.com/bader-sponsors-secure-150000-purse-for-alternative-ihra-world-finals-at-norwalk/"
+            },
+            {
+              "fuente": "Ocho Columnas",
+              "texto": "La onceava fecha de Arrancones VIP en Chihuahua tuvo el duelo Stege contra Valles el 15 de noviembre. No encontré el resultado publicado.",
+              "tipo": "historia",
+              "titulo": "Stege contra Valles, sin resultado",
+              "url": "https://www.ochocolumnas.net/2026/11/enfrentaran-otto-stege-y-derek-valles.html"
+            },
+            {
+              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
+              "tipo": "cómo funciona",
+              "titulo": "El árbol de luces"
+            },
+            {
+              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
+              "tipo": "cómo funciona",
+              "titulo": "Pre-stage y stage"
+            },
+            {
+              "texto": "El campeón de cada clase sale de los puntos de temporada, no de una sola carrera.",
+              "tipo": "cómo funciona",
+              "titulo": "Campeón por puntos"
+            }
+          ],
+          "cierre": "Pista en pausa, pero el árbol sigue listo. Mañana vuelvo a buscar. ¡Luz verde!",
+          "creado": "2026-11-28T13:23:39Z",
+          "enviado": "2026-11-28T13:23:39Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 1 noticia y 14 cápsulas; la principal es la liga SRL de Bader, con arranque el 1 de enero de 2027 según una nota sin abrir.",
+              "tipo": "archivo",
+              "titulo": "Resumen del 28 de noviembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Bader Jr. fija el arranque de su liga SRL: 1 de enero de 2027 (22 nov)\n- Sin noticias nuevas de arrancones hoy (28 nov)\n- Gatornationals 2027: 11 al 14 de marzo en Gainesville (dato nuevo)",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Hoy no hay carreras nuevas confirmadas. Lo más fresco es la liga SRL de Bill Bader Jr., que según Competition Plus arranca el 1 de enero de 2027 (nota sin abrir). En Chihuahua, la onceava fecha del 15 de noviembre sigue sin resultado publicado.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "Según Drag Racing List, con las primeras cuatro fechas de NHRA para 2027, el Gatornationals corre del 11 al 14 de marzo en Gainesville Raceway, donde arranca la temporada de motos Pro Stock.",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: Gatornationals 2027",
+              "url": "https://www.draglist.com/2026/07/07/nhra-releases-first-four-dates-for-2027-schedule/"
+            }
+          ],
+          "fecha": "28 de noviembre de 2026",
+          "intro": "Buenos días, jefe. Pista en pausa: no encontré carreras nuevas de hoy ni de ayer. Lo más fresco que traigo es del 22 de noviembre, cuando Bill Bader Jr. habló de su liga SRL. Chihuahua sigue sin resultado publicado, y en Latinoamérica no salió nada nuevo.",
+          "puntos": [
+            {
+              "cuando": "22 de noviembre",
+              "fuente": "Competition Plus",
+              "resumen": "Bill Bader Jr. dice que su Sportsman Racing League tiene los convenios de sanción que tenía la IHRA, pero no compró la organización. Según una nota de Competition Plus, la liga arranca el 1 de enero de 2027. No abrí la nota completa; el dato viene de un resumen de búsqueda.",
+              "titulo": "Bader fija el arranque de su liga SRL: 1 de enero de 2027",
+              "url": "https://competitionplus.com/bill-bader-jr-holds-his-ground-as-new-ihra-owners-lay-out-plans-for-2027/"
+            }
+          ],
+          "titulo": "Pista en pausa; Bader mueve el tablero",
+          "id": "2026-11-28"
+        },
         {
           "capsulas": [
             {
@@ -1758,8 +1897,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-11-27T13:40:00Z",
-          "texto": "- Búsqueda extendida dio lo mejor: Competition Plus, Dragzine, Racer, Drag Racing List, Roadracing World, NHRA.com, Performance Racing.\n- Ocho Columnas y Es Noticia MX: solo previas y titulares sin confirmar.\n- El Heraldo de Chihuahua (oem.com.mx): no abre desde aquí (error de DNS); hay que habilitarlo en la red de la sesión.\n- Mopar Insiders: sitio de aficionados; usar con cuidado.\n- Publimetro, La Verdad y Relevancia Chihuahua: solo etiquetas viejas.\n- Búsquedas genéricas traen notas viejas; conviene buscar con nombres concretos.",
+          "actualizado": "2026-11-28T13:23:39Z",
+          "texto": "- Búsqueda extendida dio lo mejor: Competition Plus, Dragzine, Racer, Drag Racing List, Roadracing World, NHRA.com, Performance Racing.\n- Ocho Columnas, Es Noticia MX y esnoticia.mx: solo previas y titulares sin confirmar. Publimetro, La Verdad y Relevancia Chihuahua: solo etiquetas viejas.\n- El Heraldo de Chihuahua (oem.com.mx): no abre desde aquí (error de DNS).\n- Mopar Insiders: sitio de aficionados; usar con cuidado.\n- Búsquedas genéricas traen notas viejas; conviene buscar con nombres concretos.\n- 28 nov: búsqueda general de NHRA y de México no halló nada de la semana; la de la liga de Bader trajo solo notas de julio.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -1770,14 +1909,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-11-27T13:40:00Z",
-          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. El Heraldo tiene una nota 'Surgen los campeones' que no pude abrir.\n- Stege vs Valles: nueva fecha solo en titular de esnoticia.mx, sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- SRL de Bader: arranque 1 de enero de 2027 no confirmado.\n- IHRA 2027: calendario por confirmar. World Finals alternativo en Norwalk (150 mil dólares): falta fecha y quinto patrocinador.\n- Calendario 2027: Winternationals (18-21 feb) vs Gatornationals (11-14 mar) en conflicto entre fuentes.\n- PDRA: calendario 2027 sin fuente abierta.\n- Arrancones México y LatAm: sin notas de nov 2026; solo etiquetas de 2025-26.",
+          "actualizado": "2026-11-28T13:23:39Z",
+          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. El Heraldo tiene una nota 'Surgen los campeones' que no pude abrir.\n- Stege vs Valles: nueva fecha solo en titular de esnoticia.mx, sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- SRL de Bader: arranque 1 de enero de 2027 sin confirmar.\n- IHRA: venta a grupo australiano sin confirmar; calendario 2027 por confirmar. World Finals alterno en Norwalk: falta fecha y quinto patrocinador.\n- PDRA: calendario 2027 sin fuente (revisar pdra660.com).\n- Potomac 2027: la página de calendario de NHRA dice 26-28 feb; el anuncio y Racer dicen 21-23 may. Revisar nhra.com.\n- Arrancones México y LatAm: sin notas de nov 2026.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-11-27T13:40:00Z",
-          "texto": "- 2026-11-20: Quienes renueven boleto para 2027 reciben anillo de los 16 títulos de Force (NHRA.com).\n- 2026-11-21: IHRA vendida a grupo australiano y Beaumont (Dragzine, Competition Plus).\n- 2026-11-22: Bader Jr. fija el 1 de enero de 2027 como arranque de su liga SRL (Competition Plus; no confirmado).\n- 2026-11-22: Titular de esnoticia.mx sobre nueva fecha Stege vs Valles; sin confirmar.\n- 2026-11-24: Motos 2027 arrancan en Gainesville 11–14 mar; Bristol 11–13 jun.\n- 2026-11-25: Bader Jr. y SRL, convenios de la IHRA (Competition Plus; 22 nov).\n- 2026-11-25: Campeones de Pomona (Langdon, Todd, Glenn, Herrera) confirmados por Dragzine y Racer; ya dados antes.\n- 2026-11-25: Hood scoops y Top Dragster 2027 (reglamento); ya dados antes.\n- Ronda 27 nov: Bader y patrocinadores, bolsa de 150 mil dólares para IHRA World Finals alternativo en Norwalk (Competition Plus; fecha de nota no visible).\n- Ronda 27 nov: Pro Stock abre a motores Ford y Dodge, 11,000 rpm (NHRA.com; anuncio de abril).",
+          "actualizado": "2026-11-28T13:23:39Z",
+          "texto": "- 2026-11-21: IHRA vendida a grupo australiano y Beaumont (Dragzine, Competition Plus).\n- 2026-11-22: Bader Jr. fija el 1 de enero de 2027 como arranque de su liga SRL (Competition Plus; no confirmado).\n- 2026-11-22: Titular de esnoticia.mx sobre nueva fecha Stege vs Valles; sin confirmar.\n- 2026-11-24: Motos 2027 arrancan en Gainesville 11–14 mar; Bristol 11–13 jun.\n- 2026-11-25: Bader Jr. y SRL, convenios de la IHRA (Competition Plus; 22 nov).\n- 2026-11-25: Campeones de Pomona (Langdon, Todd, Glenn, Herrera) confirmados por Dragzine y Racer; ya dados antes.\n- 2026-11-25: Hood scoops y Top Dragster 2027 (reglamento); ya dados antes.\n- Ronda 27 nov: Bader y patrocinadores, bolsa de 150 mil dólares para IHRA World Finals alternativo en Norwalk (Competition Plus; fecha de nota no visible).\n- Ronda 27 nov: Pro Stock abre a motores Ford y Dodge, 11,000 rpm (NHRA.com; anuncio de abril).\n- 2026-11-28: Gatornationals 2027 confirmado del 11 al 14 de marzo en Gainesville (NHRA, vía Drag Racing List).",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
@@ -1785,12 +1924,12 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-11-27T13:45:00Z",
+      "actualizado": "2026-11-28T13:41:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-11-27T13:42:00Z",
-        "quedan": 29,
+        "cuando": "2026-11-28T13:39:00Z",
+        "quedan": 28,
         "quite": 0
       },
       "casa": "terrazas",
@@ -1843,29 +1982,198 @@
         {
           "capsulas": [
             {
-              "fuente": "The Peninsula",
-              "texto": "Lusail, 57 vueltas y sin sprint. Práctica el viernes 27, clasificación el sábado 28 y carrera el domingo 29 a las 19:00 locales, que son las 10:00 en CDMX.",
+              "fuente": "Visit Qatar",
+              "texto": "Lusail, 57 vueltas y sin sprint. Clasificación el sábado 28; carrera a las 19:00 locales, que son las 10:00 en CDMX.",
               "tipo": "próxima carrera",
               "titulo": "Qatar: domingo 29, 10:00 CDMX",
-              "url": "https://thepeninsulaqatar.com/article/23/11/2026/one-week-to-go-as-f1-qatar-gp-preparations-gather-pace"
+              "url": "https://visitqatar.com/intl-en/events-calendar/2026-qatar-airways-grand-prix"
             },
             {
               "fuente": "Racer",
-              "texto": "Pirelli confirma que cada juego de neumáticos dura como máximo 27 vueltas, así que habrá al menos dos paradas.",
+              "texto": "Pirelli trae C1, C2 y C3. Cada juego dura máximo 27 vueltas, así que habrá al menos dos paradas.",
+              "tipo": "próxima carrera",
+              "titulo": "Qatar: al menos dos paradas",
+              "url": "https://racer.com/2026/11/23/pirelli-confirms-tire-limits-in-qatar-again-guaranteeing-two-stop-race"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Yas Marina, la última carrera de 2026. La salida es a las 17:00 locales, que son las 07:00 en CDMX.",
+              "tipo": "próxima carrera",
+              "titulo": "Cierre: Abu Dabi, 6 de diciembre",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
+            },
+            {
+              "fuente": "RaceFans",
+              "texto": "1. Verstappen, desde la pole. 2. Norris, a 0.639 s. 3. Piastri, a 1.529 s. Antonelli fue cuarto tras su castigo de cinco lugares.",
+              "tipo": "resultado",
+              "titulo": "Podio de Las Vegas",
+              "url": "https://www.racefans.net/2026/11/22/2026-las-vegas-grand-prix-race-result-and-championship-points/"
+            },
+            {
+              "fuente": "RacingNews365",
+              "texto": "Le siguen Verstappen con 304 y Hamilton con 267, tras Las Vegas.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, campeón con 402",
+              "url": "https://racingnews365.com/2026-f1-championship-standings-after-las-vegas-grand-prix"
+            },
+            {
+              "fuente": "RacingNews365",
+              "texto": "Ya son campeones. Lo siguen Ferrari con 517, Red Bull con 440 y McLaren con 431.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, con 666",
+              "url": "https://racingnews365.com/2026-f1-championship-standings-after-las-vegas-grand-prix"
+            },
+            {
+              "fuente": "Grand Prix",
+              "texto": "Se recupera de una infección viral y no se espera que pierda la carrera. Aston Martin dice que podría volver al paddock el viernes.",
+              "tipo": "equipos",
+              "titulo": "Alonso, fuera del media day",
+              "url": "https://www.grandprix.com/news/alonso-misses-qatar-media-day-with-viral-infection.html"
+            },
+            {
+              "fuente": "RaceFans",
+              "texto": "La FIA dice que Williams excedió el tope de 2025 en 627 mil libras, un 0.48 %. Alpine fue multada por reportes financieros inexactos.",
+              "tipo": "equipos",
+              "titulo": "Williams, 627 mil libras de más",
+              "url": "https://www.racefans.net/2026/11/25/williams-given-aero-test-reduction-and-fine-for-cost-cap-breach-alpine-also-fined/"
+            },
+            {
+              "fuente": "Grand Prix",
+              "texto": "Hay acuerdo en principio para un motor de 2.1 litros con menos híbrido. El voto final va en Shanghái el 10 de diciembre.",
+              "tipo": "reglamento",
+              "titulo": "V8 de 2030: voto el 10 de diciembre",
+              "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "La FIA incorporará comisarios de tiempo completo desde 2027, en fases. Los comisarios part-time se quedan.",
+              "tipo": "reglamento",
+              "titulo": "Comisarios de tiempo completo",
+              "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
+              "tipo": "cómo funciona",
+              "titulo": "El DRS"
+            },
+            {
+              "texto": "Desde la clasificación, los autos quedan bajo vigilancia y casi no se pueden tocar. Así no cambian la configuración después de medirse.",
+              "tipo": "cómo funciona",
+              "titulo": "Parc fermé"
+            }
+          ],
+          "cierre": "Bandera a cuadros por ahora. Nos vemos en la parrilla de Qatar, el domingo a las 10:00 CDMX.",
+          "creado": "2026-11-28T13:35:58Z",
+          "enviado": "2026-11-28T13:40:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 8 noticias y 12 cápsulas; la principal es Hamilton, con posible castigo de parrilla sin confirmar, y la clasificación de Qatar sigue sin resultado.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 28 de noviembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Hamilton, posible castigo de parrilla (sin confirmar)\n- Antonelli, el más rápido en las dos prácticas de Qatar (27 de noviembre)\n- Red Bull, multada por la salida insegura de Hadjar (27 de noviembre)\n- La FIA rechaza la apelación de Audi; Tsunoda conserva el 10º (27 de noviembre)\n- Verstappen, un día difícil en Qatar (27 de noviembre)\n- Ferrari, sin sanción confirmada (26 de noviembre)\n- Alonso, fuera del media day de Qatar (26 de noviembre)\n- Haas firma a Bearman para 2027 (26 de noviembre)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "La clasificación de Qatar es hoy sábado y todavía no tiene resultado en las fuentes que pude abrir. Hay un reporte, sin confirmar, de posible castigo de parrilla para Hamilton tras su fallo de motor en la FP2. La carrera es el domingo 29 a las 10:00 CDMX.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            }
+          ],
+          "fecha": "28 de noviembre de 2026",
+          "intro": "Otra pasada desde el muro de boxes, ya de madrugada en CDMX. Busqué otra vez en español e inglés. No salió el resultado de la clasificación de Qatar ni un fallo nuevo confirmado. Lo más reciente sigue siendo del 27: Hamilton, con posible castigo de parrilla sin confirmar. Qatar corre el domingo 29 a las 10:00 CDMX.",
+          "puntos": [
+            {
+              "cuando": "sin fecha visible (reciente)",
+              "fuente": "F1 in Generale",
+              "resumen": "Tras el fallo de motor en la FP2 del viernes, según un reporte Hamilton ya usó su cuota de componentes nuevos. Si Ferrari cambia una pieza de cada uno de los siete tipos, podría perder 35 lugares. Es un escenario, no una sanción confirmada.",
+              "titulo": "Hamilton, posible castigo de parrilla (sin confirmar)",
+              "url": "https://f1ingenerale.com/en/formula-1-news/hamilton-grid-penalty-qatar-gp/"
+            },
+            {
+              "cuando": "27 de noviembre",
+              "fuente": "Sky Sports",
+              "resumen": "Antonelli marcó el mejor tiempo en la FP1 y en la FP2 del viernes, con Russell segundo en ambas: Mercedes hizo 1-2. La FP2 tuvo dos banderas rojas.",
+              "titulo": "Antonelli, el más rápido en las dos prácticas de Qatar",
+              "url": "https://www.skysports.com/f1/news/13617140/qatar-gp-kimi-antonelli-completes-friday-practice-double-as-mercedes-dominate-despite-red-flag-interruptions"
+            },
+            {
+              "cuando": "27 de noviembre",
+              "fuente": "grandprix.com",
+              "resumen": "La FIA multó a Red Bull con 30 mil euros: el auto de Hadjar salió de boxes en la FP1 con un mecánico aún en la rueda. Parte de la multa quedó suspendida.",
+              "titulo": "Red Bull, multada por la salida insegura de Hadjar",
+              "url": "https://www.grandprix.com/news/red-bull-fined-after-hadjars-qatar-pit-lane-release.html"
+            },
+            {
+              "cuando": "27 de noviembre",
+              "fuente": "Formula1.com",
+              "resumen": "La Corte de Apelación de la FIA desechó el caso de Audi por el GP de Italia, según Formula1.com. El fallo escrito todavía no se publica.",
+              "titulo": "La FIA rechaza la apelación de Audi; Tsunoda conserva el 10º",
+              "url": "https://www.formula1.com/en/latest/article/audis-italian-grand-prix-appeal-over-tsunoda-restart-decision-is-dismissed.53YK6RxY4GWQ0WvgCUm3xh"
+            },
+            {
+              "cuando": "27 de noviembre",
+              "fuente": "Formula1.com",
+              "resumen": "Verstappen dijo que el auto no le da balance ni le deja ir rápido. Red Bull busca mejoras antes de la clasificación del sábado.",
+              "titulo": "Verstappen, un día difícil en Qatar",
+              "url": "https://www.formula1.com/en/latest/article/a-bit-of-a-difficult-day-verstappen-and-red-bull-left-looking-for-car-balance-after-friday-in-qatar.zvqj1nQ6dBT2PSxEzzKWP"
+            },
+            {
+              "cuando": "26 de noviembre",
+              "fuente": "Pollar",
+              "resumen": "Según reportes, Ferrari habló con Hamilton y Leclerc antes de Qatar. Hay versiones de multas o de suspender a un piloto, pero Ferrari no ha confirmado ninguna sanción.",
+              "titulo": "Ferrari, sin sanción confirmada",
+              "url": "https://pollar.news/en/event/ferrari-feud-talks-in-doha"
+            },
+            {
+              "cuando": "26 de noviembre",
+              "fuente": "Grand Prix",
+              "resumen": "Aston Martin confirmó que Alonso se enfermó al final del fin de semana de Las Vegas. Se recupera bien y planea volver al paddock el viernes; no se espera que pierda la carrera.",
+              "titulo": "Alonso, fuera del media day de Qatar",
+              "url": "https://www.grandprix.com/news/alonso-misses-qatar-media-day-with-viral-infection.html"
+            },
+            {
+              "cuando": "26 de noviembre",
+              "fuente": "Sky Sports",
+              "resumen": "Oliver Bearman seguirá en Haas en 2027 tras meses de negociación. Komatsu lo llamó una decisión natural. Según Sky Sports, con esto los 11 equipos tienen confirmados sus dos pilotos para el próximo año.",
+              "titulo": "Haas firma a Bearman para 2027",
+              "url": "https://www.skysports.com/f1/news/13610208/oliver-bearman-to-remain-with-haas-for-2027-f1-season-after-new-contract-finally-agreed-ahead-of-qatar-gp"
+            }
+          ],
+          "titulo": "Hamilton en duda; Qatar, clasificación hoy",
+          "id": "2026-11-28"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Visit Qatar",
+              "texto": "Lusail, 57 vueltas, sin sprint. Clasificación el sábado 28; carrera a las 19:00 locales, que son las 10:00 en CDMX.",
+              "tipo": "próxima carrera",
+              "titulo": "Qatar: domingo 29, 10:00 CDMX",
+              "url": "https://visitqatar.com/intl-en/events-calendar/2026-qatar-airways-grand-prix"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Yas Marina, última carrera de 2026. La salida es a las 17:00 locales, que son las 07:00 en CDMX. No encontré decisión nueva sobre su cancelación.",
+              "tipo": "próxima carrera",
+              "titulo": "Cierre: Abu Dabi, 6 de diciembre, 07:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "Pirelli trae C1, C2 y C3. Cada juego dura como máximo 27 vueltas, así que habrá al menos dos paradas.",
               "tipo": "próxima carrera",
               "titulo": "Qatar: 27 vueltas por juego",
               "url": "https://racer.com/2026/11/23/pirelli-confirms-tire-limits-in-qatar-again-guaranteeing-two-stop-race"
             },
             {
-              "fuente": "Formula1.com",
-              "texto": "Yas Marina, última carrera de 2026. La salida es a las 17:00 locales, que son las 07:00 en CDMX.",
-              "tipo": "próxima carrera",
-              "titulo": "Cierre: Abu Dabi, 6 dic, 07:00 CDMX",
-              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
-            },
-            {
               "fuente": "RacingNews365",
-              "texto": "Lo siguen Verstappen con 304 y Hamilton con 267, tras Las Vegas.",
+              "texto": "Le siguen Verstappen con 304 y Hamilton con 267, tras Las Vegas.",
               "tipo": "campeonato",
               "titulo": "Pilotos: Antonelli, campeón con 402",
               "url": "https://racingnews365.com/2026-f1-championship-standings-after-las-vegas-grand-prix"
@@ -1879,31 +2187,31 @@
             },
             {
               "fuente": "RaceFans",
-              "texto": "1. Verstappen, desde la pole. 2. Norris, a 0.639 s. 3. Piastri, a 1.529 s. Antonelli fue cuarto tras su castigo.",
+              "texto": "1. Verstappen, desde la pole. 2. Norris, a 0.639 s. 3. Piastri, a 1.529 s. Antonelli fue cuarto tras su castigo de cinco lugares.",
               "tipo": "resultado",
-              "titulo": "Las Vegas: el podio",
+              "titulo": "Podio de Las Vegas",
               "url": "https://www.racefans.net/2026/11/22/2026-las-vegas-grand-prix-race-result-and-championship-points/"
             },
             {
-              "fuente": "PlanetF1",
-              "texto": "Aston Martin confirmó la misma alineación para 2027: Alonso con Stroll, por quinto año seguido. El rumor de Ocon como reserva no tiene confirmación.",
-              "tipo": "equipos",
-              "titulo": "Aston Martin: Alonso y Stroll, 2027",
-              "url": "https://www.planetf1.com/news/f1-2027-driver-line-up-confirmed-grid"
-            },
-            {
               "fuente": "Grand Prix",
-              "texto": "Hay acuerdo en principio para un motor de 2.1 litros con menos híbrido. El marco final se vota en Shanghái.",
+              "texto": "Hay acuerdo en principio para un motor V8 turbo de 2.1 litros con menos híbrido. El voto final va en Shanghái el 10 de diciembre.",
               "tipo": "reglamento",
               "titulo": "V8 de 2030: voto el 10 de diciembre",
               "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
             },
             {
               "fuente": "Racer",
-              "texto": "La FIA los incorporará en fases desde 2027. Los comisarios part-time se quedan.",
+              "texto": "La FIA los incorporará en fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
               "tipo": "reglamento",
-              "titulo": "Comisarios de tiempo completo",
+              "titulo": "Comisarios de tiempo completo desde 2027",
               "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "La misma alineación por quinto año seguido. El rumor de Ocon como reserva no tiene confirmación.",
+              "tipo": "equipos",
+              "titulo": "Aston Martin: Alonso y Stroll, 2027",
+              "url": "https://www.planetf1.com/news/f1-2027-driver-line-up-confirmed-grid"
             },
             {
               "fuente": "Al Jazeera",
@@ -1913,97 +2221,100 @@
               "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
             },
             {
-              "fuente": "",
               "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
               "tipo": "cómo funciona",
-              "titulo": "El DRS",
-              "url": ""
+              "titulo": "El DRS"
             },
             {
-              "fuente": "",
               "texto": "Desde la clasificación, los autos quedan bajo vigilancia y casi no se pueden tocar. Así no cambian la configuración después de medirse.",
               "tipo": "cómo funciona",
-              "titulo": "Parc fermé",
-              "url": ""
+              "titulo": "Parc fermé"
             }
           ],
-          "cierre": "Bandera a cuadros por hoy. Nos vemos en la parrilla de Qatar.",
-          "creado": "2026-11-27T13:38:00Z",
-          "enviado": "2026-11-27T13:44:00Z",
+          "cierre": "Bandera a cuadros por ahora. Nos vemos en la parrilla de Qatar, el domingo 29 a las 10:00 CDMX.",
+          "creado": "2026-11-28T05:40:00Z",
+          "enviado": "2026-11-28T05:43:30Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "7 noticias y 12 cápsulas; lo principal es que Leclerc niega ser número uno en Ferrari, y Qatar sigue firme el domingo 29 a las 10:00 CDMX.",
+              "texto": "Van 7 noticias y 12 cápsulas; la principal es Antonelli, el más rápido en las dos prácticas de Qatar, junto con la multa a Red Bull por Hadjar.",
               "tipo": "archivo",
               "titulo": "Fórmula 1: resumen del 27 de noviembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Leclerc niega ser el número uno de Ferrari (27 de noviembre)\n- Hamilton ve a Ferrari recuperarse (26 de noviembre)\n- Haas confirma a Bearman para 2027 (26 de noviembre)\n- Ferrari reúne a Hamilton y Leclerc: sin sanción (26 de noviembre)\n- Ferrari, presionada a sancionar a sus pilotos (25 de noviembre)\n- Qatar y Abu Dabi siguen en pie (25 de noviembre)\n- Tsunoda: audiencia de Audi, sin fallo (25 de noviembre)",
+              "texto": "- Antonelli, el más rápido en las dos prácticas de Qatar (27 de noviembre)\n- Red Bull, multada por la salida insegura de Hadjar (27 de noviembre)\n- Hamilton se libra de investigación de la FIA por la FP2 (27 de noviembre)\n- Verstappen, un día difícil en Qatar (27 de noviembre)\n- Tsunoda conserva el décimo, sin confirmar (27 de noviembre)\n- Ferrari, sin sanción confirmada (26 de noviembre)\n- Haas confirma a Bearman para 2027 (26 de noviembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "Hoy solo hay una nota nueva: Leclerc dice que no tiene estatus de número uno en Ferrari. Ferrari sigue sin sanción confirmada y el fallo de Tsunoda no está publicado. Qatar corre el domingo 29 a las 10:00 CDMX.",
+              "texto": "Antonelli fue el más rápido en las dos prácticas de Qatar, con Russell segundo. La FIA multó a Red Bull con 30 mil euros por la salida insegura de Hadjar. Ferrari sigue sin sanción confirmada. La clasificación es el sábado y la carrera el domingo 29 a las 10:00 CDMX.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "La FIA multó a Red Bull con 30 mil euros por la salida de box de Hadjar en la FP1 de Qatar, según grandprix.com (27 de noviembre).",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: multa a Red Bull por Hadjar",
+              "url": "https://www.grandprix.com/news/red-bull-fined-after-hadjars-qatar-pit-lane-release.html"
             }
           ],
           "fecha": "27 de noviembre de 2026",
-          "intro": "Tercera pasada de la mañana desde el muro de boxes. Busqué otra vez por Qatar, Ferrari, Tsunoda, Abu Dabi, Ocon y Bearman, y no salieron notas nuevas de hoy: sigo sin FP1 de Qatar, sin fallo de Tsunoda y sin decisión sobre Abu Dabi. Qatar corre el domingo 29 a las 10:00 CDMX.",
+          "intro": "Pasada desde el muro de boxes, ya de noche en CDMX. Busqué otra vez por piloto, equipo y reglamento, en español e inglés. No encontré notas nuevas fechadas hoy 28 que pueda confirmar. La clasificación de Qatar es mañana y todavía no tengo resultado. Qatar corre el domingo 29 a las 10:00 CDMX.",
           "puntos": [
             {
-              "cuando": "27 de noviembre",
-              "fuente": "Daily Dispatch",
-              "resumen": "Leclerc dijo que no tiene estatus de número uno, pese a rumores de una cláusula en su contrato. Hamilton habló de tiempos muy difíciles y dijo que ambos pueden correr libres en Qatar. Ferrari no ha dado detalles de su solución interna.",
-              "titulo": "Leclerc niega ser el número uno de Ferrari",
-              "url": "https://dailydispatch.co.za/sport/more-sport/2026-11-27-leclerc-says-he-is-not-ferrari-number-one-as-team-regroup/"
+              "cuando": "hoy",
+              "fuente": "Sky Sports",
+              "resumen": "Antonelli marcó el mejor tiempo en la FP1 y en la FP2 del viernes. Russell fue segundo en ambas, así que Mercedes hizo 1-2. La FP2 tuvo dos banderas rojas.",
+              "titulo": "Antonelli, el más rápido en las dos prácticas de Qatar",
+              "url": "https://www.skysports.com/f1/news/13617140/qatar-gp-kimi-antonelli-completes-friday-practice-double-as-mercedes-dominate-despite-red-flag-interruptions"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "grandprix.com",
+              "resumen": "La FIA multó a Red Bull con 30 mil euros: el auto de Hadjar arrancó en la FP1 con un mecánico aún en la rueda. Parte de la multa quedó suspendida. Red Bull admitió un error de procedimiento.",
+              "titulo": "Red Bull, multada por la salida insegura de Hadjar",
+              "url": "https://www.grandprix.com/news/red-bull-fined-after-hadjars-qatar-pit-lane-release.html"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "PlanetF1",
+              "resumen": "La FIA revisó su choque con Verstappen en la FP2 de Qatar y no tomó más acción. Hamilton se detuvo en pista al final de la sesión por un problema de motor y terminó octavo.",
+              "titulo": "Hamilton se libra de investigación de la FIA por la FP2",
+              "url": "https://www.planetf1.com/qatar-grand-prix/fia-decision-lewis-hamilton-max-verstappen-f1-2026-qatar-grand-prix"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "Formula1.com",
+              "resumen": "Verstappen dijo que el auto no le da balance ni le deja ir rápido. Red Bull busca mejoras antes de la clasificación del sábado.",
+              "titulo": "Verstappen, un día difícil en Qatar",
+              "url": "https://www.formula1.com/en/latest/article/a-bit-of-a-difficult-day-verstappen-and-red-bull-left-looking-for-car-balance-after-friday-in-qatar.zvqj1nQ6dBT2PSxEzzKWP"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "Autosport",
+              "resumen": "Autosport reporta que la Corte de Apelación de la FIA rechazó la apelación de Audi por el GP de Italia. En otra búsqueda no encontré el fallo, así que falta confirmarlo.",
+              "titulo": "Tsunoda conserva el décimo lugar, según Autosport",
+              "url": "https://www.autosport.com/f1/news/audi-appeal-against-yuki-tsunoda-dismissed-heres-why/10878359/"
             },
             {
               "cuando": "26 de noviembre",
-              "fuente": "BVM Sports",
-              "resumen": "Hamilton dijo que Ferrari se va a recuperar del choque con Leclerc en Las Vegas. No hay sanción confirmada; la dirección sigue con pláticas internas antes de Qatar.",
-              "titulo": "Hamilton ve a Ferrari recuperarse",
-              "url": "https://bvmsports.com/2026/11/26/hamilton-says-ferrari-will-recover-from-leclerc-las-vegas-clash"
+              "fuente": "Pollar",
+              "resumen": "Ferrari reunió a Hamilton y Leclerc antes de Qatar. Hay reportes de multas o de suspender a un piloto, pero no hay sanción confirmada. Hamilton calificó de positivas las pláticas; Leclerc dice que no puede hablar del tema.",
+              "titulo": "Ferrari, sin sanción confirmada",
+              "url": "https://pollar.news/en/event/ferrari-feud-talks-in-doha"
             },
             {
               "cuando": "26 de noviembre",
               "fuente": "Autosport",
-              "resumen": "Haas dice que Oliver Bearman seguirá junto a Rafael Câmara en 2027. Pero no todas las fuentes ven el contrato firmado, y el plazo sigue sin aclararse.",
+              "resumen": "Haas dice que Oliver Bearman seguirá junto a Rafael Câmara. Komatsu lo llamó decisión natural. No hay firma formal ni plazo claro en las fuentes.",
               "titulo": "Haas confirma a Bearman para 2027",
               "url": "https://www.autosport.com/f1/news/haas-announce-bearman-f1-2027/10877815/"
-            },
-            {
-              "cuando": "26 de noviembre",
-              "fuente": "Pollar (reporte)",
-              "resumen": "Según reportes, Ferrari habló con los dos pilotos antes de Qatar. Leclerc dijo que el tema es interno. Ambos siguen libres para correr; no hay sanción confirmada.",
-              "titulo": "Ferrari reúne a Hamilton y Leclerc: sin sanción",
-              "url": "https://pollar.news/en/event/ferrari-feud-talks-in-doha"
-            },
-            {
-              "cuando": "25 de noviembre",
-              "fuente": "Motorsport Week",
-              "resumen": "Piden a Ferrari imponer sanciones internas por las peleas de sus pilotos; hay reportes de multas o de suspender a un piloto. Ferrari no ha confirmado nada.",
-              "titulo": "Ferrari, presionada a sancionar a sus pilotos",
-              "url": "https://www.motorsportweek.com/2026/11/25/ferrari-urged-to-impose-internal-sanctions-in-f1-driver-battles/"
-            },
-            {
-              "cuando": "25 de noviembre",
-              "fuente": "TimesLIVE (base Reuters)",
-              "resumen": "La F1 mantiene Qatar (domingo 29) y Abu Dabi (domingo 6 de diciembre). AP dice que la FIA aún podría cancelarlas; hoy no encontré un comunicado nuevo que lo confirme.",
-              "titulo": "Qatar y Abu Dabi siguen en pie",
-              "url": "https://timeslive.co.za/motoring/2026-11-25-new-tensions-and-familiar-feuds-dominate-f1-headlines-ahead-of-qatar-grand-prix"
-            },
-            {
-              "cuando": "25 de noviembre",
-              "fuente": "PlanetF1",
-              "resumen": "La Corte de Apelación de la FIA vio el caso a las 02:00 CDMX, a puerta cerrada. Si Audi gana, Tsunoda bajaría del 10.º al 15.º lugar por el GP de Italia. No encontré fallo publicado.",
-              "titulo": "Tsunoda: audiencia de Audi, sin fallo",
-              "url": "https://www.planetf1.com/news/fia-court-audi-yuki-tsunoda-appeal"
             }
           ],
-          "titulo": "Leclerc niega ser número uno; Qatar firme",
+          "titulo": "Antonelli manda en Qatar; Ferrari sin sanción",
           "id": "2026-11-27"
         },
         {
@@ -4027,8 +4338,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-11-27T13:40:00Z",
-          "texto": "- Sirven: Formula1.com (solo en búsqueda; la página no abre desde esta sesión), RacingNews365, PlanetF1, Motorsport Week, Racer, Autosport, RaceFans, The Peninsula, Visit Qatar, Motorsport.com, Read Motorsport, BVM Sports, Daily Dispatch, GPFans (notas, no rumores).\n- Con cuidado: AP (vía WSLS o Yahoo), Pollar y GPFans para rumores, Grand Prix (con cuidado), TimesLIVE (base Reuters), Menafn, Gulf News (sin fecha), Athlon (sin abrir).\n- No citar: SoyMotor, X, Malay Mail, El Día, theauto.page, Prono-GP, thejudge13.com, mykhel, f1report.net, autoracing1 (agregador), DAZN, F1 Fansite, archynewsy, news-usa.today.\n- Rumores sin confirmar: Ocon a Aston (GPFans, Perfil), Ferrari con sanciones (Gazzetta vía Grand Prix), Bearman con otro equipo (GPFans), cláusula de Leclerc.\n- Búsquedas genéricas con \"hoy\" devuelven notas viejas: buscar por piloto o equipo + tema.\n- 27 nov (3ª pasada): sin FP1 de Qatar 2026 ni fallo de Tsunoda; búsquedas de Qatar devuelven 2024 y 2025.",
+          "actualizado": "2026-11-28T13:38:00Z",
+          "texto": "- Sirven: Formula1.com, Sky Sports, Racer, Autosport, RacingNews365, RaceFans, PlanetF1, Motorsport Week, grandprix.com, Al Jazeera, Visit Qatar, The Peninsula, The Race, readMotorsport, Estrella Digital, Pit Debrief, Kerbside.\n- Con cuidado (rumores o sin verificar): GPFans, Pollar, Grand Prix, Archysport, Bolavip, AP (vía WSLS o Yahoo), TimesLIVE, Menafn, Athlon (sin abrir), F1 in Generale, Scuderiafans (solo titular).\n- No citar: SoyMotor, X, Malay Mail, El Día, theauto.page, Prono-GP, thejudge13.com, mykhel, f1report.net, autoracing1, DAZN, F1 Fansite, archynewsy, news-usa.today, dailydispatch.co.za, Substack.\n- Búsqueda: la extendida trae lo de hoy; la estándar trae notas de 2023-2025 o de marzo.\n- 28 nov, 13:35 UTC: clasificación de Qatar de F1 sin resultado en ninguna fuente; la extendida sí trajo F2 y la FP1.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -4039,14 +4350,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-11-27T13:40:00Z",
-          "texto": "- Qatar: vie 27 FP1 sin resultados en las fuentes que pude abrir; sáb 28 clasificación; dom 29 carrera 19:00 local (10:00 CDMX), 57 vueltas, sin sprint.\n- Abu Dabi: dom 6 dic, 07:00 CDMX. AP: la FIA aún podría cancelarla; sin decisión (Gulf News, sin fecha, dice que sigue en pie).\n- Tsunoda: audiencia 25 nov celebrada; fallo sin publicar al cierre del 27.\n- Ferrari: sin sanción confirmada; Vasseur habla con los pilotos antes de Qatar.\n- V8 2030: voto final en Shanghái, 10 dic.\n- Potencia 2027: la FIA revisa el despliegue eléctrico; sin decisión.\n- Ocon como reserva en Aston Martin: rumor, sin confirmar.\n- Bearman: Haas lo confirma para 2027 (Autosport, 26 nov); firma y plazo sin aclarar.",
+          "actualizado": "2026-11-28T13:38:00Z",
+          "texto": "- Qatar: clasificación hoy sábado 28, sin resultado en las fuentes al cierre de esta pasada (7:35 CDMX). Carrera dom 29, 10:00 CDMX.\n- Hamilton: posible castigo de parrilla por componentes tras el fallo de motor en la FP2; sin confirmar.\n- Abu Dabi: dom 6 dic, 07:00 CDMX; AP dice que la FIA aún podría cancelarla.\n- Ferrari: sin sanción confirmada; Vasseur hablará con Leclerc y Hamilton.\n- Tsunoda: Audi apeló; reportes dicen que se rechazó, falta el fallo escrito.\n- V8 2030: voto final en Shanghái, 10 dic.\n- Ocon como reserva en Aston Martin: rumor.\n- Alonso: recuperándose de infección viral; podría volver al paddock el viernes.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-11-27T12:37:30Z",
-          "texto": "- 27 nov: Leclerc dice que no tiene estatus de número uno en Ferrari; Hamilton habla de \"tiempos muy difíciles\" (Daily Dispatch, reciente)\n- 26 nov: Hamilton dice que Ferrari se recuperará del choque de Las Vegas (BVM Sports)\n- 26 nov: Ferrari deja a Vasseur resolver la pelea Leclerc-Hamilton; el CEO no interviene (Grand Prix, reciente)\n- 26 nov: Leclerc dice que no es número uno de Ferrari; charla con Hamilton \"positiva\" (Menafn, reciente)\n- 26 nov: Haas confirma a Bearman para 2027, junto a Câmara (Autosport; plazo sin claridad)\n- 26 nov: Ferrari reúne a Hamilton y Leclerc; sin sanción (Pollar, reporte)\n- 26 nov: Vasseur, Ferrari debe actuar ya; \"cuestión de egos\" (reporte)\n- 25 nov: Ferrari, presionada a sancionar a sus pilotos (Motorsport Week, sin confirmar)\n- 25 nov: Qatar y Abu Dabi siguen en pie (TimesLIVE, base Reuters; AP dice que la FIA aún podría cancelar)\n- 25 nov: Tsunoda, audiencia de Audi sin fallo (PlanetF1)\n- 24 nov: Stroll pide a Honda dos segundos en recta (Motorsport Week)\n- 24 nov: Vasseur, pelea Leclerc-Hamilton \"inmanejable\" (readMotorsport)\n- 24 nov: Verstappen y Russell reavivan su rivalidad (Read Motorsport)\n- 24 nov: Hamilton dice que pudo pelear el título con más apoyo (GPFans)\n- 24 nov: Ferrari evalúa sanciones internas, sin confirmar (Grand Prix)",
+          "actualizado": "2026-11-28T11:38:00Z",
+          "texto": "- 28 nov: Hamilton, posible castigo de parrilla por componentes (sin confirmar; F1 in Generale)\n- 27 nov: Antonelli, el más rápido en FP1 y FP2 de Qatar; Russell segundo (Sky Sports)\n- 27 nov: Red Bull multada por la salida insegura de Hadjar (grandprix.com)\n- 27 nov: FIA rechaza la apelación de Audi; Tsunoda conserva el 10º (Formula1.com)\n- 27 nov: Verstappen, \"día difícil\" en Qatar (Formula1.com)\n- 27 nov: FIA no actúa contra Hamilton por la FP2 (PlanetF1)\n- 27 nov: Ferrari, viernes difícil en Qatar (The Race)\n- 26 nov: Alonso se pierde el media day de Qatar por infección viral (grandprix.com)\n- 26 nov: Haas firma a Bearman para 2027, contrato de un año (Sky Sports)\n- 26 nov: Hamilton dice que Ferrari se recuperará (BVM Sports)\n- 26 nov: Ferrari reúne a Hamilton y Leclerc; sin sanción (Pollar)\n- 25 nov: Williams y Alpine, multados por el tope de gastos de 2025 (RaceFans)\n- 25 nov: Ferrari, presionada a sancionar (Motorsport Week)\n- 25 nov: Qatar y Abu Dabi siguen en pie (TimesLIVE)\n- 25 nov: Tsunoda, audiencia de Audi sin fallo (PlanetF1)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
