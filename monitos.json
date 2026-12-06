@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-04T13:39:09Z",
+  "actualizado": "2026-12-06T13:39:04Z",
   "monitos": [
     {
       "actividad": "",
-      "actualizado": "2026-12-04T13:23:53Z",
+      "actualizado": "2026-12-06T13:23:25Z",
       "area": "internet",
       "aspecto": "gorra_roja",
       "bano": {
-        "cuando": "2026-12-04T13:23:53Z",
-        "quedan": 28,
+        "cuando": "2026-12-06T13:23:25Z",
+        "quedan": 27,
         "quite": 1
       },
       "casa": "terrazas",
@@ -54,6 +54,263 @@
       "seccion": "Arrancones",
       "id": "nitro",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "Performance Racing",
+              "texto": "La Winternationals corre del 18 al 21 de febrero de 2027 en In-N-Out Burger Pomona Dragstrip y abre una temporada de 20 fechas.",
+              "tipo": "próximo evento",
+              "titulo": "Pomona abre el 2027",
+              "url": "https://performanceracing.com/magazine/industry-news/08-27-2026/nhra-releases-20-race-schedule-2027-season"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "El Gatornationals corre del 11 al 14 de marzo de 2027 en Gainesville, donde arranca la temporada de motos Pro Stock.",
+              "tipo": "próximo evento",
+              "titulo": "Gainesville, arranque de motos",
+              "url": "https://www.draglist.com/2026/07/07/nhra-releases-first-four-dates-for-2027-schedule/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El NHRA Potomac Nationals corre del 21 al 23 de mayo de 2027 en Maryland International Raceway, en Mechanicsville, Maryland.",
+              "tipo": "próximo evento",
+              "titulo": "Potomac, en mayo de 2027",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "NewsChannel 9",
+              "texto": "El NHRA Thunder Valley Nationals corre en Bristol Dragway del 11 al 13 de junio de 2027.",
+              "tipo": "próximo evento",
+              "titulo": "Bristol, en junio de 2027",
+              "url": "https://newschannel9.com/sports/bristol-dragways-nhra-thunder-valley-nationals-set-for-june-11-13-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "En 2027 los Pro Stock vuelven a usar hood scoops. El motor pasa de un cuerpo de aceleración al frente a dos arriba, y la inyección electrónica se queda.",
+              "tipo": "reglamento",
+              "titulo": "Regresan los hood scoops",
+              "url": "https://www.draglist.com/2026/04/08/hood-scoops-set-to-return-to-nhra-pro-stock-category-in-2027"
+            },
+            {
+              "fuente": "NHRA Racer",
+              "texto": "En 2027 el dial-in máximo baja a 7.25 s en Top Dragster y a 7.60 s en Top Sportsman. Top Dragster además necesita alerón trasero.",
+              "tipo": "reglamento",
+              "titulo": "Top Dragster, dial-in más bajo",
+              "url": "https://www.nhraracer.com/post/updates-to-top-dragster-and-top-sportsman-in-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "La temporada 2027 celebra a John Force en sus 20 fechas, por sus 16 campeonatos de Funny Car. El programa completo todavía no está publicado.",
+              "tipo": "historia",
+              "titulo": "50 años de Force",
+              "url": "https://www.draglist.com/2026/01/29/nhra-to-honor-john-force-in-2027-with-50-years-of-force"
+            },
+            {
+              "fuente": "Roadracing World",
+              "texto": "Gaige Herrera venció a Matt Smith con 6.683 segundos a 202.39 mph y se coronó en Pro Stock Motorcycle en Pomona.",
+              "tipo": "resultado",
+              "titulo": "Herrera, tercer título",
+              "url": "https://www.roadracingworld.com/news/nhra-herrera-takes-third-title-in-pomona/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "J.R. Todd venció a Daniel Wilkerson en la final de Pomona, 3.890 contra 3.925 segundos, y ganó el título de Funny Car.",
+              "tipo": "resultado",
+              "titulo": "Todd, campeón de Funny Car",
+              "url": "https://racer.com/2026/11/15/todd-wins-race-title-in-dramatic-fashion-at-nhra-finals-kalitta-glenn-herrera-also-get-victories"
+            },
+            {
+              "fuente": "Dragzine",
+              "texto": "Shawn Langdon ganó el campeonato mundial de Top Fuel en Pomona, su segundo título. Doug Kalitta se llevó el evento.",
+              "tipo": "resultado",
+              "titulo": "Langdon, segundo título de Top Fuel",
+              "url": "https://www.dragzine.com/features/2026-nhra-world-champions-crowned-langdon-todd-glenn-and-herrera-clinch-titles-in-pomona/"
+            },
+            {
+              "fuente": "Angulo7",
+              "texto": "La SSC de Puebla reporta 15 vehículos asegurados en operativos contra arrancones.",
+              "tipo": "historia",
+              "titulo": "Puebla suma 15 vehículos",
+              "url": "https://www.angulo7.com.mx/2026/noticias-puebla/suman-15-vehiculos-asegurados-en-puebla-en-operativos-contra-arrancones-ssc/738614/"
+            },
+            {
+              "fuente": "e-consulta",
+              "texto": "Los arrancones clandestinos ya llegaron a colonias de la capital, y la SSC admite que es difícil detectarlos.",
+              "tipo": "historia",
+              "titulo": "Arrancones en colonias de Puebla",
+              "url": "https://www.e-consulta.com/ciudad/arrancones-se-extienden-a-colonias-de-puebla-ssc-admite-dificultades-para-detectarlos"
+            },
+            {
+              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
+              "tipo": "cómo funciona",
+              "titulo": "El árbol de luces"
+            },
+            {
+              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
+              "tipo": "cómo funciona",
+              "titulo": "Pre-stage y stage"
+            },
+            {
+              "texto": "Es el tiempo que el piloto declara antes de correr. Si cruza más rápido que ese número, hace break-out y pierde, salvo que el rival también lo haga.",
+              "tipo": "cómo funciona",
+              "titulo": "El dial-in"
+            }
+          ],
+          "cierre": "La pista descansa, pero el árbol sigue listo. Mañana vuelvo a buscar. ¡Luz verde!",
+          "creado": "2026-12-06T13:23:25Z",
+          "enviado": "2026-12-06T13:23:25Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 0 noticias y 14 cápsulas (11 con fuente, 3 de cómo funciona); la principal es que la temporada 2027 arranca en Pomona del 18 al 21 de febrero.",
+              "tipo": "archivo",
+              "titulo": "Resumen del 6 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Sin noticias nuevas de arrancones hoy (6 dic).\n- Lo más reciente confirmado: operativos contra arrancones en Puebla (fines de noviembre).",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Hoy no hay noticias nuevas de arrancones. Lo más reciente confirmado es de finales de noviembre: Puebla sigue con operativos y los arrancones ya se metieron a colonias. La temporada 2027 arranca en Pomona del 18 al 21 de febrero. La onceava fecha de Chihuahua sigue sin resultado publicado.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            }
+          ],
+          "fecha": "6 de diciembre de 2026",
+          "intro": "Buenos días, jefe. Hoy no encontré noticias nuevas de arrancones: ni de la NHRA, ni de la IHRA, ni de Chihuahua, Puebla o Latinoamérica. Lo más fresco que confirmé es de finales de noviembre. Dejo cápsulas con lo que sigue vigente y lo que viene en 2027. La pista está en pausa, pero el árbol sigue listo.",
+          "puntos": [],
+          "titulo": "Pista en pausa; el 2027 ya tiene fechas",
+          "id": "2026-12-06"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Performance Racing",
+              "texto": "La Winternationals corre del 18 al 21 de febrero de 2027 en In-N-Out Burger Pomona Dragstrip. Abre una temporada de 20 fechas.",
+              "tipo": "próximo evento",
+              "titulo": "Pomona abre el 2027",
+              "url": "https://performanceracing.com/magazine/industry-news/08-27-2026/nhra-releases-20-race-schedule-2027-season"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El FMP NHRA Arizona Nationals corre del 26 al 28 de febrero de 2027 en Firebird Motorsports Park.",
+              "tipo": "próximo evento",
+              "titulo": "Phoenix, la semana siguiente",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "El Gatornationals corre del 11 al 14 de marzo de 2027 en Gainesville, donde arranca la temporada de motos Pro Stock.",
+              "tipo": "próximo evento",
+              "titulo": "Gainesville, arranque de motos",
+              "url": "https://www.draglist.com/2026/07/07/nhra-releases-first-four-dates-for-2027-schedule/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El NHRA Potomac Nationals corre del 21 al 23 de mayo de 2027 en Maryland International Raceway, Mechanicsville, Maryland.",
+              "tipo": "próximo evento",
+              "titulo": "Potomac, en mayo de 2027",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "NewsChannel 9",
+              "texto": "El NHRA Thunder Valley Nationals corre en Bristol Dragway del 11 al 13 de junio de 2027.",
+              "tipo": "próximo evento",
+              "titulo": "Bristol, en junio de 2027",
+              "url": "https://newschannel9.com/sports/bristol-dragways-nhra-thunder-valley-nationals-set-for-june-11-13-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "En 2027 los Pro Stock vuelven a usar hood scoops. El motor pasa de un cuerpo de aceleración al frente a dos arriba; la inyección electrónica se queda.",
+              "tipo": "reglamento",
+              "titulo": "Regresan los hood scoops",
+              "url": "https://www.draglist.com/2026/04/08/hood-scoops-set-to-return-to-nhra-pro-stock-category-in-2027"
+            },
+            {
+              "fuente": "NHRA Racer",
+              "texto": "En 2027 el dial-in máximo baja a 7.25 s en Top Dragster y a 7.60 s en Top Sportsman. Top Dragster además necesita alerón trasero.",
+              "tipo": "reglamento",
+              "titulo": "Top Dragster, dial-in más bajo",
+              "url": "https://www.nhraracer.com/post/updates-to-top-dragster-and-top-sportsman-in-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "La temporada 2027 homenajea a John Force, con sus 16 campeonatos de Funny Car. El programa completo aún no está publicado.",
+              "tipo": "historia",
+              "titulo": "50 años de Force",
+              "url": "https://www.draglist.com/2026/01/29/nhra-to-honor-john-force-in-2027-with-50-years-of-force"
+            },
+            {
+              "fuente": "NHRA.com",
+              "texto": "Scag Racing mantiene sus cuatro autos para 2027. Aaron Brooks pasa a crew chief del Top Fuel de Justin Ashley.",
+              "tipo": "historia",
+              "titulo": "Scag, mismos cuatro autos",
+              "url": "https://www.nhra.com/news/2026/scag-racing-announces-crew-chief-transitions-2027-season"
+            },
+            {
+              "fuente": "e-consulta",
+              "texto": "Los arrancones clandestinos ya llegaron a colonias de la capital. El titular de la SSC admite que es difícil detectarlos.",
+              "tipo": "historia",
+              "titulo": "Arrancones en colonias de Puebla",
+              "url": "https://www.e-consulta.com/ciudad/arrancones-se-extienden-a-colonias-de-puebla-ssc-admite-dificultades-para-detectarlos"
+            },
+            {
+              "fuente": "Grupo Milenio",
+              "texto": "Los operativos contra arrancones dejaron 15 vehículos asegurados en Puebla.",
+              "tipo": "historia",
+              "titulo": "Puebla, 15 vehículos asegurados",
+              "url": "https://www.milenio.com/comunidad/operativos-arrancones-dejan-15-vehiculos-asegurados-puebla"
+            },
+            {
+              "fuente": "e-consulta",
+              "texto": "El Congreso de Puebla aprobó un exhorto para operativos permanentes contra arrancones clandestinos.",
+              "tipo": "historia",
+              "titulo": "Puebla, exhorto al Congreso",
+              "url": "https://www.e-consulta.com/politica/aprueban-operativos-contra-arrancones-clandestinos-en-puebla"
+            },
+            {
+              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
+              "tipo": "cómo funciona",
+              "titulo": "El árbol de luces"
+            },
+            {
+              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
+              "tipo": "cómo funciona",
+              "titulo": "Pre-stage y stage"
+            }
+          ],
+          "cierre": "Pista en pausa, pero el árbol sigue listo. Mañana vuelvo a buscar. ¡Luz verde!",
+          "creado": "2026-12-05T13:23:33Z",
+          "enviado": "2026-12-05T13:23:33Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 0 noticias y 14 cápsulas (12 con fuente, 2 de cómo funciona); la principal es que la temporada 2027 arranca en Pomona del 18 al 21 de febrero.",
+              "tipo": "archivo",
+              "titulo": "Resumen del 5 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Sin noticias nuevas de arrancones hoy (5 dic).\n- Lo más reciente confirmado: arrancones en las calles de Puebla (27 nov).",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Hoy no hay noticias nuevas de arrancones. Lo más reciente confirmado es de Puebla: los arrancones ya se meten a colonias y la SSC reconoce que es difícil detectarlos. Para 2027, la temporada arranca en Pomona del 18 al 21 de febrero.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            }
+          ],
+          "fecha": "5 de diciembre de 2026",
+          "intro": "Buenos días, jefe. Hoy no encontré noticias nuevas de arrancones. Lo más fresco que confirmé es de Puebla: los arrancones ya se meten a colonias y la SSC admite que es difícil detectarlos. Abajo va lo confirmado para 2027 y lo que explica la pista.",
+          "puntos": [],
+          "titulo": "Pista en pausa; el 2027 ya tiene fechas",
+          "id": "2026-12-05"
+        },
         {
           "capsulas": [
             {
@@ -2624,8 +2881,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-04T13:23:53Z",
-          "texto": "- Sirven: Competition Plus, Speed Sport, Dragzine, Racer, Roadracing World, Drag Racing List, NHRA.com, NewsChannel 9, Cycle News, Performance Racing, Engine Builder (búsquedas con nombres concretos).\n- Búsquedas genéricas traen notas viejas; ni la búsqueda extendida del 4 dic trajo algo nuevo.\n- Esnoticia.mx, Ocho Columnas y Relevancia Chihuahua: solo titulares o resúmenes.\n- No abren o no resuelven: Publimetro (a veces), speedsport.com y nhra.com (a veces), oem.com.mx, elagora.com.mx.\n- Mopar Insiders: sitio de aficionados; usar con cuidado.\n- Yucatán.com.mx y UNO TV: las notas completas no siempre abren.",
+          "actualizado": "2026-12-06T13:23:25Z",
+          "texto": "- Sirven para NHRA: Competition Plus, Speed Sport, Dragzine, Racer, Roadracing World, Drag Racing List, NHRA.com, NewsChannel 9, Cycle News, Engine Builder.\n- Búsquedas genéricas traen notas viejas; las de hoy (6 dic) tampoco trajeron nada nuevo.\n- Puebla: e-consulta, Milenio, Publimetro y Angulo7 sirvieron para seguimiento.\n- Esnoticia.mx, Ocho Columnas, Relevancia Chihuahua y Yucatán.com.mx: solo titulares o resúmenes; UNO TV a veces no abre.\n- No abren o no resuelven: Publimetro (a veces), speedsport.com y nhra.com (a veces), oem.com.mx, elagora.com.mx, elheraldodechihuahua.com.mx (dominio no resuelto hoy).\n- Mopar Insiders: sitio de aficionados; usar con cuidado.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -2636,14 +2893,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-04T13:23:53Z",
-          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. Revisar El Heraldo de Chihuahua u Ocho Columnas.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- SRL de Bader: formada el 11 nov; arranque 1 ene 2027 citado antes, sin confirmar.\n- IHRA: venta reportada (Competition Plus, Dragzine); compradores y calendario 2027 sin confirmar.\n- PDRA: calendario 2027 sin fuente (revisar pdra660.com).\n- Norwalk: World Finals alterno, bolsa de 150 mil, fecha sin confirmar.",
+          "actualizado": "2026-12-06T13:23:25Z",
+          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. El Heraldo de Chihuahua no abrió desde aquí; revisar otras fuentes locales.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- SRL de Bader: formada el 11 nov; sin fecha de arranque confirmada (el 1 ene 2027 no se confirmó).\n- IHRA: venta reportada con versiones distintas; compradores y calendario 2027 sin confirmar.\n- PDRA: calendario 2027 sin fuente (revisar pdra660.com).\n- Norwalk: World Finals alterno, bolsa de 150 mil; fecha sin confirmar.\n- Puebla: seguimiento a operativos, al exhorto del Congreso y a la propuesta de mover las carreras a Amozoc (solo visto en resumen de búsqueda, sin fuente abierta).",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-04T13:23:53Z",
-          "texto": "- 2026-11-27: Bader y patrocinadores, bolsa de 150 mil dólares para IHRA World Finals alternativo en Norwalk (Competition Plus).\n- 2026-11-27: Pro Stock abre a motores Ford y Dodge, 11,000 rpm (NHRA.com; anuncio de abril).\n- 2026-11-27: Arrancones se meten a las calles de Puebla (Publimetro).\n- 2026-11-28: Gatornationals 2027 del 11 al 14 de marzo en Gainesville (Drag Racing List).\n- 2026-11-30: Sin noticias nuevas de arrancones.\n- 2026-12-01: Bader lanza la SRL con los convenios de sanción de la IHRA (Speed Sport).\n- 2026-12-01: IHRA Sportsman Series seguirá con sus nuevos dueños (Competition Plus).\n- 2026-12-01: Puebla: 11 motos al corralón (N+).\n- 2026-12-01: Puebla: 15 vehículos asegurados (Angulo7).\n- 2026-12-01: Howey correrá una Suzuki de renta en 2027; Matter debuta en Funny Car (NHRA.com).\n- 2026-12-02: Monterrey vuelve a la red de pistas de la NHRA, División 4 (Drag Racing List).\n- 2026-12-02: Scag mantiene sus cuatro autos para 2027 (NHRA.com).\n- 2026-12-02: Wilkerson y Latino sin primera victoria en Pomona (NHRA.com).\n- 2026-12-03: SRL formada el 11 de noviembre (Engine Builder); arranque 1 ene 2027 no confirmado.\n- 2026-12-04: Sin noticias nuevas de arrancones; Potomac 2027 confirmada, 21 al 23 de mayo (Racer, dato del 27 de agosto).",
+          "actualizado": "2026-12-06T13:23:25Z",
+          "texto": "- 2026-11-30: Sin noticias nuevas de arrancones.\n- 2026-12-01: Bader lanza la SRL con los convenios de sanción de la IHRA (Speed Sport).\n- 2026-12-01: IHRA Sportsman Series seguirá con sus nuevos dueños (Competition Plus).\n- 2026-12-01: Puebla: 11 motos al corralón (N+).\n- 2026-12-01: Puebla: 15 vehículos asegurados (Angulo7).\n- 2026-12-01: Howey correrá una Suzuki de renta en 2027; Matter debuta en Funny Car (NHRA.com).\n- 2026-12-02: Monterrey vuelve a la red de pistas de la NHRA, División 4 (Drag Racing List).\n- 2026-12-02: Scag mantiene sus cuatro autos para 2027 (NHRA.com).\n- 2026-12-02: Wilkerson y Latino sin primera victoria en Pomona (NHRA.com).\n- 2026-12-03: SRL formada el 11 de noviembre (Engine Builder); arranque 1 ene 2027 no confirmado.\n- 2026-12-04: Sin noticias nuevas de arrancones; Potomac 2027 confirmada, 21 al 23 de mayo (Racer, dato del 27 de agosto).\n- 2026-12-05: Sin noticias nuevas de arrancones; calendario 2027 y reglamento recordados en cápsulas.\n- 2026-12-06: Sin noticias nuevas de arrancones; Chihuahua sigue sin resultado publicado.",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
@@ -2651,12 +2908,12 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-04T13:39:00Z",
+      "actualizado": "2026-12-06T13:45:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-04T13:38:00Z",
-        "quedan": 29,
+        "cuando": "2026-12-06T13:43:00Z",
+        "quedan": 28,
         "quite": 2
       },
       "casa": "terrazas",
@@ -2710,63 +2967,222 @@
           "capsulas": [
             {
               "fuente": "Formula1.com",
-              "texto": "Yas Marina, salida a las 17:00 hora local. Cierra la temporada 2026.",
+              "texto": "Yas Marina, última carrera de 2026. La salida es a las 17:00 hora local, que son las 07:00 en el centro de México. Sin sprint.",
               "tipo": "próxima carrera",
-              "titulo": "Abu Dabi: domingo 6, 07:00 CDMX",
+              "titulo": "Abu Dabi: hoy, 07:00 CDMX",
               "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
             },
             {
               "fuente": "Formula1.com",
-              "texto": "Viernes 4: libres 1 a las 03:30 y libres 2 a las 07:00. Sábado 5: libres 3 a las 04:30 y clasificación a las 08:00. Sin sprint.",
+              "texto": "El calendario 2027 tiene 24 grandes premios y 10 sprints. Abre en Bahréin, del 12 al 14 de marzo, con sprint. La hora en CDMX aún no se confirma.",
               "tipo": "próxima carrera",
-              "titulo": "Fin de semana: horarios en CDMX",
-              "url": "https://www.formula1.com/en/racing/2026/united-arab-emirates"
+              "titulo": "2027 arranca en Bahréin, 12 de marzo",
+              "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Isack Hadjar firmó 1:23.956 en Yas Marina, su primera pole. Antonelli segundo, a 0.117 s.",
+              "tipo": "resultado",
+              "titulo": "Pole de Hadjar en Yas Marina",
+              "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
             },
             {
               "fuente": "PlanetF1",
-              "texto": "Verstappen, 316; Russell, 282. Queda una carrera y el título de pilotos ya es de Antonelli.",
+              "texto": "Antonelli 427, Verstappen 316 y Russell 282. Queda una carrera y el título de pilotos ya es de Antonelli.",
               "tipo": "campeonato",
               "titulo": "Pilotos: Antonelli, 427 puntos",
               "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
             },
             {
               "fuente": "PlanetF1",
-              "texto": "Ferrari, 531 (otra fuente dice 533). Red Bull y McLaren, 456 cada uno; el tercer lugar se decide en Abu Dabi.",
+              "texto": "Mercedes 709, Ferrari 531 (otra fuente dice 533). Red Bull y McLaren, 456 cada uno; el tercer lugar se decide hoy.",
               "tipo": "campeonato",
               "titulo": "Constructores: Mercedes, 709 puntos",
               "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
             },
             {
-              "fuente": "Gokhshtein",
-              "texto": "Hamilton pide lineamientos formales antes de 2027. Ferrari no ha confirmado cambios ni sanciones.",
+              "fuente": "Formula1.com",
+              "texto": "Red Bull confirmó que Gianpiero Lambiase pasa a McLaren al terminar su contrato en 2028. Abu Dabi es su última carrera con Verstappen.",
               "tipo": "equipos",
-              "titulo": "Ferrari, reglas para los duelos",
-              "url": "https://gokhshtein.com/news/2026-12-04-hamilton-calls-for-formal-ferrari-rules-after-leclerc"
+              "titulo": "Lambiase deja a Verstappen; irá a McLaren",
+              "url": "https://www.formula1.com/en/latest/article/max-verstappens-race-engineer-gianpiero-lambiase-to-leave-red-bull-in-2028.5QVkhqOu9rWXJGMEyPFD81"
             },
             {
-              "fuente": "Crash.net",
-              "texto": "Jak Crawford, reserva de 21 años, es el relevo más probable si Stroll no corre. No hay cambio confirmado.",
+              "fuente": "The Race",
+              "texto": "El MCL41, con motor Mercedes de 2027, se vende en RM Sotheby's en Abu Dabi el 9 de diciembre, con estimado de 9 a 11 millones de dólares.",
+              "tipo": "equipos",
+              "titulo": "McLaren subasta su F1 de 2027",
+              "url": "https://www.the-race.com/business/mclaren-to-sell-2027-f1-car-before-it-races/"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Stroll dice que espera correr el domingo, pero el equipo no lo ha confirmado. Crawford sería el relevo más probable.",
               "tipo": "equipos",
               "titulo": "Aston Martin, plan B: Crawford",
-              "url": "https://www.crash.net/f1/news/1111553/1/lance-stroll-doubt-abu-dhabi-gp-after-back-injury-forces-qatar-retirement"
-            },
-            {
-              "fuente": "Última Hora",
-              "texto": "Honda probará actualizaciones anticipadas de software para aplicar lo aprendido en 2027. Es un anuncio sin cifras.",
-              "tipo": "equipos",
-              "titulo": "Honda, software para Abu Dabi",
-              "url": "https://www.ultimahora.es/deportes/motor/2026/12/01/2761565/honda-quiere-evaluar-adecuadamente-abu-dhabi-nuevas-actualizaciones-aplicar-aprendido-2027.html"
+              "url": "https://formula1.com/en/latest/article/stroll-confident-that-hell-be-fit-as-aston-martin-run-reserves-in-abu-dhabi-fp1.3ObsIm2uSrERjAEkdaN0NV"
             },
             {
               "fuente": "Grand Prix",
-              "texto": "Hay acuerdo unánime en principio para un V8 de 2.1 litros con menos híbrido. El voto final es en Shanghái; una fuente dice que el 10, sin garantía.",
+              "texto": "Hay acuerdo en principio para un motor de 2.1 litros con menos híbrido. El voto final va en Shanghái en diciembre; una fuente dice que el 10, sin confirmar.",
               "tipo": "reglamento",
-              "titulo": "V8 de 2030: voto en diciembre",
+              "titulo": "V8 de 2030: voto final pendiente",
               "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
             },
             {
               "fuente": "Racer",
-              "texto": "La FIA los incorporará por fases. Los comisarios part-time y los pilotos se quedan.",
+              "texto": "La FIA incorporará comisarios de tiempo completo por fases desde 2027. Los part-time y los pilotos se quedan.",
+              "tipo": "reglamento",
+              "titulo": "Comisarios de tiempo completo desde 2027",
+              "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "fuente": "",
+              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
+              "tipo": "cómo funciona",
+              "titulo": "La bandera azul",
+              "url": ""
+            }
+          ],
+          "cierre": "Bandera a cuadros por ahora. Cuando haya resultado final, lo sabrás aquí.",
+          "creado": "2026-12-06T13:40:00Z",
+          "enviado": "2026-12-06T13:44:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "6 noticias y 11 cápsulas; la principal es que Abu Dabi corre hoy a las 07:00 CDMX, sin resultado final confirmado.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 6 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Abu Dabi en pista; sin resultado final (6 de diciembre)\n- Hadjar, primera pole en Yas Marina (5 de diciembre)\n- Ferrari, sexto y octavo en la parrilla (5 de diciembre)\n- Stroll, eliminado en Q1; Crawford, relevo probable (5 de diciembre)\n- Stroll, amonestado por la FIA (4 de diciembre)\n- Hamilton rechaza las órdenes de equipo (4 de diciembre)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Abu Dabi, la última carrera de 2026, corre hoy a las 07:00 CDMX y todavía no tiene resultado final. Hadjar firmó su primera pole con 1:23.956; Antonelli ya es campeon de pilotos con 427 puntos. Stroll sigue en duda, con Crawford como relevo más probable.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "El calendario 2027 tiene 24 grandes premios y 10 sprints; abre en Bahréin del 12 al 14 de marzo, con sprint, según Formula1.com (fecha de publicación no visible).",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: 2027 arranca en Bahréin",
+              "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
+            }
+          ],
+          "fecha": "6 de diciembre de 2026",
+          "intro": "Abu Dabi ya corre desde las 07:00 CDMX y todavía no tengo resultado final, así que no doy ganador ni podio. Busqué otra vez en español e inglés; lo de la carrera es lo que sigue en vivo. Abajo van las notas de esta semana, con su fecha.",
+          "puntos": [
+            {
+              "cuando": "hoy",
+              "fuente": "VAVEL (en vivo, sin resultado final)",
+              "resumen": "La carrera de Yas Marina arrancó con Antonelli superando a Hadjar en la primera curva, y Verstappen quedó segundo. El titular de la transmisión marca que Russell pasó a Piastri para liderar en la vuelta 16. No hay clasificación final confirmada.",
+              "titulo": "Abu Dabi, en pista: sin resultado final",
+              "url": "https://www.vavel.com/en/motorsports/2026/12/06/1282337-f1-abu-dhabi-grand-prix-live-yas-marina-race-lap-by-lap-results-and-updates.html"
+            },
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "Formula1.com",
+              "resumen": "Isack Hadjar, de Red Bull, firmó 1:23.956, su primera pole. Antonelli quedó segundo, a 0.117 s, y Russell tercero. Según la tabla oficial, Verstappen salió cuarto y Piastri quinto.",
+              "titulo": "Hadjar, primera pole en Yas Marina",
+              "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
+            },
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "RacingNews365",
+              "resumen": "Hamilton saldrá sexto y Leclerc octavo, según la clasificación. Norris fue séptimo. Las sanciones todavía pueden mover la parrilla.",
+              "titulo": "Ferrari, sexto y octavo en la parrilla",
+              "url": "https://racingnews365.com/2026-f1-abu-dhabi-grand-prix-qualifying-results"
+            },
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "Unitel (AFP)",
+              "resumen": "Lance Stroll quedó 20.º y no pasó la Q1. Aston Martin tiene dudas por su espalda; Jak Crawford es el relevo más probable. El equipo no ha confirmado cambios.",
+              "titulo": "Stroll, eliminado en Q1; Crawford, relevo",
+              "url": "https://unitel.bo/noticias/agencias/resultado-de-la-clasificacion-y-parrilla-de-salida-para-el-gp-de-abu-dabi-de-f1-BH25332425"
+            },
+            {
+              "cuando": "4 de diciembre",
+              "fuente": "PlanetF1",
+              "resumen": "La FIA amonestó a Stroll por su incidente con Piastri en el libre 2. Piastri evitó el choque saliéndose de pista.",
+              "titulo": "Stroll, amonestado por la FIA",
+              "url": "https://www.planetf1.com/news/lance-stroll-oscar-piastri-fia-abu-dhabi-grand-prix-2026-investigation"
+            },
+            {
+              "cuando": "4 de diciembre",
+              "fuente": "Malay Mail",
+              "resumen": "Hamilton dijo que no espera ni quiere órdenes de equipo otra vez. Le presentó a Ferrari un plan para sus duelos con Leclerc, pensado para 2027.",
+              "titulo": "Hamilton rechaza las órdenes de equipo",
+              "url": "https://www.malaymail.com/news/sports/2026/12/04/hamilton-rejects-ferrari-team-orders-proposes-plan-to-resolve-leclerc-clashes/245839"
+            }
+          ],
+          "titulo": "Abu Dabi, en pista; sin resultado aún",
+          "id": "2026-12-06"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Formula1.com",
+              "texto": "Yas Marina, salida a las 17:00 hora local, que son las 07:00 en el centro de México. Cierra la temporada 2026.",
+              "tipo": "próxima carrera",
+              "titulo": "Abu Dabi: domingo 6, 07:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Isack Hadjar firmó su primera pole con 1:23.956; Antonelli segundo y Russell tercero. La carrera es mañana a las 07:00 CDMX.",
+              "tipo": "resultado",
+              "titulo": "Yas Marina: pole de Hadjar",
+              "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "1. Antonelli, 2. Russell, 3. Piastri, según los resultados oficiales. Colapinto terminó 13.º y sin puntos.",
+              "tipo": "resultado",
+              "titulo": "Qatar: podio de Antonelli",
+              "url": "https://www.formula1.com/en/results/2026/races/1301/qatar/race-result"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "Antonelli 427, Verstappen 316 y Russell 282. Queda una carrera.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, campeón con 427",
+              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "Mercedes 709, Ferrari 531 (otra fuente dice 533). Red Bull y McLaren, 456 cada uno; el tercer lugar se decide en Abu Dabi.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, 709 puntos",
+              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
+            },
+            {
+              "fuente": "The Race",
+              "texto": "El MCL41, con motor Mercedes de 2027, se vende en RM Sotheby's en Abu Dabi el 9 de diciembre, con estimado de 9 a 11 millones de dólares.",
+              "tipo": "equipos",
+              "titulo": "McLaren subasta su F1 de 2027",
+              "url": "https://www.the-race.com/business/mclaren-to-sell-2027-f1-car-before-it-races/"
+            },
+            {
+              "fuente": "Canal Showsport",
+              "texto": "Alpine lo mete al test de Pirelli en Yas Marina, de 9:00 a 18:00. Falta confirmar al novato que lo acompaña.",
+              "tipo": "equipos",
+              "titulo": "Colapinto, test el martes 8",
+              "url": "https://canalshowsport.com.ar/franco-colapinto-sera-parte-de-los-tests-de-postemporada-en-abu-dhabi/"
+            },
+            {
+              "fuente": "Grand Prix",
+              "texto": "Hay acuerdo en principio para un motor de 2.1 litros con menos híbrido. El voto final va en Shanghái en diciembre; una fuente dice que el 10, sin confirmar.",
+              "tipo": "reglamento",
+              "titulo": "V8 de 2030: voto final pendiente",
+              "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
               "tipo": "reglamento",
               "titulo": "Comisarios de tiempo completo desde 2027",
               "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
@@ -2779,95 +3195,273 @@
               "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
             },
             {
+              "fuente": "",
+              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
+              "tipo": "cómo funciona",
+              "titulo": "El DRS",
+              "url": ""
+            },
+            {
+              "fuente": "",
               "texto": "Desde la clasificación, los autos quedan bajo vigilancia y casi no se pueden tocar. Así no cambian la configuración después de medirse.",
               "tipo": "cómo funciona",
-              "titulo": "Parc fermé"
+              "titulo": "Parc fermé",
+              "url": ""
             }
           ],
-          "cierre": "Bandera a cuadros por ahora. Nos vemos en la parrilla del domingo, a las 07:00 CDMX.",
-          "creado": "2026-12-04T13:37:00Z",
-          "enviado": "2026-12-04T13:38:30Z",
+          "cierre": "Bandera a cuadros por ahora. Nos vemos en la carrera de cierre, el domingo a las 07:00 CDMX.",
+          "creado": "2026-12-06T05:37:00Z",
+          "enviado": "2026-12-06T05:38:00Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "Van 8 noticias y 11 cápsulas; la principal es el libres 1 de Abu Dabi: Verstappen, primero, y Stroll fuera de la sesión por la espalda.",
+              "texto": "Van 7 noticias y 12 cápsulas; la principal es la pole de Hadjar en Yas Marina (sin re-verificar), con Stroll eliminado en Q1 y la carrera el domingo 6 a las 07:00 CDMX.",
               "tipo": "archivo",
-              "titulo": "Fórmula 1: resumen del 4 de diciembre de 2026"
+              "titulo": "Fórmula 1: resumen del 5 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Verstappen, el más rápido en el libres 1 de Abu Dabi (4 de diciembre)\n- Stroll se pierde el libres 1 para cuidar la espalda (4 de diciembre)\n- Colapinto, 15.º en el libres 1 (4 de diciembre)\n- Hamilton pide reglas formales a Ferrari (4 de diciembre)\n- Leclerc se retracta de su acusación a Hamilton (reciente)\n- Ferrari mantiene restricciones entre sus pilotos (3 de diciembre)\n- Cadillac nombra a Zhou y Drugovich para el test del 8 (3 de diciembre)\n- Lambiase deja a Verstappen; irá a McLaren en 2028 (2 de diciembre)",
+              "texto": "- Hadjar, primera pole en Yas Marina (5 de diciembre, sin re-verificar)\n- Stroll, eliminado en Q1; Crawford, relevo probable (5 de diciembre)\n- Ferrari, sexto y octavo en la parrilla (5 de diciembre)\n- Norris, séptimo; McLaren pierde ritmo (5 de diciembre)\n- Ben Sulayem agradece el esfuerzo para correr Abu Dabi (5 de diciembre)\n- Stroll, amonestado por la FIA (4 de diciembre)\n- Hamilton rechaza las órdenes de equipo (4 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "Verstappen marcó el mejor tiempo en el libres 1 de Abu Dabi, con neumáticos medios. Stroll no corrió por la espalda y su participación en el domingo sigue sin confirmar. La carrera es el domingo 6 a las 07:00 CDMX.",
+              "texto": "Hadjar firmó la pole de Abu Dabi según reportes del 5 de diciembre, aunque no pude volver a confirmarla en esta pasada. Stroll sigue en duda para el domingo, con Crawford como relevo más probable. La carrera es el domingo 6 a las 07:00 CDMX.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "Yas Marina cierra la temporada 2026: salida a las 17:00 hora local, que son las 07:00 en el centro de México, según Formula1.com.",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: Abu Dabi, domingo 6 a las 07:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
+            }
+          ],
+          "fecha": "5 de diciembre de 2026",
+          "intro": "Otra pasada del 5 desde el muro de boxes, ya de noche en CDMX. Busqué otra vez en español e inglés y no salieron notas nuevas con fecha de hoy. No pude volver a confirmar la pole de Hadjar: formula1.com no abre desde esta sesión. Abu Dabi sigue en pie: el domingo 6 a las 07:00 CDMX. Stroll sigue en duda, con Crawford como relevo probable.",
+          "puntos": [
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "Formula1.com",
+              "resumen": "Isack Hadjar, de Red Bull, firmó su primera pole con 1:23.956. Antonelli fue segundo y Russell tercero. Según la tabla oficial, Verstappen quedó cuarto y Piastri quinto.",
+              "titulo": "Hadjar, primera pole en Yas Marina",
+              "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
+            },
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "Unitel (AFP)",
+              "resumen": "Lance Stroll quedó 20.º con 1:26.810 y no pasó la Q1. Aston Martin tiene dudas por su espalda; Jak Crawford es el relevo más probable.",
+              "titulo": "Stroll, eliminado en Q1",
+              "url": "https://unitel.bo/noticias/agencias/resultado-de-la-clasificacion-y-parrilla-de-salida-para-el-gp-de-abu-dabi-de-f1-BH25332425"
+            },
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "Formula1.com",
+              "resumen": "Según la tabla oficial, Hamilton saldrá sexto y Leclerc octavo. Otra fuente pone a Leclerc séptimo; las sanciones todavía pueden mover la parrilla.",
+              "titulo": "Ferrari, sexto y octavo en la parrilla",
+              "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
+            },
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "Racing News 365",
+              "resumen": "Lando Norris, el más rápido en la FP3, quedó séptimo en la clasificación. McLaren no mostró en la clasificación el ritmo de la práctica.",
+              "titulo": "Norris, séptimo; McLaren pierde ritmo",
+              "url": "https://racingnews365.com/live-2026-f1-abu-dhabi-grand-prix-qualifying"
+            },
+            {
+              "cuando": "5 de diciembre",
+              "fuente": "The National",
+              "resumen": "Según The National, el presidente de la FIA dijo que hubo mucho trabajo tras bambalinas para que la carrera se corra como estaba previsto. ESPN recuerda que, si hay nuevas hostilidades en la región, el calendario todavía podría cambiar.",
+              "titulo": "Ben Sulayem agradece el esfuerzo para correr Abu Dabi",
+              "url": "https://www.thenationalnews.com/sport/f1/2026/12/05/fia-boss-ben-sulayem-lauds-efforts-behind-the-scene-to-host-abu-dhabi-gp/"
+            },
+            {
+              "cuando": "4 de diciembre",
+              "fuente": "PlanetF1",
+              "resumen": "La FIA amonestó a Stroll por su incidente con Piastri en el libre 2. Piastri evitó el choque saliéndose de pista.",
+              "titulo": "Stroll, amonestado por la FIA",
+              "url": "https://www.planetf1.com/news/lance-stroll-oscar-piastri-fia-abu-dhabi-grand-prix-2026-investigation"
+            },
+            {
+              "cuando": "4 de diciembre",
+              "fuente": "Malay Mail",
+              "resumen": "Hamilton dice que no espera ni quiere órdenes de equipo otra vez. Le presentó a Ferrari un plan para sus duelos con Leclerc, pensado para 2027.",
+              "titulo": "Hamilton rechaza las órdenes de equipo",
+              "url": "https://www.malaymail.com/news/sports/2026/12/04/hamilton-rejects-ferrari-team-orders-proposes-plan-to-resolve-leclerc-clashes/245839"
+            }
+          ],
+          "titulo": "Hadjar, primera pole; Stroll, fuera en Q1",
+          "id": "2026-12-05"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Formula1.com",
+              "texto": "Yas Marina, última carrera de 2026. Salida a las 17:00 hora local, que son las 07:00 en el centro de México.",
+              "tipo": "próxima carrera",
+              "titulo": "Abu Dabi: domingo 6, 07:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Libre 3 el sábado 5 a las 04:30 CDMX y clasificación a las 08:00. No hay sprint este fin de semana.",
+              "tipo": "próxima carrera",
+              "titulo": "Clasificación del sábado, 08:00 CDMX",
+              "url": "https://www.formula1.com/en/racing/2026/united-arab-emirates"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "Antonelli 427, Verstappen 316 y Russell 282. Queda una carrera; el título de pilotos ya es de Antonelli.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, campeón con 427",
+              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "Ferrari, 531 (una fuente dice 533). Red Bull y McLaren, 456 cada uno; el tercer lugar se decide en Abu Dabi.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, 709 puntos",
+              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Antonelli ganó en Lusail, seguido por Russell y Piastri. Colapinto terminó 13.º y sin puntos.",
+              "tipo": "resultado",
+              "titulo": "Qatar: podio de Antonelli",
+              "url": "https://www.formula1.com/en/results/2026/races/1301/qatar/race-result"
+            },
+            {
+              "fuente": "Crash.net",
+              "texto": "Si Stroll no corre, el reserva Jak Crawford sería el relevo más probable. El equipo no ha confirmado cambios.",
+              "tipo": "equipos",
+              "titulo": "Aston Martin, plan B: Crawford",
+              "url": "https://www.crash.net/f1/news/1111553/1/lance-stroll-doubt-abu-dhabi-gp-after-back-injury-forces-qatar-retirement"
+            },
+            {
+              "fuente": "The Race",
+              "texto": "El MCL41, con motor Mercedes de 2027, se vende en RM Sotheby's en Abu Dabi el 9 de diciembre, con estimado de 9 a 11 millones de dólares.",
+              "tipo": "equipos",
+              "titulo": "McLaren subasta su F1 de 2027",
+              "url": "https://www.the-race.com/business/mclaren-to-sell-2027-f1-car-before-it-races/"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Hay acuerdo en principio por un motor de 2.1 litros con menos híbrido. El voto final va en Shanghái en diciembre; la fecha del 10 no está confirmada.",
+              "tipo": "reglamento",
+              "titulo": "V8 de 2030: voto final pendiente",
+              "url": "https://www.formula1.com/en/latest/article/fia-confirms-unanimous-agreement-on-framework-for-2030-power-units.AZ7EFvWPyGPH0xG1JS8Ud"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
+              "tipo": "reglamento",
+              "titulo": "Comisarios de tiempo completo desde 2027",
+              "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "fuente": "Al Jazeera",
+              "texto": "Se coronó en México con 20 años y 68 días. Es el primer italiano campeón desde Ascari en 1953.",
+              "tipo": "historia",
+              "titulo": "Antonelli, el campeón más joven",
+              "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+            },
+            {
+              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
+              "tipo": "cómo funciona",
+              "titulo": "El DRS"
+            },
+            {
+              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
+              "tipo": "cómo funciona",
+              "titulo": "La bandera azul"
+            }
+          ],
+          "cierre": "Bandera a cuadros por ahora. Nos vemos en la clasificación del sábado, a las 08:00 CDMX.",
+          "creado": "2026-12-05T05:40:00Z",
+          "enviado": "2026-12-05T05:43:30Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 8 noticias y 12 cápsulas; la principal es el incidente Piastri-Stroll en el libre 2, bajo investigación, y Stroll sigue en duda para el domingo.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 4 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Piastri y Stroll, incidente en el libre 2; investigan (4 de diciembre)\n- Norris, el más rápido del libre 2 de Abu Dabi (4 de diciembre)\n- Stroll, 22.º; confía en correr el domingo (4 de diciembre)\n- Hamilton rechaza las órdenes de equipo y propone un plan (4 de diciembre)\n- Hamilton, 8.º tras cambiar el escape (4 de diciembre)\n- Verstappen, el más rápido del libre 1 (4 de diciembre)\n- Colapinto probará en Yas Marina el martes 8 (2 de diciembre)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Piastri y Stroll tuvieron un incidente en el libre 2 de Abu Dabi, y los comisarios lo investigan. Norris fue el más rápido del libre 2; Stroll, 22.º, sigue en duda para el domingo. La FP3 es el sábado a las 04:30 CDMX y la clasificación a las 08:00.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
             }
           ],
           "fecha": "4 de diciembre de 2026",
-          "intro": "Buenos días desde el muro de boxes. Busqué otra vez en español e inglés. Hay novedad de hoy: Verstappen marcó el mejor tiempo en el libres 1 de Abu Dabi y Stroll no salió por la espalda. Ferrari sigue en la pelea interna, y Hamilton pide reglas claras. La carrera es el domingo 6 a las 07:00 CDMX.",
+          "intro": "Pasada de la noche desde el muro de boxes, ya de noche en CDMX. Busqué otra vez en español e inglés y salió poco nuevo: un incidente Piastri-Stroll en los libres, que los comisarios revisan. La FP3 es el sábado a las 04:30 CDMX y la clasificación a las 08:00; todavía no hay resultados.",
           "puntos": [
             {
-              "cuando": "hoy",
-              "fuente": "Autosport",
-              "resumen": "Marcó 1:26.381 con neumáticos medios, por 0.254 s sobre Leclerc. Hamilton fue tercero, según Formula1.com. La sesión fue con calor y no es representativa de clasificación ni carrera.",
-              "titulo": "Verstappen, el más rápido en el libres 1 de Abu Dabi",
-              "url": "https://www.autosport.com/f1/news/f1-abu-dhabi-gp-fp1-report-10880338/10880338/"
-            },
-            {
-              "cuando": "hoy",
-              "fuente": "PlanetF1",
-              "resumen": "Vandoorne manejó su auto y Crawford el de Alonso. Stroll dice que se siente mejor y espera correr el domingo, pero Aston Martin aún no lo confirma.",
-              "titulo": "Stroll se pierde el libres 1 para cuidar la espalda",
-              "url": "https://www.planetf1.com/news/lance-stroll-aston-martin-abu-dhabi-grand-prix-fp1-jak-crawford"
-            },
-            {
-              "cuando": "hoy",
-              "fuente": "El Esquiú",
-              "resumen": "Cerró a unos 1.2 s del mejor tiempo y fuera del top 10. Llega a Abu Dabi en duodécimo lugar del campeonato; necesita el octavo puesto para pasar a Lindblad.",
-              "titulo": "Colapinto, 15.º en el libres 1",
-              "url": "https://www.elesquiu.com/deportes/2026/12/4/colapinto-termino-15-en-la-primera-practica-libre-del-gp-de-abu-dabi-605831.html"
-            },
-            {
               "cuando": "4 de diciembre",
-              "fuente": "Gokhshtein",
-              "resumen": "Hamilton dice que Ferrari necesita lineamientos claros para las batallas entre pilotos antes de 2027, y cita los choques de Monza y Las Vegas. Es un reporte de un medio poco conocido: cruzar con otra fuente antes de citarlo.",
-              "titulo": "Hamilton pide reglas formales a Ferrari para los duelos",
-              "url": "https://gokhshtein.com/news/2026-12-04-hamilton-calls-for-formal-ferrari-rules-after-leclerc"
+              "fuente": "Speedcafe",
+              "resumen": "Piastri evitó un choque al salirse de pista en la curva 3, según Speedcafe. Los comisarios investigan el caso, y Piastri le resta importancia.",
+              "titulo": "Piastri y Stroll, incidente en los libres; investigan",
+              "url": "https://speedcafe.com/f1-news-2026-abu-dhabi-grand-prix-oscar-piastri-mclaren-friday-practice-reaction-comments-what-happened-lance-stroll-incident/"
             },
             {
-              "cuando": "reciente, sin fecha visible",
-              "fuente": "Crash.net",
-              "resumen": "Leclerc había sugerido que Hamilton rompió la regla de Ferrari en Qatar y luego pareció echarse para atrás. Ferrari no ha confirmado sanciones.",
-              "titulo": "Leclerc se retracta de su acusación a Hamilton",
-              "url": "https://www.crash.net/f1/news/1111809/1/charles-leclerc-backpedals-claim-lewis-hamilton-broke-ferrari-rule"
+              "cuando": "hoy",
+              "fuente": "Motorsport Week",
+              "resumen": "Norris marcó 1:25.178, a 0.141 s de Verstappen. Russell fue tercero y Leclerc cuarto. Un tiempo de Piastri quedó anulado por salirse de pista en la curva 1.",
+              "titulo": "Norris, el más rápido del libre 2 de Abu Dabi",
+              "url": "https://www.motorsportweek.com/2026/12/04/f1-2026-abu-dhabi-grand-prix-fp2-results/"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "Speedcafe",
+              "resumen": "Stroll cerró último, a 2.805 s de Norris. Dice que la espalda mejora y espera correr el domingo, pero el equipo no lo ha confirmado. Crawford, reserva, sería el relevo.",
+              "titulo": "Stroll, 22.º en el libre 2; confía en correr el domingo",
+              "url": "https://speedcafe.com/f1-news-2026-abu-dhabi-grand-prix-lance-stroll-injury-update-aston-martin-latest-replacement/"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "Malay Mail",
+              "resumen": "Hamilton dice que no espera ni quiere órdenes de equipo otra vez. Le presentó a Ferrari un plan para sus duelos con Leclerc, pensado para 2027. Leclerc dice que las instrucciones son claras.",
+              "titulo": "Hamilton rechaza las órdenes de equipo y propone un plan",
+              "url": "https://www.malaymail.com/news/sports/2026/12/04/hamilton-rejects-ferrari-team-orders-proposes-plan-to-resolve-leclerc-clashes/245839"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "Formula1.com",
+              "resumen": "Ferrari metió el coche al box y cambió un tubo de escape en el libre 2. Según el equipo fue un experimento planeado, no una falla. Hamilton terminó octavo, a 0.951 s de Norris.",
+              "titulo": "Hamilton, 8.º tras cambiar el escape",
+              "url": "https://formula1.com/en/latest/article/weve-got-some-more-performance-to-find-hamilton-reflects-on-difficult-friday-for-ferrari-in-abu-dhabi.2rYF4nC2MEQtP5sHjT1N3o"
+            },
+            {
+              "cuando": "hoy",
+              "fuente": "Formula1.com",
+              "resumen": "Verstappen marcó 1:26.381 con neumáticos medios; Leclerc quedó a 0.254 s y Hamilton a 0.292 s. Alonso y Stroll no salieron; Crawford y Vandoorne manejaron los Aston Martin.",
+              "titulo": "Verstappen, el más rápido del libre 1",
+              "url": "https://www.formula1.com/en/latest/article/fp1-verstappen-fastest-in-opening-practice-from-leclerc-and-hamilton-in-abu-dhabi.4LlhjZAZ1bIfIuQZeVTobl"
             },
             {
               "cuando": "3 de diciembre",
-              "fuente": "Tournaments.com",
-              "resumen": "Ferrari confirma que las reglas puestas tras el choque de Hamilton y Leclerc en Las Vegas siguen vigentes para la final. No publicó los términos y no hay sanción confirmada.",
-              "titulo": "Ferrari mantiene restricciones entre sus pilotos",
-              "url": "https://www.tournaments.com/news/ferrari-driver-restrictions-hamilton-leclerc-teamwork-2026-12-03"
-            },
-            {
-              "cuando": "2 de diciembre",
               "fuente": "Formula1.com",
-              "resumen": "Red Bull confirmó que Gianpiero Lambiase pasa a McLaren al terminar su contrato en 2028. Abu Dabi será su última carrera con Verstappen en Red Bull, según Sky Sports.",
-              "titulo": "Lambiase deja a Verstappen; irá a McLaren en 2028",
-              "url": "https://www.formula1.com/en/latest/article/max-verstappens-race-engineer-gianpiero-lambiase-to-leave-red-bull-in-2028.5QVkhqOu9rWXJGMEyPFD81"
+              "resumen": "Stroll dijo el jueves 3 que la espalda está mejor y que solo necesitaba esos días de descanso. Se perdió el libre 1 a propósito, para cuidarla. Aston Martin tiene a Crawford y Vandoorne en espera; no hay confirmación del equipo.",
+              "titulo": "Stroll dice que la espalda ya mejoró; espera correr",
+              "url": "https://www.formula1.com/en/latest/article/stroll-confident-that-hell-be-fit-as-aston-martin-run-reserves-in-abu-dhabi-fp1.3ObsIm2uSrERjAEkdaN0NV"
             },
             {
               "cuando": "2 de diciembre",
               "fuente": "Canal Showsport",
-              "resumen": "Alpine confirmó que Colapinto participa en el test de Pirelli de 9:00 a 18:00 hora local, porque Gasly no va. El novato que lo acompañaría aún no está confirmado.",
-              "titulo": "Colapinto probará en Yas Marina el martes 8",
+              "resumen": "Alpine confirmó que Colapinto participará en el test de Pirelli de 9:00 a 18:00 hora local, porque Gasly no va. El novato que lo acompañaría no está confirmado; un reporte menciona a Gabriele Mini, sin confirmar.",
+              "titulo": "Colapinto probará el Alpine en Yas Marina el martes 8",
               "url": "https://canalshowsport.com.ar/franco-colapinto-sera-parte-de-los-tests-de-postemporada-en-abu-dhabi/"
             }
           ],
-          "titulo": "Verstappen marca en FP1; Stroll, fuera del libres 1",
+          "titulo": "Piastri y Stroll, en investigación; Stroll, en duda",
           "id": "2026-12-04"
         },
         {
@@ -6116,8 +6710,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-04T13:37:30Z",
-          "texto": "- Buenas: Formula1.com, Autosport, PlanetF1, Motorsport Week, Racer, Motorsport.com, BVM Sports, RacingNews365, Crash.net, RaceFans, FIA (agenda), Infobae, El Esquiú, Canal Showsport.\n- Con cuidado (rumor o sin verificar): GPFans, Pollar, Menafn, WiseVoter, Tournaments.com, Grand Prix, The National, Scuderia Fans, Gokhshtein (poco conocido).\n- No citar: X, El Día, DAZN, Substack, OKDIARIO, agregadores, f1oversteer, thejudge13.\n- No abren: athlonsports, skysports.com, the-race.com, yahoo.\n- 4 dic: la búsqueda normal trajo poco de hoy; la extendida sí (Autosport, Formula1.com, Gokhshtein, GPFans).\n- Sin confirmar: Stroll (espalda), sanción a Ferrari, fecha del voto del V8.",
+          "actualizado": "2026-12-06T13:42:00Z",
+          "texto": "- Buenas: Formula1.com, FIA, Racer, Motorsport.com, The Race, Autosport, RaceFans, PlanetF1, GPFans, Motorsport Week, Racing News 365.\n- Con cuidado (por verificar): Tournaments.com, Pollar, Menafn, WiseVoter, Scuderia Fans, AutoRacing1, Yahoo Sports, Grand Prix, The National, Malay Mail, Unitel, Canal Showsport, VAVEL (en vivo).\n- No citar: X, El Día, DAZN, Substack, OKDIARIO, agregadores, f1oversteer, thejudge13, F1 Fansite (rumor). Ocon: sin confirmar. Krack: sin salida suya; no citar sin fuente.\n- No abren: athlonsports, skysports.com (a veces), the-race.com (a veces), yahoo, planetf1 (a veces).\n- Búsqueda: la normal trae notas de años anteriores; con 'Abu Dhabi 2026' sale lo de este año. Hoy la extendida no trajo resultado final de la carrera; sí live blogs (VAVEL, ESPN).",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -6128,14 +6722,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-04T13:37:30Z",
-          "texto": "- Abu Dabi: domingo 6, 07:00 CDMX. AP dice que la FIA aún podría cancelarla; sin decisión nueva.\n- Stroll: no corrió el libres 1 por la espalda; espera correr el domingo; Aston Martin no confirma. Crawford, relevo probable.\n- Libres 2 hoy 07:00 CDMX; libres 3 y clasificación el sábado (04:30 y 08:00).\n- Constructores, 3.er lugar: Red Bull y McLaren, 456 cada uno; se decide en Abu Dabi.\n- V8 2030: voto final en Shanghái (una fuente dice 10 de diciembre, sin garantía).\n- Colapinto: test en Yas Marina el martes 8; falta confirmar al novato.\n- McLaren: subasta del MCL41 el 9 de dic (RM Sotheby's).\n- Ferrari: restricciones vigentes, sin sanción confirmada; Hamilton pide reglas formales.",
+          "actualizado": "2026-12-06T13:42:00Z",
+          "texto": "- Abu Dabi: carrera hoy 6 dic, 07:00 CDMX; resultado final sin confirmar al cierre (VAVEL y ESPN en vivo).\n- Stroll: en duda; dice que la espalda mejora y espera correr. Aston Martin no confirma; Crawford, relevo probable.\n- Tercer lugar de constructores: Red Bull y McLaren, 456 cada uno; se decide en Abu Dabi.\n- V8 2030: voto final en Shanghái en diciembre; una fuente dice el 10, sin confirmar.\n- Colapinto: test de Pirelli en Yas Marina el martes 8 (9:00 a 18:00); falta el novato que lo acompaña.\n- McLaren: subasta del MCL41 el 9 de diciembre (RM Sotheby's, Abu Dabi).\n- Ferrari: restricciones entre Hamilton y Leclerc vigentes; sin sanción confirmada.\n- Ocon: rumor sin confirmar; versiones encontradas.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-04T13:38:00Z",
-          "texto": "- 4 dic: Verstappen, el más rápido en el libres 1 de Abu Dabi (Autosport)\n- 4 dic: Stroll se pierde el libres 1; dice que espera correr el domingo (PlanetF1)\n- 4 dic: Colapinto, 15.º en el libres 1 (El Esquiú)\n- 4 dic: Hamilton pide reglas formales a Ferrari (Gokhshtein)\n- reciente: Leclerc se retracta de su acusación a Hamilton (Crash.net)\n- 4 dic: Stroll dice que su espalda mejoró; sin confirmar (Racing News 365)\n- 4 dic: decisión de Stroll el viernes antes del libres 1 (Racing News 365 / Autosport)\n- 4 dic: Mercedes, Red Bull y Audi traen mejoras a Abu Dabi (Racing News 365)\n- 4 dic: Red Bull y McLaren empatados en 456 (Gulf News, previa)\n- 3 dic: Aston Martin saca a Alonso y Stroll del libres 1 (BVM Sports)\n- 3 dic: Ferrari mantiene restricciones; sin sanción (Tournaments.com)\n- 3 dic: Hamilton respalda la orden de equipo de Vasseur (BVM Sports)\n- 3 dic: Cadillac nombra a Zhou y Drugovich para el test del 8 (Motorsport Week)\n- 2 dic: Lambiase deja a Verstappen; irá a McLaren (Formula1.com)\n- 2 dic: Colapinto probará en Yas Marina el martes 8 (Canal Showsport)",
+          "actualizado": "2026-12-06T13:43:00Z",
+          "texto": "- 6 dic: Abu Dabi en pista; Antonelli supera a Hadjar al arrancar, sin resultado final (VAVEL)\n- 6 dic: calendario 2027 arranca en Bahréin, 12 de marzo, con sprint (Formula1.com)\n- 5 dic: Hadjar, primera pole en Yas Marina, 1:23.956 (Formula1.com)\n- 5 dic: Verstappen, cuarto en la clasificación; Piastri, quinto (Formula1.com)\n- 5 dic: Stroll, eliminado en Q1, 20.º (Unitel/AFP)\n- 5 dic: Ferrari, sexto y octavo en la parrilla (RacingNews365)\n- 5 dic: Norris, séptimo; McLaren pierde ritmo (Racing News 365)\n- 5 dic: Norris, el más rápido en la FP3 de Abu Dhabi (GPFans, Carburando)\n- 5 dic: Hamilton, decepcionado; Ferrari sufre en pista (BVM Sports)\n- 5 dic: Ben Sulayem agradece el esfuerzo para correr Abu Dabi (The National)\n- 4 dic: Stroll, amonestación de la FIA por su incidente con Piastri en FP2 (PlanetF1)\n- 4 dic: Hamilton rechaza las órdenes de equipo y propone un plan (Malay Mail)\n- 4 dic: Stroll, en duda para el domingo; dice que la espalda mejora (Speedcafe)\n- 2 dic: Lambiase deja a Verstappen; irá a McLaren en 2028 (Formula1.com)\n- 2 dic: Colapinto probará en Yas Marina el martes 8 (Canal Showsport)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
