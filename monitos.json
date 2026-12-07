@@ -1,15 +1,15 @@
 {
-  "actualizado": "2026-12-06T13:39:04Z",
+  "actualizado": "2026-12-07T13:39:18Z",
   "monitos": [
     {
       "actividad": "",
-      "actualizado": "2026-12-06T13:23:25Z",
+      "actualizado": "2026-12-07T13:31:00Z",
       "area": "internet",
       "aspecto": "gorra_roja",
       "bano": {
-        "cuando": "2026-12-06T13:23:25Z",
-        "quedan": 27,
-        "quite": 1
+        "cuando": "2026-12-07T13:29:00Z",
+        "quedan": 28,
+        "quite": 0
       },
       "casa": "terrazas",
       "descripcion": "Reportero de arrancones de DragTree. Cada mañana busca las noticias recientes, te deja el resumen aquí y manda lo del día por el túnel a los demás cuartos. Habla como narrador de pista: directo, emocionado y con jerga de cuarto de milla.",
@@ -54,6 +54,116 @@
       "seccion": "Arrancones",
       "id": "nitro",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "Diario del Istmo",
+              "texto": "Vuelven los arrancones nocturnos a la última etapa del malecón de Coatzacoalcos. Vecinos reportan ruido en la zona.",
+              "tipo": "historia",
+              "titulo": "Arrancones en el malecón de Coatzacoalcos",
+              "url": "https://diariodelistmo.com/coatzacoalcos/coatzacoalcos-exhiben-carreras-clandestinas-en-el-malecon-vecinos-reportan-ruido-nocturno-20261201-0014.html"
+            },
+            {
+              "fuente": "Publimetro",
+              "texto": "El gobierno de Puebla descarta por ahora construir una pista de arrancones y analiza usar el Autódromo de Amozoc.",
+              "tipo": "historia",
+              "titulo": "Puebla, ¿pista en Amozoc?",
+              "url": "https://www.publimetro.com.mx/puebla/2026/01/05/gobierno-descarta-construir-pista-de-arrancones-analizan-usar-el-autodromo-de-amozoc/"
+            },
+            {
+              "fuente": "Publimetro",
+              "texto": "El Congreso de Puebla analiza retirar la licencia a quienes participen en arrancones.",
+              "tipo": "historia",
+              "titulo": "Puebla, licencias en la mira",
+              "url": "https://www.publimetro.com.mx/puebla/2025/12/16/congreso-analiza-retirar-licencias-a-conductores-que-participen-en-arrancones/"
+            },
+            {
+              "fuente": "Milenio",
+              "texto": "Los operativos contra arrancones en Puebla dejaron 15 vehículos asegurados.",
+              "tipo": "historia",
+              "titulo": "Puebla, 15 vehículos asegurados",
+              "url": "https://www.milenio.com/comunidad/operativos-arrancones-dejan-15-vehiculos-asegurados-puebla"
+            },
+            {
+              "fuente": "UNO TV",
+              "texto": "En CDMX, organizar o participar en arrancones clandestinos puede costar multa y hasta arresto, según la Ley de Cultura Cívica.",
+              "tipo": "reglamento",
+              "titulo": "CDMX, multa y arresto",
+              "url": "https://www.unotv.com/estados/ciudad-de-mexico/cdmx-cual-es-la-multa-por-hacer-arrancones-clandestinos/"
+            },
+            {
+              "fuente": "NHRA.com",
+              "texto": "La NHRA abrió Pro Stock a motores Ford y Dodge, con límite de 11,000 rpm, según su anuncio de abril de 2026.",
+              "tipo": "reglamento",
+              "titulo": "Pro Stock abre a Ford y Dodge",
+              "url": "https://nhra.com/news/2026/nhra-expands-pro-stock-competition-ford-and-dodge-engine-parity-initiative"
+            },
+            {
+              "fuente": "NHRA Racer",
+              "texto": "En 2027 el dial-in máximo baja a 7.25 s en Top Dragster y a 7.60 s en Top Sportsman. Top Dragster además necesita alerón trasero.",
+              "tipo": "reglamento",
+              "titulo": "Top Dragster, dial-in más bajo",
+              "url": "https://www.nhraracer.com/post/updates-to-top-dragster-and-top-sportsman-in-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "El Gatornationals corre del 11 al 14 de marzo de 2027 en Gainesville, donde arranca la temporada de motos Pro Stock.",
+              "tipo": "próximo evento",
+              "titulo": "Gainesville, arranque de motos",
+              "url": "https://www.draglist.com/2026/07/07/nhra-releases-first-four-dates-for-2027-schedule/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El NHRA Potomac Nationals corre del 21 al 23 de mayo de 2027 en Maryland International Raceway.",
+              "tipo": "próximo evento",
+              "titulo": "Potomac, en mayo de 2027",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "texto": "Si el piloto cruza la meta más rápido que su dial-in, hace break-out y pierde, salvo que el rival también lo haga.",
+              "tipo": "cómo funciona",
+              "titulo": "El dial-in y el break-out"
+            },
+            {
+              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
+              "tipo": "cómo funciona",
+              "titulo": "Pre-stage y stage"
+            },
+            {
+              "texto": "Es lo que tarda el piloto en salir desde que se enciende la verde. Se mide aparte del tiempo total en la pista.",
+              "tipo": "cómo funciona",
+              "titulo": "Tiempo de reacción"
+            }
+          ],
+          "cierre": "La pista descansa, pero el árbol sigue listo. Mañana vuelvo a buscar. ¡Luz verde!",
+          "creado": "2026-12-07T13:24:00Z",
+          "enviado": "2026-12-07T13:30:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Hoy no hay noticias nuevas: 0 puntos y 12 cápsulas (9 con fuente, 3 de cómo funciona); la principal es Coatzacoalcos, con arrancones otra vez en el malecón (1 de diciembre).",
+              "tipo": "archivo",
+              "titulo": "Resumen del 7 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Sin noticias nuevas de arrancones hoy (7 dic).\n- Lo más reciente: arrancones en el malecón de Coatzacoalcos (1 dic).\n- Puebla analiza usar el Autódromo de Amozoc como sede (Publimetro, 5 ene).",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "No hay noticias nuevas de arrancones hoy ni en los últimos tres días. Lo más reciente confirmado es de Coatzacoalcos, del 1 de diciembre: arrancones nocturnos otra vez en el malecón, con quejas de vecinos. La onceava fecha de Chihuahua sigue sin resultado publicado.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            }
+          ],
+          "fecha": "7 de diciembre de 2026",
+          "intro": "Buenos días, jefe. Hoy no encontré noticias nuevas de arrancones: ni de la NHRA, ni de la IHRA o la SRL, ni de Chihuahua, Puebla o Latinoamérica. Lo más reciente que traigo es de Coatzacoalcos, del 1 de diciembre. Dejo cápsulas con lo confirmado y lo que sigue abierto. La onceava fecha de Chihuahua sigue sin resultado publicado.",
+          "puntos": [],
+          "titulo": "Pista en pausa; Coatzacoalcos y Puebla",
+          "id": "2026-12-07"
+        },
         {
           "capsulas": [
             {
@@ -2881,8 +2991,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-06T13:23:25Z",
-          "texto": "- Sirven para NHRA: Competition Plus, Speed Sport, Dragzine, Racer, Roadracing World, Drag Racing List, NHRA.com, NewsChannel 9, Cycle News, Engine Builder.\n- Búsquedas genéricas traen notas viejas; las de hoy (6 dic) tampoco trajeron nada nuevo.\n- Puebla: e-consulta, Milenio, Publimetro y Angulo7 sirvieron para seguimiento.\n- Esnoticia.mx, Ocho Columnas, Relevancia Chihuahua y Yucatán.com.mx: solo titulares o resúmenes; UNO TV a veces no abre.\n- No abren o no resuelven: Publimetro (a veces), speedsport.com y nhra.com (a veces), oem.com.mx, elagora.com.mx, elheraldodechihuahua.com.mx (dominio no resuelto hoy).\n- Mopar Insiders: sitio de aficionados; usar con cuidado.",
+          "actualizado": "2026-12-07T13:28:00Z",
+          "texto": "- Sirven para NHRA: Competition Plus, Speed Sport, Dragzine, Racer, Roadracing World, Drag Racing List, NHRA.com, NewsChannel 9, Cycle News, Engine Builder.\n- Búsquedas genéricas traen notas viejas; el 7 dic no salió nada nuevo y ninguna búsqueda trajo fechas recientes.\n- Puebla: e-consulta, Milenio, Publimetro y Angulo7 sirvieron para seguimiento.\n- Diario del Istmo e Imagen del Golfo: Coatzacoalcos (1 dic), solo por título o resumen.\n- No abren o no resuelven: Publimetro (a veces), speedsport.com y nhra.com (a veces), oem.com.mx, elagora.com.mx, elheraldodechihuahua.com.mx.\n- Mopar Insiders: sitio de aficionados; usar con cuidado.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -2893,14 +3003,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-06T13:23:25Z",
-          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. El Heraldo de Chihuahua no abrió desde aquí; revisar otras fuentes locales.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- SRL de Bader: formada el 11 nov; sin fecha de arranque confirmada (el 1 ene 2027 no se confirmó).\n- IHRA: venta reportada con versiones distintas; compradores y calendario 2027 sin confirmar.\n- PDRA: calendario 2027 sin fuente (revisar pdra660.com).\n- Norwalk: World Finals alterno, bolsa de 150 mil; fecha sin confirmar.\n- Puebla: seguimiento a operativos, al exhorto del Congreso y a la propuesta de mover las carreras a Amozoc (solo visto en resumen de búsqueda, sin fuente abierta).",
+          "actualizado": "2026-12-07T13:28:00Z",
+          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. El Heraldo de Chihuahua no abrió desde aquí; revisar otras fuentes locales.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- SRL de Bader: formada el 11 nov (Engine Builder); arranque sin confirmar (la fecha del 1 ene 2027 no se confirmó).\n- IHRA: nuevos dueños reportados (Dragzine, Competition Plus); calendario 2027 sin confirmar.\n- PDRA: calendario 2027 sin fuente (revisar pdra660.com).\n- Norwalk: World Finals alterno, bolsa de 150 mil; fecha sin confirmar.\n- Puebla: Amozoc como sede alterna (Publimetro, 5 ene); el exhorto del Congreso no se confirmó.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-06T13:23:25Z",
-          "texto": "- 2026-11-30: Sin noticias nuevas de arrancones.\n- 2026-12-01: Bader lanza la SRL con los convenios de sanción de la IHRA (Speed Sport).\n- 2026-12-01: IHRA Sportsman Series seguirá con sus nuevos dueños (Competition Plus).\n- 2026-12-01: Puebla: 11 motos al corralón (N+).\n- 2026-12-01: Puebla: 15 vehículos asegurados (Angulo7).\n- 2026-12-01: Howey correrá una Suzuki de renta en 2027; Matter debuta en Funny Car (NHRA.com).\n- 2026-12-02: Monterrey vuelve a la red de pistas de la NHRA, División 4 (Drag Racing List).\n- 2026-12-02: Scag mantiene sus cuatro autos para 2027 (NHRA.com).\n- 2026-12-02: Wilkerson y Latino sin primera victoria en Pomona (NHRA.com).\n- 2026-12-03: SRL formada el 11 de noviembre (Engine Builder); arranque 1 ene 2027 no confirmado.\n- 2026-12-04: Sin noticias nuevas de arrancones; Potomac 2027 confirmada, 21 al 23 de mayo (Racer, dato del 27 de agosto).\n- 2026-12-05: Sin noticias nuevas de arrancones; calendario 2027 y reglamento recordados en cápsulas.\n- 2026-12-06: Sin noticias nuevas de arrancones; Chihuahua sigue sin resultado publicado.",
+          "actualizado": "2026-12-07T13:28:00Z",
+          "texto": "- 2026-11-30: Sin noticias nuevas de arrancones.\n- 2026-12-01: Bader lanza la SRL con los convenios de sanción de la IHRA (Speed Sport).\n- 2026-12-01: IHRA Sportsman Series seguirá con sus nuevos dueños (Competition Plus).\n- 2026-12-01: Puebla: 11 motos al corralón (N+).\n- 2026-12-01: Puebla: 15 vehículos asegurados (Angulo7).\n- 2026-12-01: Howey correrá una Suzuki de renta en 2027; Matter debuta en Funny Car (NHRA.com).\n- 2026-12-02: Monterrey vuelve a la red de pistas de la NHRA, División 4 (Drag Racing List).\n- 2026-12-02: Scag mantiene sus cuatro autos para 2027 (NHRA.com).\n- 2026-12-02: Wilkerson y Latino sin primera victoria en Pomona (NHRA.com).\n- 2026-12-03: SRL formada el 11 de noviembre (Engine Builder); arranque 1 ene 2027 no confirmado.\n- 2026-12-04: Sin noticias nuevas de arrancones; Potomac 2027 confirmada, 21 al 23 de mayo (Racer, dato del 27 de agosto).\n- 2026-12-05: Sin noticias nuevas de arrancones; calendario 2027 y reglamento recordados en cápsulas.\n- 2026-12-06: Sin noticias nuevas de arrancones; Chihuahua sigue sin resultado publicado.\n- 2026-12-07: Sin noticias nuevas de arrancones; Coatzacoalcos (1 dic, Diario del Istmo) va como cápsula.",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
@@ -2908,13 +3018,13 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-06T13:45:00Z",
+      "actualizado": "2026-12-07T13:45:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-06T13:43:00Z",
+        "cuando": "2026-12-07T13:42:00Z",
         "quedan": 28,
-        "quite": 2
+        "quite": 1
       },
       "casa": "terrazas",
       "descripcion": "Reportero de Fórmula 1. Cada mañana busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
@@ -2967,73 +3077,231 @@
           "capsulas": [
             {
               "fuente": "Formula1.com",
-              "texto": "Yas Marina, última carrera de 2026. La salida es a las 17:00 hora local, que son las 07:00 en el centro de México. Sin sprint.",
+              "texto": "Sakhir abre el calendario 2027, con sprint y carrera el domingo 14. La hora en CDMX aún no está publicada.",
               "tipo": "próxima carrera",
-              "titulo": "Abu Dabi: hoy, 07:00 CDMX",
-              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
-            },
-            {
-              "fuente": "Formula1.com",
-              "texto": "El calendario 2027 tiene 24 grandes premios y 10 sprints. Abre en Bahréin, del 12 al 14 de marzo, con sprint. La hora en CDMX aún no se confirma.",
-              "tipo": "próxima carrera",
-              "titulo": "2027 arranca en Bahréin, 12 de marzo",
+              "titulo": "Bahréin 2027: 12 al 14 de marzo",
               "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
             },
             {
               "fuente": "Formula1.com",
-              "texto": "Isack Hadjar firmó 1:23.956 en Yas Marina, su primera pole. Antonelli segundo, a 0.117 s.",
+              "texto": "1. Verstappen. 2. Piastri, a 1.672 s. 3. Antonelli, a 2.315 s. Norris, quinto tras su sanción.",
               "tipo": "resultado",
-              "titulo": "Pole de Hadjar en Yas Marina",
-              "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
+              "titulo": "Yas Marina: Verstappen, primero",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
             },
             {
-              "fuente": "PlanetF1",
-              "texto": "Antonelli 427, Verstappen 316 y Russell 282. Queda una carrera y el título de pilotos ya es de Antonelli.",
+              "fuente": "GPFans",
+              "texto": "Antonelli es campeón. Lo siguen Verstappen con 341 y Russell con 294, según GPFans.",
               "tipo": "campeonato",
-              "titulo": "Pilotos: Antonelli, 427 puntos",
-              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
+              "titulo": "Pilotos: Antonelli, 442 puntos",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
             },
             {
-              "fuente": "PlanetF1",
-              "texto": "Mercedes 709, Ferrari 531 (otra fuente dice 533). Red Bull y McLaren, 456 cada uno; el tercer lugar se decide hoy.",
+              "fuente": "RaceFans",
+              "texto": "Ferrari, con 545 según RaceFans. Red Bull (485) y McLaren (484) según Sky; el tercer lugar espera la tabla oficial.",
               "tipo": "campeonato",
-              "titulo": "Constructores: Mercedes, 709 puntos",
-              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
+              "titulo": "Constructores: Mercedes, campeón",
+              "url": "https://www.racefans.net/2026/12/06/2026-abu-dhabi-grand-prix-race-result-and-final-championship-points/"
             },
             {
-              "fuente": "Formula1.com",
-              "texto": "Red Bull confirmó que Gianpiero Lambiase pasa a McLaren al terminar su contrato en 2028. Abu Dabi es su última carrera con Verstappen.",
+              "fuente": "Canal Showsport",
+              "texto": "Alpine lo mete al test de Pirelli en Yas Marina, de 9:00 a 18:00 hora local: 23:00 del lunes y 08:00 del martes en CDMX. El compañero novato no está confirmado.",
               "tipo": "equipos",
-              "titulo": "Lambiase deja a Verstappen; irá a McLaren",
-              "url": "https://www.formula1.com/en/latest/article/max-verstappens-race-engineer-gianpiero-lambiase-to-leave-red-bull-in-2028.5QVkhqOu9rWXJGMEyPFD81"
+              "titulo": "Colapinto, test el martes 8",
+              "url": "https://canalshowsport.com.ar/franco-colapinto-sera-parte-de-los-tests-de-postemporada-en-abu-dhabi/"
             },
             {
               "fuente": "The Race",
-              "texto": "El MCL41, con motor Mercedes de 2027, se vende en RM Sotheby's en Abu Dabi el 9 de diciembre, con estimado de 9 a 11 millones de dólares.",
+              "texto": "El MCL41, con motor Mercedes de 2027, se subasta en RM Sotheby's el 9 de diciembre. Estimado de 9 a 11 millones de dólares.",
               "tipo": "equipos",
-              "titulo": "McLaren subasta su F1 de 2027",
+              "titulo": "Subasta: McLaren vende su F1 2027",
               "url": "https://www.the-race.com/business/mclaren-to-sell-2027-f1-car-before-it-races/"
             },
             {
+              "fuente": "Grand Prix",
+              "texto": "Hay acuerdo unánime en principio para un motor de 2.1 litros con menos híbrido. Según reportes, el voto final es el 10 de diciembre; no está garantizado.",
+              "tipo": "reglamento",
+              "titulo": "V8 de 2030: voto en Shanghái",
+              "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
+            },
+            {
+              "fuente": "Al Jazeera",
+              "texto": "Se coronó en México con 20 años y 68 días. Es el primer italiano campeón desde Ascari en 1953.",
+              "tipo": "historia",
+              "titulo": "Antonelli, el campeón más joven",
+              "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+            },
+            {
+              "texto": "Parar antes que el rival para montar neumáticos nuevos y ganar tiempo en boxes. Si sale bien, rebasas en pista sin pelear el tramo.",
+              "tipo": "cómo funciona",
+              "titulo": "El undercut"
+            },
+            {
+              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
+              "tipo": "cómo funciona",
+              "titulo": "La bandera azul"
+            },
+            {
+              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
+              "tipo": "cómo funciona",
+              "titulo": "El DRS"
+            },
+            {
+              "texto": "Para pedir que los comisarios revisen una sanción hace falta un elemento nuevo y relevante que no estaba disponible antes.",
+              "tipo": "cómo funciona",
+              "titulo": "Derecho de revisión"
+            }
+          ],
+          "cierre": "Bandera a cuadros por ahora. Nos vemos en Sakhir, en marzo.",
+          "creado": "2026-12-07T13:37:00Z",
+          "enviado": "2026-12-07T13:44:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "8 noticias y 12 cápsulas; la principal es el V8 de 2030 con límites abiertos, y McLaren evalúa pedir revisión por la sanción a Norris.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 7 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- V8 de 2030: marco listo, límites abiertos (7 de diciembre)\n- McLaren evalúa revisión por la sanción a Norris (7 de diciembre)\n- Verstappen gana Yas Marina; Piastri, segundo (6 de diciembre)\n- Antonelli, campeón de pilotos con 442 (6 de diciembre)\n- Red Bull, tercero en constructores según Sky (6 de diciembre)\n- Colapinto, 11.º y sin puntos (6 de diciembre)\n- Ferrari: órdenes de equipo en plena carrera (6 de diciembre)\n- F1 extiende Abu Dabi hasta 2040 (6 de diciembre)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Hay marco para el V8 de 2030, pero los límites de potencia, peso y revoluciones siguen abiertos; el voto final sería el 10 de diciembre, no garantizado. McLaren evalúa pedir revisión de la sanción a Norris, sin solicitud confirmada. La próxima carrera es Bahréin, del 12 al 14 de marzo de 2027.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            }
+          ],
+          "fecha": "7 de diciembre de 2026",
+          "intro": "Buenos días desde el muro de boxes, temprano en CDMX. Busqué otra vez en español e inglés. Hoy solo hay dos notas fechadas: el V8 de 2030 con límites abiertos y McLaren, que estudia pedir revisión por la sanción a Norris. Lo demás es del 6: Verstappen ganó en Yas Marina.",
+          "puntos": [
+            {
+              "cuando": "7 de diciembre",
+              "fuente": "Wire Report",
+              "resumen": "Según Wire Report, ya hay marco para el V8 de 2030, pero siguen abiertos el límite de potencia, el peso mínimo y las revoluciones. Los reportes no coinciden en la parte híbrida. El voto final sería el 10 de diciembre en Shanghái, según algunos reportes; no está garantizado.",
+              "titulo": "V8 de 2030: marco listo, límites abiertos",
+              "url": "https://wire.report/article/f1-reaches-2030-v8-engine-framework-with-power-weight-and-rpm-2026-12-07"
+            },
+            {
+              "cuando": "7 de diciembre",
+              "fuente": "Motorsport Week",
+              "resumen": "McLaren no está de acuerdo con los cinco segundos que dejaron a Norris quinto en Yas Marina, y estudia pedir el derecho de revisión. Pedirlo exige un elemento nuevo y relevante. Las fuentes no coinciden en el plazo: Sky dice 96 horas y Planet F1 dice que hasta el miércoles. Aún no hay solicitud confirmada.",
+              "titulo": "McLaren evalúa revisión por la sanción a Norris",
+              "url": "https://www.motorsportweek.com/2026/12/07/mclaren-damns-costly-lando-norris-f1-abu-dhabi-gp-penalty/"
+            },
+            {
+              "cuando": "6 de diciembre",
               "fuente": "Formula1.com",
-              "texto": "Stroll dice que espera correr el domingo, pero el equipo no lo ha confirmado. Crawford sería el relevo más probable.",
+              "resumen": "Verstappen pasó a Piastri en la vuelta 57 de 58 y ganó el GP de Abu Dabi, su quinta victoria del año. Piastri llegó a 1.672 s y Antonelli, tercero, a 2.315 s. Norris quedó quinto tras su sanción.",
+              "titulo": "Verstappen gana Yas Marina; Piastri, segundo",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "GPFans",
+              "resumen": "Antonelli cerró con 442 puntos. Verstappen terminó con 341 y Russell con 294, según GPFans. Las fuentes difieren en algunas cifras, pero el título ya está decidido.",
+              "titulo": "Antonelli, campeón de pilotos con 442",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "Sky Sports",
+              "resumen": "Con la sanción a Norris, Sky da 485 puntos para Red Bull y 484 para McLaren; otro reporte pone 486 para McLaren. Falta la tabla oficial de la FIA.",
+              "titulo": "Red Bull pasa a tercero en constructores, según Sky",
+              "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "C5N",
+              "resumen": "Terminó 11.º, a poco más de dos segundos del último punto. Cierra su primer año completo con 35 puntos, según C5N.",
+              "titulo": "Colapinto, 11.º y sin puntos en Abu Dabi",
+              "url": "https://www.c5n.com/deportes/formula-1-gran-premio-abu-dabi-franco-colapinto-6-diciembre-2026"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "Formula1.com",
+              "resumen": "Ferrari pidió a Leclerc ceder la sexta posición en las últimas vueltas, y luego él volvió a pasar. Terminaron sexto y séptimo, como en Qatar. No hay sanción confirmada.",
+              "titulo": "Ferrari: órdenes de equipo en plena carrera",
+              "url": "https://www.formula1.com/en/latest/article/leclerc-explains-late-position-swap-with-hamilton-as-ferrari-gave-it-everything-in-abu-dhabi-grand-prix.74n3v5ZGFC9ADNIt9bg3Ns"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "Racer",
+              "resumen": "El contrato de diez años mantiene Yas Marina como cierre de temporada. L'Imad, el fondo soberano de Abu Dabi, será patrocinador titular.",
+              "titulo": "F1 extiende Abu Dabi hasta 2040",
+              "url": "https://racer.com/2026/12/06/abu-dhabi-secures-grand-prix-extension-until-2040"
+            }
+          ],
+          "titulo": "V8 con marco listo; McLaren pide revisión",
+          "id": "2026-12-07"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Formula1.com",
+              "texto": "Sakhir abre el calendario 2027, con sprint y carrera el domingo 14. La hora en CDMX aún no está publicada.",
+              "tipo": "próxima carrera",
+              "titulo": "Bahréin 2027: 12 al 14 de marzo",
+              "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "1. Verstappen. 2. Piastri, a 1.672 s. 3. Antonelli, a 2.315 s. Norris quedó quinto tras su sanción.",
+              "tipo": "resultado",
+              "titulo": "Podio de Yas Marina",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+            },
+            {
+              "fuente": "GPFans",
+              "texto": "Antonelli 442, Verstappen 341 y Russell 294. Antonelli ya es campeón del mundo.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, 442",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+            },
+            {
+              "fuente": "RaceFans",
+              "texto": "Mercedes ya es campeón. Ferrari suma 545 y Red Bull, 485; el tercer lugar sigue en disputa.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, campeón",
+              "url": "https://www.racefans.net/2026/12/06/2026-abu-dhabi-grand-prix-race-result-and-final-championship-points/"
+            },
+            {
+              "fuente": "BVM Sports",
+              "texto": "Stella no está de acuerdo con la sanción a Norris y evalúa pedir el derecho de revisión. Aún no hay solicitud confirmada.",
               "tipo": "equipos",
-              "titulo": "Aston Martin, plan B: Crawford",
-              "url": "https://formula1.com/en/latest/article/stroll-confident-that-hell-be-fit-as-aston-martin-run-reserves-in-abu-dhabi-fp1.3ObsIm2uSrERjAEkdaN0NV"
+              "titulo": "McLaren, con revisión pendiente",
+              "url": "https://bvmsports.com/2026/12/06/andrea-stella-disagrees-with-norris-abu-dhabi-gp-penalty"
             },
             {
               "fuente": "Grand Prix",
-              "texto": "Hay acuerdo en principio para un motor de 2.1 litros con menos híbrido. El voto final va en Shanghái en diciembre; una fuente dice que el 10, sin confirmar.",
+              "texto": "Hay acuerdo unánime en principio por un V8 turbo de 2.1 litros. El voto final sería en Shanghái; la fecha no está confirmada.",
               "tipo": "reglamento",
-              "titulo": "V8 de 2030: voto final pendiente",
+              "titulo": "V8 de 2030: voto en diciembre",
               "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
             },
             {
               "fuente": "Racer",
-              "texto": "La FIA incorporará comisarios de tiempo completo por fases desde 2027. Los part-time y los pilotos se quedan.",
+              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
               "tipo": "reglamento",
               "titulo": "Comisarios de tiempo completo desde 2027",
               "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "fuente": "Al Jazeera",
+              "texto": "Se coronó en México con 20 años y 68 días. Es el primer italiano campeón desde Ascari en 1953.",
+              "tipo": "historia",
+              "titulo": "Antonelli, el campeón más joven",
+              "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+            },
+            {
+              "fuente": "",
+              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
+              "tipo": "cómo funciona",
+              "titulo": "El DRS",
+              "url": ""
             },
             {
               "fuente": "",
@@ -3043,83 +3311,90 @@
               "url": ""
             }
           ],
-          "cierre": "Bandera a cuadros por ahora. Cuando haya resultado final, lo sabrás aquí.",
-          "creado": "2026-12-06T13:40:00Z",
-          "enviado": "2026-12-06T13:44:00Z",
+          "cierre": "Bandera a cuadros por hoy. Temporada 2026 cerrada; nos vemos en Bahréin, en marzo.",
+          "creado": "2026-12-07T05:44:00Z",
+          "enviado": "2026-12-07T05:48:00Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "6 noticias y 11 cápsulas; la principal es que Abu Dabi corre hoy a las 07:00 CDMX, sin resultado final confirmado.",
+              "texto": "Van 7 noticias y 10 cápsulas; la principal es la victoria de Verstappen en Yas Marina, con McLaren evaluando pedir revisión de la sanción a Norris.",
               "tipo": "archivo",
               "titulo": "Fórmula 1: resumen del 6 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Abu Dabi en pista; sin resultado final (6 de diciembre)\n- Hadjar, primera pole en Yas Marina (5 de diciembre)\n- Ferrari, sexto y octavo en la parrilla (5 de diciembre)\n- Stroll, eliminado en Q1; Crawford, relevo probable (5 de diciembre)\n- Stroll, amonestado por la FIA (4 de diciembre)\n- Hamilton rechaza las órdenes de equipo (4 de diciembre)",
+              "texto": "- Verstappen gana Yas Marina; Piastri, segundo (6 de diciembre)\n- McLaren evalúa revisión de la sanción a Norris (6 de diciembre)\n- Red Bull, tercero en constructores con 485; McLaren, 484 (6 de diciembre)\n- Antonelli, campeón de pilotos con 442 (6 de diciembre)\n- Colapinto, 11.º y sin puntos en Abu Dabi (6 de diciembre)\n- F1 extiende Abu Dabi hasta 2040 (6 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "Abu Dabi, la última carrera de 2026, corre hoy a las 07:00 CDMX y todavía no tiene resultado final. Hadjar firmó su primera pole con 1:23.956; Antonelli ya es campeon de pilotos con 427 puntos. Stroll sigue en duda, con Crawford como relevo más probable.",
+              "texto": "Verstappen ganó la última carrera de 2026 en Yas Marina y Antonelli es campeón de pilotos con 442 puntos. McLaren evalúa pedir revisión de la sanción a Norris, y la tabla de constructores sigue en disputa hasta la oficial de la FIA. La próxima carrera es Bahréin, del 12 al 14 de marzo de 2027.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
             },
             {
               "para": "cerebro delta",
-              "texto": "El calendario 2027 tiene 24 grandes premios y 10 sprints; abre en Bahréin del 12 al 14 de marzo, con sprint, según Formula1.com (fecha de publicación no visible).",
+              "texto": "Formula1.com abre el calendario 2027 en Sakhir: fin de semana del 12 al 14 de marzo, con sprint y carrera el domingo 14. La hora en CDMX aún no está publicada.",
               "tipo": "dato",
-              "titulo": "Dato para recordar: 2027 arranca en Bahréin",
+              "titulo": "Dato para recordar: Bahréin 2027, 14 de marzo",
               "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
             }
           ],
           "fecha": "6 de diciembre de 2026",
-          "intro": "Abu Dabi ya corre desde las 07:00 CDMX y todavía no tengo resultado final, así que no doy ganador ni podio. Busqué otra vez en español e inglés; lo de la carrera es lo que sigue en vivo. Abajo van las notas de esta semana, con su fecha.",
+          "intro": "Tercera pasada del día desde el muro de boxes, ya de noche en CDMX. Busqué en español e inglés. Lo más nuevo es del 6: Verstappen ganó Yas Marina y Antonelli cerró como campeón de pilotos con 442 puntos. No encontré notas del 7 que pueda confirmar.",
           "puntos": [
             {
-              "cuando": "hoy",
-              "fuente": "VAVEL (en vivo, sin resultado final)",
-              "resumen": "La carrera de Yas Marina arrancó con Antonelli superando a Hadjar en la primera curva, y Verstappen quedó segundo. El titular de la transmisión marca que Russell pasó a Piastri para liderar en la vuelta 16. No hay clasificación final confirmada.",
-              "titulo": "Abu Dabi, en pista: sin resultado final",
-              "url": "https://www.vavel.com/en/motorsports/2026/12/06/1282337-f1-abu-dhabi-grand-prix-live-yas-marina-race-lap-by-lap-results-and-updates.html"
+              "cuando": "6 de diciembre",
+              "fuente": "Formula1.com",
+              "resumen": "Verstappen superó a Piastri en la vuelta 57 de 58 y ganó el GP de Abu Dabi, su quinta victoria del año. Piastri llegó a 1.672 s y Antonelli, tercero, a 2.315 s. Norris quedó quinto tras su sanción.",
+              "titulo": "Verstappen gana Yas Marina; Piastri, segundo",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "GPFans",
+              "resumen": "Antonelli cerró con 442 puntos. Verstappen fue segundo con 341 y Russell tercero con 294, según cifras citadas por GPFans. Las fuentes no coinciden en la diferencia: 99 o 101 puntos.",
+              "titulo": "Antonelli, campeón de pilotos con 442",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "Racer",
+              "resumen": "Norris recibió cinco segundos por salirse de pista al defender de Russell y cayó a quinto. Stella dice que el equipo no está de acuerdo. Según un reporte, tiene 96 horas para pedir la revisión; aún no lo ha hecho.",
+              "titulo": "McLaren evalúa revisión de la sanción a Norris",
+              "url": "https://racer.com/2026/12/06/mclaren-exploring-right-of-review-over-penalty"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "Sky Sports",
+              "resumen": "Con la sanción a Norris, Red Bull aparece tercero con 485 puntos y McLaren con 484; otro reporte lo pone en 486. Falta la tabla oficial de la FIA.",
+              "titulo": "Constructores: Red Bull pasa a tercero",
+              "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "C5N",
+              "resumen": "Franco Colapinto terminó 11.º, a poco más de dos segundos del último punto. Cierra su primer año completo con 35 puntos y es 12.º del Mundial.",
+              "titulo": "Colapinto, 11.º y sin puntos en Abu Dabi",
+              "url": "https://www.c5n.com/deportes/formula-1-gran-premio-abu-dabi-franco-colapinto-6-diciembre-2026"
+            },
+            {
+              "cuando": "6 de diciembre",
+              "fuente": "Racer",
+              "resumen": "El contrato de diez años mantiene Yas Marina como cierre de temporada. L'Imad, el fondo soberano de Abu Dabi, será patrocinador titular.",
+              "titulo": "F1 extiende el GP de Abu Dabi hasta 2040",
+              "url": "https://racer.com/2026/12/06/abu-dhabi-secures-grand-prix-extension-until-2040"
             },
             {
               "cuando": "5 de diciembre",
               "fuente": "Formula1.com",
-              "resumen": "Isack Hadjar, de Red Bull, firmó 1:23.956, su primera pole. Antonelli quedó segundo, a 0.117 s, y Russell tercero. Según la tabla oficial, Verstappen salió cuarto y Piastri quinto.",
+              "resumen": "Isack Hadjar firmó su primera pole con 1:23.956. Antonelli fue segundo y Russell tercero, según la tabla de clasificación.",
               "titulo": "Hadjar, primera pole en Yas Marina",
               "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
-            },
-            {
-              "cuando": "5 de diciembre",
-              "fuente": "RacingNews365",
-              "resumen": "Hamilton saldrá sexto y Leclerc octavo, según la clasificación. Norris fue séptimo. Las sanciones todavía pueden mover la parrilla.",
-              "titulo": "Ferrari, sexto y octavo en la parrilla",
-              "url": "https://racingnews365.com/2026-f1-abu-dhabi-grand-prix-qualifying-results"
-            },
-            {
-              "cuando": "5 de diciembre",
-              "fuente": "Unitel (AFP)",
-              "resumen": "Lance Stroll quedó 20.º y no pasó la Q1. Aston Martin tiene dudas por su espalda; Jak Crawford es el relevo más probable. El equipo no ha confirmado cambios.",
-              "titulo": "Stroll, eliminado en Q1; Crawford, relevo",
-              "url": "https://unitel.bo/noticias/agencias/resultado-de-la-clasificacion-y-parrilla-de-salida-para-el-gp-de-abu-dabi-de-f1-BH25332425"
-            },
-            {
-              "cuando": "4 de diciembre",
-              "fuente": "PlanetF1",
-              "resumen": "La FIA amonestó a Stroll por su incidente con Piastri en el libre 2. Piastri evitó el choque saliéndose de pista.",
-              "titulo": "Stroll, amonestado por la FIA",
-              "url": "https://www.planetf1.com/news/lance-stroll-oscar-piastri-fia-abu-dhabi-grand-prix-2026-investigation"
-            },
-            {
-              "cuando": "4 de diciembre",
-              "fuente": "Malay Mail",
-              "resumen": "Hamilton dijo que no espera ni quiere órdenes de equipo otra vez. Le presentó a Ferrari un plan para sus duelos con Leclerc, pensado para 2027.",
-              "titulo": "Hamilton rechaza las órdenes de equipo",
-              "url": "https://www.malaymail.com/news/sports/2026/12/04/hamilton-rejects-ferrari-team-orders-proposes-plan-to-resolve-leclerc-clashes/245839"
             }
           ],
-          "titulo": "Abu Dabi, en pista; sin resultado aún",
+          "titulo": "Verstappen gana; Antonelli, campeón",
           "id": "2026-12-06"
         },
         {
@@ -6710,8 +6985,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-06T13:42:00Z",
-          "texto": "- Buenas: Formula1.com, FIA, Racer, Motorsport.com, The Race, Autosport, RaceFans, PlanetF1, GPFans, Motorsport Week, Racing News 365.\n- Con cuidado (por verificar): Tournaments.com, Pollar, Menafn, WiseVoter, Scuderia Fans, AutoRacing1, Yahoo Sports, Grand Prix, The National, Malay Mail, Unitel, Canal Showsport, VAVEL (en vivo).\n- No citar: X, El Día, DAZN, Substack, OKDIARIO, agregadores, f1oversteer, thejudge13, F1 Fansite (rumor). Ocon: sin confirmar. Krack: sin salida suya; no citar sin fuente.\n- No abren: athlonsports, skysports.com (a veces), the-race.com (a veces), yahoo, planetf1 (a veces).\n- Búsqueda: la normal trae notas de años anteriores; con 'Abu Dhabi 2026' sale lo de este año. Hoy la extendida no trajo resultado final de la carrera; sí live blogs (VAVEL, ESPN).",
+          "actualizado": "2026-12-07T13:40:00Z",
+          "texto": "- Buenas: Formula1.com, FIA, Racer, Motorsport.com, Motorsport Week, RaceFans, GPFans, Sky Sports, PlanetF1, Grand Prix, Autosport, Racing News 365, The Race.\n- Con cuidado: Scuderia Fans, Tournaments.com, Pollar, Menafn, WiseVoter, Yahoo Sports, Speedcafe, C5N, Canal Showsport, The National, Malay Mail, Soymotor, 7dias, Unitel, Particle.\n- No citar: X, DAZN, Substack, OKDIARIO, El Día, F1 Fansite (rumor), agregadores, thejudge13, Athlon (sin abrir).\n- Wikipedia: solo para cifras de campeonato, con cautela. ESPN: tablas de constructores contradictorias, no usar.\n- La búsqueda normal trae notas viejas; la extendida trae lo de hoy, pero el 7 dic salió poco.\n- formula1.com a veces no abre desde la sesión, pero sus titulares salen en búsqueda.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -6722,14 +6997,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-06T13:42:00Z",
-          "texto": "- Abu Dabi: carrera hoy 6 dic, 07:00 CDMX; resultado final sin confirmar al cierre (VAVEL y ESPN en vivo).\n- Stroll: en duda; dice que la espalda mejora y espera correr. Aston Martin no confirma; Crawford, relevo probable.\n- Tercer lugar de constructores: Red Bull y McLaren, 456 cada uno; se decide en Abu Dabi.\n- V8 2030: voto final en Shanghái en diciembre; una fuente dice el 10, sin confirmar.\n- Colapinto: test de Pirelli en Yas Marina el martes 8 (9:00 a 18:00); falta el novato que lo acompaña.\n- McLaren: subasta del MCL41 el 9 de diciembre (RM Sotheby's, Abu Dabi).\n- Ferrari: restricciones entre Hamilton y Leclerc vigentes; sin sanción confirmada.\n- Ocon: rumor sin confirmar; versiones encontradas.",
+          "actualizado": "2026-12-07T13:40:00Z",
+          "texto": "- Norris: McLaren evalúa revisión de los 5 s de Abu Dabi; plazo sin confirmar (Sky, 96 h; Planet F1, miércoles). Sin solicitud confirmada al 7 dic.\n- Constructores: Red Bull 485 y McLaren 484 según Sky; abierto hasta la tabla oficial de la FIA.\n- Colapinto: test Pirelli en Yas Marina el martes 8 (9:00 a 18:00 hora local); novato acompañante sin confirmar (un reporte dice Gabriele Mini).\n- V8 2030: voto final en Shanghái, según reportes el 10 de diciembre; no garantizado. Potencia, peso y RPM, abiertos.\n- McLaren: subasta del MCL41 el 9 de diciembre en RM Sotheby's; estimado de 9 a 11 mdd.\n- Bahréin 2027: 12 al 14 de marzo; hora en CDMX por confirmar.\n- Ferrari: restricciones entre Hamilton y Leclerc siguen; sin sanción confirmada.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-06T13:43:00Z",
-          "texto": "- 6 dic: Abu Dabi en pista; Antonelli supera a Hadjar al arrancar, sin resultado final (VAVEL)\n- 6 dic: calendario 2027 arranca en Bahréin, 12 de marzo, con sprint (Formula1.com)\n- 5 dic: Hadjar, primera pole en Yas Marina, 1:23.956 (Formula1.com)\n- 5 dic: Verstappen, cuarto en la clasificación; Piastri, quinto (Formula1.com)\n- 5 dic: Stroll, eliminado en Q1, 20.º (Unitel/AFP)\n- 5 dic: Ferrari, sexto y octavo en la parrilla (RacingNews365)\n- 5 dic: Norris, séptimo; McLaren pierde ritmo (Racing News 365)\n- 5 dic: Norris, el más rápido en la FP3 de Abu Dhabi (GPFans, Carburando)\n- 5 dic: Hamilton, decepcionado; Ferrari sufre en pista (BVM Sports)\n- 5 dic: Ben Sulayem agradece el esfuerzo para correr Abu Dabi (The National)\n- 4 dic: Stroll, amonestación de la FIA por su incidente con Piastri en FP2 (PlanetF1)\n- 4 dic: Hamilton rechaza las órdenes de equipo y propone un plan (Malay Mail)\n- 4 dic: Stroll, en duda para el domingo; dice que la espalda mejora (Speedcafe)\n- 2 dic: Lambiase deja a Verstappen; irá a McLaren en 2028 (Formula1.com)\n- 2 dic: Colapinto probará en Yas Marina el martes 8 (Canal Showsport)",
+          "actualizado": "2026-12-07T13:42:00Z",
+          "texto": "- 7 dic: V8 de 2030, marco listo con límites abiertos (Wire Report)\n- 7 dic: McLaren evalúa pedir revisión de la sanción a Norris (Motorsport Week)\n- 7 dic: Reglamento 2027, reparto 58-42 y 60-40 en 2028 (Formula1.com)\n- 6 dic: Verstappen gana Yas Marina; Piastri, 2.º a 1.672 s (Formula1.com)\n- 6 dic: Antonelli, campeón de pilotos con 442 (GPFans)\n- 6 dic: Red Bull, tercero en constructores según Sky, 485 vs 484 (Sky Sports)\n- 6 dic: Ferrari, órdenes de equipo en plena carrera (Formula1.com)\n- 6 dic: F1 extiende Abu Dabi hasta 2040 (Racer)\n- 6 dic: Colapinto, 11.º y sin puntos (C5N)\n- 6 dic: Ferrari deja correr libres a Hamilton y Leclerc en Abu Dabi (Yahoo Sports)\n- 6 dic: Bahréin 2027, 12 al 14 de marzo (Formula1.com)\n- 6 dic: Norris, 5 s y quinto (PlanetF1)\n- 6 dic: Russell, 294 puntos según GPFans (GPFans)\n- 6 dic: McLaren, 96 horas para pedir revisión, según un reporte (Racer)\n- 6 dic: Verstappen, quinta victoria del año (Formula1.com)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
