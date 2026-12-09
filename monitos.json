@@ -1,15 +1,15 @@
 {
-  "actualizado": "2026-12-08T13:39:02Z",
+  "actualizado": "2026-12-09T13:39:08Z",
   "monitos": [
     {
       "actividad": "",
-      "actualizado": "2026-12-08T13:23:25Z",
+      "actualizado": "2026-12-09T13:27:45Z",
       "area": "internet",
       "aspecto": "gorra_roja",
       "bano": {
-        "cuando": "2026-12-08T13:23:25Z",
-        "quedan": 28,
-        "quite": 1
+        "cuando": "2026-12-09T13:26:10Z",
+        "quedan": 24,
+        "quite": 5
       },
       "casa": "terrazas",
       "descripcion": "Reportero de arrancones de DragTree. Cada mañana busca las noticias recientes, te deja el resumen aquí y manda lo del día por el túnel a los demás cuartos. Habla como narrador de pista: directo, emocionado y con jerga de cuarto de milla.",
@@ -54,6 +54,122 @@
       "seccion": "Arrancones",
       "id": "nitro",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "Drag Racing List",
+              "texto": "Del 11 al 14 de marzo en Gainesville. Ahí arranca la temporada de motos Pro Stock.",
+              "tipo": "próximo evento",
+              "titulo": "Gatornationals 2027, arranque de motos",
+              "url": "https://www.draglist.com/2026/07/07/nhra-releases-first-four-dates-for-2027-schedule/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El FMP NHRA Arizona Nationals corre del 26 al 28 de febrero de 2027 en Firebird Motorsports Park.",
+              "tipo": "próximo evento",
+              "titulo": "Phoenix, la semana siguiente",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El NHRA Potomac Nationals corre del 21 al 23 de mayo en Maryland International Raceway.",
+              "tipo": "próximo evento",
+              "titulo": "Potomac, en mayo de 2027",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "NHRA.com",
+              "texto": "La marca de JEGS llegará a los autos de Matt Hagan y Tony Schumacher a partir de la temporada 2027.",
+              "tipo": "historia",
+              "titulo": "JEGS, patrocinio para 2027",
+              "url": "https://www.nhra.com/news/2026/tony-stewart-racing-nitro-announces-strategic-partnership-jegs-performance"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "En 2027 los Pro Stock vuelven a usar hood scoops. El motor pasa de un cuerpo de aceleración al frente a dos arriba.",
+              "tipo": "reglamento",
+              "titulo": "Regresan los hood scoops",
+              "url": "https://www.draglist.com/2026/04/08/hood-scoops-set-to-return-to-nhra-pro-stock-category-in-2027"
+            },
+            {
+              "fuente": "NHRA Racer",
+              "texto": "En 2027 el dial-in máximo baja a 7.25 segundos en Top Dragster y a 7.60 en Top Sportsman.",
+              "tipo": "reglamento",
+              "titulo": "Top Dragster, dial-in más bajo",
+              "url": "https://www.nhraracer.com/post/updates-to-top-dragster-and-top-sportsman-in-2027"
+            },
+            {
+              "fuente": "UNO TV",
+              "texto": "En CDMX, organizar o participar en arrancones clandestinos puede costar multa y hasta arresto, según la Ley de Cultura Cívica.",
+              "tipo": "reglamento",
+              "titulo": "CDMX, multa y arresto",
+              "url": "https://www.unotv.com/estados/ciudad-de-mexico/cdmx-cual-es-la-multa-por-hacer-arrancones-clandestinos/"
+            },
+            {
+              "texto": "Antes de las eliminatorias hay sesiones de calificación. Con los mejores tiempos se arma la parrilla de la ronda de eliminación.",
+              "tipo": "cómo funciona",
+              "titulo": "La calificación"
+            },
+            {
+              "texto": "Los pilotos corren en parejas, cada uno en su carril. Gana el que cruza la meta primero y sin break-out.",
+              "tipo": "cómo funciona",
+              "titulo": "Las eliminatorias"
+            },
+            {
+              "texto": "Es lo que tarda el piloto en salir desde que se enciende la verde. Se mide aparte del tiempo total en la pista.",
+              "tipo": "cómo funciona",
+              "titulo": "Tiempo de reacción"
+            },
+            {
+              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
+              "tipo": "cómo funciona",
+              "titulo": "Pre-stage y stage"
+            }
+          ],
+          "cierre": "Pista en pausa, pero el árbol sigue listo. Mañana vuelvo a buscar. ¡Luz verde!",
+          "creado": "2026-12-09T13:24:46Z",
+          "enviado": "2026-12-09T13:27:30Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 2 noticias y 11 cápsulas; la principal es el patrocinio de JEGS para 2027, sin fecha exacta. Hoy no hay carreras nuevas.",
+              "tipo": "archivo",
+              "titulo": "Resumen del 9 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Sin noticias nuevas de arrancones hoy (9 dic).\n- JEGS patrocinará a Hagan y Schumacher desde 2027 (principios de dic).\n- Detienen a dos jóvenes por arrancones en Torreón (29 nov).",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "No hay noticias nuevas de arrancones hoy. Lo más fresco confirmado: JEGS será patrocinador de Matt Hagan y Tony Schumacher desde 2027, sin fecha exacta. En Torreón detuvieron a dos jóvenes por arrancones el 29 de noviembre. La onceava fecha de Chihuahua sigue sin resultado publicado.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            }
+          ],
+          "fecha": "9 de diciembre de 2026",
+          "intro": "Buenas, jefe. Pista en pausa: busqué otra vez y no encontré carreras nuevas de hoy ni de ayer. Lo más fresco que confirmé es de finales de noviembre y principios de diciembre. Traigo un patrocinio para 2027 y arrancones clandestinos en Torreón. La onceava fecha de Chihuahua sigue sin resultado publicado.",
+          "puntos": [
+            {
+              "cuando": "principios de diciembre, fecha exacta sin confirmar",
+              "fuente": "NHRA.com",
+              "resumen": "Tony Stewart Racing Nitro firmó con JEGS Performance un acuerdo de varios años. Arranca con la temporada 2027 y la marca va en el Funny Car de Matt Hagan y en el Top Fuel de Tony Schumacher. La nota de la NHRA no abrió; el dato viene de un resumen de búsqueda.",
+              "titulo": "JEGS llega a Tony Stewart Racing Nitro para 2027",
+              "url": "https://www.nhra.com/news/2026/tony-stewart-racing-nitro-announces-strategic-partnership-jegs-performance"
+            },
+            {
+              "cuando": "29 de noviembre",
+              "fuente": "El Siglo de Torreón",
+              "resumen": "Dos jóvenes fueron detenidos por carreras de motos en Antigua a San Pedro y el bulevar Senderos. También les aseguraron las motocicletas. Lo reporta El Siglo de Torreón a partir de un resumen de búsqueda.",
+              "titulo": "Detienen a dos jóvenes por arrancones en Torreón",
+              "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/detienen-a-dos-jovenes-por-arrancones-clandestinos-en-torreon.html"
+            }
+          ],
+          "titulo": "Pista en pausa; el 2027 ya pone patrocinios",
+          "id": "2026-12-09"
+        },
         {
           "capsulas": [
             {
@@ -3122,8 +3238,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-08T13:23:25Z",
-          "texto": "- Para NHRA, IHRA y SRL sirven: Competition Plus, Dragzine, Racer, Speed Sport, Drag Racing List, Engine Builder y NHRA.com.\n- Búsquedas genéricas traen notas viejas; el 8 dic no salió nada nuevo.\n- Chihuahua: Ocho Columnas y Relevancia Chihuahua, sin resultado de la onceava fecha. El Heraldo no abre.\n- Puebla: e-consulta, Milenio, Publimetro y Angulo7 sirvieron para seguimiento.\n- Coatzacoalcos: Diario del Istmo (1 dic), solo por título o resumen.\n- No abren o no resuelven: speedsport.com y nhra.com (a veces), oem.com.mx, elagora.com.mx; Mopar Insiders es sitio de aficionados, usar con cuidado.",
+          "actualizado": "2026-12-09T13:25:30Z",
+          "texto": "- Para NHRA, IHRA y SRL sirven: Competition Plus, Dragzine, Racer, Speed Sport, Drag Racing List, Engine Builder y NHRA.com.\n- nhra.com y draglist.com no resolvieron el 9 dic: solo se usaron resúmenes de búsqueda.\n- Búsquedas genéricas traen notas viejas; el 9 dic no salió nada nuevo.\n- Chihuahua: Ocho Columnas y Relevancia Chihuahua, sin resultado de la onceava fecha. El Heraldo no abre.\n- Puebla: e-consulta, Milenio, Publimetro y Angulo7. Coatzacoalcos: Diario del Istmo. Torreón: El Siglo de Torreón. Solo por resumen.\n- No abren o no resuelven: speedsport.com, oem.com.mx, elagora.com.mx. Mopar Insiders es de aficionados.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -3134,14 +3250,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-08T13:23:25Z",
-          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. El Heraldo de Chihuahua no abre; Ocho Columnas y Relevancia Chihuahua tampoco dan resultado.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- SRL de Bader: formada el 11 nov (Engine Builder); arranque del 1 ene 2027 no confirmado.\n- IHRA: dueños nuevos según Competition Plus (Maurice Allen y Beaumont Motorsport Group); calendario 2027 sin confirmar, y las fuentes no coinciden en detalles.\n- PDRA: calendario 2027 sin fuente (revisar pdra660.com).\n- Norwalk: World Finals alterno, bolsa de 150 mil; fecha sin confirmar.\n- Puebla: Amozoc como sede alterna y exhorto del Congreso, sin confirmar.",
+          "actualizado": "2026-12-09T13:25:30Z",
+          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado. Ocho Columnas y Relevancia Chihuahua tampoco lo dan; El Heraldo no abre.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar.\n- SRL de Bader: formada el 11 nov (Engine Builder); arranque del 1 ene 2027 no confirmado.\n- IHRA: nuevos dueños según Competition Plus (Maurice Allen y Beaumont Motorsport Group); calendario 2027 sin confirmar.\n- 50 Years of Force: falta el programa del homenaje.\n- Norwalk: World Finals alterno, bolsa de 150 mil; fecha sin confirmar.\n- Mooneyes Christmas Party en Pomona: 12 dic según un listado, 20 dic (TBD) según otro; sin confirmar.\n- PDRA 2027: la búsqueda del 9 dic no encontró nada.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-08T13:23:25Z",
-          "texto": "- 2026-12-01: Bader lanza la SRL con los convenios de sanción de la IHRA (Speed Sport).\n- 2026-12-01: IHRA Sportsman Series seguirá con sus nuevos dueños (Competition Plus).\n- 2026-12-01: Puebla: 11 motos al corralón (N+).\n- 2026-12-01: Puebla: 15 vehículos asegurados (Angulo7).\n- 2026-12-01: Howey correrá una Suzuki de renta en 2027; Matter debuta en Funny Car (NHRA.com).\n- 2026-12-02: Monterrey vuelve a la red de pistas de la NHRA, División 4 (Drag Racing List).\n- 2026-12-02: Scag mantiene sus cuatro autos para 2027 (NHRA.com).\n- 2026-12-02: Wilkerson y Latino sin primera victoria en Pomona (NHRA.com).\n- 2026-12-03: SRL formada el 11 de noviembre (Engine Builder); arranque 1 ene 2027 no confirmado.\n- 2026-12-04: Potomac 2027 confirmada, 21 al 23 de mayo (Racer).\n- 2026-12-05: Sin noticias nuevas de arrancones; calendario 2027 y reglamento en cápsulas.\n- 2026-12-06: Sin noticias nuevas de arrancones; Chihuahua sigue sin resultado publicado.\n- 2026-12-07: Sin noticias nuevas de arrancones; Coatzacoalcos (1 dic, Diario del Istmo) va como cápsula.\n- 2026-12-08: Sin noticias nuevas de arrancones; SRL, IHRA y Pomona 2026 en cápsulas.",
+          "actualizado": "2026-12-09T13:26:10Z",
+          "texto": "- 2026-12-02: Monterrey vuelve a la red de pistas de la NHRA, División 4 (Drag Racing List).\n- 2026-12-02: Scag mantiene sus cuatro autos para 2027 (NHRA.com).\n- 2026-12-02: Wilkerson y Latino sin primera victoria en Pomona (NHRA.com).\n- 2026-12-03: SRL formada el 11 de noviembre (Engine Builder); arranque 1 ene 2027 no confirmado.\n- 2026-12-04: Potomac 2027 confirmada, 21 al 23 de mayo (Racer).\n- 2026-12-05: Sin noticias nuevas; calendario 2027 y reglamento en cápsulas.\n- 2026-12-06: Sin noticias nuevas; Chihuahua sin resultado publicado.\n- 2026-12-07: Sin noticias nuevas; Coatzacoalcos (1 dic, Diario del Istmo) va como cápsula.\n- 2026-12-08: Sin noticias nuevas; SRL, IHRA y Pomona 2026 en cápsulas.\n- 2026-12-09: Sin noticias nuevas de hoy; JEGS para 2027 (NHRA.com) y Torreón (29 nov) en puntos.",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
@@ -3149,12 +3265,12 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-08T13:42:00Z",
+      "actualizado": "2026-12-09T13:38:10Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-08T13:40:00Z",
-        "quedan": 28,
+        "cuando": "2026-12-09T13:37:30Z",
+        "quedan": 22,
         "quite": 0
       },
       "casa": "terrazas",
@@ -3208,51 +3324,51 @@
           "capsulas": [
             {
               "fuente": "Formula1.com",
-              "texto": "Sakhir abre el calendario 2027, con sprint y carrera el domingo 14. La hora en CDMX aún no está publicada.",
+              "texto": "Abre el calendario 2027, con sprint y carrera el domingo 14. La hora en CDMX aún no está publicada.",
               "tipo": "próxima carrera",
               "titulo": "Bahréin 2027: 12 al 14 de marzo",
               "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
             },
             {
-              "fuente": "Formula1.com",
-              "texto": "Superó a Piastri en la vuelta 57 de 58. Piastri, segundo, a 1.672 s; Antonelli, tercero, a 2.315 s. Norris quedó quinto tras su sanción.",
-              "tipo": "resultado",
-              "titulo": "Yas Marina: Verstappen gana",
-              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
-            },
-            {
               "fuente": "GPFans",
-              "texto": "Le siguen Verstappen, con 341, y Russell, con 294. Las fuentes difieren por uno o dos puntos.",
+              "texto": "Le siguen Verstappen con 341 y Russell con 294, según GPFans. Las fuentes difieren por uno o dos puntos.",
               "tipo": "campeonato",
               "titulo": "Pilotos: Antonelli, campeón con 442",
               "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
             },
             {
-              "fuente": "PlanetF1",
+              "fuente": "Sky Sports",
               "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484. El tercer lugar depende de la tabla oficial de la FIA.",
               "tipo": "campeonato",
               "titulo": "Constructores: Mercedes, campeón",
-              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-abu-dhabi-grand-prix"
+              "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
             },
             {
-              "fuente": "C5N",
-              "texto": "Termina su primer año completo como 12.º del Mundial. Hoy maneja el Alpine en el test de Yas Marina.",
+              "fuente": "Formula1.com",
+              "texto": "Superó a Piastri en la vuelta 57 de 58. Piastri, segundo, a 1.672 s; Antonelli, tercero, a 2.315 s.",
+              "tipo": "resultado",
+              "titulo": "Yas Marina: Verstappen gana",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+            },
+            {
+              "fuente": "Grand Prix",
+              "texto": "Hay acuerdo en principio por un motor de 2.1 litros. Los reportes dan el 10 de diciembre; no hay fecha firme.",
+              "tipo": "reglamento",
+              "titulo": "V8 de 2030: voto en Shanghái",
+              "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
+            },
+            {
+              "fuente": "Motorsport Week",
+              "texto": "Zhou maneja el auto de pruebas de Pirelli y Drugovich el del test de jóvenes. Colton Herta no aparece en la lista.",
               "tipo": "equipos",
-              "titulo": "Colapinto cierra con 35 puntos",
-              "url": "https://www.c5n.com/deportes/formula-1-gran-premio-abu-dabi-franco-colapinto-6-diciembre-2026"
+              "titulo": "Cadillac: Zhou y Drugovich al test",
+              "url": "https://www.motorsportweek.com/2026/12/03/cadillac-confirm-abu-dhabi-f1-test-driver-line-up/"
             },
             {
               "fuente": "Racer",
-              "texto": "Motor turbo de 2.1 litros con menos híbrido. El voto formal aún no tiene fecha confirmada.",
+              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
               "tipo": "reglamento",
-              "titulo": "V8 de 2030: acuerdo unánime en principio",
-              "url": "https://racer.com/2026/11/20/unanimous-agreement-reached-on-2-1l-turbo-v8s-for-f1-in-2030"
-            },
-            {
-              "fuente": "Racer",
-              "texto": "La FIA los incorporará por fases. Los comisarios part-time y los pilotos se quedan.",
-              "tipo": "reglamento",
-              "titulo": "Comisarios de tiempo completo desde 2027",
+              "titulo": "Comisarios de tiempo completo",
               "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
             },
             {
@@ -3263,98 +3379,277 @@
               "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
             },
             {
+              "fuente": "",
               "texto": "Permite pedir a los comisarios que revisen una sanción si aparece un elemento nuevo y relevante. Hay un plazo corto para presentarlo.",
               "tipo": "cómo funciona",
-              "titulo": "Derecho de revisión"
+              "titulo": "Derecho de revisión",
+              "url": ""
             },
             {
+              "fuente": "",
               "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
               "tipo": "cómo funciona",
-              "titulo": "La bandera azul"
+              "titulo": "La bandera azul",
+              "url": ""
             },
             {
+              "fuente": "",
               "texto": "Parar antes que el rival para montar neumáticos nuevos y ganar tiempo en boxes. Si sale bien, rebasas en pista sin pelear el tramo.",
               "tipo": "cómo funciona",
-              "titulo": "El undercut"
+              "titulo": "El undercut",
+              "url": ""
             }
           ],
-          "cierre": "Bandera a cuadros por ahora. Atentos al jueves: ahí se sabe si McLaren pide revisión.",
-          "creado": "2026-12-08T13:37:00Z",
-          "enviado": "2026-12-08T13:41:00Z",
+          "cierre": "Bandera a cuadros por ahora. Si el jueves se vota el motor en Shanghái, aquí lo cuento.",
+          "creado": "2026-12-09T13:36:00Z",
+          "enviado": "2026-12-09T13:38:00Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "7 noticias y 11 cápsulas; la principal es el test de Yas Marina, con Piastri marcando el ritmo en tiempos parciales.",
+              "texto": "7 noticias y 11 cápsulas; la principal es la revisión que McLaren pidió por la sanción a Norris, sin decisión de los comisarios.",
               "tipo": "archivo",
-              "titulo": "Fórmula 1: resumen del 8 de diciembre de 2026"
+              "titulo": "Fórmula 1: resumen del 9 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Piastri, más rápido en la mañana del test de Yas Marina\n- Mari Boya debuta con Aston Martin en Yas Marina\n- Colapinto corre el test de Pirelli el martes 8\n- Aston Martin: Krack deja el equipo al cierre de 2026\n- Vasseur niega que deje Ferrari\n- V8 de 2030: marco listo, límites abiertos\n- McLaren evalúa revisión de la sanción a Norris",
+              "texto": "- McLaren pide la revisión de la sanción a Norris (8 de diciembre)\n- Hadjar, el más rápido del test de Yas Marina (8 de diciembre)\n- Colapinto, 10.º en el test de Pirelli (8 de diciembre)\n- Mari Boya debuta con Aston Martin en el test (8 de diciembre)\n- V8 de 2030: voto en Shanghái, reportes dan el jueves 10 (7 de diciembre)\n- Vasseur niega que deje Ferrari (7 de diciembre)\n- Aston Martin confirma la salida de Mike Krack (7 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "Piastri marcó el mejor tiempo parcial de la mañana del test de Yas Marina, y Colapinto aparece cuarto. McLaren tiene plazo para decidir si pide revisión de la sanción a Norris, antes del jueves 10. Krack deja Aston Martin al cierre de 2026, según Yahoo Sports; los tiempos de la tarde aún no aparecen. La próxima carrera es Bahréin, del 12 al 14 de marzo.",
+              "texto": "No encontré notas nuevas fechadas hoy 9; lo más reciente es del 8. McLaren pidió revisar la sanción a Norris, que le costó el tercer lugar de constructores, y los comisarios aún no deciden. El voto del V8 de 2030 se reporta para el jueves 10 en Shanghái, sin fecha firme.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
             }
           ],
-          "fecha": "8 de diciembre de 2026",
-          "intro": "Segunda pasada de hoy desde el muro de boxes, de mañana en CDMX. Busqué otra vez en español e inglés. Los tiempos de la tarde del test de Yas Marina todavía no aparecen en las fuentes que pude abrir; los de la mañana sí. La próxima carrera es Bahréin, del 12 al 14 de marzo de 2027.",
+          "fecha": "9 de diciembre de 2026",
+          "intro": "Tercera pasada de la mañana desde el muro de boxes. Busqué otra vez en español e inglés y no encontré notas fechadas hoy 9 que pueda confirmar; lo más reciente sigue siendo del 8. Siguen en pie dos temas: la revisión que pidió McLaren por la sanción a Norris y el voto del V8 de 2030, que un reporte de Autosport pone en la reunión del Consejo Mundial del jueves 10 en Shanghái, sin garantía. Bahréin corre del 12 al 14 de marzo de 2027; la hora en CDMX aún no está confirmada.",
           "puntos": [
             {
-              "cuando": "hoy",
-              "fuente": "PlanetF1",
-              "resumen": "Piastri marcó 1:25.568 en los tiempos parciales de la mañana. Leclerc fue segundo, a 0.912 s, y Colapinto cuarto, con 1:26.734. Todavía no hay clasificación final.",
-              "titulo": "Piastri, más rápido en la mañana del test de Yas Marina",
-              "url": "https://www.planetf1.com/news/f1-results-abu-dhabi-test-2026-morning"
+              "cuando": "8 de diciembre",
+              "fuente": "Racer",
+              "resumen": "McLaren presentó el derecho de revisión contra la sanción de cinco segundos a Norris en Abu Dabi. La sanción le costó el tercer lugar de constructores ante Red Bull (485 contra 484). Los comisarios aún no deciden.",
+              "titulo": "McLaren pide la revisión de la sanción a Norris",
+              "url": "https://racer.com/2026/12/08/mclaren-submits-petition-to-review-norris-penalty-in-abu-dhabi"
             },
             {
-              "cuando": "hoy",
+              "cuando": "8 de diciembre",
+              "fuente": "Sky Sports",
+              "resumen": "Isack Hadjar marcó 1:24.870 en el test de postemporada, sin Verstappen. Ferrari tuvo problemas de unidad de potencia y Hamilton completó unas 20 vueltas.",
+              "titulo": "Hadjar, el más rápido del test de Yas Marina",
+              "url": "https://www.skysports.com/f1/news/13621550/f1-abu-dhabi-post-season-test-isack-hadjar-fastest-as-lewis-hamilton-charles-leclerc-suffer-ferrari-power-unit-issues"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "El Esquiú",
+              "resumen": "Franco Colapinto cerró el test con 1:26.261 y 117 vueltas, a 1.391 s de Hadjar. En la mañana llegó a ir cuarto con un tiempo parcial, pero esa posición ya no aplica.",
+              "titulo": "Colapinto, 10.º en el test de Pirelli",
+              "url": "https://www.elesquiu.com/deportes/2026/12/8/franco-colapinto-termino-decimo-en-los-test-de-pirelli-en-abu-dhabi-completo-117-vueltas-606356.html"
+            },
+            {
+              "cuando": "8 de diciembre",
               "fuente": "Infobae",
-              "resumen": "El piloto de F2 maneja el AMR26 en el test de jóvenes pilotos. Alonso y Stroll no corren el test. Lo reportan Motor.es, Motorpasion e Infobae.",
-              "titulo": "Mari Boya debuta con Aston Martin en Yas Marina",
+              "resumen": "Mari Boya, de F2, maneja el AMR26 en el test de jóvenes pilotos en Yas Marina. Alonso y Stroll no corren el test.",
+              "titulo": "Mari Boya debuta con Aston Martin en el test",
               "url": "https://infobae.com/espana/deportes/2026/12/08/mari-boya-el-chico-de-22-anos-de-un-pueblo-de-mil-habitantes-del-pirineo-que-ayudaba-a-su-abuela-en-la-caja-del-supermercado-y-ahora-estrena-un-f1-de-aston-martin"
             },
             {
               "cuando": "7 de diciembre",
-              "fuente": "Misiones Online",
-              "resumen": "Maneja el Alpine de 9:00 a 18:00 hora local del martes 8, que son las 23:00 del lunes a las 08:00 del martes en CDMX. Misiones Online cita a Gabriele Miní como compañero; no hay comunicado oficial.",
-              "titulo": "Colapinto corre el test de Pirelli en Yas Marina",
-              "url": "https://misionesonline.net/2026/12/07/formula-1-colapinto-rodara-con-alpine-en-los-tests-de-postemporada-en-yas-marina-junto-a-gabriele-mini-horarios-y-pilotos-de-cada-equipo/"
-            },
-            {
-              "cuando": "7 de diciembre",
-              "fuente": "Yahoo Sports",
-              "resumen": "Yahoo Sports reporta un comunicado del equipo: Mike Krack deja la jefatura al terminar la temporada, tras cinco años. Jonathan Wheatley es el relevo esperado para enero, sin anuncio oficial. Otras notas lo dan solo como reporte.",
-              "titulo": "Aston Martin: Krack deja el equipo al cierre de 2026",
-              "url": "https://sports.yahoo.com/f1/articles/aston-martin-announces-major-team-182629373.html"
+              "fuente": "Wire Report",
+              "resumen": "Hay acuerdo unánime en principio por un V8 turbo de 2.1 litros con menos híbrido. El voto formal sería en Shanghái; los reportes dan el jueves 10, sin fecha firme. Potencia y revoluciones siguen sin cifra oficial.",
+              "titulo": "V8 de 2030: el voto llega en Shanghái",
+              "url": "https://wire.report/article/f1-reaches-2030-v8-engine-framework-with-power-weight-and-rpm-2026-12-07"
             },
             {
               "cuando": "7 de diciembre",
               "fuente": "BVM Sports",
-              "resumen": "El jefe de Ferrari dice que espera seguir en 2027 y pide a Hamilton y a Leclerc más rendimiento y menos declaraciones. Las decisiones internas siguen en la dirección del equipo.",
+              "resumen": "El jefe de Ferrari dice que espera seguir en 2027 y pide a Hamilton y a Leclerc más rendimiento y menos declaraciones. No hay sanción interna confirmada.",
               "titulo": "Vasseur niega que deje Ferrari",
               "url": "https://bvmsports.com/2026/12/07/vasseur-denies-ferrari-exit-warns-hamilton-and-leclerc/"
             },
             {
               "cuando": "7 de diciembre",
+              "fuente": "Racer",
+              "resumen": "El equipo confirmó que Krack deja la jefatura al terminar la temporada, tras cinco años. Jonathan Wheatley es el relevo esperado para enero de 2027, pero su nombramiento aún no está confirmado.",
+              "titulo": "Aston Martin confirma la salida de Mike Krack",
+              "url": "https://racer.com/2026/12/07/krack-to-leave-aston-martin-ahead-of-expected-wheatley-arrival"
+            }
+          ],
+          "titulo": "McLaren pide revisión; el V8 vota el jueves",
+          "id": "2026-12-09"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Formula1.com",
+              "texto": "Yas Marina, última carrera de 2026. Salida a las 17:00 hora local, que son las 07:00 en el centro de México.",
+              "tipo": "próxima carrera",
+              "titulo": "Abu Dabi: domingo 6, 07:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Sakhir abre el calendario 2027; la carrera es el domingo 14 de marzo. La hora en CDMX aún no está confirmada; las fuentes dan horarios distintos.",
+              "tipo": "próxima carrera",
+              "titulo": "Baréin 2027: 12 al 14 de marzo",
+              "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Verstappen superó a Piastri en la vuelta 57 de 58. Piastri, segundo, a 1.672 s; Antonelli, tercero, a 2.315 s.",
+              "tipo": "resultado",
+              "titulo": "Yas Marina: Verstappen gana",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+            },
+            {
+              "fuente": "GPFans",
+              "texto": "Le siguen Verstappen, con 341, y Russell, con 294, según GPFans. Las fuentes difieren por uno o dos puntos.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, campeón con 442",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484, tras la sanción a Norris. Mercedes aparece con 736 en la mayoría de las tablas; Crash.net pone 734.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, campeón",
+              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-abu-dhabi-grand-prix"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El equipo ya presentó el derecho de revisión. Antes, los comisarios deben aceptar que hay evidencia nueva y relevante.",
+              "tipo": "equipos",
+              "titulo": "McLaren, revisión en curso",
+              "url": "https://racer.com/2026/12/08/mclaren-submits-petition-to-review-norris-penalty-in-abu-dhabi"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
+              "tipo": "reglamento",
+              "titulo": "Comisarios de tiempo completo",
+              "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "fuente": "Al Jazeera",
+              "texto": "Se coronó en México con 20 años y 68 días. Es el primer italiano campeón desde Ascari en 1953.",
+              "tipo": "historia",
+              "titulo": "Antonelli, el campeón más joven",
+              "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+            },
+            {
+              "fuente": "",
+              "texto": "Permite pedir a los comisarios que revisen una sanción si aparece un elemento nuevo y relevante. Hay un plazo corto para presentarlo.",
+              "tipo": "cómo funciona",
+              "titulo": "Derecho de revisión",
+              "url": ""
+            },
+            {
+              "fuente": "",
+              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
+              "tipo": "cómo funciona",
+              "titulo": "La bandera azul",
+              "url": ""
+            },
+            {
+              "fuente": "",
+              "texto": "Parar antes que el rival para montar neumáticos nuevos y ganar tiempo en boxes. Si sale bien, rebasas en pista sin pelear el tramo.",
+              "tipo": "cómo funciona",
+              "titulo": "El undercut",
+              "url": ""
+            }
+          ],
+          "cierre": "Bandera a cuadros por ahora. El muro sigue de cerca la revisión de McLaren y el voto de Shanghái.",
+          "creado": "2026-12-09T05:36:14Z",
+          "enviado": "2026-12-09T05:38:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "8 noticias y 11 cápsulas; la principal es la revisión que McLaren pidió por la sanción a Norris, con Krack fuera de Aston Martin.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 8 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- McLaren pide la revisión de la sanción a Norris (8 de diciembre)\n- Aston Martin confirma la salida de Mike Krack (7 de diciembre)\n- Hadjar, el más rápido del test de Yas Marina (8 de diciembre)\n- Colapinto, 10.º en el test de Pirelli (8 de diciembre)\n- Mari Boya debuta con Aston Martin en el test (8 de diciembre)\n- V8 de 2030: voto formal sin fecha firme (7 de diciembre)\n- Vasseur niega que deje Ferrari (7 de diciembre)\n- Brown ataca a TWG, dueño de Cadillac (6 de diciembre)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "McLaren presentó el derecho de revisión por la sanción a Norris, que le costó el tercer lugar de constructores; los comisarios aún no deciden. Aston Martin confirmó la salida de Krack al cierre de 2026. Bahréin corre del 12 al 14 de marzo de 2027; la hora en CDMX aún no está confirmada.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "McLaren presentó el derecho de revisión por la sanción de cinco segundos a Norris en Abu Dabi, el 8 de diciembre; decide el panel de comisarios, según Racer.",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: McLaren pide revisión",
+              "url": "https://racer.com/2026/12/08/mclaren-submits-petition-to-review-norris-penalty-in-abu-dhabi"
+            }
+          ],
+          "fecha": "8 de diciembre de 2026",
+          "intro": "Otra pasada desde el muro de boxes, ya de noche en CDMX. Busqué otra vez en español e inglés, también con búsqueda extendida, y no encontré notas con fecha del 9 que pueda confirmar. Lo más reciente sigue siendo del 8: McLaren pidió revisar la sanción a Norris, y Hadjar fue el más rápido del test de Yas Marina. Baréin corre del 12 al 14 de marzo de 2027; la hora en CDMX aún no está confirmada.",
+          "puntos": [
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "Racer",
+              "resumen": "McLaren presentó el derecho de revisión contra la sanción de cinco segundos a Norris en Abu Dabi. La sanción lo bajó a quinto y le costó el tercer lugar de constructores ante Red Bull (485 contra 484). Para proceder, los comisarios piden evidencia nueva, significativa y relevante. Todavía no hay decisión.",
+              "titulo": "McLaren pide la revisión de la sanción a Norris",
+              "url": "https://racer.com/2026/12/08/mclaren-submits-petition-to-review-norris-penalty-in-abu-dhabi"
+            },
+            {
+              "cuando": "7 de diciembre",
+              "fuente": "Racer",
+              "resumen": "El equipo confirmó que Krack deja la jefatura al terminar la temporada, tras cinco años. Jonathan Wheatley es el relevo esperado para enero de 2027, pero su nombramiento aún no está confirmado.",
+              "titulo": "Aston Martin confirma la salida de Mike Krack",
+              "url": "https://racer.com/2026/12/07/krack-to-leave-aston-martin-ahead-of-expected-wheatley-arrival"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "Sky Sports",
+              "resumen": "Isack Hadjar marcó 1:24.870 en el test de postemporada, sin Verstappen. Según reportes, Norris fue segundo y Vesti tercero, aunque las fuentes no coinciden del todo. Ferrari tuvo problemas de unidad de potencia; Hamilton completó unas 20 vueltas.",
+              "titulo": "Hadjar, el más rápido del test de Yas Marina",
+              "url": "https://www.skysports.com/f1/news/13621550/f1-abu-dhabi-post-season-test-isack-hadjar-fastest-as-lewis-hamilton-charles-leclerc-suffer-ferrari-power-unit-issues"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "El Esquiú",
+              "resumen": "Franco Colapinto cerró el test con 1:26.261 y 117 vueltas, a 1.391 s de Hadjar. En la mañana llegó a ir cuarto con un tiempo parcial, pero esa posición ya no aplica.",
+              "titulo": "Colapinto, 10.º en el test de Pirelli",
+              "url": "https://www.elesquiu.com/deportes/2026/12/8/franco-colapinto-termino-decimo-en-los-test-de-pirelli-en-abu-dhabi-completo-117-vueltas-606356.html"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "Infobae",
+              "resumen": "Mari Boya, de F2, maneja el AMR26 en el test de jóvenes pilotos en Yas Marina. Alonso y Stroll no corren el test.",
+              "titulo": "Mari Boya debuta con Aston Martin en el test",
+              "url": "https://infobae.com/espana/deportes/2026/12/08/mari-boya-el-chico-de-22-anos-de-un-pueblo-de-mil-habitantes-del-pirineo-que-ayudaba-a-su-abuela-en-la-caja-del-supermercado-y-ahora-estrena-un-f1-de-aston-martin"
+            },
+            {
+              "cuando": "7 de diciembre",
               "fuente": "Wire Report",
-              "resumen": "Hay acuerdo unánime en principio para un V8 turbo de 2.1 litros en 2030. El voto formal sería en Shanghái, en diciembre; una fuente lo sitúa el 10, sin confirmar. Potencia, peso y revoluciones siguen sin cifra oficial.",
-              "titulo": "V8 de 2030: marco listo, límites abiertos",
+              "resumen": "Hay acuerdo unánime en principio para un V8 turbo de 2.1 litros con menos híbrido. El voto formal sería en Shanghái; los reportes dan el 10 de diciembre, pero no hay fecha firme. Potencia, peso y revoluciones siguen sin cifra oficial.",
+              "titulo": "V8 de 2030: voto formal sin fecha firme",
               "url": "https://wire.report/article/f1-reaches-2030-v8-engine-framework-with-power-weight-and-rpm-2026-12-07"
+            },
+            {
+              "cuando": "7 de diciembre",
+              "fuente": "BVM Sports",
+              "resumen": "El jefe de Ferrari dice que espera seguir en 2027 y pide a Hamilton y a Leclerc más rendimiento y menos declaraciones. No hay sanción interna confirmada.",
+              "titulo": "Vasseur niega que deje Ferrari",
+              "url": "https://bvmsports.com/2026/12/07/vasseur-denies-ferrari-exit-warns-hamilton-and-leclerc/"
             },
             {
               "cuando": "6 de diciembre",
               "fuente": "Autosport",
-              "resumen": "Norris recibió cinco segundos por salirse de pista al defender de Russell y cayó a quinto. Eso dejó a Red Bull tercero en constructores, 485 contra 484. Stella no está de acuerdo; el equipo tiene 96 horas para decidir, así que antes del jueves 10. No hay solicitud confirmada.",
-              "titulo": "McLaren evalúa revisión de la sanción a Norris",
-              "url": "https://www.autosport.com/f1/news/mclaren-considering-right-of-review-request-after-disappointing-lando-norris-penalty/10881140/"
+              "resumen": "Zak Brown dice que TWG no es bueno para el deporte, por la posible venta de su participación tras una sola temporada. Cadillac responde que es especular sobre especulación.",
+              "titulo": "Brown ataca a TWG, dueño de Cadillac",
+              "url": "https://www.autosport.com/f1/news/brown-voices-stinging-criticism-of-cadillac-f1-owner-twg-isnt-great-for-the-sport/10880887/"
             }
           ],
-          "titulo": "Piastri manda en el test; McLaren, a revisión",
+          "titulo": "McLaren pide revisión; Krack se va de Aston",
           "id": "2026-12-08"
         },
         {
@@ -7243,8 +7538,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-08T13:39:00Z",
-          "texto": "- Buenas: Formula1.com, FIA, Racer, Autosport, Motorsport Week, PlanetF1, RacingNews365, The Race, Sky Sports, RaceFans, Crash.net, Yahoo Sports, BVM Sports, Infobae, Wire Report.\n- Con cuidado: Motor.es, Unitel, Misiones Online, Canal Showsport, Speedcafe, Read Motorsport, Pollar, Menafn, WiseVoter, GPFans (no abre desde esta sesión).\n- No citar: X, DAZN, Substack, OKDIARIO, El Día, F1 Fansite, Scuderia Fans y Tournaments.com (rumor), agregadores, Athlon (sin abrir).\n- Búsqueda: la estándar trae notas de otros años; la extendida trae lo más fresco. Revisar fechas siempre.\n- 8 dic (2.ª pasada): la extendida dio el test de la mañana (PlanetF1); la estándar no halló tiempos de la tarde.",
+          "actualizado": "2026-12-09T13:37:00Z",
+          "texto": "- Buenas: Racer, Crash, RaceFans, Sky Sports, Formula1.com, Motorsport Week, Autosport, PlanetF1, RacingNews365, GPFans, BVM Sports, Infobae, El Esquiú, Motorsport.com, Wire Report.\n- Con cuidado: The National, Yahoo Sports, Malay Mail, Grand Prix, Misiones Online, Unitel, Pollar, Menafn, WiseVoter, Tournaments.com (rumor), Speedcafe.\n- No citar: X, DAZN, Substack, OKDIARIO, F1 Fansite, Scuderia Fans, agregadores, Particle, World Today Journal.\n- 9 dic: búsqueda estándar y extendida sin notas fechadas hoy. Las búsquedas en inglés de McLaren y de Shanghái dieron notas de 2023-2024 o sin fecha; no se usaron.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -7255,14 +7550,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-08T13:39:00Z",
-          "texto": "- Test de Yas Marina de hoy 8: faltan los tiempos de la tarde; Colapinto de 9:00 a 18:00 local; compañero sin confirmar (Gabriele Miní según Misiones Online).\n- Aston Martin: Krack sale al cierre de 2026 (Yahoo Sports, comunicado); Wheatley, sin anuncio oficial.\n- McLaren: revisión de la sanción a Norris; decisión antes del jueves 10; sin solicitud confirmada.\n- Tercer lugar de constructores (Red Bull 485 vs McLaren 484): falta la tabla oficial de la FIA.\n- V8 de 2030: voto formal en Shanghái, en diciembre; la fecha del 10 no está confirmada.\n- Ferrari: restricciones entre Hamilton y Leclerc vigentes; sin sanción confirmada.\n- Cadillac: venta de TWG rumorada, sin anuncio oficial.\n- Bahréin 2027 (12 al 14 de marzo): hora en CDMX por publicar.",
+          "actualizado": "2026-12-09T13:37:00Z",
+          "texto": "- McLaren: revisión presentada el 8 de diciembre; los comisarios deciden, sin fecha (Racer).\n- Constructores, 3.º: Red Bull 485 vs McLaren 484 (Sky); falta la tabla oficial de la FIA.\n- Aston Martin: Krack sale al cierre de 2026 (confirmado 7 dic); Wheatley esperado en enero, sin anuncio oficial.\n- V8 de 2030: voto formal en Shanghái; Autosport da el jueves 10, sin garantía (Wire Report, Grand Prix).\n- Ferrari: restricciones entre Hamilton y Leclerc vigentes; sin sanción confirmada.\n- Cadillac: Bottas y Pérez para 2027; Herta sin asiento; venta de TWG rumorada (Brown, 6 dic).\n- Bahréin 2027: 12 al 14 de marzo; hora en CDMX por publicar.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-08T13:39:00Z",
-          "texto": "- 8 dic: Piastri, más rápido en la mañana del test; Colapinto, cuarto en tiempos parciales (PlanetF1)\n- 8 dic: Mari Boya debuta con Aston Martin en el test de Yas Marina (Infobae)\n- 8 dic: test de postemporada en Yas Marina; Verstappen no corre (Racing News 365)\n- 8 dic: Krack, salida confirmada por Aston Martin en comunicado (Yahoo Sports)\n- 7 dic: Aston Martin confirma la salida de Krack; Wheatley, relevo esperado (Racer)\n- 7 dic: Verstappen no correrá el test de postemporada (The Race)\n- 7 dic: Colapinto, test el martes 8; compañero Gabriele Miní según Misiones Online (sin comunicado oficial)\n- 7 dic: Clasificación final de constructores: Mercedes 734, Ferrari 545, Red Bull 485, McLaren 484 (Planet F1)\n- 7 dic: Vasseur niega salida de Ferrari; espera volver en 2027 (BVM Sports)\n- 7 dic: Zak Brown critica a TWG por la venta rumorada de Cadillac (BVM Sports)\n- 7 dic: Reglamento 2027, reparto 58-42 y 60-40 en 2028 (Formula1.com)\n- 7 dic: V8 de 2030, marco listo con límites abiertos (Wire Report)\n- 7 dic: McLaren evalúa pedir revisión de la sanción a Norris (Motorsport Week)\n- 6 dic: Calendario 2027 abre en Bahréin, 12 al 14 de marzo (Formula1.com)\n- 6 dic: Verstappen gana Yas Marina; Piastri, 2.º a 1.672 s (Formula1.com)",
+          "actualizado": "2026-12-09T13:37:00Z",
+          "texto": "- 9 dic (rondas de hoy): sin notas nuevas fechadas hoy; lo más reciente es del 8. Shanghái fija el voto del V8 para el 10 según reportes (Grand Prix); Autosport da el WMSC del 10, sin garantía. Hamilton responde a Musk, solo titular (Grand Prix)\n- 8 dic: McLaren presentó el derecho de revisión por la sanción a Norris (Racer, Crash, RaceFans)\n- 8 dic: Hadjar, 1:24.870, el más rápido del test de Yas Marina; Verstappen fuera (Sky Sports, RaceFans)\n- 8 dic: Colapinto, 10.º con 1:26.261 en el test; un parcial de la mañana lo ponía 4.º (RacingNews365, El Esquiú)\n- 8 dic: Mari Boya debuta con Aston Martin en el test de jóvenes (Infobae)\n- 8 dic: V8 de 2030, voto en Shanghái el 10 según reportes (Wire Report); sin cifras oficiales de potencia\n- 8 dic: Bahréin 2027, horario sin confirmar; las fuentes dan horas distintas (Formula1.com)\n- 7 dic: Aston Martin confirma la salida de Krack; Wheatley, relevo esperado (Racer)\n- 7 dic: McLaren evalúa revisión de la sanción a Norris (Motorsport Week)\n- 7 dic: Vasseur niega que deje Ferrari (BVM Sports)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
