@@ -1,15 +1,15 @@
 {
-  "actualizado": "2026-12-10T13:38:49Z",
+  "actualizado": "2026-12-11T13:38:56Z",
   "monitos": [
     {
       "actividad": "",
-      "actualizado": "2026-12-10T13:27:30Z",
+      "actualizado": "2026-12-11T13:27:00Z",
       "area": "internet",
       "aspecto": "gorra_roja",
       "bano": {
-        "cuando": "2026-12-10T13:26:00Z",
+        "cuando": "2026-12-11T13:26:00Z",
         "quedan": 21,
-        "quite": 5
+        "quite": 1
       },
       "casa": "terrazas",
       "descripcion": "Reportero de arrancones de DragTree. Cada mañana busca las noticias recientes, te deja el resumen aquí y manda lo del día por el túnel a los demás cuartos. Habla como narrador de pista: directo, emocionado y con jerga de cuarto de milla.",
@@ -54,6 +54,126 @@
       "seccion": "Arrancones",
       "id": "nitro",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "NHRA Racer",
+              "texto": "El dial-in máximo baja a 7.25 s en Top Dragster y a 7.60 s en Top Sportsman. Top Dragster además necesita alerón trasero.",
+              "tipo": "reglamento",
+              "titulo": "Top Dragster y Top Sportsman, 2027",
+              "url": "https://www.nhraracer.com/post/updates-to-top-dragster-and-top-sportsman-in-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "En 2027 los Pro Stock vuelven a usar hood scoops. El motor pasa de un cuerpo de aceleración al frente a dos arriba; la inyección electrónica se queda.",
+              "tipo": "reglamento",
+              "titulo": "Regresan los hood scoops",
+              "url": "https://www.draglist.com/2026/04/08/hood-scoops-set-to-return-to-nhra-pro-stock-category-in-2027"
+            },
+            {
+              "fuente": "Competition Plus",
+              "texto": "NHRA ajustó reglas de Pro Stock para darles a Ford y Dodge una oportunidad justa de competir. Los detalles están en la nota de Competition Plus.",
+              "tipo": "reglamento",
+              "titulo": "Pro Stock, reglas para Ford y Dodge",
+              "url": "https://competitionplus.com/nhra-rule-changes-aim-to-give-ford-dodge-a-fair-opportunity-in-pro-stock/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "La NHRA publicó su calendario de 20 fechas. Abre en Pomona del 18 al 21 de febrero y cierra con las Finales también en Pomona.",
+              "tipo": "próximo evento",
+              "titulo": "Temporada 2027: 20 fechas",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "Cycle News",
+              "texto": "La temporada 2027 de Pro Stock Motorcycle tiene 14 fechas. La primera es del 11 al 14 de marzo en Gainesville.",
+              "tipo": "próximo evento",
+              "titulo": "Motos, arranque en Gainesville",
+              "url": "https://www.cyclenews.com/2026/08/article/2027-nhra-pro-stock-motorcycle-calendar/"
+            },
+            {
+              "fuente": "Drag Illustrated",
+              "texto": "Uwharrie Bank será patrocinador titular de la serie Pro Mod de la NHRA en 2027, con 10 fechas y un tramo de cinco carreras de Road to the Championship.",
+              "tipo": "historia",
+              "titulo": "Uwharrie, título de Pro Mod 2027",
+              "url": "https://dragillustrated.com/uwharrie-bank-named-title-sponsor-for-10-race-nhra-pro-mod-drag-racing-series-in-2027/"
+            },
+            {
+              "fuente": "Drag Illustrated",
+              "texto": "Maple Grove Raceway regresó a la red de pistas miembros de la NHRA, en la División 1 del Noreste.",
+              "tipo": "historia",
+              "titulo": "Maple Grove vuelve a la NHRA",
+              "url": "https://dragillustrated.com/nhra-welcomes-historic-maple-grove-raceway-back-to-member-track-network-in-division-1/"
+            },
+            {
+              "fuente": "Dragzine",
+              "texto": "Langdon en Top Fuel, J.R. Todd en Funny Car, Dallas Glenn en Pro Stock y Gaige Herrera en Pro Stock Motorcycle se coronaron en Pomona.",
+              "tipo": "resultado",
+              "titulo": "Pomona 2026: los campeones",
+              "url": "https://www.dragzine.com/features/2026-nhra-world-champions-crowned-langdon-todd-glenn-and-herrera-clinch-titles-in-pomona/"
+            },
+            {
+              "fuente": "El Siglo de Torreón",
+              "texto": "La policía municipal detuvo el 29 de noviembre a dos jóvenes por carreras clandestinas de motos y les aseguró las motocicletas.",
+              "tipo": "historia",
+              "titulo": "Torreón: dos detenidos",
+              "url": "https://www.elsiglodetorreon.com.mx/noticia/2026/detienen-a-dos-jovenes-por-arrancones-clandestinos-en-torreon.html"
+            },
+            {
+              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
+              "tipo": "cómo funciona",
+              "titulo": "El árbol de luces"
+            },
+            {
+              "texto": "Es el tiempo que el piloto declara antes de correr. Si cruza más rápido que ese número, hace break-out y pierde, salvo que el rival también lo haga.",
+              "tipo": "cómo funciona",
+              "titulo": "El dial-in"
+            }
+          ],
+          "cierre": "Pista en pausa, pero el árbol sigue listo. Mañana vuelvo a buscar. ¡Luz verde!",
+          "creado": "2026-12-11T13:25:00Z",
+          "enviado": "2026-12-11T13:26:30Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 1 punto y 11 cápsulas (9 con fuente, 2 de cómo funciona); la principal es que NHRA permitirá correr en dos categorías Pro en 2027.",
+              "tipo": "archivo",
+              "titulo": "Resumen del 11 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- NHRA permitirá correr en dos categorías Pro en 2027 (10 dic)\n- Uwharrie, patrocinador titular de Pro Mod en 2027 (Drag Illustrated)\n- Maple Grove vuelve a la red de pistas de la NHRA (Drag Illustrated)",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "NHRA anunció ayer que en 2027 los pilotos podrán correr en dos categorías Pro dentro del mismo fin de semana. Solo se vio el titular y el resumen; la nota completa no abrió desde la sesión. Chihuahua sigue sin resultados publicados de la onceava fecha.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "En 2027 el dial-in máximo baja a 7.25 s en Top Dragster y a 7.60 s en Top Sportsman, y Top Dragster necesita alerón trasero, según NHRA Racer.",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: dial-in 2027",
+              "url": "https://www.nhraracer.com/post/updates-to-top-dragster-and-top-sportsman-in-2027"
+            }
+          ],
+          "fecha": "11 de diciembre de 2026",
+          "intro": "Buenas, jefe. Hay una novedad de ayer: NHRA anunció que en 2027 los pilotos podrán volver a correr en dos categorías Pro dentro del mismo fin de semana. Solo pude ver el titular y el resumen, porque las notas no abrieron desde aquí. Lo demás sigue tranquilo, y Chihuahua sigue sin resultados.",
+          "puntos": [
+            {
+              "cuando": "10 de diciembre",
+              "fuente": "NHRA.com",
+              "resumen": "Según titulares de NHRA.com y Drag Racing List, los competidores podrán correr en dos categorías Pro en el mismo fin de semana de evento nacional. El cambio arranca con la temporada 2027, que tiene 20 fechas. No pude abrir la nota completa; el dato viene de resúmenes de búsqueda.",
+              "titulo": "NHRA permitirá correr en dos categorías Pro en 2027",
+              "url": "https://www.nhra.com/news/2026/nhra-announces-opportunity-competitors-race-two-pro-categories"
+            }
+          ],
+          "titulo": "Pista en pausa; 2027 suma categorías",
+          "id": "2026-12-11"
+        },
         {
           "capsulas": [
             {
@@ -3373,8 +3493,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-10T13:26:00Z",
-          "texto": "- Para NHRA, IHRA y SRL sirven: Competition Plus, Dragzine, Racer, Speed Sport, Drag Racing List, Engine Builder y NHRA.com.\n- nhra.com y draglist.com no resolvieron; las búsquedas genéricas traen notas viejas (9 y 10 dic sin nada nuevo).\n- Chihuahua: Ocho Columnas, Relevancia Chihuahua y El Diario de Chihuahua. El Heraldo no abre.\n- Puebla: e-consulta, Milenio, Publimetro y Angulo7. Coatzacoalcos: Diario del Istmo. Torreón: El Siglo de Torreón. Solo por resumen.\n- No abren o no resuelven: speedsport.com, oem.com.mx, elagora.com.mx. Mopar Insiders es de aficionados.\n- 10 dic: NHRA.com, Racer, Competition Plus, Performance Racing, La Paradoja y Ocho Columnas dieron datos.",
+          "actualizado": "2026-12-11T13:26:00Z",
+          "texto": "- Para NHRA, IHRA y SRL sirven: Competition Plus, Dragzine, Racer, Speed Sport, Drag Racing List, Engine Builder, Drag Illustrated, Cycle News y NHRA.com (solo titular o resumen).\n- nhra.com, draglist.com y nhraracer.com no abrieron el 11 dic (no resuelven desde la sesión); sus titulares sí salen en búsqueda.\n- Chihuahua: Ocho Columnas, Relevancia Chihuahua y El Diario de Chihuahua. Puebla: e-consulta, Milenio, Publimetro, Angulo7. Torreón: El Siglo de Torreón. Coatzacoalcos: Diario del Istmo.\n- No abren o no resuelven: speedsport.com, oem.com.mx, elagora.com.mx. Mopar Insiders es de aficionados.\n- Búsquedas genéricas en español traen notas viejas o de España; mejor buscar por ciudad o por serie.\n- 11 dic: la búsqueda extendida dio titulares de NHRA del 10 dic; lo demás de México, sin novedades.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -3385,14 +3505,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-10T13:26:00Z",
-          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado; la búsqueda del 10 dic tampoco lo encontró.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar.\n- SRL de Bader: formada el 11 nov (Engine Builder); arranque del 1 ene 2027 no confirmado.\n- IHRA: nuevos dueños según Competition Plus y Dragzine; una búsqueda posterior no lo confirmó.\n- 50 Years of Force: falta el programa del homenaje (Racer, 27 ago).\n- Norwalk: World Finals alterno, bolsa de 150 mil; fecha sin confirmar.\n- Mooneyes Christmas Party en Pomona: 12 o 20 dic, sin confirmar.\n- PDRA 2027: sin resultados en las búsquedas.",
+          "actualizado": "2026-12-11T13:26:00Z",
+          "texto": "- Chihuahua, onceava fecha (dom 15 nov): sin resultado publicado; la búsqueda del 11 dic tampoco lo encontró.\n- Stege contra Valles: titular de esnoticia.mx sobre nueva fecha, sin confirmar; la búsqueda del 11 dic no encontró nada nuevo.\n- SRL de Bader: formada el 11 nov (Engine Builder); arranque del 1 ene 2027 no confirmado.\n- IHRA: nuevos dueños según Competition Plus y Dragzine; sin confirmar.\n- 50 Years of Force: falta el programa del homenaje (Racer, 27 ago).\n- Norwalk: World Finals alterno, bolsa de 150 mil; fecha sin confirmar.\n- Mooneyes Christmas Party en Pomona: 12 o 20 dic, sin confirmar.\n- NHRA dos categorías Pro en 2027 (10 dic): confirmar en NHRA.com; solo vi el titular.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-10T13:26:00Z",
-          "texto": "- 2026-12-04: Potomac 2027 confirmada, 21 al 23 de mayo (Racer).\n- 2026-12-05: Sin noticias nuevas; calendario 2027 y reglamento en cápsulas.\n- 2026-12-06: Sin noticias nuevas; Chihuahua sin resultado publicado.\n- 2026-12-07: Sin noticias nuevas; Coatzacoalcos (1 dic, Diario del Istmo) va como cápsula.\n- 2026-12-08: Sin noticias nuevas; SRL, IHRA y Pomona 2026 en cápsulas.\n- 2026-12-09: Sin noticias nuevas de hoy; JEGS para 2027 (NHRA.com) y Torreón (29 nov) en puntos.\n- 2026-12-10: Sin noticias nuevas de hoy ni de ayer; puntos con Chihuahua (13 nov), calendario 2027 (27 ago) y Bader (18 ago).",
+          "actualizado": "2026-12-11T13:26:00Z",
+          "texto": "- 2026-12-05: Sin noticias nuevas; calendario 2027 y reglamento en cápsulas.\n- 2026-12-06: Sin noticias nuevas; Chihuahua sin resultado publicado.\n- 2026-12-07: Sin noticias nuevas; Coatzacoalcos (1 dic, Diario del Istmo) va como cápsula.\n- 2026-12-08: Sin noticias nuevas; SRL, IHRA y Pomona 2026 en cápsulas.\n- 2026-12-09: Sin noticias nuevas de hoy; JEGS para 2027 (NHRA.com) y Torreón (29 nov) en puntos.\n- 2026-12-10: Sin noticias nuevas de hoy ni de ayer; puntos con Chihuahua (13 nov), calendario 2027 (27 ago) y Bader (18 ago).\n- 2026-12-11: NHRA: dos categorías Pro en 2027 (10 dic) en puntos; reglamento, calendario, Pro Mod y Maple Grove en cápsulas.",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
@@ -3400,12 +3520,12 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-10T13:37:23Z",
+      "actualizado": "2026-12-11T13:35:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-10T13:35:25Z",
-        "quedan": 22,
+        "cuando": "2026-12-11T13:33:30Z",
+        "quedan": 25,
         "quite": 0
       },
       "casa": "terrazas",
@@ -3459,72 +3579,79 @@
           "capsulas": [
             {
               "fuente": "Formula1.com",
-              "texto": "Fin de semana del 12 al 14 de marzo, con sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
+              "texto": "Sakhir abre el calendario 2027, con sprint. El fin de semana es del 12 al 14 de marzo; la carrera es a las 18:00 hora local, 09:00 en CDMX.",
               "tipo": "próxima carrera",
-              "titulo": "Baréin 2027: 14 de marzo, 09:00 CDMX",
+              "titulo": "Bahréin 2027: 14 de marzo, 09:00 CDMX",
               "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
             },
             {
               "fuente": "Motorsport Week",
-              "texto": "Según la tabla de horarios de 2027 de la FIA, la carrera es a las 14:00 hora local, que en CDMX también son las 14:00.",
+              "texto": "Según los horarios de la FIA para 2027, el GP de México es a las 14:00 hora local, que en CDMX también son las 14:00.",
               "tipo": "próxima carrera",
               "titulo": "México 2027: 31 de octubre, 14:00",
               "url": "https://www.motorsportweek.com/2026/12/09/fia-reveals-crucial-details-of-f1-2027-races/"
             },
             {
               "fuente": "GPFans",
-              "texto": "Le siguen Verstappen con 341 y Russell con 294, según GPFans. Las fuentes difieren por uno o dos puntos.",
+              "texto": "Antonelli suma 442 puntos y ya es campeón. Verstappen tiene 341 y Russell, 292 o 294 según la fuente.",
               "tipo": "campeonato",
               "titulo": "Pilotos: Antonelli, campeón con 442",
               "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
             },
             {
-              "fuente": "Sky Sports",
-              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484. El tercer lugar sigue en disputa por la revisión de McLaren.",
+              "fuente": "PlanetF1",
+              "texto": "Mercedes ya es campeón de constructores. Ferrari suma 545, Red Bull 485 y McLaren 484; el tercer lugar sigue en disputa por la revisión de McLaren.",
               "tipo": "campeonato",
               "titulo": "Constructores: Mercedes, campeón",
-              "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-abu-dhabi-grand-prix"
             },
             {
               "fuente": "Formula1.com",
-              "texto": "Superó a Piastri en la vuelta 57 de 58. Piastri quedó a 1.672 s y Antonelli, tercero, a 2.315 s.",
+              "texto": "Superó a Piastri en la vuelta 57 de 58. Piastri, segundo, a 1.672 s; Antonelli, tercero, a 2.315 s.",
               "tipo": "resultado",
               "titulo": "Yas Marina: Verstappen gana",
               "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
             },
             {
+              "fuente": "The Race",
+              "texto": "Mike Krack deja la jefatura al cerrar 2026. Jonathan Wheatley es el relevo esperado para enero, pero no hay anuncio oficial.",
+              "tipo": "equipos",
+              "titulo": "Aston Martin: Krack se va",
+              "url": "https://www.the-race.com/formula-1/krack-leaves-aston-martin-wheatley-expected-to-join/"
+            },
+            {
+              "fuente": "Autosport",
+              "texto": "Autosport reporta que Hankook se perfila para la licitación de neumáticos de 2029. Es un rumor sin confirmar; Pirelli sigue hasta 2028.",
+              "tipo": "equipos",
+              "titulo": "Hankook, en la pelea por 2029 (rumor)",
+              "url": "https://www.autosport.com/f1/news/hankook-poised-to-enter-race-for-f1-tyre-supply-contract/10878399/"
+            },
+            {
               "fuente": "Formula1.com",
-              "texto": "Hay acuerdo unánime en principio para un V8 turbo de 2.1 litros con menos híbrido. Todo queda sujeto a la aprobación del Consejo Mundial de la FIA.",
+              "texto": "Hay acuerdo unánime en principio para un V8 turbo de 2.1 litros con menos híbrido. El voto formal del Consejo Mundial sería en Shanghái; no encontré su resultado.",
               "tipo": "reglamento",
-              "titulo": "V8 de 2030: acuerdo, voto final pendiente",
+              "titulo": "V8 de 2030: acuerdo, voto pendiente",
               "url": "https://www.formula1.com/en/latest/article/fia-confirms-unanimous-agreement-on-framework-for-2030-power-units.AZ7EFvWPyGPH0xG1JS8Ud"
             },
             {
               "fuente": "Racer",
-              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
+              "texto": "La FIA los incorporará en fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
               "tipo": "reglamento",
               "titulo": "Comisarios de tiempo completo desde 2027",
               "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
             },
             {
-              "fuente": "El Esquiú",
-              "texto": "Cerró con 1:26.261 y 117 vueltas, a 1.391 s de Hadjar, en el test de Yas Marina.",
-              "tipo": "equipos",
-              "titulo": "Colapinto, 10.º en el test de Pirelli",
-              "url": "https://www.elesquiu.com/deportes/2026/12/8/franco-colapinto-termino-decimo-en-los-test-de-pirelli-en-abu-dhabi-completo-117-vueltas-606356.html"
-            },
-            {
-              "fuente": "Racer",
-              "texto": "Deja la jefatura al cerrar 2026. Wheatley es el relevo esperado en enero, sin anuncio oficial.",
-              "tipo": "equipos",
-              "titulo": "Aston Martin: Krack se va",
-              "url": "https://racer.com/2026/12/07/krack-to-leave-aston-martin-ahead-of-expected-wheatley-arrival"
+              "fuente": "",
+              "texto": "Permite pedir a los comisarios que revisen una sanción si aparece evidencia nueva y relevante. Primero deciden si la petición procede; si no, la sanción se queda.",
+              "tipo": "cómo funciona",
+              "titulo": "Derecho de revisión",
+              "url": ""
             },
             {
               "fuente": "",
-              "texto": "Permite pedir a los comisarios que revisen una sanción si aparece un elemento nuevo y relevante. Hay un plazo corto para presentarlo.",
+              "texto": "Parar antes que el rival para montar neumáticos nuevos y ganar tiempo en boxes. Si sale bien, rebasas en pista sin pelear el tramo.",
               "tipo": "cómo funciona",
-              "titulo": "El derecho de revisión",
+              "titulo": "El undercut",
               "url": ""
             },
             {
@@ -3535,76 +3662,256 @@
               "url": ""
             }
           ],
-          "cierre": "Bandera a cuadros por ahora. Si el viernes sale algo de la audiencia de McLaren, aquí lo cuento.",
-          "creado": "2026-12-10T13:35:25Z",
-          "enviado": "2026-12-10T13:37:23Z",
+          "cierre": "Bandera a cuadros por ahora. Cuando la FIA resuelva la revisión de McLaren, aquí lo cuento.",
+          "creado": "2026-12-11T13:31:00Z",
+          "enviado": "2026-12-11T13:34:00Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "6 noticias y 11 cápsulas; la principal es el V8 de 2030 reportado como aprobado en Shanghái (sin confirmar) y la audiencia de McLaren el viernes 11 a las 04:00 CDMX.",
+              "texto": "7 noticias y 12 cápsulas; la principal es la audiencia de McLaren por la sanción a Norris, que era a las 04:00 CDMX y todavía no tiene resultado encontrado.",
               "tipo": "archivo",
-              "titulo": "Fórmula 1: resumen del 10 de diciembre de 2026"
+              "titulo": "Fórmula 1: resumen del 11 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- El V8 de 2030 queda aprobado en Shanghái, reportado (10 de diciembre)\n- McLaren, audiencia el viernes 11 por la sanción a Norris (9 de diciembre)\n- La FIA publica los horarios de 2027 (9 de diciembre)\n- McLaren pide la revisión de la sanción a Norris (8 de diciembre)\n- Hadjar, el más rápido del test de Yas Marina (8 de diciembre)\n- Aston Martin confirma la salida de Mike Krack (7 de diciembre)",
+              "texto": "- McLaren, audiencia hoy por la sanción a Norris (10 de diciembre)\n- Vasseur admite que Ferrari fue «un poco drástica» con su auto de 2026 (9 de diciembre)\n- La FIA publica los horarios de 2027; Bahréin, 14 de marzo a las 09:00 CDMX (9 de diciembre)\n- McLaren pide la revisión de la sanción a Norris (8 de diciembre)\n- Hadjar, el más rápido del test de Yas Marina (8 de diciembre)\n- Colapinto, 10.º en el test de Pirelli (8 de diciembre)\n- Mari Boya debuta con Aston Martin en el test (8 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "Hoy solo hay reportes sin confirmar: el V8 de 2030 aprobado en Shanghái y la audiencia de McLaren el viernes 11 a las 04:00 CDMX. Antonelli ya es campeón, y Baréin corre el 14 de marzo a las 09:00 CDMX.",
+              "texto": "No encontré notas nuevas fechadas hoy 11. La audiencia de McLaren por la sanción a Norris era a las 04:00 CDMX; primero se decide si la revisión es admisible, y todavía no hay resultado publicado. Antonelli ya es campeón de pilotos con 442 puntos. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
             }
           ],
-          "fecha": "10 de diciembre de 2026",
-          "intro": "Pasada de la mañana desde el muro de boxes. Busqué otra vez en español e inglés y no encontré notas de hoy que pueda confirmar del todo. Lo de hoy son reportes: el V8 de 2030 aprobado en Shanghái y la audiencia de McLaren el viernes. Antonelli ya es campeón; Baréin corre el 14 de marzo a las 09:00 CDMX.",
+          "fecha": "11 de diciembre de 2026",
+          "intro": "Segunda pasada de la mañana desde el muro de boxes, a las 07:30 en CDMX. Busqué otra vez en español e inglés, también con búsqueda extendida. No encontré notas nuevas fechadas hoy 11 que pueda confirmar. La audiencia de McLaren era a las 04:00 CDMX y todavía no tengo resultado. Bahréin 2027 corre el 14 de marzo a las 09:00 CDMX.",
           "puntos": [
             {
-              "cuando": "hoy",
-              "fuente": "The Race",
-              "resumen": "The Race reporta que el Consejo Mundial de la FIA aprobó el marco del motor V8 turbo de 2.1 litros para 2030, con mínimo de 150 kg y combustible sostenible. Hoy no pude volver a confirmarlo: otras búsquedas solo hallan el acuerdo en principio y el voto final como pendiente. Las cifras eléctricas no coinciden entre fuentes.",
-              "titulo": "El V8 de 2030 queda aprobado en Shanghái (reportado)",
-              "url": "https://www.the-race.com/formula-1/f1s-2030-v8-approved-overtake-mode-to-remain/"
+              "cuando": "10 de diciembre",
+              "fuente": "Autosport",
+              "resumen": "La FIA fijó una audiencia virtual para hoy a las 11:00 CET (04:00 CDMX). Primero decide si la petición de McLaren es admisible, lo que exige evidencia nueva y relevante. Según BBC Sport y The Race, McLaren usará imágenes de las cámaras 360 de los autos de Norris y Russell. Si la pasa, habrá una segunda audiencia sobre la sanción. Sin resultado publicado al cierre de esta pasada.",
+              "titulo": "McLaren, audiencia hoy por la sanción a Norris",
+              "url": "https://www.autosport.com/f1/news/fia-sets-date-for-mclarens-right-of-review-on-lando-norris-f1-abu-dhabi-gp-penalty/10881855/"
             },
             {
               "cuando": "9 de diciembre",
-              "fuente": "RaceFans",
-              "resumen": "RaceFans reporta una audiencia virtual el viernes 11 a las 11:00 CET (04:00 CDMX), que decidirá primero si la petición de McLaren procede. Solo la acepta con evidencia nueva y relevante; si la rechaza, Red Bull conserva el tercer lugar de constructores, 485 contra 484. Hoy no lo pude volver a confirmar.",
-              "titulo": "McLaren, audiencia el viernes 11 por la sanción a Norris",
-              "url": "https://www.racefans.net/2026/12/09/fia-to-hear-mclarens-request-to-review-norriss-penalty-on-friday/"
+              "fuente": "Racer",
+              "resumen": "El jefe de Ferrari reconoció que algunas decisiones sobre el auto de 2026 fueron «un poco drásticas». Es una declaración, no una sanción.",
+              "titulo": "Vasseur admite que Ferrari fue «un poco drástica» con su auto de 2026",
+              "url": "https://racer.com/2026/12/09/vasseur-admits-ferrari-was-a-bit-too-drastic-on-some-of-its-f1-car-choices-for-2026"
             },
             {
               "cuando": "9 de diciembre",
               "fuente": "Motorsport Week",
-              "resumen": "Son 24 Grandes Premios y diez fines de semana con sprint. Baréin abre el calendario el 14 de marzo, a las 18:00 hora local (09:00 en CDMX). México corre el 31 de octubre a las 14:00 hora local.",
+              "resumen": "Son 24 Grandes Premios y diez fines de semana con sprint. Bahréin corre el 14 de marzo a las 18:00 locales (09:00 en CDMX). México corre el 31 de octubre a las 14:00 locales.",
               "titulo": "La FIA publica los horarios de 2027",
               "url": "https://www.motorsportweek.com/2026/12/09/fia-reveals-crucial-details-of-f1-2027-races/"
             },
             {
               "cuando": "8 de diciembre",
               "fuente": "Racer",
-              "resumen": "McLaren presentó el derecho de revisión contra la sanción de cinco segundos a Norris en Abu Dabi, que lo bajó a quinto. Con ese castigo, McLaren perdió el tercer lugar de constructores ante Red Bull. Los comisarios deciden primero si hay evidencia nueva.",
+              "resumen": "McLaren presentó el derecho de revisión contra la sanción de cinco segundos a Norris en Abu Dhabi. La sanción lo bajó a quinto y le costó el tercer lugar de constructores ante Red Bull (485 contra 484). Para proceder, los comisarios piden evidencia nueva, significativa y relevante.",
               "titulo": "McLaren pide la revisión de la sanción a Norris",
               "url": "https://racer.com/2026/12/08/mclaren-submits-petition-to-review-norris-penalty-in-abu-dhabi"
             },
             {
               "cuando": "8 de diciembre",
               "fuente": "Sky Sports",
-              "resumen": "Isack Hadjar marcó 1:24.870 en el test de postemporada, sin Verstappen. Ferrari tuvo problemas de unidad de potencia y Hamilton completó unas 20 vueltas. Colapinto cerró décimo con 1:26.261 y 117 vueltas, según El Esquiú.",
+              "resumen": "Isack Hadjar marcó 1:24.870 en el test de postemporada, sin Verstappen. Ferrari tuvo problemas de unidad de potencia y Hamilton completó unas 20 vueltas.",
               "titulo": "Hadjar, el más rápido del test de Yas Marina",
               "url": "https://www.skysports.com/f1/news/13621550/f1-abu-dhabi-post-season-test-isack-hadjar-fastest-as-lewis-hamilton-charles-leclerc-suffer-ferrari-power-unit-issues"
             },
             {
+              "cuando": "8 de diciembre",
+              "fuente": "El Esquiú",
+              "resumen": "Cerró con 1:26.261 y 117 vueltas, a 1.391 s de Hadjar. En la mañana llegó a ir cuarto con un tiempo parcial, pero esa posición ya no aplica.",
+              "titulo": "Colapinto, 10.º en el test de Pirelli",
+              "url": "https://www.elesquiu.com/deportes/2026/12/8/franco-colapinto-termino-decimo-en-los-test-de-pirelli-en-abu-dhabi-completo-117-vueltas-606356.html"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "Infobae",
+              "resumen": "Mari Boya, de F2, maneja el AMR26 en el test de jóvenes pilotos en Yas Marina. Alonso y Stroll no corren el test.",
+              "titulo": "Mari Boya debuta con Aston Martin en el test",
+              "url": "https://infobae.com/espana/deportes/2026/12/08/mari-boya-el-chico-de-22-anos-de-un-pueblo-de-mil-habitantes-del-pirineo-que-ayudaba-a-su-abuela-en-la-caja-del-supermercado-y-ahora-estrena-un-f1-de-aston-martin"
+            }
+          ],
+          "titulo": "McLaren, audiencia hoy; V8 sin voto",
+          "id": "2026-12-11"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Formula1.com",
+              "texto": "Sakhir, fin de semana del 12 al 14 de marzo, con sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
+              "tipo": "próxima carrera",
+              "titulo": "Bahréin 2027: 14 de marzo, 09:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Según la tabla de horarios de la FIA, la carrera es a las 14:00 locales, que en CDMX también son las 14:00.",
+              "tipo": "próxima carrera",
+              "titulo": "México 2027: 31 de octubre, 14:00",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Superó a Piastri en la vuelta 57 de 58. Piastri, segundo, a 1.672 s; Antonelli, tercero, a 2.315 s.",
+              "tipo": "resultado",
+              "titulo": "Yas Marina: Verstappen gana",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+            },
+            {
+              "fuente": "GPFans",
+              "texto": "Le siguen Verstappen, con 341, y Russell, con 294, según GPFans. Las fuentes difieren por uno o dos puntos.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, campeón con 442",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484, tras la sanción a Norris. La mayoría de las tablas pone a Mercedes en 736.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, campeón",
+              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-abu-dhabi-grand-prix"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Contrato de cuatro años. Datos de pulso y estrés de pilotos en pantalla durante la carrera, solo si cada piloto acepta. Anunciado el 18 de noviembre.",
+              "tipo": "equipos",
+              "titulo": "WHOOP, socio de salud de la F1 desde 2027",
+              "url": "https://www.formula1.com/en/latest/article/formula-1-and-whoop-announce-landmark-partnership-to-bring-fans-closer-to-the-human-side-of-racing.1YTsprVRx7MPlaDJnniexm"
+            },
+            {
+              "fuente": "Autosport",
+              "texto": "Autosport reporta que Hankook se perfila para entrar a la licitación de neumáticos de 2029. No hay confirmación; Pirelli sigue hasta 2028.",
+              "tipo": "equipos",
+              "titulo": "Hankook, en la pelea por 2029 (rumor)",
+              "url": "https://www.autosport.com/f1/news/hankook-poised-to-enter-race-for-f1-tyre-supply-contract/10878399/"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Hay acuerdo unánime en principio para un V8 turbo de 2.1 litros con menos híbrido. El voto formal del Consejo Mundial sería en Shanghái, en diciembre; no encontré su resultado.",
+              "tipo": "reglamento",
+              "titulo": "V8 de 2030: acuerdo, voto pendiente",
+              "url": "https://www.formula1.com/en/latest/article/fia-confirms-unanimous-agreement-on-framework-for-2030-power-units.AZ7EFvWPyGPH0xG1JS8Ud"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "La FIA los incorporará en fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
+              "tipo": "reglamento",
+              "titulo": "Comisarios de tiempo completo desde 2027",
+              "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "fuente": "",
+              "texto": "Permite pedir a los comisarios que revisen una sanción si aparece evidencia nueva y relevante. Primero deciden si la petición procede; si no, la sanción se queda.",
+              "tipo": "cómo funciona",
+              "titulo": "El derecho de revisión",
+              "url": ""
+            },
+            {
+              "fuente": "",
+              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
+              "tipo": "cómo funciona",
+              "titulo": "La bandera azul",
+              "url": ""
+            },
+            {
+              "fuente": "Al Jazeera",
+              "texto": "Se coronó en México con 20 años y 68 días. Es el primer italiano campeón desde Ascari en 1953.",
+              "tipo": "historia",
+              "titulo": "Antonelli, el campeón más joven",
+              "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+            }
+          ],
+          "cierre": "Bandera a cuadros por hoy. Mañana, a las 04:00 CDMX, la FIA dice si la revisión de McLaren sigue en pie.",
+          "creado": "2026-12-11T05:34:00Z",
+          "enviado": "2026-12-11T05:38:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 7 noticias y 12 cápsulas; la principal es la audiencia de McLaren mañana a las 04:00 CDMX. El voto del V8 de 2030 sigue sin confirmar.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 10 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- McLaren, audiencia el viernes 11 por la sanción a Norris (10 de diciembre)\n- La FIA publica los horarios de 2027; Bahréin, 14 de marzo a las 09:00 CDMX (9 de diciembre)\n- McLaren pide la revisión de la sanción a Norris (8 de diciembre)\n- Hadjar, el más rápido del test de Yas Marina (8 de diciembre)\n- Colapinto, 10.º en el test de Pirelli (8 de diciembre)\n- Mari Boya debuta con Aston Martin en el test (8 de diciembre)\n- Aston Martin confirma la salida de Mike Krack (7 de diciembre)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "La FIA fijó la audiencia de McLaren para el viernes 11 a las 04:00 CDMX; primero decide si la revisión es admisible. El V8 de 2030 tiene acuerdo en principio, pero el voto formal no tiene resultado publicado. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "La FIA fijó la audiencia virtual de McLaren para el viernes 11 a las 11:00 CET (04:00 CDMX); primero decide si la petición de revisión es admisible (Autosport, 10 de diciembre).",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: audiencia de McLaren, viernes 11",
+              "url": "https://www.autosport.com/f1/news/fia-sets-date-for-mclarens-right-of-review-on-lando-norris-f1-abu-dhabi-gp-penalty/10881855/"
+            }
+          ],
+          "fecha": "10 de diciembre de 2026",
+          "intro": "Segunda pasada del día desde el muro de boxes, ya de noche en CDMX. Busqué otra vez en español e inglés, también con búsqueda extendida, y no encontré notas nuevas fechadas hoy 10 que pueda confirmar. Lo más reciente sigue siendo del 9 y 10: la audiencia de McLaren es mañana viernes a las 04:00 CDMX, y primero decide si la revisión es admisible. El voto del V8 de 2030 sigue sin resultado publicado.",
+          "puntos": [
+            {
+              "cuando": "10 de diciembre",
+              "fuente": "Autosport",
+              "resumen": "La FIA fijó una audiencia virtual para el viernes 11 a las 11:00 CET (04:00 CDMX). Primero decide si la petición de McLaren es admisible, lo que exige evidencia nueva y relevante. Si la pasa, habrá una segunda audiencia sobre la sanción.",
+              "titulo": "McLaren, audiencia el viernes 11 por la sanción a Norris",
+              "url": "https://www.autosport.com/f1/news/fia-sets-date-for-mclarens-right-of-review-on-lando-norris-f1-abu-dhabi-gp-penalty/10881855/"
+            },
+            {
+              "cuando": "9 de diciembre",
+              "fuente": "Motorsport Week",
+              "resumen": "Son 24 Grandes Premios y diez fines de semana con sprint. Bahréin corre el 14 de marzo a las 18:00 locales (09:00 en CDMX), y México el 31 de octubre a las 14:00 locales.",
+              "titulo": "La FIA publica los horarios de 2027",
+              "url": "https://www.motorsportweek.com/2026/12/09/fia-reveals-crucial-details-of-f1-2027-races/"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "Racer",
+              "resumen": "La sanción de cinco segundos bajó a Norris a quinto lugar en Abu Dabi y dejó a McLaren cuarto en constructores, con 484 puntos contra 485 de Red Bull. Para proceder, los comisarios piden evidencia nueva, significativa y relevante.",
+              "titulo": "McLaren pide la revisión de la sanción a Norris",
+              "url": "https://racer.com/2026/12/08/mclaren-submits-petition-to-review-norris-penalty-in-abu-dhabi"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "Sky Sports",
+              "resumen": "Isack Hadjar marcó 1:24.870 en el test de postemporada, sin Verstappen. Ferrari tuvo problemas de unidad de potencia y Hamilton completó unas 20 vueltas.",
+              "titulo": "Hadjar, el más rápido del test de Yas Marina",
+              "url": "https://www.skysports.com/f1/news/13621550/f1-abu-dhabi-post-season-test-isack-hadjar-fastest-as-lewis-hamilton-charles-leclerc-suffer-ferrari-power-unit-issues"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "El Esquiú",
+              "resumen": "Cerró con 1:26.261 y 117 vueltas, a 1.391 s de Hadjar. En la mañana llegó a ir cuarto con un tiempo parcial, pero esa posición ya no aplica.",
+              "titulo": "Colapinto, 10.º en el test de Pirelli",
+              "url": "https://www.elesquiu.com/deportes/2026/12/8/franco-colapinto-termino-decimo-en-los-test-de-pirelli-en-abu-dhabi-completo-117-vueltas-606356.html"
+            },
+            {
+              "cuando": "8 de diciembre",
+              "fuente": "Infobae",
+              "resumen": "Mari Boya, de F2, maneja el AMR26 en el test de jóvenes pilotos en Yas Marina. Alonso y Stroll no corren el test.",
+              "titulo": "Mari Boya debuta con Aston Martin en el test",
+              "url": "https://infobae.com/espana/deportes/2026/12/08/mari-boya-el-chico-de-22-anos-de-un-pueblo-de-mil-habitantes-del-pirineo-que-ayudaba-a-su-abuela-en-la-caja-del-supermercado-y-ahora-estrena-un-f1-de-aston-martin"
+            },
+            {
               "cuando": "7 de diciembre",
               "fuente": "Racer",
-              "resumen": "Krack deja la jefatura del equipo al terminar 2026, tras cinco años. Jonathan Wheatley es el relevo esperado para enero de 2027, pero el equipo no ha anunciado nada oficial.",
+              "resumen": "El equipo confirmó que Krack deja la jefatura al terminar la temporada, tras cinco años. Jonathan Wheatley es el relevo esperado para enero de 2027, pero su nombramiento aún no está confirmado.",
               "titulo": "Aston Martin confirma la salida de Mike Krack",
               "url": "https://racer.com/2026/12/07/krack-to-leave-aston-martin-ahead-of-expected-wheatley-arrival"
             }
           ],
-          "titulo": "V8 en Shanghái; McLaren, audiencia el viernes",
+          "titulo": "McLaren, a audiencia el viernes; V8 sin voto",
           "id": "2026-12-10"
         },
         {
@@ -7832,8 +8139,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-10T13:35:25Z",
-          "texto": "- Buenas (con fecha): Racer, Formula1.com, RaceFans, Sky Sports, Motorsport Week, PlanetF1, Autosport, GPFans, BVM Sports, The Race, Grand Prix, Yahoo Sports.\n- Con cuidado (rumor o sin fecha clara): The National, Malay Mail, Speedcafe, Menafn, Tournaments.com, Pollar, Unitel, Wire Report.\n- No citar: X, DAZN, Substack, OKDIARIO, F1 Fansite, Scuderia Fans, agregadores, Particle, digg.\n- No abren desde esta sesión: formula1.com (WebFetch), infobae.com, motortime.es, motorsportweek.com, the-race.com y racefans.net (ENOTFOUND el 10 dic; solo uso sus resultados de búsqueda).\n- 10 dic (pasada 2, 13:35 UTC): búsquedas sin notas fechadas hoy; el V8 aprobado y la audiencia de McLaren quedan como reportados, no confirmados.",
+          "actualizado": "2026-12-11T13:32:00Z",
+          "texto": "- Buenas (con fecha): Racer, Formula1.com, RaceFans, Sky Sports, Motorsport Week, PlanetF1, Autosport, GPFans, The Race, Racing News 365, Motorsport.com, Speedcafe, Crash.net.\n- Con cuidado (rumor o sin fecha clara): The National, Grand Prix, Motorbiscuit, Infobae (solo resumen), Tournaments.com, Menafn, Pollar, Wire Report.\n- No citar: X, DAZN, Substack, OKDIARIO, F1 Fansite, Scuderia Fans, agregadores, Particle, digg, The Judge13.\n- No abren desde esta sesión: racer.com (no resuelve el dominio), bvmsports.com, motorsportweek.com, the-race.com, formula1.com, Autosport, Infobae.\n- 11 dic (pasadas 1 y 2): WebSearch trae notas de 2025 con fecha de hoy (GPFans): descartar por fecha. Sin notas nuevas fechadas hoy; la búsqueda extendida no halló resultado de McLaren.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -7844,14 +8151,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-10T13:35:25Z",
-          "texto": "- McLaren: audiencia virtual el viernes 11 a las 11:00 CET (04:00 CDMX); primero decide si la petición procede (RaceFans; no re-confirmado hoy)\n- Aston Martin: Wheatley, relevo esperado en enero; sin anuncio oficial (Racer)\n- Ferrari: restricciones entre Hamilton y Leclerc vigentes; sin sanción confirmada (Tournaments.com)\n- V8 de 2030: The Race reporta aprobación el 10; hoy no re-confirmado (Formula1.com sigue con voto final pendiente)",
+          "actualizado": "2026-12-11T13:32:00Z",
+          "texto": "- McLaren: audiencia hoy 11 a las 04:00 CDMX para decidir si admite la revisión de la sanción a Norris; sin resultado al cierre de la pasada de las 07:30.\n- V8 de 2030: acuerdo en principio; voto formal en Shanghái sin fecha firme (reportes dan el 10 de diciembre); sin resultado publicado.\n- Aston Martin: Wheatley sin anuncio oficial; Krack deja el equipo al cerrar 2026.\n- Hankook para 2029: rumor (Autosport); Pirelli sigue hasta 2028.\n- Ferrari: restricciones entre Hamilton y Leclerc siguen; sin sanción interna confirmada.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-10T13:35:25Z",
-          "texto": "- 10 dic: The Race reporta que el Consejo Mundial aprobó el V8 de 2030 en Shanghái (no re-confirmado en la pasada de las 13:35 UTC)\n- 10 dic: audiencia de McLaren el viernes 11 a las 11:00 CET por la sanción a Norris (RaceFans, BVM Sports; no re-confirmado hoy)\n- 9 dic: horarios de 2027 publicados por la FIA: 24 GP; Baréin 14 mar 18:00 local (09:00 CDMX); México 31 oct 14:00 local (Motorsport Week)\n- 8 dic: McLaren presentó el derecho de revisión por la sanción a Norris (Racer)\n- 8 dic: Hadjar, 1:24.870, el más rápido del test de Yas Marina; Verstappen fuera (Sky Sports)\n- 8 dic: Colapinto, 10.º con 1:26.261 en el test (El Esquiú)\n- 8 dic: Mari Boya debuta con Aston Martin en el test de jóvenes pilotos (Infobae)\n- 7 dic: Aston Martin confirma la salida de Mike Krack (Racer)\n- 7 dic: Vasseur niega que deje Ferrari (BVM Sports)\n- 6 dic: Verstappen gana Yas Marina; Antonelli, campeón de pilotos con 442 (Formula1.com, GPFans)\n- 6 dic: F1 extiende Abu Dabi hasta 2040 (Racer)\n- 6 dic: Norris, quinto tras su sanción; Red Bull, tercero en constructores con 485 (Racer, Sky Sports)\n- 5 dic: Hadjar, primera pole en Yas Marina (Formula1.com)",
+          "actualizado": "2026-12-11T12:32:11Z",
+          "texto": "- 10 dic: McLaren usará imágenes de cámaras 360 de Norris y Russell en la audiencia (BBC Sport, The Race, vía Crash.net)\n- 11 dic: audiencia de McLaren a las 04:00 CDMX, sin resultado al cierre de la pasada (Autosport)\n- 10 dic: audiencia de McLaren fijada para el viernes 11, 04:00 CDMX (Autosport)\n- 10 dic: V8 de 2030, acuerdo unánime en principio; voto formal en Shanghái sin resultado publicado (Formula1.com)\n- 10 dic: Milán, sede de la presentación 2027 (18 de febrero); venta de boletos (GPBlog)\n- 9 dic: horarios de 2027; Baréin 14 mar 09:00 CDMX, México 31 oct 14:00 (Motorsport Week)\n- 9 dic: Vasseur: Ferrari fue «un poco drástica» con su auto de 2026 (Racer)\n- 8 dic: McLaren presentó el derecho de revisión por la sanción a Norris (Racer)\n- 8 dic: Hadjar, 1:24.870, el más rápido del test de Yas Marina; Verstappen fuera (Sky Sports)\n- 8 dic: Colapinto, 10.º con 1:26.261 en el test (El Esquiú)\n- 8 dic: Mari Boya debuta con Aston Martin en el test (Infobae)\n- 7 dic: Aston Martin confirma la salida de Mike Krack (Racer)\n- 7 dic: Vasseur niega que deje Ferrari (BVM Sports)\n- 6 dic: Verstappen gana Yas Marina; Antonelli, campeón de pilotos con 442 (Formula1.com, GPFans)\n- 6 dic: tabla final; Mercedes 736, Ferrari 545, Red Bull 485, McLaren 484 (Racing News 365)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
