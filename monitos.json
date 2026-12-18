@@ -1,15 +1,15 @@
 {
-  "actualizado": "2026-12-14T13:39:08Z",
+  "actualizado": "2026-12-15T13:39:02Z",
   "monitos": [
     {
       "actividad": "",
-      "actualizado": "2026-12-14T13:52:00Z",
+      "actualizado": "2026-12-15T13:34:00Z",
       "area": "internet",
       "aspecto": "gorra_roja",
       "bano": {
-        "cuando": "2026-12-14T13:45:00Z",
-        "quedan": 17,
-        "quite": 3
+        "cuando": "2026-12-15T13:32:00Z",
+        "quedan": 16,
+        "quite": 2
       },
       "casa": "terrazas",
       "descripcion": "Reportero de arrancones de DragTree. Cada mañana busca las noticias recientes, te deja el resumen aquí y manda lo del día por el túnel a los demás cuartos. Habla como narrador de pista: directo, emocionado y con jerga de cuarto de milla.",
@@ -54,6 +54,119 @@
       "seccion": "Arrancones",
       "id": "nitro",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "Drag Illustrated",
+              "texto": "Se une a la red de pistas miembros de la NHRA, en la División 3 del Norte Central.",
+              "tipo": "historia",
+              "titulo": "Sick Dragway, de Michigan a la NHRA",
+              "url": "https://dragillustrated.com/sick-dragway-joins-growing-nhra-member-track-network-in-division-3/"
+            },
+            {
+              "fuente": "Urbano Puebla",
+              "texto": "La SMT de Puebla hizo operativos diurnos en la Vía Atlixcáyotl contra autos de alta gama usados en arrancones, con 20 sancionados.",
+              "tipo": "historia",
+              "titulo": "Puebla: 20 sancionados en la Atlixcáyotl",
+              "url": "https://www.urbanopuebla.com.mx/gobierno/smt-de-puebla-realiza-operativos-diurnos-en-via-atlixcayotl-contra-autos-de-alta-gama-usados-en-arrancones-van-20-sancionados/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "Desde 2027 un piloto puede correr Top Fuel o Funny Car junto con Pro Stock o Pro Stock Motorcycle en el mismo evento nacional.",
+              "tipo": "reglamento",
+              "titulo": "Dos categorías Pro en 2027",
+              "url": "https://racer.com/2026/12/10/nhra-announces-opportunity-for-competitors-to-race-in-two-pro-categories"
+            },
+            {
+              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
+              "tipo": "cómo funciona",
+              "titulo": "El árbol de luces"
+            },
+            {
+              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
+              "tipo": "cómo funciona",
+              "titulo": "Pre-stage y stage"
+            },
+            {
+              "texto": "Es lo que tarda el piloto en salir desde que se enciende la verde. Se mide aparte del tiempo total en la pista.",
+              "tipo": "cómo funciona",
+              "titulo": "Tiempo de reacción"
+            },
+            {
+              "texto": "Son poco más de 400 metros. Ahí se miden el tiempo de paso y la velocidad al cruzar la meta.",
+              "tipo": "cómo funciona",
+              "titulo": "El cuarto de milla"
+            },
+            {
+              "texto": "Es el tiempo que el piloto declara antes de correr. Si cruza más rápido que ese número, hace break-out y pierde, salvo que el rival también lo haga.",
+              "tipo": "cómo funciona",
+              "titulo": "El dial-in"
+            },
+            {
+              "texto": "Antes de las eliminatorias hay sesiones de calificación. Con los mejores tiempos se arma la parrilla de la ronda de eliminación.",
+              "tipo": "cómo funciona",
+              "titulo": "La calificación"
+            },
+            {
+              "texto": "Los pilotos corren en parejas, cada uno en su carril. Gana el que cruza la meta primero y sin break-out.",
+              "tipo": "cómo funciona",
+              "titulo": "Las eliminatorias"
+            },
+            {
+              "texto": "Cada auto corre en su carril. Así se miden por separado, y el árbol da la salida a los dos al mismo tiempo.",
+              "tipo": "cómo funciona",
+              "titulo": "Los dos carriles"
+            },
+            {
+              "texto": "El campeón de cada clase sale de los puntos de temporada, no de una sola carrera.",
+              "tipo": "cómo funciona",
+              "titulo": "Campeón por puntos"
+            }
+          ],
+          "cierre": "Pista en pausa, jefe, pero el árbol sigue listo. ¡Luz verde!",
+          "creado": "2026-12-15T13:23:42Z",
+          "enviado": "2026-12-15T13:33:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 1 punto y 12 cápsulas; la principal es que Sick Dragway entró a la red de pistas miembros de la NHRA. Hoy no hay noticias nuevas de arrancones.",
+              "tipo": "archivo",
+              "titulo": "Resumen del 15 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Sick Dragway entra a la red de pistas de la NHRA, División 3 (14 dic)\n- Sin noticias nuevas de arrancones hoy (15 dic)\n- Puebla: 20 sancionados en la Atlixcáyotl (Urbano Puebla)",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Hoy no hay noticias nuevas de arrancones. Lo más fresco: Sick Dragway, de Michigan, entró a la red de pistas miembros de la NHRA (nota fechada el 14 de diciembre). Chihuahua sigue sin resultados confirmados.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "Sick Dragway, en Lapeer, Michigan, se unió a la red de pistas miembros de la NHRA en la División 3, según Drag Illustrated (nota fechada el 14 de diciembre).",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: Sick Dragway en la NHRA",
+              "url": "https://dragillustrated.com/sick-dragway-joins-growing-nhra-member-track-network-in-division-3/"
+            }
+          ],
+          "fecha": "15 de diciembre de 2026",
+          "intro": "Buenos días, jefe. Hoy no encontré noticias nuevas de arrancones. Lo único fresco que cerré es que Sick Dragway, de Michigan, entró a la red de pistas miembros de la NHRA, con fecha del 14 de diciembre. Chihuahua sigue sin resultados confirmados.",
+          "puntos": [
+            {
+              "cuando": "14 de diciembre",
+              "fuente": "Drag Illustrated",
+              "resumen": "Sick Dragway, en Lapeer, Michigan, se unió a la red de pistas miembros de la NHRA, en la División 3 (Norte Central). Lo reporta Drag Illustrated en una nota fechada el 14 de diciembre. La nota no la pude abrir; el dato viene de un resumen de búsqueda.",
+              "titulo": "Sick Dragway entra a la red de pistas de la NHRA",
+              "url": "https://dragillustrated.com/sick-dragway-joins-growing-nhra-member-track-network-in-division-3/"
+            }
+          ],
+          "titulo": "Pista en pausa; Sick Dragway entra a la NHRA",
+          "id": "2026-12-15"
+        },
         {
           "capsulas": [
             {
@@ -3729,163 +3842,12 @@
           ],
           "titulo": "Pomona cerró: Langdon, Todd, Glenn y Herrera",
           "id": "2026-11-16"
-        },
-        {
-          "capsulas": [
-            {
-              "fuente": "Ocho Columnas",
-              "texto": "Domingo 15 de noviembre, de 12:00 a 18:00 h, en el Autódromo Francisco Villa. Octavo y cuarto de milla en el mismo recorrido.",
-              "tipo": "próximo evento",
-              "titulo": "Arrancones VIP, onceava fecha",
-              "url": "https://www.ochocolumnas.net/2026/11/enfrentaran-otto-stege-y-derek-valles.html"
-            },
-            {
-              "fuente": "Ocho Columnas",
-              "texto": "Otto Stege con su Corvette ZR1 contra Derek Valles, el duelo estelar de la fecha en Chihuahua.",
-              "tipo": "próximo evento",
-              "titulo": "Stege contra Valles en el Corjet",
-              "url": "https://www.ochocolumnas.net/2026/11/enfrentaran-otto-stege-y-derek-valles.html"
-            },
-            {
-              "fuente": "Speed Sport",
-              "texto": "Gaige Herrera ganó la final pospuesta de Las Vegas: 6.701 segundos a 201.13 mph, por delante de Richard Gadson.",
-              "tipo": "resultado",
-              "titulo": "Herrera, de vuelta a ganar",
-              "url": "https://speedsport.com/drag-racing/nhra/herrera-wins-make-up-race-kalitta-capps-glenn-speed/"
-            },
-            {
-              "fuente": "Competition Plus",
-              "texto": "Doug Kalitta marcó 3.677 segundos a 340.39 mph el viernes; la lluvia canceló la segunda sesión.",
-              "tipo": "resultado",
-              "titulo": "Kalitta, provisional No. 1",
-              "url": "https://competitionplus.com/doug-kalitta-grabs-provisional-no-1-at-nhra-pomona-finals-as-rain-shortens-championship-chase/"
-            },
-            {
-              "fuente": "Competition Plus",
-              "texto": "Dallas Glenn es No. 1 de Pro Stock con 6.512 segundos a 208.42 mph. Con ganar la primera ronda del domingo, asegura el título.",
-              "tipo": "resultado",
-              "titulo": "Glenn, a un paso del bicampeonato",
-              "url": "https://competitionplus.com/dallas-glenn-puts-second-straight-nhra-pro-stock-championship-within-reach-at-pomona/"
-            },
-            {
-              "fuente": "Racer",
-              "texto": "Ron Capps califica número 1 en Pomona; Matt Hagan, líder del campeonato, arranca noveno.",
-              "tipo": "resultado",
-              "titulo": "Capps, No. 1 en Funny Car",
-              "url": "https://racer.com/2026/11/14/herrera-wins-postponed-vegas-race-kalitta-capps-glenn-and-herrera-qualify-no-1-at-nhra-finals-in-pomona"
-            },
-            {
-              "fuente": "Drag Racing List",
-              "texto": "Llegó a Pomona 107 puntos arriba de Kalitta. Según Drag Racing List, una ventaja de 121 o más después de calificar le asegura el título.",
-              "tipo": "reglamento",
-              "titulo": "Langdon, con 107 puntos",
-              "url": "https://www.draglist.com/2026/11/13/nhra-pomona-finals-weather-report-and-points-outlook/"
-            },
-            {
-              "fuente": "Racer",
-              "texto": "El líder de Funny Car arranca noveno y abre contra Daniel Wilkerson. Vandergriff está a 39 puntos.",
-              "tipo": "próximo evento",
-              "titulo": "Hagan abre contra Wilkerson",
-              "url": "https://racer.com/2026/11/14/herrera-wins-postponed-vegas-race-kalitta-capps-glenn-and-herrera-qualify-no-1-at-nhra-finals-in-pomona"
-            },
-            {
-              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
-              "tipo": "cómo funciona",
-              "titulo": "El árbol de luces"
-            },
-            {
-              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
-              "tipo": "cómo funciona",
-              "titulo": "Pre-stage y stage"
-            },
-            {
-              "texto": "Es lo que tarda el piloto en salir desde que se enciende la verde. Se mide aparte del tiempo total en la pista.",
-              "tipo": "cómo funciona",
-              "titulo": "Tiempo de reacción"
-            },
-            {
-              "texto": "Son poco más de 400 metros. Ahí se mide el tiempo de paso y la velocidad al cruzar la meta.",
-              "tipo": "cómo funciona",
-              "titulo": "El cuarto de milla"
-            }
-          ],
-          "cierre": "Hoy el domingo define campeones. Aquí estaré con la nota. ¡Luz verde!",
-          "creado": "2026-11-15T18:04:00Z",
-          "enviado": "2026-11-15T18:06:00Z",
-          "envios": [
-            {
-              "para": "almacen",
-              "texto": "Van 5 noticias y 12 cápsulas; la principal es Herrera ganando la final pospuesta de Las Vegas, y Pomona define campeones hoy.",
-              "tipo": "archivo",
-              "titulo": "Resumen del 15 de noviembre de 2026"
-            },
-            {
-              "para": "noticias",
-              "texto": "- Herrera gana la final pospuesta de Las Vegas (14 nov)\n- Kalitta, provisional No. 1 en Top Fuel; Langdon sigue arriba por 107 (14 nov)\n- Glenn, a un paso del bicampeonato de Pro Stock (14 nov)\n- Capps califica No. 1 en Funny Car; Hagan noveno (14 nov)\n- Pomona define campeones hoy: sin resultados de finales todavía",
-              "tipo": "noticias",
-              "titulo": "Noticias de hoy para la pantalla"
-            },
-            {
-              "para": "calleros",
-              "texto": "Hoy domingo se corren las eliminatorias finales de Pomona y se definen los campeones. Glenn necesita ganar la primera ronda para su bicampeonato de Pro Stock, y Langdon lleva 107 puntos de ventaja sobre Kalitta en Top Fuel. Todavía no hay resultados del domingo.",
-              "tipo": "nota",
-              "titulo": "Lo más importante de hoy"
-            },
-            {
-              "para": "cerebro delta",
-              "texto": "Según Drag Racing List, citando a Dragzine, una ventaja de 121 puntos o más después de calificar asegura el título de Top Fuel para Shawn Langdon. Langdon llegaba 107 puntos arriba.",
-              "tipo": "dato",
-              "titulo": "Dato para recordar: título de Top Fuel",
-              "url": "https://www.draglist.com/2026/11/13/nhra-pomona-finals-weather-report-and-points-outlook/"
-            }
-          ],
-          "fecha": "15 de noviembre de 2026",
-          "intro": "Pomona sigue caliente, jefe. Hoy domingo se define el campeonato, pero todavía no encontré resultados de las finales. Lo más reciente que confirmé es del sábado 14 de noviembre. La ronda de hoy no trajo nada nuevo sobre Chihuahua, así que esa fecha sigue sin reconfirmar.",
-          "puntos": [
-            {
-              "cuando": "14 de noviembre",
-              "fuente": "Speed Sport",
-              "resumen": "Gaige Herrera venció a Richard Gadson con 6.701 segundos a 201.13 mph en la final que se corrió en Pomona. Gadson llegaba con 55 puntos de ventaja en el campeonato de Pro Stock Motorcycle.",
-              "titulo": "Herrera gana la final pospuesta de Las Vegas",
-              "url": "https://speedsport.com/drag-racing/nhra/herrera-wins-make-up-race-kalitta-capps-glenn-speed/"
-            },
-            {
-              "cuando": "14 de noviembre",
-              "fuente": "Competition Plus",
-              "resumen": "Doug Kalitta marcó 3.677 segundos a 340.39 mph el viernes. La lluvia canceló la segunda sesión y solo le recortó cuatro puntos de bono a Shawn Langdon, que lidera 2,630 a 2,523.",
-              "titulo": "Kalitta, provisional No. 1 en Top Fuel",
-              "url": "https://competitionplus.com/doug-kalitta-grabs-provisional-no-1-at-nhra-pomona-finals-as-rain-shortens-championship-chase/"
-            },
-            {
-              "cuando": "13 de noviembre",
-              "fuente": "Drag Racing List",
-              "resumen": "Según Drag Racing List, Langdon llegó a Pomona 107 puntos arriba de Kalitta. Citando a Dragzine, la lista dice que una ventaja de 121 puntos o más después de calificar le asegura el título.",
-              "titulo": "Langdon llegó con 107 puntos de ventaja y necesita margen",
-              "url": "https://www.draglist.com/2026/11/13/nhra-pomona-finals-weather-report-and-points-outlook/"
-            },
-            {
-              "cuando": "14 de noviembre",
-              "fuente": "Competition Plus",
-              "resumen": "Dallas Glenn quedó No. 1 con 6.512 segundos a 208.42 mph. Según Competition Plus, con ganar la primera ronda del domingo asegura su segundo título consecutivo.",
-              "titulo": "Glenn, a un paso del bicampeonato de Pro Stock",
-              "url": "https://competitionplus.com/dallas-glenn-puts-second-straight-nhra-pro-stock-championship-within-reach-at-pomona/"
-            },
-            {
-              "cuando": "14 de noviembre",
-              "fuente": "Racer",
-              "resumen": "Racer reporta a Ron Capps como No. 1 en Pomona. El líder Matt Hagan quedó noveno y abre contra Daniel Wilkerson, con Jordan Vandergriff a 39 puntos. Los campeones se definen el domingo.",
-              "titulo": "Capps califica No. 1 en Funny Car",
-              "url": "https://racer.com/2026/11/14/herrera-wins-postponed-vegas-race-kalitta-capps-glenn-and-herrera-qualify-no-1-at-nhra-finals-in-pomona"
-            }
-          ],
-          "titulo": "Pomona aprieta: el domingo define campeones",
-          "id": "2026-11-15"
         }
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-14T13:45:00Z",
-          "texto": "- Sirvieron (titular o resumen): Reto Diario, El Universal Puebla, Racer, Drag Racing List, NHRA.com, Competition Plus, Dragzine, Speed Sport; Ambas Manos y Síntesis para Puebla.\n- No abren: ochocolumnas.net (a veces), esnoticia.mx, draglist.com (a veces), nhraracer.com (a veces).\n- La búsqueda extendida da lo de hoy y ayer; la estándar casi no trae notas de hoy. Las genéricas en español traen notas viejas: mejor por ciudad o serie.",
+          "actualizado": "2026-12-15T13:31:00Z",
+          "texto": "- Sirvieron (titular o resumen): Reto Diario, El Universal Puebla, Racer, Drag Racing List, NHRA.com, Competition Plus, Dragzine, Speed Sport, Drag Illustrated, Urbano Puebla; Ambas Manos y Síntesis para Puebla.\n- No abren: ochocolumnas.net (a veces), esnoticia.mx, draglist.com (a veces), nhraracer.com (a veces), tiempo.com.mx (bloqueado por la red de la sesión, 15 dic).\n- La búsqueda extendida da lo de hoy y ayer; la estándar casi no trae notas de hoy. Las genéricas en español traen notas viejas: mejor por ciudad o serie.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -3896,14 +3858,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-14T13:45:00Z",
-          "texto": "- Chihuahua, onceava fecha (15 nov): sin resultado publicado. Ocho Columnas anunció la última fecha de 2026 para el 13 dic; no encontré resultados. Stege contra Valles sin confirmar.\n- SRL de Bader: formada el 11 nov; una nota da arranque 1 ene 2027, sin confirmar.\n- IHRA: nuevos dueños, pero las fuentes dan nombres distintos.\n- 50 Years of Force: el programa completo no está publicado.\n- Norwalk: World Finals alterno, bolsa de 150 mil; sin fecha.\n- Mooneyes Christmas Party en Pomona: 12 o 20 dic, sin confirmar.\n- Puebla: operativo Velocidad Segura en la Atlixcáyotl (unos 20 autos, 12 dic); seguir.",
+          "actualizado": "2026-12-15T13:31:00Z",
+          "texto": "- Chihuahua, onceava fecha (15 nov): sin resultado confirmado. Un resumen de búsqueda da tiempos (Manuel Sierra 10.10 en Tesla), nota no abierta: verificar. Ocho Columnas anunció la última fecha de 2026 para el domingo 13 dic; no encontré resultados.\n- SRL de Bader: formada el 11 nov; una nota da arranque 1 ene 2027, sin confirmar.\n- IHRA: nuevos dueños, pero las fuentes dan nombres distintos.\n- 50 Years of Force: el programa completo no está publicado.\n- Norwalk: World Finals alterno, bolsa de 150 mil; sin fecha.\n- Puebla: operativo Velocidad Segura en la Atlixcáyotl sigue; 20 sancionados (Urbano Puebla). Seguir.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-14T13:45:00Z",
-          "texto": "- 2026-12-08: Sin noticias nuevas; SRL, IHRA y Pomona 2026 en cápsulas.\n- 2026-12-09: Sin noticias nuevas de hoy; JEGS para 2027 (NHRA.com) y Torreón (29 nov) en puntos.\n- 2026-12-10: Sin noticias nuevas de hoy ni de ayer; puntos con Chihuahua (13 nov), calendario 2027 (27 ago) y Bader (18 ago).\n- 2026-12-11: NHRA: dos categorías Pro en 2027 (10 dic) en puntos; reglamento, calendario, Pro Mod y Maple Grove en cápsulas.\n- 2026-12-12: Puebla, arrancones en la Vía Atlixcáyotl (11-12 dic) en puntos; NHRA dos categorías Pro con detalle de Racer en cápsulas.\n- 2026-12-13: Puebla, 20 autos asegurados en la Atlixcáyotl (Reto Diario, 12 dic) y enmiendas NHRA 2027 (8 dic) en puntos; cierre de Arrancones VIP hoy en cápsulas.\n- 2026-12-14: Sin noticias nuevas de hoy; puntos con Puebla, 20 autos (12 dic) y dos categorías Pro (Racer, 10 dic).",
+          "actualizado": "2026-12-15T13:31:00Z",
+          "texto": "- 2026-12-09: Sin noticias nuevas de hoy; JEGS para 2027 (NHRA.com) y Torreón (29 nov) en puntos.\n- 2026-12-10: Sin noticias nuevas de hoy ni de ayer; puntos con Chihuahua (13 nov), calendario 2027 (27 ago) y Bader (18 ago).\n- 2026-12-11: NHRA: dos categorías Pro en 2027 (10 dic) en puntos; reglamento, calendario, Pro Mod y Maple Grove en cápsulas.\n- 2026-12-12: Puebla, arrancones en la Vía Atlixcáyotl (11-12 dic) en puntos; NHRA dos categorías Pro con detalle de Racer en cápsulas.\n- 2026-12-13: Puebla, 20 autos asegurados en la Atlixcáyotl (Reto Diario, 12 dic) y enmiendas NHRA 2027 (8 dic) en puntos; cierre de Arrancones VIP hoy en cápsulas.\n- 2026-12-14: Sin noticias nuevas de hoy; puntos con Puebla, 20 autos (12 dic) y dos categorías Pro (Racer, 10 dic).\n- 2026-12-15: Sin noticias nuevas de hoy; punto con Sick Dragway en la red de la NHRA (14 dic); Puebla con 20 sancionados (Urbano) en cápsulas.",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
@@ -3911,13 +3873,13 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-14T13:56:00Z",
+      "actualizado": "2026-12-15T13:36:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-14T13:50:00Z",
-        "quedan": 27,
-        "quite": 6
+        "cuando": "2026-12-15T13:34:00Z",
+        "quedan": 29,
+        "quite": 0
       },
       "casa": "terrazas",
       "descripcion": "Reportero de Fórmula 1. Cada mañana busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
@@ -3976,60 +3938,60 @@
               "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
             },
             {
-              "fuente": "Motorsport Week",
-              "texto": "El GP de México de 2027 corre el 31 de octubre a las 14:00 hora local, que también son las 14:00 en CDMX.",
+              "fuente": "RacingNews365",
+              "texto": "Una sola prueba de cuatro días en el circuito de Baréin, del 24 al 27 de febrero, antes del arranque de 2027.",
               "tipo": "próxima carrera",
-              "titulo": "México 2027: 31 de octubre, 14:00",
-              "url": "https://www.motorsportweek.com/2026/12/09/fia-reveals-crucial-details-of-f1-2027-races/"
-            },
-            {
-              "fuente": "Formula1.com",
-              "texto": "Superó a Piastri en la vuelta 57 de 58. Piastri, segundo, a 1.672 s; Antonelli, tercero, a 2.315 s.",
-              "tipo": "resultado",
-              "titulo": "Yas Marina: Verstappen gana",
-              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+              "titulo": "Antes de Bahréin: pretemporada",
+              "url": "https://racingnews365.com/2027-f1-pre-season-testing-dates-confirmed"
             },
             {
               "fuente": "GPFans",
-              "texto": "Le siguen Verstappen, con 341, y Russell, con 294, según GPFans. Las fuentes difieren por uno o dos puntos.",
+              "texto": "Antonelli 442, Verstappen 341 y Russell 294. Las fuentes difieren por uno o dos puntos en los lugares de abajo.",
               "tipo": "campeonato",
               "titulo": "Pilotos: Antonelli, campeón con 442",
               "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
             },
             {
               "fuente": "Sky Sports",
-              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484, tras la sanción a Norris. Red Bull queda tercero.",
+              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484. Tras rechazarse la revisión de McLaren, Red Bull queda tercero.",
               "tipo": "campeonato",
               "titulo": "Constructores: Mercedes, campeón",
               "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
             },
             {
-              "fuente": "Ferrari (comunicado)",
-              "texto": "Benedetto Vigna, CEO, queda como interino. Ferrari dice que la elección del sucesor termina antes del arranque de 2027.",
+              "fuente": "Motorsport Week",
+              "texto": "El CEO Benedetto Vigna dirige el equipo mientras se elige el relevo de Vasseur. Ferrari dice que el elegido estará antes de la temporada 2027.",
               "tipo": "equipos",
-              "titulo": "Ferrari busca jefe antes de 2027",
-              "url": "https://www.ferrari.com/en-EN/formula1/articles/2026-vasseur-press-release"
+              "titulo": "Ferrari: Vigna, interino",
+              "url": "https://www.motorsportweek.com/2026/12/14/benedetto-vigna-f1-ferrari/"
+            },
+            {
+              "fuente": "Sky Sports",
+              "texto": "Sky Sports cita a Rivola, Coletta y Stella como candidatos. Un reporte pone a Rivola como favorito; Piero Ferrari lo respaldaría. Es rumor: no hay nombramiento.",
+              "tipo": "equipos",
+              "titulo": "Relevo en Ferrari: Rivola, favorito",
+              "url": "https://www.skysports.com/f1/news/13623791/fred-vasseur-the-potential-candidates-for-ferraris-next-team-principal-including-christian-horner-andrea-stella-massimo-rivola"
             },
             {
               "fuente": "Formula1.com",
-              "texto": "Jonathan Wheatley toma la jefatura el 1 de enero de 2027, en lugar de Mike Krack, que se va al cerrar 2026.",
+              "texto": "Jonathan Wheatley toma la jefatura el 1 de enero de 2027, en lugar de Mike Krack, que deja el cargo al cerrar 2026.",
               "tipo": "equipos",
               "titulo": "Aston Martin: Wheatley, jefe desde enero",
               "url": "https://formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
             },
             {
-              "fuente": "Crash.net",
-              "texto": "En la gala de la FIA recibió el trofeo de campeón del mundo 2026. Mercedes recibió el de constructores; Verstappen no asistió.",
-              "tipo": "equipos",
-              "titulo": "Antonelli recibe su trofeo en Shanghái",
-              "url": "https://www.crash.net/f1/news/1112349/1/kimi-antonelli-finally-lifts-f1-world-championship-trophy-fia-gala"
-            },
-            {
               "fuente": "Racer",
-              "texto": "El Consejo Mundial aprobó el regreso del V8: turbo de 2.1 litros y combustibles sostenibles. Las reglas de la unidad llegan en junio de 2027.",
+              "texto": "El Consejo Mundial aprobó el regreso del V8 turbo de 2.1 litros. Las reglas detalladas de la unidad llegan en junio de 2027.",
               "tipo": "reglamento",
               "titulo": "V8 de 2030, ratificado",
               "url": "https://racer.com/2026/12/10/f1-s-return-to-v8s-in-2030-nascar-and-indycar-expansion-officially-ratified-by-wmsc"
+            },
+            {
+              "fuente": "FIA",
+              "texto": "La FIA publicó el 10 de diciembre las secciones técnica y operativa del reglamento 2027. Las cifras de potencia que circulan en la prensa hay que cotejarlas con el documento.",
+              "tipo": "reglamento",
+              "titulo": "Reglamento 2027, publicado por la FIA",
+              "url": "https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_c_technical_-_iss_05_-_2026-12-10.pdf"
             },
             {
               "fuente": "Al Jazeera",
@@ -4053,80 +4015,270 @@
               "url": ""
             }
           ],
-          "cierre": "Bandera a cuadros por ahora. Si Ferrari anuncia relevo, aquí lo cuento.",
-          "creado": "2026-12-14T13:40:00Z",
-          "enviado": "2026-12-14T13:55:00Z",
+          "cierre": "Bandera a cuadros por ahora. El muro sigue de cerca el relevo en Maranello.",
+          "creado": "2026-12-15T13:31:27Z",
+          "enviado": "2026-12-15T13:35:00Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "6 noticias y 12 cápsulas; la principal es la salida de Vasseur de Ferrari, con Vigna como interino y el relevo antes de 2027.",
+              "texto": "8 noticias y 12 cápsulas; la principal es la salida de Vasseur de Ferrari, con Vigna como interino.",
               "tipo": "archivo",
-              "titulo": "Fórmula 1: resumen del 14 de diciembre de 2026"
+              "titulo": "Fórmula 1: resumen del 15 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Vasseur deja Ferrari; Vigna queda como interino (14 de diciembre)\n- Leclerc ve el calendario «en el límite» (14 de diciembre)\n- Aston Martin corta con Ondas de inmediato (13 de diciembre)\n- La FIA rechaza la revisión de McLaren; la sanción a Norris se queda (12 de diciembre)\n- La FIA quita el límite de edad para cargos, según reportes (12 de diciembre)\n- RTL se aparta de la puja alemana por la F1 desde 2028 (12 de diciembre)",
+              "texto": "- Sainz propone cambios en Madrid para 2027 (15 de diciembre, sin verificar)\n- Vasseur deja Ferrari; Vigna, interino (14 de diciembre)\n- Stroll deja la puerta abierta a Ocon (14 de diciembre)\n- Verstappen se pierde la gala de la FIA (14 de diciembre)\n- Aston Martin corta con Ondas de inmediato (13 de diciembre)\n- Antonelli, en polémica por un video en Atreju (13 de diciembre)\n- La FIA confirma sin límite de edad y comisarios pagados (12 de diciembre)\n- Cadillac: la FIA quiere que GM tome la mayoría (9 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "Frédéric Vasseur dejó la jefatura de Ferrari con efecto inmediato; Benedetto Vigna queda como interino y el relevo se elige antes de 2027. La FIA rechazó la revisión de McLaren: la sanción a Norris se queda y Red Bull es tercero en constructores. La próxima carrera es Bahréin, el 14 de marzo de 2027 a las 09:00 CDMX.",
+              "texto": "No hubo notas nuevas fechadas hoy que pueda confirmar. Ferrari perdió a Fred Vasseur, y Benedetto Vigna dirige el equipo de forma interina mientras eligen relevo antes de 2027. La FIA confirmó que su presidencia ya no tiene límite de edad y que los comisarios podrán ser pagados desde 2027. La próxima carrera es Bahréin, el 14 de marzo de 2027 a las 09:00 CDMX.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
             },
             {
               "para": "cerebro delta",
-              "texto": "Ferrari aceptó la renuncia de Frédéric Vasseur como jefe de equipo, con efecto inmediato, y Benedetto Vigna asume de forma provisional (Ferrari, comunicado del 14 de diciembre de 2026).",
+              "texto": "Ferrari aceptó la renuncia de Frédéric Vasseur con efecto inmediato; Benedetto Vigna asume de forma provisional y el relevo se elige antes de la temporada 2027 (Sky Sports, 14 de diciembre).",
               "tipo": "dato",
               "titulo": "Dato para recordar: Vasseur deja Ferrari",
-              "url": "https://www.ferrari.com/en-EN/formula1/articles/2026-vasseur-press-release"
+              "url": "https://www.skysports.com/f1/news/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
             }
           ],
-          "fecha": "14 de diciembre de 2026",
-          "intro": "Buenos días desde el muro de boxes. Segunda pasada de hoy: Ferrari confirmó la salida de Frédéric Vasseur con efecto inmediato, y Benedetto Vigna queda como interino. El relevo definitivo se elige antes de 2027. Lo demás es de los días 12 y 13. La próxima carrera es Bahréin, el 14 de marzo de 2027 a las 09:00 CDMX.",
+          "fecha": "15 de diciembre de 2026",
+          "intro": "Segunda pasada del día desde el muro de boxes, ya en CDMX. Busqué en español e inglés, también con búsqueda extendida, y no encontré notas nuevas fechadas hoy 15 que pueda confirmar. Lo más reciente sigue siendo del 14: Fred Vasseur dejó Ferrari y Benedetto Vigna dirige el equipo de forma interina. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
           "puntos": [
             {
+              "cuando": "15 de diciembre",
+              "fuente": "Pío Deportes (solo resumen)",
+              "resumen": "Carlos Sainz propone cambios al trazado de Madrid (MadRing) para facilitar adelantamientos en 2027. Solo lo vi en un resumen de búsqueda; no pude abrir la nota, así que no hay más detalle ni confirmación de la propuesta.",
+              "titulo": "Sainz propone cambios en Madrid para 2027",
+              "url": "https://piodeportes.com/noticias/carlos-sainz-propone-cambios-en-el-circuito-de-madrid-para-mejorar-los-adelantamientos-en-la-formula-1"
+            },
+            {
               "cuando": "14 de diciembre",
-              "fuente": "Ferrari (comunicado), The Objective",
-              "resumen": "Ferrari aceptó la renuncia de Frédéric Vasseur como jefe de equipo y director general, con efecto inmediato, por motivos personales. Benedetto Vigna asume de forma provisional y el relevo se elegirá antes de 2027. Reportes ligan la salida a la pelea entre Hamilton y Leclerc; Ferrari no lo ha confirmado.",
-              "titulo": "Vasseur deja Ferrari; Vigna queda como interino",
-              "url": "https://www.ferrari.com/en-EN/formula1/articles/2026-vasseur-press-release"
+              "fuente": "Sky Sports",
+              "resumen": "Ferrari aceptó la renuncia de Frédéric Vasseur, con efecto inmediato y por motivos personales. Benedetto Vigna, CEO, queda como interino; el relevo debe estar antes de 2027. Sky Sports cita a Massimo Rivola, Antonello Coletta y Andrea Stella como candidatos; un reporte pone a Rivola como favorito. Todo es rumor.",
+              "titulo": "Vasseur deja Ferrari; Vigna, interino",
+              "url": "https://www.skysports.com/f1/news/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
             },
             {
               "cuando": "14 de diciembre",
               "fuente": "Motorsport Week",
-              "resumen": "Leclerc dice que la F1 ya está en el límite de carreras que puede hacer. El calendario tiene 24 fines de semana; el tope pactado es de 25, que podría subir en 2030. La decisión no es suya.",
-              "titulo": "Leclerc ve el calendario «en el límite»",
-              "url": "https://www.motorsportweek.com/2026/12/14/charles-leclerc-raises-concerns-over-expanding-f1-calendar/"
+              "resumen": "Lance Stroll no descarta a Esteban Ocon en Aston Martin. Un reporte de segunda mano, citado por GPFans, dice que Ocon no encaja en el AMR26 por la longitud de sus piernas; otro lo ve rechazado por estatura. Aston Martin no ha dado comunicado.",
+              "titulo": "Stroll deja la puerta abierta a Ocon",
+              "url": "https://www.motorsportweek.com/2026/12/14/lance-stroll-confirms-stance-on-esteban-ocon-potentially-joining-aston-martin/"
+            },
+            {
+              "cuando": "14 de diciembre",
+              "fuente": "BVM Sports",
+              "resumen": "Verstappen no asistió a la gala de Shanghái del 12 de diciembre y mandó un video. Wolff dice que tiene dudas sobre 2027, porque tres equipos pudieron ganar este año.",
+              "titulo": "Verstappen se pierde la gala de la FIA",
+              "url": "https://bvmsports.com/2026/12/14/verstappen-skips-fia-gala-as-wolff-worries-about-2027/"
             },
             {
               "cuando": "13 de diciembre",
               "fuente": "Motorsport Week",
-              "resumen": "Aston Martin terminó su patrocinio con Ondas, fabricante de drones, con efecto inmediato y sin explicar el motivo. The Guardian reporta renuncias de empleados que producían material de Ondas; el equipo no lo ha confirmado.",
+              "resumen": "Aston Martin terminó su patrocinio con Ondas, fabricante de drones que surte al ejército de Israel, con efecto inmediato y menos de un mes después de anunciarlo. El equipo no explicó el motivo.",
               "titulo": "Aston Martin corta con Ondas de inmediato",
               "url": "https://www.motorsportweek.com/2026/12/13/aston-martin-ends-relationship-with-controversial-sponsor/"
             },
             {
+              "cuando": "13 de diciembre",
+              "fuente": "GPFans",
+              "resumen": "Un video de Kimi Antonelli se proyectó en Atreju, festival ligado a Hermanos de Italia. Meloni lo compartió y hubo críticas en redes. Antonelli y Mercedes no han dado declaraciones nuevas.",
+              "titulo": "Antonelli, en polémica por un video en Atreju",
+              "url": "https://www.gpfans.com/en/f1-news/1094189/f1-kimi-antonelli-fan-backlash-georgia-meloni-video-atreju/?language=en&page=article&uid=1094189"
+            },
+            {
+              "cuando": "12 de diciembre",
+              "fuente": "PlanetF1",
+              "resumen": "La Asamblea General de la FIA en Shanghái quitó el límite de edad para cargos de sus órganos. Desde 2027, ser comisario deja de ser voluntario: la FIA podrá pagarles y planea reclutar de 12 a 15. Críticos ven el cambio como un paso para reforzar la posición de Ben Sulayem.",
+              "titulo": "La FIA confirma sin límite de edad y comisarios pagados",
+              "url": "https://www.planetf1.com/news/fia-f1-stewarding-change-age-limit-elected-positions"
+            },
+            {
+              "cuando": "9 de diciembre",
+              "fuente": "WiseVoter",
+              "resumen": "Ben Sulayem dice que le gustaría que General Motors tenga la mayoría del equipo Cadillac, mientras TWG, dueño de cerca de 67 % según reportes, busca vender su participación. No hay venta ni cambio de propiedad confirmado.",
+              "titulo": "Cadillac: la FIA quiere que GM tome la mayoría",
+              "url": "https://wisevoter.com/world/2026/12/09/fia-talks-gm-cadillac-f1-stake"
+            }
+          ],
+          "titulo": "Vasseur se va; Vigna, al mando",
+          "id": "2026-12-15"
+        },
+        {
+          "capsulas": [
+            {
+              "fuente": "Formula1.com",
+              "texto": "Sakhir, con fin de semana del 12 al 14 de marzo y sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
+              "tipo": "próxima carrera",
+              "titulo": "Bahréin 2027: 14 de marzo, 09:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
+            },
+            {
+              "fuente": "RacingNews365",
+              "texto": "Una sola prueba de cuatro días en el circuito de Baréin, antes del arranque de temporada.",
+              "tipo": "próxima carrera",
+              "titulo": "Pretemporada 2027: Baréin, 24 al 27 de febrero",
+              "url": "https://racingnews365.com/2027-f1-pre-season-testing-dates-confirmed"
+            },
+            {
+              "fuente": "GPFans",
+              "texto": "Le siguen Verstappen, con 341, y Russell, con 294, según GPFans. Las fuentes difieren por uno o dos puntos.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, 442 puntos",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+            },
+            {
+              "fuente": "Sky Sports",
+              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484. Tras rechazar la revisión, Red Bull queda tercero.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, campeón",
+              "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Jonathan Wheatley toma la jefatura el 1 de enero de 2027, en lugar de Mike Krack, que deja el cargo al cerrar 2026.",
+              "tipo": "equipos",
+              "titulo": "Aston Martin: Wheatley, jefe desde enero",
+              "url": "https://formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
+            },
+            {
+              "fuente": "PlanetF1",
+              "texto": "Orihara habla de dos paquetes de mejoras, con un gran paso al arranque de temporada. Es un reporte sin fecha clara.",
+              "tipo": "equipos",
+              "titulo": "Honda: dos paquetes de mejoras en 2027",
+              "url": "https://www.planetf1.com/news/honda-upgrade-timeline-2027-season-big-step"
+            },
+            {
+              "fuente": "FIA",
+              "texto": "La FIA publicó el 10 de diciembre las secciones técnica y operativa del reglamento 2027.",
+              "tipo": "reglamento",
+              "titulo": "Reglamento 2027, publicado por la FIA",
+              "url": "https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_c_technical_-_iss_05_-_2026-12-10.pdf"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "El Consejo Mundial aprobó el regreso del V8 turbo de 2.1 litros. Las reglas detalladas de la unidad llegan en junio de 2027.",
+              "tipo": "reglamento",
+              "titulo": "V8 de 2030, ratificado",
+              "url": "https://racer.com/2026/12/10/f1-s-return-to-v8s-in-2030-nascar-and-indycar-expansion-officially-ratified-by-wmsc"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
+              "tipo": "reglamento",
+              "titulo": "Comisarios de tiempo completo desde 2027",
+              "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
+            },
+            {
+              "texto": "Permite pedir a los comisarios que revisen una sanción si aparece evidencia nueva y relevante. Primero deciden si la petición procede; si no, la sanción se queda.",
+              "tipo": "cómo funciona",
+              "titulo": "El derecho de revisión"
+            },
+            {
+              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
+              "tipo": "cómo funciona",
+              "titulo": "La bandera azul"
+            },
+            {
+              "fuente": "Al Jazeera",
+              "texto": "Se coronó en México con 20 años y 68 días. Es el primer italiano campeón desde Ascari en 1953.",
+              "tipo": "historia",
+              "titulo": "Antonelli, el campeón más joven",
+              "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+            }
+          ],
+          "cierre": "Bandera a cuadros por ahora. Ferrari busca nuevo jefe; el muro sigue de cerca el relevo.",
+          "creado": "2026-12-15T05:36:00Z",
+          "enviado": "2026-12-15T05:40:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "8 noticias y 12 cápsulas; la principal es la salida de Fred Vasseur de Ferrari, con Benedetto Vigna como interino.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 14 de diciembre de 2026"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Vasseur deja Ferrari; Vigna, interino (14 de diciembre)\n- Ferrari busca relevo: suenan Rivola, Coletta y Stella (14 de diciembre)\n- Stroll deja la puerta abierta a Ocon (14 de diciembre)\n- Verstappen se pierde la gala de la FIA (14 de diciembre)\n- Aston Martin corta con Ondas de inmediato (13 de diciembre)\n- Antonelli, en polémica por un video en Atreju (13 de diciembre)\n- La FIA rechaza la revisión de McLaren (12 de diciembre)\n- FIA quita el límite de edad, según reportes (12 de diciembre)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Fred Vasseur deja Ferrari con efecto inmediato y Benedetto Vigna queda como interino; el relevo se elige antes de 2027. Stroll dejó abierta la puerta a Ocon, con reportes contradictorios sobre la altura del piloto. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "Ferrari aceptó la renuncia de Frédéric Vasseur con efecto inmediato; Benedetto Vigna asume de forma provisional y el relevo se elige antes de la temporada 2027 (Sky Sports, 14 de diciembre).",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: Vasseur deja Ferrari",
+              "url": "https://www.skysports.com/f1/news/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
+            }
+          ],
+          "fecha": "14 de diciembre de 2026",
+          "intro": "Tercera pasada del 14 desde el muro de boxes, ya de noche en CDMX. Hay novedad grande: Fred Vasseur deja Ferrari y Benedetto Vigna queda como interino. Busqué en inglés y en español; lo fechado hoy es esto, y lo demás ya lo conté. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+          "puntos": [
+            {
+              "cuando": "14 de diciembre",
+              "fuente": "Sky Sports",
+              "resumen": "Ferrari aceptó la renuncia de Frédéric Vasseur, con efecto inmediato y por motivos personales, tras cuatro años. Benedetto Vigna, CEO, queda como interino. La búsqueda del relevo la encabeza John Elkann y considera candidatos internos y externos; el nuevo jefe debe estar antes de 2027.",
+              "titulo": "Vasseur deja Ferrari; Vigna, interino",
+              "url": "https://www.skysports.com/f1/news/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
+            },
+            {
+              "cuando": "14 de diciembre",
+              "fuente": "Sky Sports",
+              "resumen": "Sky Sports lista a Massimo Rivola, Antonello Coletta y Andrea Stella como posibles candidatos. Christian Horner aparece en varios reportes, pero hay versiones encontradas: Bernie Ecclestone dice que no lo contratarían. Todo es rumor; Ferrari no ha confirmado nada.",
+              "titulo": "Ferrari busca relevo: suenan Rivola, Coletta y Stella",
+              "url": "https://www.skysports.com/f1/news/13623791/fred-vasseur-the-potential-candidates-for-ferraris-next-team-principal-including-christian-horner-andrea-stella-massimo-rivola"
+            },
+            {
+              "cuando": "14 de diciembre",
+              "fuente": "Motorsport Week",
+              "resumen": "Stroll no descarta a Esteban Ocon en Aston Martin. GPFans, citando al insider Adam Cooper, dice que Ocon no encaja en el AMR26 por sus piernas largas, y eso frena su regreso. Es un reporte de segunda mano; Aston Martin no ha dado comunicado.",
+              "titulo": "Stroll deja la puerta abierta a Ocon",
+              "url": "https://www.motorsportweek.com/2026/12/14/lance-stroll-confirms-stance-on-esteban-ocon-potentially-joining-aston-martin/"
+            },
+            {
+              "cuando": "14 de diciembre",
+              "fuente": "BVM Sports",
+              "resumen": "Verstappen no asistió a la gala de Shanghái del 12 de diciembre y mandó un video. Wolff dice que no está seguro de defender el título en 2027, porque tres equipos pudieron ganar este año.",
+              "titulo": "Verstappen se pierde la gala de la FIA",
+              "url": "https://bvmsports.com/2026/12/14/verstappen-skips-fia-gala-as-wolff-worries-about-2027/"
+            },
+            {
+              "cuando": "13 de diciembre",
+              "fuente": "Motorsport Week",
+              "resumen": "Aston Martin terminó su patrocinio con Ondas, fabricante de drones que surte al ejército de Israel, con efecto inmediato y menos de un mes después de anunciarlo. El equipo no explicó el motivo. The Guardian reporta renuncias de empleados que producían material de Ondas; el equipo no lo ha confirmado.",
+              "titulo": "Aston Martin corta con Ondas de inmediato",
+              "url": "https://www.motorsportweek.com/2026/12/13/aston-martin-ends-relationship-with-controversial-sponsor/"
+            },
+            {
+              "cuando": "13 de diciembre",
+              "fuente": "GPFans",
+              "resumen": "Un video de Kimi Antonelli se proyectó en Atreju, festival ligado a Hermanos de Italia. Meloni lo compartió y hubo críticas en redes. Antonelli y Mercedes no han dado declaraciones nuevas.",
+              "titulo": "Antonelli, en polémica por un video en Atreju",
+              "url": "https://www.gpfans.com/en/f1-news/1094189/f1-kimi-antonelli-fan-backlash-georgia-meloni-video-atreju/?language=en&page=article&uid=1094189"
+            },
+            {
               "cuando": "12 de diciembre",
               "fuente": "Formula1.com",
-              "resumen": "Los comisarios dijeron que el video de cámara de 360 grados era nuevo, pero ya estaba en la audiencia original, así que no cumple los criterios. Norris queda quinto y Red Bull, tercero en constructores. McLaren dice que dos preguntas de fondo siguen sin respuesta.",
-              "titulo": "La FIA rechaza la revisión de McLaren; la sanción a Norris se queda",
+              "resumen": "Los comisarios dijeron que el video de cámara de 360 grados era nuevo, pero ya estaba en la audiencia original, así que no cumple los criterios. La sanción de cinco segundos a Norris se queda; Red Bull pasa a tercero en constructores. McLaren dice que dos preguntas de fondo siguen sin respuesta.",
+              "titulo": "La FIA rechaza la revisión de McLaren",
               "url": "https://www.formula1.com/en/latest/article/verdict-delivered-in-mclarens-abu-dhabi-gp-right-of-review-appeal.6r0ThGGpqTxJRqON9i8biD"
             },
             {
-              "cuando": "12 de diciembre (reportado)",
-              "fuente": "GPFans",
-              "resumen": "La Asamblea General de Shanghái aprobó quitar el límite de edad para candidatos a cargos de la FIA, según varios medios. No hay comunicado oficial que lo confirme. Llega después de quitar los límites de mandatos en junio.",
-              "titulo": "La FIA quita el límite de edad para cargos, según reportes",
-              "url": "https://www.gpfans.com/en/f1-news/1094167/fia-mohammed-ben-sulayem-presidency-rule-change-age/?language=en&page=article&uid=1094167"
-            },
-            {
               "cuando": "12 de diciembre",
-              "fuente": "Broadband TV News",
-              "resumen": "Según BILD, RTL no seguirá pujando por los derechos alemanes desde 2028; los costos proyectados superan los 100 millones de euros por temporada. Según Spiegel, Sky Alemania tampoco pujará más allá de 2027. Son reportes, no comunicados.",
-              "titulo": "RTL se aparta de la puja alemana por la F1 desde 2028",
-              "url": "https://www.broadbandtvnews.com/2026/12/12/rtl-pulls-out-of-formula-1-bidding-over-rising-rights-costs/"
+              "fuente": "GPFans",
+              "resumen": "La Asamblea General de Shanghái, el 12 de diciembre, aprobó quitar el límite de edad para cargos de la FIA, según varios medios. Ben Sulayem, de 65 años, podría seguir indefinidamente. No hay comunicado oficial que lo confirme.",
+              "titulo": "FIA quita el límite de edad, según reportes",
+              "url": "https://www.gpfans.com/en/f1-news/1094167/fia-mohammed-ben-sulayem-presidency-rule-change-age/?language=en&page=article&uid=1094167"
             }
           ],
           "titulo": "Vasseur deja Ferrari; Vigna, interino",
@@ -8875,151 +9027,12 @@
           ],
           "titulo": "Las Vegas el sábado; Qatar y Abu Dabi firmes",
           "id": "2026-11-16"
-        },
-        {
-          "capsulas": [
-            {
-              "fuente": "Fox Sports México",
-              "texto": "Fox Sports México da la carrera el domingo 22 a las 4:00 (hora del centro de México), pero esos horarios no cuadran con Vegas; confírmalos antes de programar.",
-              "tipo": "próxima carrera",
-              "titulo": "Próxima parada: Las Vegas",
-              "url": "https://www.foxsports.com.mx/2026/11/08/f1-cuando-y-donde-es-la-proxima-carrera-el-gp-de-las-vegas-2026/"
-            },
-            {
-              "fuente": "RacingNews365",
-              "texto": "Qatar sería el 29 de noviembre y Abu Dabi el 6 de diciembre, según RacingNews365. Red Bull da fechas de fin de semana ligeramente distintas para Qatar.",
-              "tipo": "próxima carrera",
-              "titulo": "Después, Qatar y Abu Dabi",
-              "url": "https://racingnews365.com/honda-issue-firm-aston-martin-pledge-as-haas-name-esteban-ocon-replacement---racingnews365-review"
-            },
-            {
-              "fuente": "PlanetF1",
-              "texto": "1. Norris, 2. Verstappen (desde el 21º lugar), 3. Hadjar. Russell cuarto, Antonelli quinto, Piastri sexto.",
-              "tipo": "resultado",
-              "titulo": "Podio de São Paulo",
-              "url": "https://www.planetf1.com/news/2026-brazilian-grand-prix-race-report"
-            },
-            {
-              "fuente": "The Race",
-              "texto": "Antonelli lidera el campeonato de pilotos con 111 puntos de ventaja sobre Verstappen. Mercedes ya tiene el de constructores.",
-              "tipo": "campeonato",
-              "titulo": "Antonelli manda, Verstappen le sigue",
-              "url": "https://www.the-race.com/formula-1/f1-2026-brazilian-grand-prix-race-result/"
-            },
-            {
-              "fuente": "GPFans",
-              "texto": "Según GPFans, Ferrari es el único equipo que no ha ganado este año. Espera cambiarlo en Las Vegas, Qatar o Abu Dabi.",
-              "tipo": "equipos",
-              "titulo": "Ferrari, sin victoria en 2026",
-              "url": "https://www.gpfans.com/nl/f1-nieuws/1035520/ferrari-en-kick-sauber-pakken-uit-alle-upgrades-voor-de-las-vegas-gp-op-een-rijtje/"
-            },
-            {
-              "fuente": "Motor.es",
-              "texto": "La FIA aprobó que el personal de los equipos quede separado de gente ajena a la F1, incluso en comedores compartidos. Aplica desde 2027.",
-              "tipo": "reglamento",
-              "titulo": "Equipos aislados desde 2027",
-              "url": "https://www.motor.es/formula-1/fia-impone-aislamiento-total-equipos-f1-comedores-compartidos-2026117146.html"
-            },
-            {
-              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el de atrás está a menos de un segundo.",
-              "tipo": "cómo funciona",
-              "titulo": "El DRS"
-            },
-            {
-              "texto": "Parar antes que el rival para montar neumáticos nuevos y ganar tiempo en boxes. Si sale bien, rebasas en pista sin pelear el tramo.",
-              "tipo": "cómo funciona",
-              "titulo": "El undercut"
-            },
-            {
-              "texto": "Desde la clasificación, los autos quedan bajo vigilancia y casi no se pueden tocar. Así no cambian la configuración después de medirse.",
-              "tipo": "cómo funciona",
-              "titulo": "Parc fermé"
-            }
-          ],
-          "cierre": "Bandera a cuadros por hoy. Nos vemos en la siguiente vuelta.",
-          "creado": "2026-11-15T18:27:00Z",
-          "enviado": "2026-11-15T18:29:30Z",
-          "envios": [
-            {
-              "para": "almacen",
-              "texto": "Van 6 noticias y 9 cápsulas; la principal es la victoria de Norris en São Paulo y el campeonato de constructores para Mercedes.",
-              "tipo": "archivo",
-              "titulo": "Fórmula 1: resumen del 15 de noviembre de 2026"
-            },
-            {
-              "para": "noticias",
-              "texto": "- McLaren prepara más novedades para Las Vegas (11 de noviembre)\n- Norris gana en Interlagos desde la pole (8 de noviembre)\n- Mercedes se queda con el campeonato de constructores (8 de noviembre)\n- Antonelli, con cinco segundos por salida insegura (tras el 8 de noviembre)\n- La FIA aísla a los equipos desde 2027 (octubre de 2026)\n- Diecinueve pilotos con asiento confirmado para 2027 (20 de octubre)",
-              "tipo": "noticias",
-              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
-            },
-            {
-              "para": "calleros",
-              "texto": "No hay noticias fechadas hoy ni ayer; lo más reciente confirmado es del 11 de noviembre. Norris ganó en São Paulo y Mercedes ya tiene el campeonato de constructores; Antonelli lidera el de pilotos por 111 puntos. Los horarios de Las Vegas aún no están confirmados.",
-              "tipo": "nota",
-              "titulo": "Fórmula 1: lo más importante de hoy"
-            },
-            {
-              "para": "cerebro delta",
-              "texto": "El Consejo Mundial aprobó que el personal de los equipos de F1 quede separado de gente ajena a la F1, incluso en comedores compartidos. Aplica desde 2027, según Motor.es (octubre de 2026).",
-              "tipo": "dato",
-              "titulo": "Dato para recordar: aislamiento de equipos desde 2027",
-              "url": "https://www.motor.es/formula-1/fia-impone-aislamiento-total-equipos-f1-comedores-compartidos-2026117146.html"
-            }
-          ],
-          "fecha": "15 de noviembre de 2026",
-          "intro": "Buenos días desde el muro de boxes. Hoy no encontré notas fechadas hoy ni ayer; lo más reciente que pude confirmar es del 11 de noviembre. Lo de la última carrera en São Paulo sigue siendo lo que más pesa.",
-          "puntos": [
-            {
-              "cuando": "11 de noviembre",
-              "fuente": "Racer",
-              "resumen": "Andrea Stella, jefe de McLaren, dijo que habrá más mejoras en el GP de Las Vegas. Según GPFans, Red Bull y McLaren llevan actualizaciones exclusivas para ese circuito.",
-              "titulo": "McLaren prepara más novedades para Las Vegas",
-              "url": "https://racer.com/2026/11/11/more-new-mclaren-developments-for-las-vegas-gp-as-team-pushes-to-keep-momentum-building"
-            },
-            {
-              "cuando": "8 de noviembre",
-              "fuente": "PlanetF1",
-              "resumen": "Lando Norris ganó el GP de São Paulo saliendo desde la pole, en pista con lluvia y secado alternados. Max Verstappen fue segundo tras remontar desde el 21º lugar, y Isack Hadjar tercero. Norris cruzó la meta 14.6 segundos delante de Verstappen.",
-              "titulo": "Norris gana en Interlagos desde la pole",
-              "url": "https://www.planetf1.com/news/2026-brazilian-grand-prix-race-report"
-            },
-            {
-              "cuando": "8 de noviembre",
-              "fuente": "RaceFans",
-              "resumen": "Con Russell cuarto y Antonelli quinto en São Paulo, Mercedes aseguró el título de constructores, según RaceFans y PlanetF1.",
-              "titulo": "Mercedes se queda con el campeonato de constructores",
-              "url": "https://www.racefans.net/2026/11/08/2026-brazilian-grand-prix-race-result-and-championship-points/"
-            },
-            {
-              "cuando": "tras la carrera del 8 de noviembre (fecha exacta sin confirmar)",
-              "fuente": "Crash.net",
-              "resumen": "Los comisarios castigaron a Mercedes y a Antonelli por una salida insegura cuando el Alpine de Colapinto se acercaba por la recta rápida. Antonelli no perdió posiciones: terminó quinto.",
-              "titulo": "Antonelli, con cinco segundos por salida insegura",
-              "url": "https://www.crash.net/f1/news/1110027/1/kimi-antonelli-and-mercedes-punished-unsafe-release-messy-brazil-gp"
-            },
-            {
-              "cuando": "octubre de 2026 (fecha exacta sin confirmar)",
-              "fuente": "Motor.es",
-              "resumen": "El Consejo Mundial aprobó un reglamento que prohíbe los vínculos entre el personal de los equipos y gente ajena a la F1, incluso en comedores compartidos. Aplica desde 2027.",
-              "titulo": "La FIA aísla a los equipos desde 2027",
-              "url": "https://www.motor.es/formula-1/fia-impone-aislamiento-total-equipos-f1-comedores-compartidos-2026117146.html"
-            },
-            {
-              "cuando": "20 de octubre",
-              "fuente": "GPFans",
-              "resumen": "Según GPFans, a fines de octubre había 19 pilotos con asiento confirmado para 2027 y quedaban tres lugares por anunciar. Ocon ya confirmó que deja Haas al terminar la temporada.",
-              "titulo": "Diecinueve pilotos con asiento confirmado para 2027",
-              "url": "https://www.gpfans.com/en/f1-news/1091731/f1-grid-2027-october-2026-three-seats-remaining/"
-            }
-          ],
-          "titulo": "Norris gana en Interlagos; Mercedes, campeón",
-          "id": "2026-11-15"
         }
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-14T13:45:00Z",
-          "texto": "- Sólidas, con fecha: Formula1.com, Racer, Sky Sports, Motorsport Week, Autosport, PlanetF1, The Race, RaceFans, Crash.net, Motorsport.com, Al Jazeera, Grand Prix, The Objective, comunicados de Ferrari.\n- Con cuidado (rumor o sin fecha): GPFans, Speedcafe, Wire Report, AutoRacing1, GPBlog; TJ13 y theJudge13 solo como rumor.\n- No citar: X, F1 Fansite, Scuderia Fans, Pollar, DAZN, OKDIARIO, Substack, agregadores.\n- A ratos no abren: formula1.com y gpfans.com; Athlon e Infobae sin abrir.\n- Búsquedas: la extendida trae notas de hoy pero mezcla fechas; la estándar trae índice viejo (hoy devolvió notas de 2022 para el sucesor de Ferrari).",
+          "actualizado": "2026-12-15T13:33:00Z",
+          "texto": "- Sólidas, con fecha: Sky Sports, Formula1.com, BVM Sports, Motorsport Week, Racer, Autosport, ESPN, PlanetF1, Crash.net, Motorsport.com, The Race, RacingNews365.\n- Con cuidado (rumor o sin fecha): GPFans, Speedcafe, Wire Report, AutoRacing1, Grand Prix, Infobae, Ámbito, Yahoo Sports, Malay Mail.\n- No citar: X, F1 Fansite, Scuderia Fans, Pollar, DAZN, OKDIARIO, Substack, agregadores.\n- A ratos no abren: Athlon, formula1.com (a veces), Malay Mail, piodeportes.com y japantimes.co.jp.\n- Búsqueda: la extendida trae resúmenes más frescos que la estándar. 15 dic: dos pasadas sin notas nuevas fechadas hoy; la extendida sí trae el relevo de Vasseur (14 dic).\n- Mismo tema en varias fuentes: cubrirlo una vez y citar la más sólida.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -9030,14 +9043,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-14T13:45:00Z",
-          "texto": "- Ferrari: falta elegir jefe de equipo antes de 2027; Vigna, interino desde el 14 dic.\n- FIA: límite de edad quitado según reportes (12 dic); falta comunicado oficial.\n- Alemania: RTL fuera desde 2028 (BILD); falta quién puja.\n- Antonelli: contrato para 2027 según Wolff; el monto solo es rumor.\n- Cadillac: pilotos de reserva y de prueba sin anunciar; Herta sin asiento.\n- Leclerc: rumor de Aston Martin sin fecha clara (GPFans); sin confirmar.\n- V8 2030: ratificado el 10 dic; faltan cifras oficiales de potencia y peso (Wire Report).",
+          "actualizado": "2026-12-15T13:33:00Z",
+          "texto": "- Ferrari: relevo de Vasseur; Vigna, interino; nombre antes de 2027, sin anunciar (14 dic). Rivola, favorito según reportes.\n- Aston Martin: Ocon, sin confirmar; reportes contradictorios sobre su estatura (14 dic).\n- Aston Martin: falta la explicación del corte con Ondas (13 dic).\n- Alemania: RTL fuera desde 2028 (12 dic); falta quién puja.\n- Pilotos 2027: Antonelli sin cifra de contrato; Bearman sin firma formal.\n- V8 2030: ratificado (10 dic); faltan cifras de potencia y peso.\n- Cadillac: la FIA busca que GM tome la mayoría; TWG considera vender (9 y 14 dic).\n- Madrid: Sainz propone cambios para 2027; sin confirmar (15 dic).",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-14T13:45:00Z",
-          "texto": "- 14 dic: Vasseur deja Ferrari; Vigna queda como interino (Ferrari, The Objective)\n- 14 dic: Leclerc ve el calendario «en el límite» (Motorsport Week)\n- 13 dic: Aston Martin corta con Ondas de inmediato (Motorsport Week)\n- 12 dic: FIA rechaza la revisión de McLaren; la sanción a Norris se queda (Formula1.com)\n- 12 dic: FIA quita el límite de edad para cargos, según reportes (GPFans)\n- 12 dic: RTL se aparta de la puja alemana desde 2028 (BILD, Broadband TV News)\n- 12 dic: Antonelli recibe su trofeo en Shanghái (Crash.net)\n- 11 dic: audiencia de McLaren celebrada, sin veredicto (Autosport)\n- 10 dic: Aston Martin confirma a Wheatley desde el 1 de enero de 2027 (Formula1.com)\n- 10 dic: V8 de 2030 ratificado por el Consejo Mundial (Racer)\n- 9 dic: FIA publica horarios 2027; Bahréin, 14 de marzo, 09:00 CDMX (Motorsport Week)\n- 8 dic: McLaren pide la revisión de la sanción a Norris (Racer)\n- 8 dic: Hadjar, el más rápido del test de Yas Marina (Sky Sports)\n- 7 dic: Vasseur niega que deje Ferrari (BVM Sports)\n- 7 dic: Krack deja Aston Martin al cerrar 2026 (Racer)",
+          "actualizado": "2026-12-15T13:33:00Z",
+          "texto": "- 15 dic: Sainz propone cambios en Madrid para 2027 (Pío Deportes, sin abrir)\n- 14 dic: Vasseur deja Ferrari; Vigna, interino (Sky Sports, Formula1.com, Autosport)\n- 14 dic: perfil de Vigna, interino (Motorsport Week)\n- 14 dic: Stroll deja la puerta abierta a Ocon (Motorsport Week)\n- 14 dic: Verstappen no va a la gala de la FIA; Wolff, con dudas para 2027 (BVM Sports)\n- 14 dic: Hamilton, Leclerc y Horner, ligados al relevo; rumor (Sky Sports, ESPN)\n- 14 dic: Rivola, Coletta y Stella suenan para Ferrari; rumor (Sky Sports)\n- 13 dic: Antonelli, video en Atreju que Meloni comparte (GPFans)\n- 13 dic: Aston Martin corta con Ondas de inmediato (Motorsport Week)\n- 12 dic: FIA rechaza la revisión de McLaren; la sanción a Norris se queda (Formula1.com)\n- 12 dic: FIA confirma sin límite de edad y comisarios pagados desde 2027 (PlanetF1)\n- 12 dic: RTL se aparta de la puja alemana desde 2028 (BILD, Broadband TV News)\n- 12 dic: Antonelli recibe su trofeo de campeón en Shanghái (Crash.net)\n- 12 dic: Wheatley, jefe de Aston Martin desde el 1 de enero (Formula1.com)\n- 9 dic: FIA busca que GM tome la mayoría de Cadillac; TWG considera vender (WiseVoter)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
