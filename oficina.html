@@ -372,10 +372,14 @@ const MAPA = (() => {
       poner(15, 65, 22, 72, 'r');                                       // el lounge conserva su duela
       poner(23, 60, 23, 62, '#');                                       // cerrado hacia el pasillo 4: solo se entra por abajo (el pasillo 5)
     }
+    if (lado === 0){   // el ala oeste: Oeste 1 y 2 son los servidores y el cómputo (piso técnico); Oeste 3 y 5, plazas con fuente
+      poner(1, 65, 8, 72, 'z'); poner(15, 65, 22, 72, 'z');
+      poner(1, 75, 8, 86, 'p'); poner(1, 92, 8, 99, 'p');
+    }
   }
   return w;
 })();
-const CAMINABLE = new Set(['h', 'b', 'e', 'i', 'j', 'd', 'D', 'E', 'c', 'x', 'v', 't', 'k', 'n', 'a', 'g', 'w', 'q', 'r']);
+const CAMINABLE = new Set(['h', 'b', 'e', 'i', 'j', 'd', 'D', 'E', 'c', 'x', 'v', 't', 'k', 'n', 'a', 'g', 'w', 'q', 'r', 'z', 'p']);
 /* Túnel subterráneo: una escotilla en la Oficina Terrazas y otra en el Centro de Pensado (filas de antes) */
 const ESCOTILLAS = [{ x: 1, y: 46 }, { x: 22, y: 45 }];   // la de Terrazas, junto al sable azul
 const BLOQUEO = new Set();
@@ -1188,20 +1192,24 @@ function tallerDeDroides(){
    dos lados: arriba libres, en medio una ampliación en obra y abajo libres; el de abajo adentro del oeste es el
    Taller 2. */
 function alas(){
-  for (const [cx, id] of [[-19, 'espacio-o1'], [-5, 'espacio-o2'], [35, 'espacio-e1'], [49, 'espacio-e2']]) caballete(cx, 68, id);
-  for (const [cx, id] of [[-19, 'espacio-o5'], [35, 'espacio-e5'], [49, 'espacio-e6'], [58, 'espacio-e11']]) caballete(cx, 95, id);
-  // la obra de en medio
-  caja(-21, 76); caja(-20, 76, true); escalera(-17, 78); cubeta(-21, 85); caja(-16, 86);
+  for (const [cx, id] of [[35, 'espacio-e1'], [49, 'espacio-e2']]) caballete(cx, 68, id);
+  for (const [cx, id] of [[35, 'espacio-e5'], [49, 'espacio-e6'], [58, 'espacio-e11']]) caballete(cx, 95, id);
+  // la obra de en medio (Oeste 3 ya no: ahí está la fuente grande)
   caja(-7, 76); escalera(-3, 77); cubeta(-6, 85); caja(-2, 86); caja(-2, 85, true);
   caja(33, 76); caja(34, 76, true); escalera(37, 78); cubeta(33, 85);
   caja(52, 76); escalera(48, 77); cubeta(51, 85); caja(52, 86); caja(51, 86, true);
-  for (const [x0, x1] of [[-22, -15], [-8, -1], [32, 39], [46, 53]]) mueble(75 * T, () => {   // las rayas de la obra en el piso
+  for (const [x0, x1] of [[-8, -1], [32, 39], [46, 53]]) mueble(75 * T, () => {   // las rayas de la obra en el piso
     const a = x0 * T + 10, b = (x1 + 1) * T - 10, y0 = 75 * T + 26, y1 = 87 * T - 22;
     for (let x = a; x < b; x += 8){ R(x, y0, 4, 1, '#e0b93a'); R(x, y1, 4, 1, '#e0b93a'); }
     for (let y = y0; y < y1; y += 8){ R(a, y, 1, 4, '#e0b93a'); R(b, y, 1, 4, '#e0b93a'); }
   });
-  for (const [cx, cy] of [[-18, 71], [-1, 71], [32, 71], [53, 71], [-22, 99], [32, 99], [53, 99], [55, 99]]) planta(cx, cy);
+  for (const [cx, cy] of [[32, 71], [53, 71], [-22, 99], [32, 99], [53, 99], [55, 99]]) planta(cx, cy);
   tallerDos();
+  salaServidores();
+  salaComputo();
+  fuente(-288, 1300, 40, 26, true);      // Oeste 3: la fuente grande, de tres pisos
+  fuente(-288, 1538, 26, 17, false);     // Oeste 5: una fuente chica
+  plazasFuentes();
   estudioClipping();
 }
 /* Taller 2: para el próximo droide. Banco de trabajo, tablero de herramientas, dos bases de carga y su gabinete */
@@ -1236,6 +1244,215 @@ function tallerDos(){
   zonaLectura(-128, 1456, 128, 144, 'Taller 2: listo para el próximo droide', () => mensaje('Taller 2', 'Este taller está listo para el próximo droide: tiene su banco de trabajo, sus herramientas y dos bases de carga libres. BB-8 vive en el Taller de en medio.'));
 }
 
+
+/* ---------- Ala Oeste: Servidores (Oeste 1) y Cómputo (Oeste 2) ----------
+   Se prenden cuando una sesión o un monito está procesando algo pesado de verdad (renderizar en Blender, exportar
+   un video, compilar, entrenar…). El render y el video van al Cómputo (las tarjetas gráficas); lo demás, a los
+   servidores. Sin trabajo pesado se quedan en espera: lucecitas verdes lentas y ventiladores despacio. */
+const ES_PROCESO = /render|blender|ffmpeg|exportand|exportar (el |un )?video|codific|encod|transcod|compil|build|entrenand|training|transcrib|procesand|horneand|bake|simuland|generando (el |un |los |las )?(video|imagen|audio|modelo)/i;
+const ES_GPU = /render|blender|ffmpeg|video|codific|encod|transcod|imagen|bake|horneand|entrenand|training|modelo/i;
+let PROCESOS = [], procesosHora = -1;
+function procesos(){   // quién está procesando algo pesado ahorita (se revisa a lo más una vez por segundo)
+  const ahora = Math.floor(performance.now() / 1000);
+  if (ahora === procesosHora) return PROCESOS;
+  procesosHora = ahora;
+  PROCESOS = [];
+  for (const a of agentes.values()){
+    if (a.droide || a.fase === 'saliendo' || a.estadoTxt !== 'trabajando') continue;
+    const que = String(a.actividadCruda || ''), limpio = sinAcentos(que);
+    if (ES_PROCESO.test(limpio)) PROCESOS.push({ nombre: a.nombre || a.id, que, gpu: ES_GPU.test(limpio) });
+  }
+  return PROCESOS;
+}
+const cargaGpu = () => procesos().filter(p => p.gpu).length;
+const cargaServ = () => { const p = procesos(); return p.filter(p => !p.gpu).length + (p.length ? 0.5 : 0); };   // con cualquier render, los servidores también le pasan datos
+function rack(x, yb, i, carga){   // gabinete de servidores (x de su orilla izquierda, yb de su base; pixeles de antes)
+  bloquear(Math.floor(x / T), Math.floor((yb - 20) / T), Math.floor((x + 19) / T), Math.floor((yb - 1) / T));
+  mueble(yb, (t) => {
+    const c = carga(), y = yb - 44;
+    R(x, y, 20, 44, K); R(x + 1, y + 1, 18, 42, '#262b36'); R(x + 1, y + 1, 18, 1, '#4a5368'); R(x + 1, y + 42, 18, 1, '#171a21');
+    R(x + 8, y + 2, 4, 1, c ? (Math.floor(t * 4) % 2 ? '#ff8a3d' : '#ffd34d') : '#3fbf5a');   // foco de estado
+    for (let u = 0; u < 8; u++){
+      const yy = y + 5 + Math.floor(u * 4.5), paso = Math.floor(t * (c ? 7 + c * 4 : 1.2) + i * 3 + u * 7), h = (paso * 37 + u * 11) % 7;
+      R(x + 3, yy, 14, 3, '#14171e'); R(x + 3, yy, 14, 1, '#2f3542');
+      R(x + 4, yy + 1, 1, 1, c && h < 3 ? '#ffb347' : (h === 6 ? '#1f5a2a' : '#5dff7a'));   // actividad
+      R(x + 6, yy + 1, 1, 1, c && (h & 1) ? '#3fb6d6' : '#1f3a4a');
+      R(x + 9, yy + 1, 7, 1, '#0b0d12'); if (c) R(x + 9, yy + 1, 1 + ((paso + u) % 7), 1, '#3fb6d6');   // la barrita de carga
+    }
+    if (c){   // calor que sube
+      g.globalAlpha = 0.3;
+      for (let k = 0; k < 3; k++){ const sube = (t * 14 + k * 5 + i * 3) % 12; R(x + 4 + k * 5 + Math.round(Math.sin(t * 3 + k) * 1), y - 2 - sube, 2, 1, '#ffd9b0'); }
+      g.globalAlpha = 1;
+    }
+  });
+}
+function ventilador(cx, cy, r, ang, aro){   // ventilador visto de frente, con sus aspas girando
+  disco(cx, cy, r, K); disco(cx, cy, r - 1, aro || '#1c2029');
+  for (let k = 0; k < 4; k++){ const a = ang + k * Math.PI / 2; linea(cx, cy, Math.round(cx + Math.cos(a) * (r - 1)), Math.round(cy + Math.sin(a) * (r - 1)), '#8a93a6'); }
+  R(cx, cy, 1, 1, '#c8ced9');
+}
+const RGB = t => ['#ff4d6d', '#ffb347', '#ffe066', '#5dff7a', '#3fb6d6', '#7a6bff', '#d96bff'][Math.floor(t * 3) % 7];
+function salaServidores(){
+  // dos gabinetes a cada lado de la puerta, contra la pared de arriba, y un pasillo frío con otra fila de cuatro
+  [-350, -329, -270, -249].forEach((x, i) => rack(x, 1078, i, cargaServ));
+  [-346, -325, -304, -283].forEach((x, i) => rack(x, 1130, i + 4, cargaServ));
+  mueble(1041, (t) => {                                                // rejillas de aire frío en el piso del pasillo frío
+    for (const x of [-344, -318, -292]){ R(x, 1088, 16, 14, '#3f4552'); for (let j = 0; j < 5; j++) R(x + 1, 1090 + j * 2, 14, 1, '#8fd3ff'); }
+    R(-352, 1140, 104, 2, '#2a2e38'); R(-262, 1100, 2, 42, '#2a2e38');   // canaleta de cables
+  });
+  bloquear(-16, 71, -15, 72);
+  mueble(1166, (t) => {                                                // el aire acondicionado de precisión
+    const c = cargaServ();
+    R(-254, 1124, 26, 42, K); R(-253, 1125, 24, 40, '#e8ebef'); R(-253, 1125, 24, 1, '#ffffff'); R(-253, 1163, 24, 1, '#b8bec8');
+    R(-250, 1129, 18, 6, '#1c2a36'); R(-249, 1130, 9, 4, c ? '#3fb6d6' : '#2b6f86'); R(-238, 1130, 4, 4, '#5dff7a');   // pantallita: temperatura
+    ventilador(-241, 1149, 8, t * (c ? 14 : 3), '#c9ced6');
+    for (let j = 0; j < 3; j++) R(-251, 1159 + j * 1, 20, 1, '#b8bec8');
+  });
+  zonaLectura(-352, 1040, 128, 128, () => { const n = procesos().length; return 'Servidores' + (n ? ` · ${n} trabajo${n > 1 ? 's' : ''} pesado${n > 1 ? 's' : ''}` : ' · en espera'); }, panelProcesos);
+}
+function salaComputo(){
+  // la pantalla del render en la pared, a la izquierda de la puerta: se va llenando por cuadritos, como Blender
+  mueble(1041, (t) => {
+    const n = cargaGpu(), x = -124, y = 1018;
+    R(x, y, 40, 30, K); R(x + 1, y + 1, 38, 28, '#2b2f3a'); R(x + 2, y + 2, 36, 22, '#0b1220');
+    if (n){
+      const ciclo = 26, hecho = Math.floor((t * 1.3) % (ciclo + 4));   // 24 cuadritos, luego se queda un ratito completo
+      for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++){
+        const k = j * 6 + i, cx = x + 2 + i * 6, cy = y + 2 + j * 5.5 | 0;
+        if (k < hecho){   // la imagen: cielo, horizonte y un droide naranja en medio
+          R(cx, cy, 6, 6, j < 2 ? (j ? '#5b8fd9' : '#3d6fb8') : (j === 2 ? '#c9a46a' : '#a8844f'));
+          if ((i === 2 || i === 3) && (j === 1 || j === 2)) R(cx + (i === 2 ? 3 : 0), cy + (j === 1 ? 3 : 0), 3, 3, '#e8731a');
+        } else if (k === hecho) { R(cx, cy, 6, 1, '#ffffff'); R(cx, cy + 5, 6, 1, '#ffffff'); R(cx, cy, 1, 6, '#ffffff'); R(cx + 5, cy, 1, 6, '#ffffff'); }
+      }
+      R(x + 2, y + 25, 36, 3, '#1a1d26'); R(x + 2, y + 25, Math.min(36, Math.round(36 * hecho / 24)), 3, '#ff8a3d');
+    } else {   // en espera: un cubito gris que respira
+      const b = Math.floor(t) % 4 === 0 ? '#3a4458' : '#2c3444';
+      R(x + 16, y + 9, 8, 8, b); R(x + 18, y + 7, 8, 2, '#3a4458'); R(x + 24, y + 7, 2, 8, '#232a38');
+      R(x + 2, y + 25, 36, 3, '#1a1d26');
+    }
+  });
+  // dos torres con tarjetas gráficas contra la pared, a la derecha de la puerta
+  bloquear(-3, 65, -1, 66);
+  for (const [x, i] of [[-44, 0], [-23, 1]]) mueble(1074, (t) => {
+    const n = cargaGpu(), y = 1040;
+    R(x, y, 20, 34, K); R(x + 1, y + 1, 18, 32, '#1d2029'); R(x + 2, y + 2, 16, 28, '#0f1218');   // vidrio
+    R(x + 2, y + 2, 1, 28, n ? RGB(t + i) : '#2a2e38');                                         // tira de luz
+    for (let k = 0; k < 3; k++){ R(x + 4, y + 5 + k * 8, 13, 6, '#2a2f3c'); ventilador(x + 7, y + 8 + k * 8, 2, t * (n ? 22 : 2) + k, '#2a2f3c'); ventilador(x + 13, y + 8 + k * 8, 2, -t * (n ? 22 : 2) + k, '#2a2f3c'); }
+    R(x + 15, y + 31, 3, 1, n ? '#5dff7a' : '#3fbf5a');
+  });
+  // la mesa larga con tres equipos de render abiertos (cuatro tarjetas cada uno)
+  bloquear(-8, 69, -2, 70);
+  mueble(1124, (t) => {
+    const n = cargaGpu(), y = 1104;
+    R(-118, y, 100, 8, K); R(-117, y + 1, 98, 5, '#6b7280'); R(-117, y + 1, 98, 1, '#8a919c'); R(-115, y + 8, 3, 12, K); R(-24, y + 8, 3, 12, K);
+    for (let r = 0; r < 3; r++){
+      const x0 = -114 + r * 32;
+      R(x0, y - 20, 28, 21, K); R(x0 + 1, y - 19, 26, 19, '#3a3f4d');                          // el marco
+      for (let k = 0; k < 4; k++){
+        const gx = x0 + 2 + k * 6;
+        R(gx, y - 17, 5, 16, '#15181f'); R(gx, y - 17, 5, 1, n ? RGB(t + r + k * 0.3) : '#2f3542');
+        ventilador(gx + 2, y - 12, 2, t * (n ? 26 : 2) + k + r, '#15181f'); ventilador(gx + 2, y - 5, 2, t * (n ? 26 : 2) + k * 2 + r, '#15181f');
+      }
+    }
+    if (n){ g.globalAlpha = 0.3; for (let k = 0; k < 6; k++){ const sube = (t * 16 + k * 4) % 12; R(-110 + k * 15, y - 24 - sube, 2, 1, '#ffd9b0'); } g.globalAlpha = 1; }
+  });
+  // el tanque de enfriamiento líquido, abajo a la izquierda, con burbujas cuando trabaja
+  bloquear(-8, 71, -7, 72);
+  mueble(1166, (t) => {
+    const n = cargaGpu();
+    R(-124, 1128, 24, 38, K); R(-123, 1129, 22, 36, '#3a3f4d'); R(-121, 1132, 18, 26, '#0d2a3a'); R(-121, 1138, 18, 20, n ? '#1f8fd0' : '#1a6a96');
+    if (n) for (let k = 0; k < 5; k++){ const sube = (t * 18 + k * 7) % 20; R(-119 + k * 3, 1156 - sube, 1, 1, '#bfe9ff'); }
+    R(-121, 1160, 18, 3, '#1c2029'); R(-118, 1161, 3, 1, n ? '#5dff7a' : '#3fbf5a');
+    R(-100, 1140, 2, 18, '#2f6f8f'); R(-100, 1156, 14, 2, '#2f6f8f');                              // la manguera
+  });
+  mueble(1041, () => { R(-66, 1126, 2, 40, '#2a2e38'); R(-66, 1164, 30, 2, '#2a2e38'); });          // cables por el piso
+  zonaLectura(-128, 1018, 128, 150, () => { const n = cargaGpu(); return 'Cómputo (render y video)' + (n ? ` · trabajando en ${n}` : ' · en espera'); }, panelProcesos);
+}
+function panelProcesos(){
+  const p = procesos();
+  let html = '<p>Aquí se ve cuando una sesión o un monito está procesando algo pesado: renderizar en Blender, exportar un video, compilar, entrenar un modelo… El render y el video trabajan en el <b>Cómputo</b> (las tarjetas gráficas) y lo demás en los <b>Servidores</b>.</p>';
+  html += p.length ? '<ul>' + p.map(x => `<li><b>${esc(x.nombre)}</b>: ${esc(x.que)} <span class="meta">(${x.gpu ? 'Cómputo' : 'Servidores'})</span></li>`).join('') + '</ul>'
+    : '<p class="meta">Ahorita nadie está procesando nada pesado: todo está en espera.</p>';
+  abrirPanel('Servidores y cómputo', html);
+}
+
+/* ---------- Fuentes decorativas: Oeste 3 (grande, de tres pisos) y Oeste 5 (chica) ---------- */
+function elipse(cx, cy, rx, ry, c){ for (let yy = -ry; yy <= ry; yy++){ const m = Math.floor(rx * Math.sqrt(1 - (yy * yy) / (ry * ry)) + 0.4); R(cx - m, cy + yy, m * 2 + 1, 1, c); } }
+function aro(cx, cy, rx, ry, c){ const n = Math.round((rx + ry) * 2.2); for (let k = 0; k < n; k++){ const a = k / n * Math.PI * 2; R(cx + Math.round(Math.cos(a) * rx), cy + Math.round(Math.sin(a) * ry), 1, 1, c); } }
+const FUENTES = [];
+function fuente(cx, cy, rx, ry, grande){
+  FUENTES.push({ cx, cy, rx, ry });
+  bloquear(Math.floor((cx - rx) / T), Math.floor((cy - ry) / T), Math.floor((cx + rx) / T), Math.floor((cy + ry + 3) / T));
+  mueble(cy + ry + 4, (t) => {
+    g.globalAlpha = 0.18; elipse(cx + 2, cy + 7, rx + 3, ry + 2, '#000'); g.globalAlpha = 1;           // sombra
+    elipse(cx, cy + 4, rx + 2, ry + 2, K); elipse(cx, cy + 3, rx + 1, ry + 1, '#9d947f');               // el costado del pilón
+    elipse(cx, cy, rx + 2, ry + 2, K); elipse(cx, cy, rx + 1, ry + 1, '#e6e0d2'); aro(cx, cy, rx + 1, ry + 1, '#f4f0e6');   // la orilla
+    elipse(cx, cy, rx - 3, ry - 3, '#2a6f9e'); elipse(cx, cy - 1, rx - 4, ry - 4, '#4b9fd5');           // el agua
+    for (let k = 0; k < 3; k++){                                                                         // ondas que se abren
+      const f = (t * 0.45 + k / 3) % 1, r = 6 + f * (rx - 9);
+      g.globalAlpha = 0.6 * (1 - f); aro(cx, cy, Math.round(r), Math.round(r * ry / rx), '#bfe6ff'); g.globalAlpha = 1;
+    }
+    for (let k = 0; k < 6; k++){ const a = k * 1.7 + Math.floor(t * 2 + k) * 0.9; if ((Math.floor(t * 3) + k) % 3) R(cx + Math.round(Math.cos(a) * (rx - 8)), cy + Math.round(Math.sin(a) * (ry - 6)), 2, 1, '#e8f7ff'); }   // brillitos
+    // la columna y los platos
+    const plato = (py, r, ry2) => { elipse(cx, py + 2, r + 1, ry2 + 1, K); elipse(cx, py + 1, r, ry2, '#b9b09b'); elipse(cx, py, r, ry2, '#e6e0d2'); elipse(cx, py, r - 2, Math.max(1, ry2 - 2), '#4b9fd5'); };
+    const alto = grande ? 34 : 18;
+    R(cx - 4, cy - alto, 8, alto, K); R(cx - 3, cy - alto, 6, alto, '#d6cfbf'); R(cx - 3, cy - alto, 2, alto, '#ece7dc');
+    const cortina = (py, r0, caida, n, vel) => {   // el agua que cae de la orilla de un plato
+      for (let k = 0; k < n; k++){
+        const a = k / n * Math.PI * 2, frente = Math.sin(a) > -0.2;
+        for (let j = 0; j < 4; j++){
+          const f = (t * vel + j / 4 + k * 0.137) % 1, r = r0 + f * 5;
+          const x = cx + Math.round(Math.cos(a) * r), y = py + Math.round(Math.sin(a) * r * 0.4 + f * f * caida);
+          g.globalAlpha = frente ? 0.95 : 0.55; R(x, y, 1, 2, j % 2 ? '#d8f1ff' : '#9fd6f7');
+        }
+      }
+      g.globalAlpha = 1;
+    };
+    if (grande){
+      plato(cy - 18, 14, 6); cortina(cy - 18, 14, 16, 14, 1.4);
+      R(cx - 2, cy - 32, 4, 14, K); R(cx - 1, cy - 32, 2, 14, '#ece7dc');
+      plato(cy - 32, 8, 3); cortina(cy - 32, 8, 12, 10, 1.6);
+      // el chorro de arriba: sube y se abre
+      for (let j = 0; j < 8; j++){ const f = (t * 2.2 + j / 8) % 1; R(cx, cy - 36 - Math.round(Math.sin(f * Math.PI) * 10), 1, 2, '#e8f7ff'); R(cx + Math.round((f - 0.5) * 8), cy - 36 - Math.round(Math.sin(f * Math.PI) * 7), 1, 1, '#bfe6ff'); }
+    } else {
+      plato(cy - 18, 10, 4); cortina(cy - 18, 10, 16, 12, 1.5);
+      for (let j = 0; j < 6; j++){ const f = (t * 2.4 + j / 6) % 1; R(cx, cy - 21 - Math.round(Math.sin(f * Math.PI) * 7), 1, 2, '#e8f7ff'); }
+    }
+    for (let k = 0; k < 8; k++){ const f = (t * 3 + k * 0.29) % 1; if (f < 0.5) R(cx - rx + 10 + ((k * 23) % (2 * rx - 20)), cy - 2 + (k % 3) - Math.round(f * 4), 1, 1, '#ffffff'); }   // salpicaduras
+  });
+}
+function banca(x, y){   // banca de madera con patas de herrería (pixeles de antes, x,y = esquina de arriba)
+  bloquear(Math.floor(x / T), Math.floor((y + 6) / T), Math.floor((x + 39) / T), Math.floor((y + 6) / T));
+  mueble(y + 12, () => {
+    R(x, y, 40, 4, K); R(x + 1, y + 1, 38, 2, '#9c6a3a');                    // respaldo
+    R(x, y + 5, 40, 5, K); R(x + 1, y + 6, 38, 3, '#b98048'); R(x + 1, y + 6, 38, 1, '#d29a5e');   // asiento
+    R(x + 2, y + 10, 2, 4, K); R(x + 36, y + 10, 2, 4, K);
+  });
+}
+function plazasFuentes(){
+  banca(-308, 1218); banca(-308, 1362);                // Oeste 3: una banca arriba y otra abajo de la fuente
+  for (const [cx, cy] of [[-22, 76], [-15, 76], [-22, 86], [-15, 85]]) planta(cx, cy);
+  banca(-308, 1574);                                   // Oeste 5: banca abajo
+  for (const [cx, cy] of [[-22, 93], [-15, 93], [-15, 99]]) planta(cx, cy);
+  zonaLectura(-352, 1200, 128, 192, 'Fuente del Ala Oeste', () => mensaje('Fuente del Ala Oeste', 'Una fuente de cantera de tres pisos para descansar la vista. Los monitos a veces vienen a pasear por aquí.'));
+  zonaLectura(-352, 1472, 128, 128, 'Fuente chica', () => mensaje('Fuente chica', 'Una fuente chica con su banca, para tomar aire entre tarea y tarea.'));
+}
+/* De noche: las lucecitas de los servidores y las fuentes iluminadas por dentro (encima de la capa de noche) */
+function brillosOeste(t){
+  if (nivelNoche <= 0) return;
+  const ox = OX, oy = (N1 + N2) * T;
+  for (const f of FUENTES){
+    g.globalAlpha = 0.35 * nivelNoche * (0.9 + 0.1 * Math.sin(t * 2)); elipse(ox + f.cx, oy + f.cy, f.rx - 3, f.ry - 3, '#3fb6ff');
+  }
+  const cs = cargaServ(), cg = cargaGpu();
+  g.globalAlpha = 0.5 * nivelNoche;
+  for (const [x, yb, c] of [[-350, 1078, cs], [-329, 1078, cs], [-270, 1078, cs], [-249, 1078, cs], [-346, 1130, cs], [-325, 1130, cs], [-304, 1130, cs], [-283, 1130, cs]])
+    for (let u = 0; u < 8; u++) if ((Math.floor(t * (c ? 8 : 1.2)) + u + x) % 3) R(ox + x + 3, oy + yb - 39 + Math.floor(u * 4.5), 4, 2, c ? '#ffb347' : '#5dff7a');
+  if (cg){ g.globalAlpha = 0.55 * nivelNoche;   // las tiras de luz de las tarjetas y la pantalla del render
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) R(ox - 112 + r * 32 + k * 6, oy + 1087, 5, 1, RGB(t + r + k * 0.3));
+    g.globalAlpha = 0.18 * nivelNoche; R(ox - 122, oy + 1020, 36, 26, '#ffd0a0'); }
+  g.globalAlpha = 1;
+}
 
 /* ---------- Estudio de Clipping (edición de video), en el segundo tramo del Ala Este ----------
    Centro de diseño (la oficina central), tres oficinas de diseño auxiliares y el lounge, donde descansan los agentes
@@ -2059,6 +2276,17 @@ function baldosa(x, y){
       R(px, py + T - 1, T, 1, '#6a7179'); R(px + T - 1, py, 1, T, '#6a7179');
       if ((x * 5 + y * 3) % 7 === 0) R(px + 5, py + 7, 2, 1, '#8b939c');
       if (y === 92) for (let i = 0; i < T; i += 4) R(px + i, py, 2, 2, (i + x * T) % 8 ? '#e0b93a' : '#2a2a2a');
+      break;
+    case 'z':   // Servidores y cómputo: piso técnico elevado, losetas con perforaciones
+      R(px, py, T, T, ((x + y) & 1) ? '#5d6472' : '#596070'); R(px, py, T, 1, '#6c7484'); R(px, py, 1, T, '#6c7484'); R(px, py + T - 1, T, 1, '#474d5a');
+      if ((x + y) % 3 === 0) for (let i = 3; i < T - 2; i += 3) for (let j = 3; j < T - 2; j += 3) R(px + i, py + j, 1, 1, '#3f4552');
+      break;
+    case 'p':   // plazas de las fuentes: piedra de cantera en losas
+      R(px, py, T, T, ((x * 3 + y) % 4) ? '#c4bba8' : '#bcb39f');
+      R(px, py + 7, T, 1, '#a69c87'); R(px, py + 15, T, 1, '#a69c87');
+      R(px + ((y & 1) ? 4 : 11), py, 1, 7, '#a69c87'); R(px + ((y & 1) ? 12 : 3), py + 8, 1, 7, '#a69c87');
+      if ((x * 7 + y * 5) % 6 === 0) R(px + 6, py + 3, 2, 1, '#d6cebd');
+      if ((x * 5 + y * 3) % 9 === 0) R(px + 2, py + 12, 2, 1, '#8fa36a');   // un poquito de musgo
       break;
     case 'v':   // concreto sin terminar
       R(px, py, T, T, ((x + y) & 1) ? '#a8a59e' : '#a39f98');
@@ -3016,7 +3244,7 @@ const MAX_PASEANDO = 3;
 let PUNTOS_PASEO = [[5, 11, 'arriba'], [12, 12, 'abajo'], [19, 11, 'arriba'], [27, 12, 'abajo'], [9, 24, 'abajo'], [20, 23, 'arriba'], [27, 24, 'abajo'],
   [13, 46, 'der'], [18, 52, 'izq'], [12, 55, 'der'], [19, 48, 'izq'], [8, 40, 'abajo'], [22, 39, 'arriba'], [10, 61, 'abajo'], [21, 62, 'abajo'],
   [8, 88, 'abajo'], [22, 89, 'arriba'], [12, 88, 'abajo'],
-  [-13, 70, 'der'], [-10, 90, 'izq'], [-18, 61, 'abajo'], [-5, 88, 'abajo'], [41, 70, 'der'], [44, 90, 'izq'], [48, 61, 'abajo'], [36, 88, 'abajo'],   // las alas
+  [-13, 70, 'der'], [-10, 90, 'izq'], [-18, 84, 'arriba'], [-15, 80, 'izq'], [-21, 96, 'der'], [-16, 96, 'izq'], [-18, 61, 'abajo'], [-5, 88, 'abajo'], [41, 70, 'der'], [44, 90, 'izq'], [48, 61, 'abajo'], [36, 88, 'abajo'],   // las alas
   [64, 70, 'der'], [67, 90, 'izq'], [72, 61, 'abajo'], [60, 88, 'abajo'],
   [23, 18, 'abajo'], [28, 16, 'arriba'], [21, 19, 'abajo'], [14, 31, 'abajo'], [15, 34, 'abajo']];
 const entre = (a, b) => a + Math.random() * (b - a);
@@ -3151,6 +3379,7 @@ function procesar(datos){
     a.tableta = esTableta(r);
     a.encargo = r.encargo || ''; a.casa = r.casa || '';
     a.rol = r.rol; a.vence = r.vence || 0; a.seVaPronto = !!r.se_va_pronto; a.monito = r.monito || ''; a.enTarea = !!r.tarea; a.plan = r.plan || '';
+    a.actividadCruda = String(r.actividad || '');
     a.sesionId = String(r.sesion_id || r.id || ''); a.tePide = r.te_pide || ''; a.loUltimo = r.lo_ultimo || '';
     a.sesionNombre = r.sesion_nombre || ''; a.sesionesExtra = r.sesiones_extra || 0; a.proyecto = r.proyecto || '';
     a.ayuda = r.ayuda || ''; a.ayudaId = r.ayudaId || '';          // a quién está ayudando (si es el agente de alguien)
@@ -4017,12 +4246,20 @@ function letreroExtra(x, y, texto){ const el = document.createElement('div'); el
 const LETREROS_ESPACIO = { 'espacio-d': letreroExtra(80, 1016, ''), 'espacio-e': letreroExtra(256, 1016, ''), 'espacio-f': letreroExtra(416, 1016, ''),
   'espacio-h': letreroExtra(416, 1448, ''),
   // las alas: los cuartos libres (los de en medio están en obra; el de abajo adentro del oeste es el Taller 2)
-  'espacio-o1': letreroExtra(-288, 1016, ''), 'espacio-o2': letreroExtra(-64, 1016, ''), 'espacio-o5': letreroExtra(-288, 1448, ''),
   'espacio-e1': letreroExtra(576, 1016, ''), 'espacio-e2': letreroExtra(800, 1016, ''), 'espacio-e5': letreroExtra(576, 1448, ''), 'espacio-e6': letreroExtra(800, 1448, ''),
   'espacio-e11': letreroExtra(944, 1448, '') };
-const NOMBRE_ESPACIO = { 'espacio-o1': 'OESTE 1', 'espacio-o2': 'OESTE 2', 'espacio-o5': 'OESTE 5', 'espacio-e1': 'ESTE 1', 'espacio-e2': 'ESTE 2', 'espacio-e5': 'ESTE 5', 'espacio-e6': 'ESTE 6',
+const NOMBRE_ESPACIO = { 'espacio-e1': 'ESTE 1', 'espacio-e2': 'ESTE 2', 'espacio-e5': 'ESTE 5', 'espacio-e6': 'ESTE 6',
   'espacio-e11': 'ESTE 11' };
-for (const [x, t] of [[-288, 'OESTE 3 · EN OBRA'], [-64, 'OESTE 4 · EN OBRA'], [576, 'ESTE 3 · EN OBRA'], [800, 'ESTE 4 · EN OBRA']]) letreroExtra(x, 1192, t);
+const LETRERO_SERV = letreroExtra(-288, 1016, 'SERVIDORES'), LETRERO_GPU = letreroExtra(-64, 1016, 'CÓMPUTO');
+letreroExtra(-288, 1192, 'OESTE 3 · FUENTE'); letreroExtra(-288, 1448, 'OESTE 5 · FUENTE');
+function letrerosProcesos(){   // los letreros de Servidores y Cómputo dicen si están trabajando
+  const p = procesos(), gpu = p.filter(x => x.gpu);
+  const tg = gpu.length ? 'CÓMPUTO · ' + (gpu.length > 1 ? gpu.length + ' RENDERS' : 'RENDER DE ' + gpu[0].nombre.toUpperCase()) : 'CÓMPUTO · EN ESPERA';
+  const ts = p.length ? 'SERVIDORES · TRABAJANDO' : 'SERVIDORES · EN ESPERA';
+  if (LETRERO_GPU.textContent !== tg){ LETRERO_GPU.textContent = tg; LETRERO_GPU.classList.toggle('activo', !!gpu.length); }
+  if (LETRERO_SERV.textContent !== ts){ LETRERO_SERV.textContent = ts; LETRERO_SERV.classList.toggle('activo', !!p.length); }
+}
+for (const [x, t] of [[-64, 'OESTE 4 · EN OBRA'], [576, 'ESTE 3 · EN OBRA'], [800, 'ESTE 4 · EN OBRA']]) letreroExtra(x, 1192, t);
 letreroExtra(-176, 966, 'ALA OESTE'); letreroExtra(688, 966, 'ALA ESTE'); letreroExtra(1056, 966, 'ESTUDIO DE CLIPPING');
 letreroExtra(256, 642, 'PERIFÉRICO · TÚNEL CENTRAL');
 letreroExtra(120, 1192, 'AMPLIACIÓN (EN OBRA)');
@@ -4272,6 +4509,7 @@ function dibujar(t){
   tallos();
   noche();
   sables(t);
+  brillosOeste(t);
   if (zonaEncima){   // marco punteado sobre lo que se puede picar
     const z = zonaEncima, c = Math.floor(t * 4) % 2 ? '#ffe066' : '#fff6c2';
     for (let i = 0; i < z.w; i += 4){ R(z.x + i, z.y, 2, 1, c); R(z.x + i, z.y + z.h - 1, 2, 1, c); }
@@ -4290,7 +4528,7 @@ function lamparas(){
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; ){                       // paredes de frente
     if (!(MAPA[y][x] === '=' && piso(x, y + 1))){ x++; continue; }
     let n = 0; while (x + n < COLS && MAPA[y][x + n] === '=' && piso(x + n, y + 1)) n++;
-    const tapa = cx => [PANTALLA, { x: OX + 1106, y: PY(960), w: 92, h: 46 }].some(P => cx * T > P.x - 12 && cx * T < P.x + P.w + 12 && y * T > P.y - 40 && y * T < P.y + P.h);   // no encima de las pantallas (noticias, clipping)
+    const tapa = cx => [PANTALLA, { x: OX + 1106, y: PY(960), w: 92, h: 46 }, { x: OX - 124, y: PY(1018), w: 40, h: 30 }].some(P => cx * T > P.x - 12 && cx * T < P.x + P.w + 12 && y * T > P.y - 40 && y * T < P.y + P.h);   // no encima de las pantallas (noticias, clipping)
     repartir(x, n, 5, cx => { if (!tapa(cx)) L.push([cx * T, (y + 1) * T + 14, 54, cx * T, y * T + 5, 'frente']); });
     x += n;
   }
@@ -4451,6 +4689,7 @@ function bucle(ms){
   for (const a of [...agentes.values()]) moverAgente(a, dt);
   camara();
   letrerosActivos();
+  letrerosProcesos();
   ubicarVinetas();
   const t0 = DEPURAR ? performance.now() : 0;
   dibujar(ms / 1000);
