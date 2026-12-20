@@ -46,11 +46,11 @@ export const ESTACIONES = {
   'este 6':            { tx: 46, ty: 99, lado: 'izq',   nombre: 'Este 6',            pie: { tx: 47, ty: 99 } },
   'ala este':          { tx: 41, ty: 102, lado: 'abajo', nombre: 'Ala Este',         pie: { tx: 44, ty: 103 }, boca: { tx: 42, ty: 102 } },
   // El Ala Este es el doble de larga: su segundo tramo es el Estudio de Clipping (edición de video)
-  'clipping arriba':   { tx: 67, ty: 65, lado: 'izq',   nombre: 'Clipping (arriba)', pie: { tx: 68, ty: 65 } },   // en la pared del letrero
-  'clipping abajo':    { tx: 67, ty: 89, lado: 'izq',   nombre: 'Clipping (entrada)', pie: { tx: 68, ty: 89 } },  // junto a la entrada
+  'clipping arriba':   { tx: 67, ty: 65, lado: 'izq',   nombre: 'Diseño (arriba)', pie: { tx: 68, ty: 65 } },   // en la pared del letrero
+  'clipping abajo':    { tx: 67, ty: 89, lado: 'izq',   nombre: 'Diseño (entrada)', pie: { tx: 68, ty: 89 } },  // junto a la entrada
   'este 11':           { tx: 62, ty: 99, lado: 'der',   nombre: 'Este 11',           pie: { tx: 61, ty: 99 } },
   'este 12':           { tx: 69, ty: 99, lado: 'izq',   nombre: 'Diseño aux 3',      pie: { tx: 70, ty: 99 } },
-  'ala este 2':        { tx: 64, ty: 102, lado: 'abajo', nombre: 'Estudio de Clipping', pie: { tx: 67, ty: 103 }, boca: { tx: 65, ty: 102 } },
+  'ala este 2':        { tx: 64, ty: 102, lado: 'abajo', nombre: 'Área de Dibujo y Diseño', pie: { tx: 67, ty: 103 }, boca: { tx: 65, ty: 102 } },
 };
 
 const centro = (e) => (e.boca ? { x: e.boca.tx * T + 16, y: e.boca.ty * T + 16 } : { x: e.tx * T + 8, y: e.ty * T + 8 });
@@ -172,8 +172,9 @@ export function estacionDe(texto){
   if (/\btaller\b/.test(s)) return 'taller';
   const libre = /espacio(?: libre)? ([a-z])\b/.exec(s);
   if (libre && ESTACIONES['espacio ' + libre[1]]) return 'espacio ' + libre[1];
-  if (s.includes('estudio de clipping')) return 'ala este 2';                      // el Estudio de Clipping: dos estaciones
-  if (s.includes('arriba') && s.includes('clipping')) return 'clipping arriba';
+  if (s.includes('estudio de clipping') || /area de (dibujo|diseno)/.test(s)) return 'ala este 2';   // el Área de Dibujo y Diseño (antes Estudio de Clipping): dos estaciones
+  if (s.includes('arriba') && (s.includes('clipping') || s.includes('diseno'))) return 'clipping arriba';
+  if (s.includes('entrada') && (s.includes('clipping') || s.includes('diseno'))) return 'clipping abajo';
   if (s.includes('lounge') || /aux(iliar)? ?1\b/.test(s)) return 'clipping arriba';
   if (/aux(iliar)? ?3\b/.test(s)) return 'este 12';
   if (s.includes('centro de diseno') || s.includes('clipping') || s.includes('edicion de video') || /aux(iliar)? ?2\b/.test(s)) return 'clipping abajo';

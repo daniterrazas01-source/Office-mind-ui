@@ -184,7 +184,7 @@ textarea.campo{min-height:70px;resize:vertical}
 <header>
   <div class="titulo"><span class="logo"></span>OFICINA · MONITOREO</div>
   <div class="senal" id="senal"><span class="punto"></span><span id="senalTexto">Conectando…</span></div>
-  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Pensado</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Clipping</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irTexto" href="#texto" role="button" title="Tamaño del texto de los monitos">Aa</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a><a id="irClaude" href="https://claude.ai/artifact/KbxrcsXckzZSE5F65iZwCE" target="_blank" rel="noopener" hidden>Todas mis sesiones ↗</a></nav>
+  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Pensado</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irTexto" href="#texto" role="button" title="Tamaño del texto de los monitos">Aa</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a><a id="irClaude" href="https://claude.ai/artifact/KbxrcsXckzZSE5F65iZwCE" target="_blank" rel="noopener" hidden>Todas mis sesiones ↗</a></nav>
   <div class="derecha"><span id="ultimo"></span><span id="cuantos"></span><span id="reloj"></span></div>
 </header>
 <div id="tip"></div>
@@ -572,7 +572,7 @@ function normalizarArea(a){
   if (s.includes('noticia') || s.includes('pantalla') || s.includes('cartelera')) return 'noticias';
   if (s.includes('agentes') || s.includes('ayudantes')) return 'agentes';
   if (s.includes('lounge')) return 'lounge de diseno';
-  if (s.includes('centro de diseno') || s.includes('clipping') || s.includes('edicion')) return 'centro de diseno';
+  if (s.includes('centro de diseno') || s.includes('clipping') || s.includes('edicion') || s.includes('dibujo') || s.includes('area de diseno')) return 'centro de diseno';
   { const aux = /aux(?:iliar)? ?([123])\b/.exec(s); if (aux) return 'diseno aux ' + aux[1]; }
   if (/taller\s*2/.test(s)) return 'taller 2';
   if (s.includes('taller') || s.includes('droide')) return 'taller';
@@ -1599,8 +1599,8 @@ function estudioClipping(){
     R(1203, 968, 1, 26, 'rgba(255,255,255,0.5)'); R(1201, 1000, 28, 4, '#26323d');
   });
   planta(76, 64);
-  zonaLectura(1104, 1166, 128, 230, 'Centro de diseño: la oficina central del Estudio de Clipping', () => mensaje('Centro de diseño', 'La oficina central del Estudio de Clipping: mesas de edición con doble monitor, la pantalla grande con el corte del día, el servidor de render y el set de pantalla verde con aro de luz para grabar. Aquí trabajarán los agentes de clipping.'));
-  zonaLectura(880, 1024, 128, 144, 'Lounge de diseño: donde descansan los agentes de clipping', () => mensaje('Lounge de diseño', 'El lugar para descansar del Estudio de Clipping: sillón, pufs, futbolito y barra de café. Los agentes de clipping vendrán aquí entre clip y clip.'));
+  zonaLectura(1104, 1166, 128, 230, 'Centro de diseño: la oficina central del Área de Dibujo y Diseño', () => mensaje('Centro de diseño', 'La oficina central del Área de Dibujo y Diseño: mesas de edición con doble monitor, la pantalla grande con el corte del día, el servidor de render y el set de pantalla verde con aro de luz para grabar. Aquí trabaja todo lo creativo: edición de video, clips, videos de GTA, fondos de pantalla, fotografía, dibujo y diseño.'));
+  zonaLectura(880, 1024, 128, 144, 'Lounge de diseño: donde descansan los del Área de Dibujo y Diseño', () => mensaje('Lounge de diseño', 'El lugar para descansar del Área de Dibujo y Diseño: sillón, pufs, futbolito y barra de café. Los que hacen video, fotos, dibujo y diseño vienen aquí entre trabajo y trabajo.'));
 }
 
 /* ---------- La basura: lo viejo que se junta en la Sala de Noticias y en el Almacén ---------- */
@@ -3298,10 +3298,11 @@ function moverAgente(a, dt){
 let primeraLectura = true, ultimosDatos = null, ultimaOK = 0, fallos = 0, leyendo = false, ultimoReporte = 0;
 function fecha(s){ if (!s) return null; const v = Date.parse(s); return isNaN(v) ? null : v; }
 
-/* Lo que tiene que ver con clipping (sesiones o monitos cuyo nombre, título o proyecto lo diga) vive en el Estudio de
-   Clipping: trabaja en sus zonas y descansa o espera en el lounge, no en Descanso ni en el Cuarto de Agentes. */
-const ES_CLIPPING = /\bclip/i;
-const esDeClipping = r => ES_CLIPPING.test([r.nombre, r.titulo, r.sesion_nombre, r.proyecto, r.casa, r.seccion].filter(Boolean).join(' '));
+/* Lo creativo vive en el Área de Dibujo y Diseño (antes Estudio de Clipping): clips, edición de video, videos de GTA,
+   fondos de pantalla, fotografía, dibujo, diseño, animación, render… Se reconoce por el nombre, título o proyecto de la
+   sesión o del monito. Trabaja en sus zonas y descansa o espera en el lounge, no en Descanso ni en el Cuarto de Agentes. */
+const ES_CLIPPING = /\bclip|edicion|editar video|video|\bgta\b|fondos? (de pantalla|animad)|wallpaper|fotograf|\bfotos?\b|dibuj|disen|ilustra|animaci|render|blender|reel|shorts|tiktok|miniatura|thumbnail|\blogos?\b|youtube|plantilla/i;
+const esDeClipping = r => ES_CLIPPING.test(sinAcentos([r.nombre, r.titulo, r.sesion_nombre, r.proyecto, r.casa, r.seccion].filter(Boolean).join(' ')));
 const EN_ESTUDIO = { escritorio: 'centro de diseno', biblioteca: 'diseno aux 1', internet: 'diseno aux 2', 'sala de juntas': 'diseno aux 3', 'centro de pensado': 'diseno aux 1',
   descanso: 'lounge de diseno', agentes: 'lounge de diseno' };
 /* Agentes (subagentes) en la oficina: si una sesión o un monito está usando un agente, el agente sale como su propio
@@ -4260,7 +4261,7 @@ function letrerosProcesos(){   // los letreros de Servidores y Cómputo dicen si
   if (LETRERO_SERV.textContent !== ts){ LETRERO_SERV.textContent = ts; LETRERO_SERV.classList.toggle('activo', !!p.length); }
 }
 for (const [x, t] of [[-64, 'OESTE 4 · EN OBRA'], [576, 'ESTE 3 · EN OBRA'], [800, 'ESTE 4 · EN OBRA']]) letreroExtra(x, 1192, t);
-letreroExtra(-176, 966, 'ALA OESTE'); letreroExtra(688, 966, 'ALA ESTE'); letreroExtra(1056, 966, 'ESTUDIO DE CLIPPING');
+letreroExtra(-176, 966, 'ALA OESTE'); letreroExtra(688, 966, 'ALA ESTE'); letreroExtra(1056, 966, 'ÁREA DE DIBUJO Y DISEÑO');
 letreroExtra(256, 642, 'PERIFÉRICO · TÚNEL CENTRAL');
 letreroExtra(120, 1192, 'AMPLIACIÓN (EN OBRA)');
 function letrerosEspacios(){
@@ -4422,7 +4423,7 @@ $('bajar').addEventListener('click', () => irAFila(FILA(21)));
 /* ---------- De lado solo donde hay algo ----------
    Arriba solo está el cuerpo de en medio: ahí la vista no se va a los lados (con zoom, solo dentro del cuerpo).
    Al bajar hasta donde empiezan las alas se suelta, y aparecen flechas a los lados para ir a ellas. */
-const TRAMOS_LADO = [['Ala Oeste', 0, ALA], ['Centro', ALA, ALA + NUCLEO], ['Ala Este', ALA + NUCLEO, ALA + NUCLEO + ALA], ['Estudio de Clipping', ALA + NUCLEO + ALA, COLS]];
+const TRAMOS_LADO = [['Ala Oeste', 0, ALA], ['Centro', ALA, ALA + NUCLEO], ['Ala Este', ALA + NUCLEO, ALA + NUCLEO + ALA], ['Área de Dibujo y Diseño', ALA + NUCLEO + ALA, COLS]];
 const xVista = () => (escenario.scrollLeft + escenario.clientWidth / 2) / escala - LIENZO_OFF.x;   // el centro de lo que se ve, en pixeles del mapa
 const verAlas = () => (escenario.scrollTop + escenario.clientHeight * 0.75) / escala - LIENZO_OFF.y > FILA(60) * T;
 function vigilarLados(){
