@@ -3393,7 +3393,9 @@ function procesar(datos){
     const ts = r.ausente ? 0 : (fecha(r.actualizado) ?? raizTs ?? a.vistoCambio);
     if (ts > masReciente) masReciente = ts;
     a.ts = r.ausente ? 0 : (fecha(r.ultima_actividad) ?? ts);
-    const aguanta = a.tableta && EN_NUBE ? 420 : SEGUNDOS_INACTIVO;   // lo de la tableta llega por GitHub con varios minutos de retraso
+    // lo de la tableta llega por GitHub con varios minutos de retraso; las sesiones del relevo avisan cuando empiezan algo y cuando
+    // terminan ("esperando"), así que un proceso largo (renderizar, procesar video) sigue contando como trabajo hasta 25 minutos
+    const aguanta = a.tableta && EN_NUBE ? 420 : r.relevo && String(r.estado || '').toLowerCase() === 'trabajando' ? 1500 : SEGUNDOS_INACTIVO;
     const inactivo = !r.fijo && (!!r.ausente || (ahora - ts) / 1000 > aguanta);
     a.ausente = !!r.ausente;
     a.callado = a.rol === 'visitante' && inactivo && ahora - a.ts > CALLADO_MIN * 60000;
@@ -3578,7 +3580,7 @@ async function leerEstado(){
       datos.visitas = mon && Array.isArray(mon.visitas) ? mon.visitas : VISITAS_DEMO;
       if (relevo && Array.isArray(relevo.agentes)){                   // el relevo trae las sesiones de todos lados (ver relevo/INSTALAR.md)
         const ya = new Set(datos.agentes.map(a => String(a.id)));
-        datos.agentes = datos.agentes.concat(relevo.agentes.filter(a => a && !ya.has(String(a.id))));
+        datos.agentes = datos.agentes.concat(relevo.agentes.filter(a => a && !ya.has(String(a.id))).map(a => Object.assign({}, a, { relevo: true })));
         if (Array.isArray(relevo.archivos_recientes)) datos.archivos_recientes = datos.archivos_recientes.concat(relevo.archivos_recientes);
       }
     } else {
