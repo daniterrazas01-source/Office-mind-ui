@@ -118,7 +118,7 @@ body.sinTexto .vineta{display:none!important}
 #irSeguir{background:#7fe7ff}#irSeguir.on{background:#5dff7a}
 #siguiendo{position:fixed;left:50%;top:calc(var(--cab, 96px) + 10px);transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;
   background:rgba(23,19,29,.94);color:var(--texto);border:2px solid #5dff7a;padding:6px 6px 6px 12px;font-size:13px;box-shadow:0 3px 0 #0c090f;max-width:92vw}
-#siguiendo.ver{display:flex}#siguiendo b{color:#5dff7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#siguiendo span,#siguiendo button{white-space:nowrap}#siguiendo.ver{display:flex}#siguiendo b{color:#5dff7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #siguiendo button{background:#3a2f48;color:var(--texto);border:0;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}
 .lado{position:fixed;top:55%;z-index:6;transform:translateY(-50%);background:rgba(58,47,72,.92);color:var(--texto);border:0;font:inherit;font-size:13px;
   padding:12px 10px;cursor:pointer;box-shadow:0 2px 0 #120e17;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -159,6 +159,49 @@ textarea.campo{min-height:70px;resize:vertical}
 .fila{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #2f2738}
 .fila span:first-child{color:var(--tenue)}
 .vacio{color:var(--tenue);font-style:italic}
+/* Ficha de un monito: retrato, qué hace ahorita y, en su propia pestaña, sus noticias */
+.fc{--c:var(--naranja)}
+.fcCara{display:flex;gap:14px;align-items:stretch}
+.fcRetrato{flex:none;width:100px;height:110px;image-rendering:pixelated;box-shadow:0 0 0 3px #120e17,0 0 0 6px var(--c);margin:6px}
+.fcQuien{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.fcQuien h3{margin:0;font:700 22px/1.15 Consolas,"Lucida Console",monospace;letter-spacing:.5px;overflow-wrap:anywhere}
+.fcQuien p{margin:0;color:#d9cdbb;font-size:14px;line-height:1.35}
+.fcEstado{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13px}
+.fcEstado b{display:inline-flex;align-items:center;gap:6px}
+.fcEstado b::before{content:"";width:9px;height:9px;background:var(--e,#6fd36f)}
+.fcEstado span{color:var(--tenue)}
+.fcDice{position:relative;background:#fff;color:#151015;font-weight:700;padding:9px 12px;margin:16px 4px 0;box-shadow:0 -3px 0 #120e17,0 3px 0 #120e17,-3px 0 0 #120e17,3px 0 0 #120e17;overflow-wrap:anywhere}
+.fcDice::before{content:"";position:absolute;left:44px;top:-8px;width:12px;height:8px;background:#fff;clip-path:polygon(0 100%,0 50%,33% 50%,33% 0,66% 0,66% 50%,100% 50%,100% 100%)}
+.fcDice:empty{display:none}
+.fcTabs{display:flex;gap:4px;margin:16px 0 14px;border-bottom:3px solid var(--c)}
+.fcTabs button{flex:1;min-height:44px;background:#2a2234;color:#d9cdbb;border:0;font:inherit;font-weight:600;cursor:pointer}
+.fcTabs button[aria-selected=true]{background:var(--c);color:var(--ct)}
+.fcTabs i{font-style:normal;font-size:11px;font-weight:700;background:#ffd34d;color:#17131d;padding:1px 6px;margin-left:6px}
+.fcDatos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.fcDatos div{background:#2a2234;padding:10px 12px}
+.fcDatos small{display:block;color:var(--tenue);font-size:12px}
+.fcDatos b{display:block;font-size:16px;line-height:1.3;margin-top:2px}
+.fc .fila{padding:9px 0;align-items:baseline}
+.fc .fila span:last-child{text-align:right;overflow-wrap:anywhere}
+.fcIr{display:flex;align-items:center;gap:10px;min-height:44px}
+.fcIr span{flex:1;min-width:0}
+.fcIr::after{content:"›";color:var(--c);font-size:22px;line-height:1}
+.fcDia{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.fcDia button{width:44px;height:44px;background:#3a2f48;color:var(--texto);border:0;font:inherit;font-size:20px;cursor:pointer;box-shadow:0 2px 0 #120e17}
+.fcDia button:disabled{opacity:.3;cursor:default}
+.fcDia div{flex:1;text-align:center;font-weight:700}
+.fcDia small{display:block;font-weight:400;color:var(--tenue);font-size:12px}
+.fc h4{margin:0 0 6px;font-size:18px;line-height:1.3}
+.fcNota{background:#2a2234;margin-bottom:6px}
+.fcNota>summary{list-style:none;cursor:pointer;padding:11px 12px;display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;line-height:1.35}
+.fcNota>summary::-webkit-details-marker{display:none}
+.fcNota>summary span{flex:1;min-width:0}
+.fcNota>summary::after{content:"+";color:var(--c);font:700 20px/1 Consolas,monospace}
+.fcNota[open]>summary::after{content:"–"}
+.fcNota>summary small{display:block;font-weight:400;color:var(--tenue);font-size:12px;margin-top:2px}
+.fcNota>div{padding:0 12px 12px;color:#d9cdbb}
+.fcNota a{color:#c9a6ff;display:inline-block;padding:8px 0 0}
+.fc button:focus-visible,.fc summary:focus-visible{outline:3px solid #7fe7ff;outline-offset:2px}
 /* Teléfono: va al final para que sí le gane a las reglas de arriba (antes el panel quedaba encimado) */
 /* Tableta o ventana angosta: los botones bajan a su propio renglón para que quepan todos */
 @media (max-width:1180px){
@@ -176,6 +219,7 @@ textarea.campo{min-height:70px;resize:vertical}
   #panel{top:auto;left:0;width:100%;max-height:72vh;border-left:0;border-top:4px solid var(--borde);transform:translateY(105%);
     padding-bottom:env(safe-area-inset-bottom,0px)}
   #panelCuerpo{font-size:15px}
+  #siguiendo .largo{display:none}
   #bajar{display:none}
 }
 </style>
@@ -188,7 +232,7 @@ textarea.campo{min-height:70px;resize:vertical}
   <div class="derecha"><span id="ultimo"></span><span id="cuantos"></span><span id="reloj"></span></div>
 </header>
 <div id="tip"></div>
-<div id="siguiendo" role="status"><span>◎ Siguiendo a</span><b id="sigNombre"></b><span id="sigHace" style="opacity:.75"></span><button id="sigFicha">Ficha</button><button id="sigDejar">✕ Dejar</button></div>
+<div id="siguiendo" role="status"><span>◎<span class="largo"> Siguiendo a</span></span><b id="sigNombre"></b><span id="sigHace" style="opacity:.75"></span><button id="sigFicha">Ficha</button><button id="sigDejar">✕ Dejar</button></div>
 <button id="bajar">↓ Baja: Oficina Calleros y Cerebro Delta</button>
 <button id="ladoIzq" class="lado" aria-label="Ir a la izquierda"></button><button id="ladoDer" class="lado" aria-label="Ir a la derecha"></button>
 <div id="zoomTip">Pellizca para acercar</div>
@@ -215,7 +259,7 @@ textarea.campo{min-height:70px;resize:vertical}
 
 <script>if (location.protocol === 'file:') document.getElementById('aviso').style.display = 'flex';</script>
 <script type="module">
-import { aplicarReglas, textoPlazo } from './src/reglas.js';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda } from './src/reglas.js';
 import { estadoDemo } from './src/demo.js';
 import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js';
 import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
@@ -3749,8 +3793,9 @@ function hace(seg){
   const d = Math.floor(s / 86400); return d === 1 ? 'ayer' : `hace ${d} días`;
 }
 const panel = $('panel'), cuerpo = $('panelCuerpo');
-function abrirPanel(titulo, html){ $('panelTitulo').textContent = titulo; cuerpo.innerHTML = html; cuerpo.scrollTop = 0; panel.classList.add('abierto'); }
-function cerrarPanel(){ panel.classList.remove('abierto'); }
+let FICHA = null;   // la ficha abierta: { id, pestana, dia }. Cualquier otro panel la cierra
+function abrirPanel(titulo, html){ FICHA = null; $('panelTitulo').textContent = titulo; cuerpo.innerHTML = html; cuerpo.scrollTop = 0; panel.classList.add('abierto'); }
+function cerrarPanel(){ FICHA = null; panel.classList.remove('abierto'); }
 function mensaje(titulo, texto){ abrirPanel(titulo, `<p>${esc(texto)}</p>`); }
 async function pedir(url){ const r = await fetch(url, { cache: 'no-store' }); return r.json(); }
 const SIN_SERVIDOR = { error: 'El servidor no contestó. Cierra la ventanita del servidor y vuelve a abrir iniciar_oficina.bat.' };
@@ -4180,45 +4225,115 @@ function htmlReporte(r){
   if (r.cierre) h += `<p>${esc(r.cierre)}</p>`;
   return h + '</div>';
 }
-function fichaMonito(a, cual){
+/* ---------- La ficha ----------
+   Arriba, igual para todos: su retrato (el mismo dibujo de la oficina, vivo), quién es, dónde anda y qué dice.
+   Abajo, lo suyo. Los agentes tienen dos pestañas: Perfil y Noticias (un día a la vez, con flechas). El archivo
+   completo vive en el Almacén y sus notas en el Centro de Pensado; aquí solo hay un botón para ir. */
+const RETRATO = { w: 40, h: 44 };
+const PISO_RETRATO = { terrazas: '#2f4a3c', calleros: '#4a3426', descanso: '#3d3556' };
+function pintarRetrato(a, t){
+  const c = $('fcRetrato'); if (!c) return;
+  const antes = g, m = modeloDe(a);
+  g = c.getContext('2d'); g.globalAlpha = 1;
+  const piso = PISO_RETRATO[a.casaFicha] || '#33405a';
+  R(0, 0, RETRATO.w, RETRATO.h, tono(piso, -14)); R(0, 32, RETRATO.w, 12, piso); R(0, 32, RETRATO.w, 1, tono(piso, 22));
+  try {
+    dibujarAgente(Object.assign({}, a, { x: 20, y: 38, dir: 'abajo', fase: 'trabajando', lugar: null, limpioHasta: 0 }), t);
+    if (a.zzz) zetas(20, 38 - m.h - 2, t, a.semilla);
+  } finally { g = antes; }
+}
+const dondeAnda = a => a.bajo ? 'Por el periférico' : NOMBRE_AREA[(a.lugar && a.lugar.area) || a.areaDestino] || '';
+const ESTADO_FICHA = { 'por su cuenta': 'Rato libre', trabajando: 'Trabajando', esperando: 'En espera', terminado: 'Terminó', error: 'Con error', inactivo: 'Inactivo' };
+function estadoFicha(a){
+  const dice = a.rol === 'programado' ? (a.enTarea || a.encargo ? a.textoPendiente || 'Trabajando' : a.plan || a.textoPendiente) : a.plan || (a.ausente ? 'Sin sesión abierta' : a.textoPendiente);
+  return { clave: a.ultra ? 'trabajando' : a.estadoTxt, donde: dondeAnda(a), dice: String(dice || '') };
+}
+function refrescarFicha(){   // mientras está abierta, la cara de la ficha sigue a la oficina
+  if (!FICHA || !$('fcEstado')) return;
+  const a = agentes.get(FICHA.id); if (!a) return;
+  a.casaFicha = FICHA.casa; pintarRetrato(a, performance.now() / 1000);
+  const e = estadoFicha(a), pon = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
+  pon('fcEstado', ESTADO_FICHA[e.clave] || 'En la oficina'); pon('fcDonde', e.donde); pon('fcDice', e.dice);
+  $('fcEstado').style.setProperty('--e', ESTADO_COLOR[e.clave] || '#8a8a8a');
+  const sigue = SIGUIENDO === a.id ? '✕ Dejar de seguir' : '◎ Seguir';
+  if ($('botonSeguir')) pon('botonSeguir', sigue);
+}
+setInterval(refrescarFicha, 125);
+const tintaSobre = hex => { const n = parseInt(hex.slice(1), 16), l = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+  return .2126 * l(n >> 16) + .7152 * l(n >> 8 & 255) + .0722 * l(n & 255) > .19 ? '#17131d' : '#ffffff'; };   // letra que sí se lee sobre su color
+function pintarFicha(a, f, titulo, subtitulo, botones, html){
+  const color = a.tableta ? '#3ddc84' : ASPECTOS[a.aspecto].etiqueta;
+  abrirPanel(titulo, `<div class="fc" style="--c:${color};--ct:${tintaSobre(color)}"><div class="fcCara">
+    <canvas class="fcRetrato" id="fcRetrato" width="${RETRATO.w}" height="${RETRATO.h}" role="img" aria-label="Retrato de ${esc(a.nombre)}"></canvas>
+    <div class="fcQuien"><h3>${esc(a.nombre)}</h3>${subtitulo ? `<p>${esc(subtitulo)}</p>` : ''}<div class="fcEstado"><b id="fcEstado"></b><span id="fcDonde"></span></div></div></div>
+    <div class="fcDice" id="fcDice"></div>
+    <div class="botones" style="margin:14px 0 0"><button class="boton principal" id="botonSeguir" style="min-height:40px"></button>${botones}</div>${html}</div>`);
+  FICHA = f; ligarSeguir(a); refrescarFicha();
+}
+const filasFicha = filas => filas.filter(x => x[1]).map(([k, v]) => `<div class="fila"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
+const conQueTrabaja = a => { const m = MODELOS[a.modelo]; return m ? m.nombre + (a.esfuerzo ? ' en ' + a.esfuerzo[0] + ' ' + '▮'.repeat(a.esfuerzo[1]) + '▯'.repeat(5 - a.esfuerzo[1]) : '') : ''; };
+const cuantas = (n, una, varias) => n + ' ' + (n === 1 ? una : varias);
+function notaFicha(titulo, chico, texto, fuente, url){
+  const u = enlaceSeguro(url);
+  return `<details class="fcNota"><summary><span>${esc(titulo || '')}${chico ? `<small>${esc(chico)}</small>` : ''}</span></summary><div>${esc(texto || '')}${u ? `<br><a href="${esc(u)}" target="_blank" rel="noopener">Leer en ${esc(fuente || 'la fuente')} ↗</a>` : ''}</div></details>`;
+}
+function htmlPerfil(a, m, resto){
+  const r = (m.reportes || [])[0], prox = proximaRonda(m.horario, Date.now()), notas = (m.memoria || []).length;
+  let h = '';
+  if (prox || r) h += `<div class="fcDatos"><div><small>Próxima ronda</small><b>${prox ? esc(textoRonda(prox, Date.now())) : 'Cuando su jefe lo llame'}</b></div>
+    <div><small>Última ronda</small><b>${r && Date.parse(r.creado) ? esc(hace(Date.parse(r.creado) / 1000).replace(/^h/, 'H').replace(/^a/, 'A')) : 'Todavía ninguna'}</b></div></div>`;
+  if (r) h += `<button class="item fcIr" data-pestana="noticias"><span>${esc(r.titulo || 'Su resumen')}<small>Lo más nuevo · ${cuantas((r.puntos || []).length, 'noticia', 'noticias')}</small></span></button>`;
+  if (resto) h += `<p>${esc(resto)}</p>`;
+  h += filasFicha([['Horario', m.horario || 'Cuando su jefe lo necesita'], ['Vive en', NOMBRE_AREA[m.casa] || 'Descanso'], ['Jefe', m.jefe], ['Trabaja con', conQueTrabaja(a)]]);
+  if (notas) h += `<button class="item fcIr" id="fcMemoria" style="margin-top:12px"><span>Su memoria<small>${cuantas(notas, 'nota', 'notas')}${m.bano && m.bano.cuando ? ' · la limpió ' + esc(hace(Date.parse(m.bano.cuando) / 1000)) : ''}</small></span></button>`;
+  return h;
+}
+function htmlNoticias(m, dia){
+  const rs = m.reportes || [], r = rs[dia];
+  if (!r) return '<p class="vacio">Todavía no trae noticias. Aparecerán aquí cuando termine su primera ronda.</p>';
+  const puntos = Array.isArray(r.puntos) ? r.puntos : [], capsulas = Array.isArray(r.capsulas) ? r.capsulas : [];
+  let h = `<div class="fcDia"><button id="fcAntes" aria-label="Día anterior"${dia < rs.length - 1 ? '' : ' disabled'}>‹</button><div>${esc(r.fecha || r.id)}<small>${dia ? 'Resumen anterior' : 'Lo más nuevo'}</small></div><button id="fcDespues" aria-label="Día siguiente"${dia ? '' : ' disabled'}>›</button></div>`;
+  h += `<h4>${esc(r.titulo || 'Resumen')}</h4>${r.intro ? `<p style="margin:0 0 12px">${esc(r.intro)}</p>` : ''}`;
+  h += puntos.length ? puntos.map(p => notaFicha(p.titulo, [p.cuando, p.fuente].filter(Boolean).join(' · '), p.resumen, p.fuente, p.url)).join('') : '<p class="vacio">Ese día no hubo noticias nuevas.</p>';
+  if (capsulas.length) h += `<details class="fcNota" style="margin-top:12px"><summary><span>Datos cortos<small>${cuantas(capsulas.length, 'cápsula', 'cápsulas')} de las que salen en la pantalla</small></span></summary><div>` +
+    capsulas.map(c => { const u = enlaceSeguro(c.url); return `<p style="margin:0 0 12px"><b style="color:var(--texto)">${esc(c.titulo || '')}</b><br>${esc(c.texto || '')}${u ? ` <a href="${esc(u)}" target="_blank" rel="noopener" style="padding:0">${esc(c.fuente || 'Fuente')} ↗</a>` : ''}</p>`; }).join('') + '</div></details>';
+  return h + '<button class="item fcIr" id="fcArchivo" style="margin-top:12px"><span>Todo su archivo<small>Está guardado en el Almacén</small></span></button>';
+}
+function fichaMonito(a, pestana = 'perfil', dia = 0){
   const m = monitoPorId(a.monito); if (!m) return;
-  const reportes = m.reportes || [], r = reportes.find(x => x.id === cual) || reportes[0];
-  let html = (m.descripcion ? `<p>${esc(m.descripcion)}</p>` : '') +
-    [['Rol', m.horario ? '◆ Tarea programada (no se va)' : '◆ Agente de ' + (m.jefe || 'la oficina') + ' (no se va)'], ['Cuándo trabaja', m.horario || 'Cuando su jefe lo necesita'], ['Vive en', NOMBRE_AREA[m.casa] || 'Descanso'], ['Sección', m.seccion || '—'], ['Jefe', m.jefe || '—'], ['Modelo y esfuerzo', ((MODELOS[a.modelo] || {}).nombre || 'sin dato') + (a.esfuerzo ? ' en ' + a.esfuerzo[0] : ' (esfuerzo sin dato todavía)')],
-     ['Ahora', a.enTarea ? 'En su tarea: ' + (a.textoPendiente || 'trabajando') : a.encargo ? (a.textoPendiente || 'Trabajando') + ' (encargo de ' + a.encargo + ', de su sesión)' : a.plan + ' (por su cuenta)'],
-     ['Último resumen', reportes[0] ? (reportes[0].fecha || reportes[0].id) : 'todavía ninguno'],
-     ['Memoria', (m.memoria || []).length + ' notas en el Centro de Pensado'],
-     ['Último baño de memoria', m.bano && m.bano.cuando ? fechaCorta(m.bano.cuando) + (m.bano.quite != null ? ` · quitó ${m.bano.quite} renglones, quedan ${m.bano.quedan}` : '') : 'todavía ninguno']]
-      .map(([k, v]) => `<div class="fila"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
-  html += r ? htmlReporte(r) : '<p class="vacio" style="margin-top:14px">Todavía no trae ningún resumen. Aparecerá aquí cuando corra su tarea.</p>';
-  if (reportes.length > 1) html += '<h4 style="margin:16px 0 8px">Resúmenes anteriores</h4>' +
-    reportes.filter(x => x !== r).map(x => `<button class="item" data-reporte="${esc(x.id)}">${esc(x.titulo || 'Resumen')}<small>${esc(x.fecha || x.id)}</small></button>`).join('');
-  abrirPanel(m.nombre || a.nombre, botonSeguir(a) + html); ligarSeguir(a);
-  cuerpo.querySelectorAll('[data-reporte]').forEach(b => b.addEventListener('click', () => fichaMonito(a, b.dataset.reporte)));
-  if (reportes[0]) marcarLeido(m.id, reportes[0].id);
+  const rs = m.reportes || [], nuevo = !!rs[0] && leidoDe(m.id) !== rs[0].id;
+  const [, primera, resto] = /^(.*?[.!?])(?:\s+([\s\S]*))?$/.exec(String(m.descripcion || '').trim()) || [null, m.descripcion || '', ''];
+  const tab = (k, texto, extra) => `<button role="tab" data-pestana="${k}" aria-selected="${pestana === k}">${texto}${extra || ''}</button>`;
+  if (pestana === 'noticias' && rs[0] && dia === 0) marcarLeido(m.id, rs[0].id);
+  pintarFicha(a, { id: a.id, casa: m.casa }, 'FICHA DE AGENTE', String(primera || '').replace(/\.$/, '') || m.seccion, '',
+    `<div class="fcTabs" role="tablist" aria-label="Secciones de la ficha">${tab('perfil', 'Perfil')}${tab('noticias', 'Noticias', nuevo && pestana !== 'noticias' ? '<i>Nuevo</i>' : '')}</div>` +
+    (pestana === 'noticias' ? htmlNoticias(m, dia) : htmlPerfil(a, m, resto)));
+  cuerpo.querySelectorAll('[data-pestana]').forEach(b => b.addEventListener('click', () => {
+    const y = cuerpo.scrollTop; fichaMonito(a, b.dataset.pestana);
+    const tabs = cuerpo.querySelector('.fcTabs'); cuerpo.scrollTop = b.dataset.pestana === 'noticias' ? tabs.offsetTop - cuerpo.offsetTop : y;   // al abrir noticias, que empiecen arriba
+  }));
+  const alPicar = (id, f) => { const b = $(id); if (b) b.addEventListener('click', f); };
+  const mover = n => { const y = cuerpo.scrollTop; fichaMonito(a, 'noticias', n); cuerpo.scrollTop = y; };
+  alPicar('fcAntes', () => mover(dia + 1)); alPicar('fcDespues', () => mover(dia - 1));
+  alPicar('fcMemoria', panelMemoria); alPicar('fcArchivo', panelArchivo);
 }
 
 function fichaAgente(a){
   if (a.droide) return panelDroide();
   if (a.rol === 'programado') return fichaMonito(a);
-  const m = MODELOS[a.modelo];
-  const filas = [['Rol', a.rol === 'supervisor' ? '★ Supervisor (no se va)' : 'Visitante'],
-                 ['Persona', a.persona], ['Dispositivo', a.dispositivo || '—'], ['Área', NOMBRE_AREA[a.areaDestino] || '—'], ['Haciendo', a.rol === 'supervisor' && a.plan ? a.plan + ' (por su cuenta: ' + (a.ausente ? 'no tiene sesión abierta' : 'su sesión está en espera') + ')' : a.ausente ? 'Sin sesión abierta' : a.textoPendiente || '—'],
-                 ['Estado', a.estadoTxt || '—'], ['Modo', a.ultra ? 'ULTRA' : 'Normal'], ['Modelo', m ? m.nombre : 'sin dato todavía'], ['Esfuerzo', a.esfuerzo ? a.esfuerzo[0] : 'sin dato todavía'],
-                 ['Último aviso', a.ts ? hace(a.ts / 1000) : '—']];
-  if (a.rol === 'supervisor' && a.sesionNombre && a.sesionNombre !== a.nombre) filas.splice(2, 0, ['Sesión', a.sesionNombre]);
-  if (a.proyecto) filas.splice(2, 0, ['Proyecto', a.proyecto]);
-  if (a.sesionesExtra) filas.push(['Otras sesiones', a.sesionesExtra + ' más de este supervisor']);
-  if (a.rol !== 'supervisor' && a.vence) filas.push(['Se va', textoPlazo(a.vence - Date.now()) + ' si no hace nada']);
-  let html = filas.map(([k, v]) => `<div class="fila"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
-  if (a.tePide) html += `<div class="tarjeta" style="margin-top:12px"><b>Te pide</b><div>${esc(a.tePide)}</div></div>`;
-  if (a.loUltimo) html += `<div class="tarjeta" style="margin-top:12px;border-left-color:#79c0ff"><b>Lo último que hizo</b><div>${esc(a.loUltimo)}</div></div>`;
-  if (EN_CLAUDE && !DEMO && a.sesionId){
-    const es = PINES.some(p => p.id === a.sesionId);
-    html += `<div class="botones"><button class="boton${es ? '' : ' principal'}" id="botonSupervisor">${es ? 'Quitar de supervisores' : '★ Hacer supervisor (no se va)'}</button></div>`;
-  }
-  if (a.tableta) html += '<h4 style="margin:16px 0 8px">Archivos recientes de la tableta</h4>' + listaArchivos(archivosTableta());
-  abrirPanel(a.nombre, botonSeguir(a) + html); ligarSeguir(a);
+  const jefe = a.rol === 'supervisor';
+  const sub = a.ayuda ? 'Ayudando a ' + a.ayuda : jefe ? '★ Supervisor' : 'Sesión de Claude' + (a.dispositivo ? ' · ' + a.dispositivo : '');
+  let html = '<div style="height:14px"></div>';
+  if (a.tePide) html += `<div class="tarjeta" style="border-left-color:#ffd34d"><b>Te pide</b><div>${esc(a.tePide)}</div></div>`;
+  if (a.loUltimo) html += `<div class="tarjeta" style="border-left-color:#79c0ff"><b>Lo último que hizo</b><div>${esc(a.loUltimo)}</div></div>`;
+  html += filasFicha([
+    ['Sesión', jefe && a.sesionNombre !== a.nombre ? a.sesionNombre : ''], ['Proyecto', a.proyecto], ['Persona', a.persona],
+    ['Dispositivo', jefe || a.ayuda ? a.dispositivo : ''], ['Trabaja con', conQueTrabaja(a) + (a.ultra ? ' · ULTRA' : '')], ['Último aviso', a.ts ? hace(a.ts / 1000) : ''],
+    ['Otras sesiones', a.sesionesExtra ? a.sesionesExtra + ' más' : ''], ['Se va', !jefe && a.vence ? textoPlazo(a.vence - Date.now()) + ' si no hace nada' : '']]);
+  let botones = '';
+  if (EN_CLAUDE && !DEMO && a.sesionId) botones = `<button class="boton" id="botonSupervisor" style="min-height:40px">${PINES.some(p => p.id === a.sesionId) ? 'Quitar de supervisores' : '★ Hacer supervisor'}</button>`;
+  if (a.tableta) html += '<details class="fcNota" style="margin-top:14px"><summary><span>Archivos recientes de la tableta</span></summary><div>' + listaArchivos(archivosTableta()) + '</div></details>';
+  pintarFicha(a, { id: a.id, casa: a.tableta ? 'terrazas' : '' }, jefe ? 'FICHA DE SUPERVISOR' : a.ayuda ? 'FICHA DE AYUDANTE' : 'FICHA DE SESIÓN', sub, botones, html);
   const b = $('botonSupervisor'); if (b) b.addEventListener('click', () => cambiarSupervisor(a));
 }
 

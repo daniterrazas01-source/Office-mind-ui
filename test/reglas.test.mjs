@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aplicarReglas, HORA } from '../src/reglas.js';
+import { aplicarReglas, HORA, horasDe, proximaRonda, textoRonda } from '../src/reglas.js';
 import { resumirTranscripcion } from '../collector/recolector.mjs';
 
 const AHORA = Date.parse('2026-11-14T12:00:00Z');
@@ -92,4 +92,21 @@ test('el recolector saca área, actividad, modelo y estado de una transcripción
   assert.equal(espera.estado, 'esperando');
   assert.equal(espera.area, 'descanso');
   assert.equal(espera.actividad, 'Esperando instrucciones');
+});
+
+test('lee las horas de un horario escrito', () => {
+  assert.deepEqual(horasDe('Diario, 7:23 a.m.'), [443]);
+  assert.deepEqual(horasDe('6:51 a.m., 2:51 p.m. y 10:51 p.m.'), [411, 891, 1371]);
+  assert.deepEqual(horasDe('12 a.m. y 12 p.m.'), [0, 720]);
+  assert.deepEqual(horasDe('Cuando su jefe lo necesita'), []);
+  assert.deepEqual(horasDe(undefined), []);
+});
+
+test('la próxima ronda es hoy si falta, o mañana si ya pasaron todas', () => {
+  const h = '6:51 a.m., 2:51 p.m. y 10:51 p.m.', a = (hh, mm) => new Date(2026, 11, 31, hh, mm).getTime();
+  assert.equal(proximaRonda(h, a(9, 0)), a(14, 51));
+  assert.equal(textoRonda(proximaRonda(h, a(9, 0)), a(9, 0)), 'Hoy, 2:51 p.m.');
+  assert.equal(proximaRonda(h, a(23, 0)), new Date(2027, 0, 1, 6, 51).getTime());
+  assert.equal(textoRonda(proximaRonda(h, a(23, 0)), a(23, 0)), 'Mañana, 6:51 a.m.');
+  assert.equal(proximaRonda('sin horario', a(9, 0)), null);
 });

@@ -100,3 +100,26 @@ export function textoPlazo(ms) {
   if (m < 60) return `en ${m} min`;
   return `en ${Math.floor(m / 60)} h`;
 }
+
+// Las horas de un horario escrito para leerse ("Diario, 7:23 a.m." o "7 a.m., 3 p.m. y 11 p.m."), en minutos del día.
+export function horasDe(horario) {
+  const horas = [...String(horario || '').matchAll(/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m\b/gi)]
+    .map(([, h, m, x]) => ((+h % 12) + (x.toLowerCase() === 'p' ? 12 : 0)) * 60 + +(m || 0));
+  return [...new Set(horas)].sort((a, b) => a - b);
+}
+
+// Cuándo le toca su siguiente ronda (ms), con la hora de este aparato. null si no tiene horario con horas.
+export function proximaRonda(horario, ahora = Date.now()) {
+  for (const dia of [0, 1]) for (const min of horasDe(horario)) {
+    const d = new Date(ahora);
+    d.setDate(d.getDate() + dia); d.setHours(Math.floor(min / 60), min % 60, 0, 0);
+    if (d.getTime() > ahora) return d.getTime();
+  }
+  return null;
+}
+
+export function textoRonda(cuando, ahora = Date.now()) {
+  const d = new Date(cuando), h = d.getHours();
+  const hora = `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`;
+  return (d.getDate() === new Date(ahora).getDate() ? 'Hoy, ' : 'Mañana, ') + hora;
+}
