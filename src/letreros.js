@@ -29,8 +29,8 @@ export const TRAMOS = {
   // Ala oeste
   'ala-oeste':         { de: -366, a: -2,   y: 952,  pega: 'centro' },
   'servidores':        { de: -270, a: -204, y: arriba, pega: 'izq', corto: 'SERVIDORES' },
-  'computo':           { de: -46,  a: 20,   y: arriba, pega: 'izq', corto: 'CÓMPUTO' },
-  'oeste-3':           { de: -352, a: -224, y: 1176, pega: 'centro', corto: 'OESTE 3' },
+  'computo':           { de: -350, a: -226, y: 1184, pega: 'centro', corto: 'CÓMPUTO' },   // sobre la línea de luz del piso: ahí no hay pared
+  'espacio-o2':        { de: -46,  a: 20,   y: arriba, pega: 'izq', corto: 'OESTE 2' },
   'oeste-4':           { de: -128, a: 0,    y: 1176, pega: 'centro', corto: 'OESTE 4' },
   'oeste-5':           { de: -270, a: -208, y: abajo, pega: 'izq', corto: 'OESTE 5' },
   'taller 2':          { de: -46,  a: 20,   y: abajo, pega: 'izq' },

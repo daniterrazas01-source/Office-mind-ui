@@ -8,7 +8,7 @@ const html = readFileSync(new URL('../oficina.html', import.meta.url), 'utf8');
 const TEXTOS = { ...Object.fromEntries([...html.matchAll(/^ {2}'?([\w ]+)'?:\s+\{ letrero: '([^']+)'(.*)$/gm)].filter((m) => !m[3].includes('oculto: true')).map((m) => [m[1], m[2]])),
   ...Object.fromEntries([...html.matchAll(/\['([a-z]+(?:-\w+)?)', '([A-ZÁÉÍÓÚÑ0-9 ·()]+)'\]/g)].filter((m) => TRAMOS[m[1]]).map((m) => [m[1], m[2]])),
   servidores: 'SERVIDORES · TRABAJANDO', computo: 'CÓMPUTO · RENDER DE VIDEO DE BB-8' };
-for (const id of Object.keys(TRAMOS)) if (id.startsWith('espacio-')) TEXTOS[id] = /-e\d/.test(id) ? 'ESTE ' + id.slice(9) + ' · LIBRE' : 'ESPACIO LIBRE';
+for (const id of Object.keys(TRAMOS)) if (id.startsWith('espacio-')) TEXTOS[id] = /-[eo]\d/.test(id) ? (id[8] === 'o' ? 'OESTE ' : 'ESTE ') + id.slice(9) + ' · LIBRE' : 'ESPACIO LIBRE';
 const ESCALAS = [0.6, 0.789, 1, 1.3, 1.6, 1.89, 2.4, 3.1, 5, 7.5];
 
 test('todos los letreros de la oficina tienen su tramo y su texto', () => {
