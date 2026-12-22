@@ -121,7 +121,7 @@ Todo se calcula en `sala()` una vez por segundo con los monitos que están en la
 
 ### Área de Dibujo y Diseño (antes Estudio de Clipping)
 
-Desde el 20 de diciembre se llama **Área de Dibujo y Diseño** (botón «Diseño» arriba; estaciones «Diseño (arriba)» y «Diseño (entrada)»). Ahí va todo lo creativo: clips, edición de video, videos de GTA, fondos de pantalla, fotografía, dibujo, diseño, animación y render. `esDeClipping()` lo reconoce por el nombre, título o proyecto (`ES_CLIPPING`). Por dentro las claves siguen diciendo «clipping».
+Desde el 20 de diciembre se llama **Área de Dibujo y Diseño** (botón «Diseño» arriba; estación «Diseño (entrada)»). Ahí va todo lo creativo: clips, edición de video, videos de GTA, fondos de pantalla, fotografía, dibujo, diseño, animación y render. `esDeClipping()` lo reconoce por el nombre, título o proyecto (`ES_CLIPPING`). Por dentro las claves siguen diciendo «clipping».
 
 #### Lo de antes (Estudio de Clipping)
 
@@ -140,7 +140,7 @@ Desde el 22 de diciembre el espacio abierto son **cuatro estaciones**, cada una 
   - Se modela en dos computadoras (`mesa3D()`) y se ve en la pantalla (`tele3D()`): primero los alambres, luego las caras. Las piezas (`PIEZAS`, `pieza3D()`) son las mismas en las pantallas, las impresoras y la mesa.
   - Se imprime en tres impresoras (`IMPRESORAS`): cerrada, abierta y de resina. Cada una empieza una pieza cuando un monito está enfrente y la termina aunque se vaya (`PIEZA_TARDA` segundos); la pantalla y la tableta dicen cuánto lleva. La que sale pasa a la mesa (`TERMINADAS`), donde está el escáner. Son de la oficina: no están conectadas a una impresora de verdad.
   - Quién va: lo que diga 3D, Blender, CAD, STL, three.js… (`ES_3D`) o imprimir (`ES_IMPRESION`, directo a una impresora). Hacer el render sigue en Renderizado, y una imagen o un video con IA, en Higgsfield. El aviso manda «Modelando en 3D» cuando una sesión usa Blender o el 3D de Higgsfield.
-- El cuarto de abajo de adentro (Este 11) sigue libre. En el área abierta hay solo **dos estaciones** del periférico: «Clipping (arriba)», en la pared del letrero, y «Clipping (entrada)», junto a la entrada de abajo (lounge y aux 1 van a la de arriba; centro de diseño y aux 2, a la de la entrada); Renderizado tiene la suya y la terminal del pasillo se llama Estudio de Clipping y lugares para los monitos, así que un agente o una sesión ya puede ir ahí diciendo el cuarto (también entiende «clipping», «edición» y «lounge»).
+- El cuarto de abajo de adentro (Este 11) sigue libre. En el área abierta hay **una sola estación** del periférico, «Diseño (entrada)», junto a la entrada de abajo (la de arriba se quitó para que la pantalla grande, `PANTALLA_DISENO`, llegue hasta el periférico); Renderizado tiene la suya y la terminal del pasillo se llama Estudio de Clipping y lugares para los monitos, así que un agente o una sesión ya puede ir ahí diciendo el cuarto (también entiende «clipping», «edición» y «lounge»).
 
 ### Taller y el droide BB-8
 
@@ -153,6 +153,16 @@ Junto al Cuarto de Agentes está el **Taller** (`taller`, piso `w`, `tallerDeDro
 - **Se recarga** en su base cuando baja de 25 % de batería; a la **1:00 p.m.** pasa 10 minutos en la máquina de reparación; **de noche hiberna** en su base (lente apagada, zZ).
 
 Su panel (tocar a BB-8, su base, la compactadora o la máquina) muestra qué hace, lo que va a recoger, «Mandarlo a limpiar ahora», los proyectos protegidos y la papelera. Su configuración va en el documento `oficina/droide` (`protegidos`, `ultimaLimpieza`, `perdonados`, `bitacora`). En la página web (sin base) lo que recoge solo se esconde en ese aparato; se tira de verdad cuando la oficina se abre en Claude. `?depurar` deja ver por dentro desde la consola (`window.oficinaDepurar`).
+
+### Vistas de los monitos (botón «Vista»)
+
+Con muchos monitos en un cuarto, los gafetes y las burbujas se encimaban. Ahora cada quien elige cómo verlos (se guarda en su aparato, `localStorage` `oficina.vista`); las reglas del acomodo están en `src/gafetes.js` y sus pruebas en `test/gafetes.test.mjs`:
+
+- **Automática** (la de inicio): como las etiquetas de un mapa. Si caben, sale todo; si no, los de ese cuarto salen solo con su nombre: en fila, en dos renglones intercalados o en una tarjeta con un renglón por monito (los del sillón, de izquierda a derecha). Las burbujas salen donde no tapan nada y se turnan cada 6 segundos (`TURNO_S`); las que dicen lo mismo en un cuarto se juntan en una con «×6». Al acercar la vista salen más datos.
+- **Lista a un lado**: cada monito trae un número y la lista (a la izquierda en la compu, abajo en el teléfono) dice quién es, qué hace y con qué modelo; tocar un renglón lo sigue. La oficina se recorre para que la lista no tape nada.
+- **Solo nombres**, **Todo completo** (como era antes) y **Oficina limpia** (sin textos).
+
+Al que se sigue, o al que tiene su ficha abierta, siempre se le ve todo y al frente. El tamaño de las burbujas está en el mismo panel.
 
 ### Modelo y esfuerzo en el gafete
 

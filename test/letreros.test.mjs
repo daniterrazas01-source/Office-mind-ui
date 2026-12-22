@@ -31,6 +31,6 @@ test('los tramos no se enciman entre sí, ni con las puertas, ni con las teles',
   // las puertas junto a las que hay letrero: y del renglón (medidas de antes) y las columnas del mapa donde empieza cada una (2 de ancho)
   const PUERTAS = { 152: [5, 15, 26], 211: [7, 22], 402: [6, 23], 664: [4, 25], 1016: [4, 15, 25, -19, -5, 35], 1176: [4, 25], 1448: [4, 15, 25, -19, -5, 35, 49, 58, 72] };
   for (const [id, p] of v) for (const [y, xs] of Object.entries(PUERTAS)) if (Math.abs(p.y - y) < 17) for (const x of xs) assert.ok(p.a <= x * 16 || p.de >= x * 16 + 32, `${id} tapa una puerta`);
-  const TELES = [{ x: 1099, y: 959, w: 132, h: 68 }, { x: 17, y: 206, w: 94, h: 52 }];
+  const TELES = [{ x: 1077, y: 959, w: 154, h: 78 }, { x: 17, y: 206, w: 94, h: 52 }];
   for (const [id, p] of v) for (const t of TELES) assert.ok(p.a <= t.x || p.de >= t.x + t.w || p.y + 8.5 <= t.y || p.y - 8.5 >= t.y + t.h, `${id} tapa una tele`);
 });

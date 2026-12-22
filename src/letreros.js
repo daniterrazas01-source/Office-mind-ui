@@ -42,7 +42,7 @@ export const TRAMOS = {
   'este-4':            { de: 736,  a: 864,  y: 1240, pega: 'centro', corto: 'ESTE 4' },
   'espacio-e5':        { de: 594,  a: 656,  y: abajo, pega: 'izq', corto: 'ESTE 5' },
   'espacio-e6':        { de: 818,  a: 878,  y: abajo, pega: 'izq', corto: 'ESTE 6' },
-  'diseno':            { de: 884,  a: 1094, y: 952,  pega: 'centro', corto: 'DIBUJO Y DISEÑO' },   // antes de la pantalla grande
+  'diseno':            { de: 884,  a: 1074, y: 952,  pega: 'centro', corto: 'DIBUJO Y DISEÑO' },   // antes de la pantalla grande
   'espacio-e11':       { de: 962,  a: 1024, y: abajo, pega: 'izq', corto: 'ESTE 11' },
 };
 

@@ -157,7 +157,7 @@ test('en pantalla las secciones salen por turnos y cada una lleva su cuenta', ()
 
 // ---------- Las alas ----------
 test('el periférico llega a los cuartos de las dos alas y a los de abajo', () => {
-  for (const c of ['oeste 1', 'oeste 4', 'taller 2', 'ala oeste', 'este 2', 'este 6', 'ala este', 'clipping arriba', 'clipping abajo', 'este 12', 'ala este 2', 'espacio d', 'espacio e', 'taller', 'espacio h']){
+  for (const c of ['oeste 1', 'oeste 4', 'taller 2', 'ala oeste', 'este 2', 'este 6', 'ala este', 'clipping abajo', 'este 12', 'ala este 2', 'espacio d', 'espacio e', 'taller', 'espacio h']){
     const r = rutaTunel('internet', c);
     assert.ok(r && r.length > 2, c);
     for (let i = 1; i < r.length; i++) assert.ok(r[i].x === r[i - 1].x || r[i].y === r[i - 1].y, `${c}: tramo ${i} recto`);
@@ -180,11 +180,11 @@ test('estacionDe entiende los cuartos nuevos', () => {
   assert.equal(estacionDe('clipping'), 'clipping abajo');
   assert.equal(estacionDe('Área de Diseño 3D'), 'este 2');                 // está donde estaba Este 2
   assert.equal(estacionDe('Render 3D'), 'este 12');
-  assert.equal(estacionDe('Clipping (arriba)'), 'clipping arriba');
+  assert.equal(estacionDe('Clipping (arriba)'), 'clipping abajo');
   assert.equal(estacionDe('Estudio de Clipping'), 'ala este 2');
   assert.equal(estacionDe('Diseño aux 2'), 'clipping abajo');
   assert.equal(estacionDe('Diseño aux 3'), 'este 12');
   assert.equal(estacionDe('Renderizado'), 'este 12');
   assert.equal(estacionDe('Higgsfield'), 'clipping abajo');
-  assert.equal(estacionDe('lounge de diseño'), 'clipping arriba');
+  assert.equal(estacionDe('lounge de diseño'), 'clipping abajo');
 });

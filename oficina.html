@@ -34,9 +34,9 @@ header{position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:
 @keyframes latido{50%{opacity:.3}}
 .derecha{margin-left:auto;display:flex;gap:20px;color:var(--tenue);overflow:hidden}
 #reloj{color:var(--texto)}
-#escenario{position:fixed;top:50px;left:0;right:0;bottom:0;overflow:auto;padding:12px 0 calc(56px + env(safe-area-inset-bottom,0px));
+#escenario{position:fixed;top:50px;left:var(--lista-w,0px);right:0;bottom:var(--lista-h,0px);overflow:auto;padding:12px 0 calc(56px + env(safe-area-inset-bottom,0px));
   scroll-behavior:smooth;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-#zoomTip{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;
+#zoomTip{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--lista-h,0px));z-index:6;
   background:rgba(23,19,29,.86);color:var(--tenue);font:12px/1.3 -apple-system,system-ui,"Segoe UI",sans-serif;padding:6px 9px;pointer-events:none}
 .nombre .ultra{font-style:normal;font-weight:800;color:#0b1d4d;background:#7fe7ff;padding:0 calc(var(--s)*1px);margin-left:calc(var(--s)*1.5px);letter-spacing:.06em}
 .nombre small{display:block;font-size:.82em;color:#cfe9c9;letter-spacing:.02em}
@@ -56,7 +56,36 @@ header{position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:
   box-shadow:0 calc(var(--s)*-1px) 0 #151015,0 calc(var(--s)*1px) 0 #151015,
              calc(var(--s)*-1px) 0 0 #151015,calc(var(--s)*1px) 0 0 #151015;
   z-index:3}
-body.sinTexto .vineta{display:none!important}
+/* Vistas de los monitos (botón «Vista»): lo que no toca en cada una se esconde aquí; dónde va cada gafete lo dice src/gafetes.js */
+.vineta{transition:opacity .2s}
+.vineta.calla{opacity:0}
+.vineta[data-veces]::after{content:"×" attr(data-veces);position:absolute;right:calc(var(--s)*-3px);top:calc(var(--s)*-3px);background:#ffd34d;color:#151015;font-size:.86em;line-height:1.2;
+  padding:0 calc(var(--s)*1px);box-shadow:0 0 0 calc(var(--s)*.7px) #151015}
+.nombre .num{display:none}
+.nombre.solo{display:flex;align-items:center;box-sizing:border-box}
+.nombre.solo .nom{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nombre.solo b{flex:none}
+.nombre.lote .nom{flex:1}
+.nombre.solo i,.nombre.solo small,.nombre.solo .ultra,body:not([data-vista="completa"]) .nombre.conque i{display:none}
+.nombre.frente{z-index:4}.vineta.frente{z-index:5}
+body:is([data-vista="nombres"],[data-vista="lista"],[data-vista="limpia"]) .vineta:not(.frente),body[data-vista="limpia"] .nombre:not(.frente){display:none!important}
+body[data-vista="lista"] .nombre:not(.frente)>*{display:none}
+body[data-vista="lista"] .nombre:not(.frente){border-left:0;padding:0 calc(var(--s)*1px);background:var(--c,#d97757);box-shadow:0 0 0 calc(var(--s)*.7px) #151015}
+body[data-vista="lista"] .nombre:not(.frente) .num{display:block;font-style:normal;font-weight:800;color:#fff;text-shadow:0 1px 0 #151015,1px 0 0 #151015,0 -1px 0 #151015,-1px 0 0 #151015}
+/* La lista a un lado: en la compu a la izquierda, en el teléfono abajo; la oficina se recorre para que nada quede tapado */
+#lista{position:fixed;display:none;flex-direction:column;top:var(--cab,50px);left:0;bottom:0;width:250px;background:#1f1927;border-right:4px solid var(--borde);z-index:6}
+body[data-vista="lista"] #lista{display:flex}
+#listaCab{display:flex;justify-content:space-between;gap:8px;background:#2a2234;color:var(--texto);border:0;font:inherit;font-weight:700;font-size:13px;letter-spacing:.06em;padding:10px 12px;cursor:pointer;text-align:left}
+#listaCuerpo{overflow:auto;padding:4px 8px calc(12px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+#lista.cerrada #listaCuerpo{display:none}
+#listaCuerpo h5{margin:10px 2px 4px;font-size:11px;letter-spacing:.08em;color:#ffd34d;font-weight:700}
+.renglon{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:var(--texto);font:inherit;font-size:13px;line-height:1.25;padding:5px 4px;cursor:pointer}
+.renglon:hover,.renglon.on{background:#33293f}
+.renglon .n{flex:none;min-width:20px;text-align:center;font-weight:800;font-size:12px;line-height:18px;background:var(--c,#d97757);color:#fff;text-shadow:0 1px 0 #151015,1px 0 0 #151015,0 -1px 0 #151015,-1px 0 0 #151015}
+.renglon .q{min-width:0;flex:1}
+.renglon .q>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.renglon small{display:block;color:var(--tenue);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.renglon .e{flex:none;width:8px;height:8px;margin-top:5px;background:var(--e,#6fd36f)}
 .vineta .cola{position:absolute;top:100%;left:0;width:calc(var(--s)*7px);height:calc(var(--s)*4px);display:block}
 .vineta.pop{animation:pop .3s steps(3,end)}
 @keyframes pop{0%{transform:scale(.3)}100%{transform:scale(1)}}
@@ -113,7 +142,7 @@ body.sinTexto .vineta{display:none!important}
 .pisos button:hover,#bajar:hover{background:#4a3d5c}
 .pisos a{background:var(--naranja);color:#1a120e;font-weight:700;padding:5px 10px;font-size:12px;text-decoration:none;box-shadow:0 2px 0 #120e17;white-space:nowrap}
 #bajar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;font-size:13px;padding:8px 14px;background:var(--naranja);color:#1a120e;font-weight:700}
-#bajar.oculto{display:none}
+#bajar.oculto,body[data-vista="lista"] #bajar{display:none}
 #irSeguir{background:#7fe7ff}#irSeguir.on{background:#5dff7a}
 #siguiendo{position:fixed;left:50%;top:calc(var(--cab, 96px) + 10px);transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:8px;
   background:rgba(23,19,29,.94);color:var(--texto);border:2px solid #5dff7a;padding:6px 6px 6px 12px;font-size:13px;box-shadow:0 3px 0 #0c090f;max-width:92vw}
@@ -122,7 +151,7 @@ body.sinTexto .vineta{display:none!important}
 .lado{position:fixed;top:55%;z-index:6;transform:translateY(-50%);background:rgba(58,47,72,.92);color:var(--texto);border:0;font:inherit;font-size:13px;
   padding:12px 10px;cursor:pointer;box-shadow:0 2px 0 #120e17;opacity:0;pointer-events:none;transition:opacity .25s}
 .lado:hover{background:#4a3d5c}
-#ladoIzq{left:6px;border-radius:0 8px 8px 0}#ladoDer{right:6px;border-radius:8px 0 0 8px}
+#ladoIzq{left:calc(6px + var(--lista-w,0px));border-radius:0 8px 8px 0}#ladoDer{right:6px;border-radius:8px 0 0 8px}
 .lado.ver{opacity:1;pointer-events:auto}
 
 /* Letrero que sale al pasar el mouse sobre algo que se puede picar */
@@ -219,6 +248,9 @@ textarea.campo{min-height:70px;resize:vertical}
     padding-bottom:env(safe-area-inset-bottom,0px)}
   #panelCuerpo{font-size:15px}
   #siguiendo .largo{display:none}
+  #lista{top:auto;width:100%;max-height:34vh;border-right:0;border-top:4px solid var(--borde);font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
+  .renglon{font-size:15px;padding:7px 4px}.renglon small{font-size:13px}
+  .renglon .q{display:flex;flex-wrap:wrap;column-gap:8px}.renglon .q>span{flex:0 0 100%}   /* qué hace y con qué modelo, en un renglón */
   #bajar{display:none}
 }
 </style>
@@ -227,7 +259,7 @@ textarea.campo{min-height:70px;resize:vertical}
 <header>
   <div class="titulo"><span class="logo"></span>OFICINA · MONITOREO</div>
   <div class="senal" id="senal"><span class="punto"></span><span id="senalTexto">Conectando…</span></div>
-  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Pensado</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irTexto" href="#texto" role="button" title="Tamaño del texto de los monitos">Aa</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a></nav>
+  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><a id="irTexto" href="#vista" role="button" title="Cómo se ven los monitos: gafetes, burbujas o lista">◧ Vista</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Pensado</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a></nav>
   <div class="derecha"><span id="ultimo"></span><span id="cuantos"></span><span id="reloj"></span></div>
 </header>
 <div id="tip"></div>
@@ -235,6 +267,7 @@ textarea.campo{min-height:70px;resize:vertical}
 <button id="bajar">↓ Baja: Oficina Calleros y Cerebro Delta</button>
 <button id="ladoIzq" class="lado" aria-label="Ir a la izquierda"></button><button id="ladoDer" class="lado" aria-label="Ir a la derecha"></button>
 <div id="zoomTip">Pellizca para acercar</div>
+<aside id="lista" aria-label="Lista de monitos"><button id="listaCab" aria-expanded="true"></button><div id="listaCuerpo"></div></aside>
 <aside id="panel" aria-label="Detalles">
   <div class="cabeza"><span id="panelTitulo"></span><button class="cerrar" id="panelCerrar" title="Cerrar (Esc)">✕</button></div>
   <div id="panelCuerpo"></div>
@@ -262,6 +295,7 @@ import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando
 import { estadoDemo } from './src/demo.js';
 import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js';
 import { TRAMOS, acomodarLetrero } from './src/letreros.js';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js';
 import { nombreDeSesion } from './src/nombres.js';
 import { RACKS, COLORES_RACK, repartirRacks, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js';
 import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
@@ -1983,8 +2017,8 @@ function teleArte(t){
   g.globalAlpha = 0.12; R(x, y + h + 11, w, 5, '#7fe7c4'); g.globalAlpha = 1;
 }
 function estudioClipping(){
-  bloquear(69, 61, 76, 63);
-  mueble(64 * T + 9, pantallaDiseno);                                  // la pantalla grande: se ve cómo van editando
+  bloquear(67, 61, 76, 64);
+  mueble(65 * T + 5, pantallaDiseno);                                  // la pantalla grande: se ve cómo van editando
   zonaLectura(PANTALLA_DISENO.x, PANTALLA_DISENO.y, PANTALLA_DISENO.w, PANTALLA_DISENO.h, 'La pantalla de diseño: qué se está haciendo', panelPantallaDiseno);
   /* ----- Edición de video (azul) ----- */
   bloquear(70, 67, 75, 67); letreroEstacion(1120, 1070, 96, 'EDICION DE VIDEO', LUZ_ESTACION.video, 67 * T + 15);
@@ -2378,7 +2412,7 @@ function gafeteDroide(){   // el gafete del droide: solo su nombre y su pila
   const d = rolo.d, b = Math.round(d.bateria), clave = String(b);
   if (d.gafete === clave) return;
   d.gafete = clave;
-  const el = rolo.elNombre; el.textContent = DROIDE.nombre;
+  const el = rolo.elNombre; el.innerHTML = '<span class="nom"></span>'; el.firstChild.textContent = DROIDE.nombre;
   const p = document.createElement('i'); p.textContent = b + '%'; p.style.color = b < 25 ? '#ff6b5b' : '#5dff7a'; el.appendChild(p);
   el.style.setProperty('--c', '#e8731a');
   rolo.medirNombre = true;
@@ -3400,7 +3434,7 @@ function estacionDeDiseno(r){
 const AREAS_DISENO = ['centro de diseno', 'diseno aux 1', 'diseno aux 2', 'diseno aux 3', 'diseno 3d'];
 const trabajandoAhora = a => !a.droide && a.fase !== 'saliendo' && a.estadoTxt === 'trabajando';
 const enDiseno = () => [...agentes.values()].filter(a => trabajandoAhora(a) && AREAS_DISENO.includes(a.areaDestino));
-const PANTALLA_DISENO = { x: 1099, y: 959, w: 132, h: 68 }, TELE_SALA = { x: 17, y: 206, w: 94, h: 52 };   // con medidas de antes
+const PANTALLA_DISENO = { x: 1077, y: 959, w: 154, h: 78 }, TELE_SALA = { x: 17, y: 206, w: 94, h: 52 };   // con medidas de antes
 function pantallaDiseno(t){
   const { x, y, w, h } = PANTALLA_DISENO, gente = enDiseno(), on = gente.length > 0;
   R(x + 22, y + h - 2, 4, 7, K); R(x + w - 26, y + h - 2, 4, 7, K); R(x + 16, y + h + 4, 16, 2, K); R(x + w - 32, y + h + 4, 16, 2, K);
@@ -4062,6 +4096,7 @@ const SVG_COLA = '<svg class="cola" viewBox="0 0 7 4" shape-rendering="crispEdge
   '<rect x="1" y="0" width="5" height="1" fill="#fff"/><rect x="2" y="1" width="3" height="1" fill="#fff"/>' +
   '<rect x="3" y="2" width="1" height="1" fill="#fff"/></svg>';
 
+const NUMEROS = new Map();   // vista «Lista»: id -> su número
 function crearAgente(id, r){
   const aspecto = elegirAspecto(id, r.nombre, r.aspecto);
   const a = { id, nombre: '', aspecto, x: 0, y: 0, dir: 'abajo', fase: 'trabajando', ruta: [], recorrido: 0, tAviso: 0,
@@ -4087,17 +4122,19 @@ function ponerNombre(a, nombre){
   const corto = !abierta(Date.now()) && a.estadoTxt !== 'trabajando' && !a.ultra;
   const clave = (corto ? 'corto|' : '') + (a.ayuda || '') + '|' + nombre + '|' + (a.modelo || '') + '|' + !!a.ultra + '|' + (a.dispositivo || '') + '|' + (a.rol || '') + '|' + plazo + '|' + (a.esfuerzo ? a.esfuerzo[0] : '');
   if (a.gafete === clave) return;
-  a.gafete = clave; a.nombre = nombre; a.elNombre.textContent = nombre; a.medirNombre = true;
+  a.gafete = clave; a.nombre = nombre; a.elNombre.textContent = ''; a.medirNombre = true;
+  { const s = document.createElement('span'); s.className = 'nom'; s.textContent = nombre; const n = document.createElement('em'); n.className = 'num'; n.textContent = NUMEROS.get(a.id) || ''; a.elNombre.append(n, s); }
   a.elNombre.classList.toggle('pronto', !!plazo);
   if (a.rol === 'supervisor'){ const j = document.createElement('span'); j.className = 'jefe'; j.textContent = '★'; a.elNombre.prepend(j); }
   if (a.rol === 'programado'){ const j = document.createElement('span'); j.className = 'reloj'; j.textContent = '◆'; a.elNombre.prepend(j); }
   const m = MODELOS[a.modelo];
-  if (corto){ a.elNombre.appendChild(document.createElement('b')); a.elNombre.style.setProperty('--c', a.tableta ? '#3ddc84' : ASPECTOS[a.aspecto].etiqueta); return; }
+  if (corto){ a.elNombre.classList.remove('conque'); a.elNombre.appendChild(document.createElement('b')); a.elNombre.style.setProperty('--c', a.tableta ? '#3ddc84' : ASPECTOS[a.aspecto].etiqueta); return; }
   if (m){ const i = document.createElement('i'); i.textContent = m.nombre; i.style.color = m.etiqueta; a.elNombre.appendChild(i); }
   if (a.ultra){ const u = document.createElement('span'); u.className = 'ultra'; u.textContent = 'ULTRA'; a.elNombre.appendChild(u); }
   a.elNombre.appendChild(document.createElement('b'));
   // Renglón de abajo: con qué trabaja ("Opus en alto" y sus rayitas) si se sabe; si no, en qué aparato está
   const conQue = m && a.esfuerzo ? m.nombre + ' en ' + a.esfuerzo[0] : a.tableta && m ? 'Modelo ' + m.nombre : '';
+  a.elNombre.classList.toggle('conque', !!conQue && !a.ayuda);   // el modelo ya va en el renglón de abajo: arriba no se repite
   const abajo = a.ayuda ? 'Ayudando a ' + a.ayuda : [conQue, !conQue && a.rol !== 'programado' ? a.dispositivo : '', plazo].filter(Boolean).join(' · ');   // a los agentes no se les pone su horario: está en su ficha
   if (abajo){
     const s = document.createElement('small'); s.textContent = abajo;
@@ -4665,8 +4702,87 @@ async function leerEstado(){
   } finally { if (leyendo === turno) leyendo = 0; }
 }
 
-/* ---------- Viñetas y gafetes (HTML encima del lienzo) ---------- */
-function ubicarVinetas(){
+/* ---------- Viñetas y gafetes (HTML encima del lienzo) ----------
+   Cómo se ven lo elige cada quien con el botón «Vista» (se guarda en su aparato):
+   · auto: como las etiquetas de un mapa, nunca se enciman (reglas en src/gafetes.js) · lista: cada monito trae su número y a
+     un lado sale quién es y qué hace · nombres: puros nombres · completa: todo, aunque se encime · limpia: sin textos.
+   Al que se sigue (o al que tiene su ficha abierta) siempre se le ve todo, al frente. */
+const VISTAS = [['auto', 'Automática', 'Se acomodan solos para no encimarse: si hay muchos juntos salen los puros nombres y hablan por turnos. Si te acercas, salen más datos.'],
+                ['lista', 'Lista a un lado', 'Cada monito trae su número y a un lado sale quién es, qué hace y con qué modelo. Tocas uno y la vista va con él.'],
+                ['nombres', 'Solo nombres', 'Sin burbujas: nada más el nombre de cada quien, acomodado.'],
+                ['completa', 'Todo completo', 'Todos los gafetes y todas las burbujas a la vez. Con muchos juntos se enciman.'],
+                ['limpia', 'Oficina limpia', 'Sin gafetes ni burbujas: solo la oficina. Tocas un monito y ves quién es.']];
+let VISTA = 'auto';
+const TURNO_S = 6;                                                       // cada cuánto le toca hablar a otro en un cuarto lleno
+const pon = (el, que, v) => { const p = el._puesto || (el._puesto = {}); if (p[que] !== v){ p[que] = v; el.style[que] = v; } };   // solo toca la página si cambió
+const clase = (el, que, si) => { const p = el._clases || (el._clases = {}); if (p[que] !== si){ p[que] = si; el.classList.toggle(que, si); } };
+const alFrente = () => SIGUIENDO || (FICHA && FICHA.id) || null;
+function cabezaDe(a){
+  const sentado = a.fase === 'trabajando' && a.lugar && a.lugar.sentado, mm = modeloDe(a);
+  const enLavadora = a.fase === 'trabajando' && a.lugar && a.lugar.lavadora != null;   // adentro de la lavadora: el globo va arriba del tanque
+  return a.droide ? Math.round(a.y) - 29 : enLavadora ? Math.round(a.y) - 58 : Math.round(a.y) - (sentado ? mm.h : mm.h + 2) - (a.ultra ? 10 : 3);
+}
+function colocarBurbuja(a, b){
+  const colaX = Math.max(1, Math.min(a.bw - 8, Math.round(a.x - b.izq - 3.5)));
+  pon(a.el, 'left', (b.izq * escala) + 'px'); pon(a.el, 'top', (b.arriba * escala) + 'px');
+  pon(a.elCola, 'left', (colaX * escala) + 'px'); pon(a.el, 'transformOrigin', ((colaX + 3.5) * escala) + 'px 100%');
+  const punta = b.abajo + 4, cabeza = b.cabeza == null ? cabezaDe(a) : b.cabeza;
+  if (punta < cabeza - 1) a.tallo = { x: Math.round(b.izq + colaX + 3), y0: punta, y1: cabeza - 1 };
+}
+function ubicarVinetas(){ if (VISTA === 'completa') ubicarCompleta(); else ubicarAcomodados(); }
+let ACOMODO = { clave: '', gafetes: new Map(), burbujas: new Map(), cajas: [], faltan: 0 };
+function medirTextos(){   // de una sola vez para todos: primero el gafete completo y luego el corto
+  const todos = [...agentes.values()], g = todos.filter(a => a.medirNombre && !a.bajo);
+  if (g.length){
+    for (const a of g){ pon(a.elNombre, 'display', ''); pon(a.elNombre, 'width', ''); pon(a.elNombre, 'maxWidth', ''); clase(a.elNombre, 'solo', false); clase(a.elNombre, 'lote', false); clase(a.elNombre, 'frente', true); }
+    for (const a of g){ const r = a.elNombre.getBoundingClientRect(); a.nw = r.width / escala; a.nh = r.height / escala; }
+    for (const a of g) clase(a.elNombre, 'solo', !a.droide);
+    for (const a of g){ const r = a.elNombre.getBoundingClientRect(); a.sw = r.width / escala + 0.5; a.sh = r.height / escala; a.medirNombre = false; }
+  }
+  const b = todos.filter(a => a.medir && a.modo !== 'oculta' && !a.bajo && !(a.callado && a.fase === 'trabajando'));
+  for (const a of b){ pon(a.el, 'display', ''); clase(a.el, 'frente', true); }
+  for (const a of b){ a.bw = a.el.offsetWidth / escala; a.bh = a.el.offsetHeight / escala; a.medir = false; }
+}
+function ubicarAcomodados(){
+  medirTextos();
+  const frente = alFrente(), quietos = [], sinBurbujas = VISTA !== 'auto', t = performance.now() / 1000;
+  const habla = a => a.modo !== 'oculta' && !(a.callado && a.fase === 'trabajando') && !a.bajo;
+  let clave = VISTA + '|' + escala.toFixed(3) + '|' + frente + '|' + (ACOMODO.faltan ? Math.floor(t / TURNO_S) : '') + '|' + (anchoLetra ? 1 : 0);
+  for (const a of agentes.values()) if (a.fase === 'trabajando' && !a.bajo && !a.droide){
+    quietos.push(a); clave += ';' + a.id + ',' + a.x + ',' + a.y + ',' + (a.lugar ? a.lugar.area : '') + ',' + a.nw + ',' + a.sw + ',' + (habla(a) ? a.bw + ',' + a.bh + ',' + a.elTexto.textContent : '-');
+  }
+  if (clave !== ACOMODO.clave){                                          // solo se vuelve a acomodar cuando algo cambió
+    const area = a => (a.lugar && a.lugar.area) || a.areaDestino || '', letraPx = Math.max(9, escala * 3.6);
+    const g = quietos.map(a => ({ id: a.id, area: area(a), x: a.x, y: a.y, w: modeloDe(a).w + 2, cabeza: cabezaDe(a), completo: { w: a.nw, h: a.nh }, nombre: { w: a.sw, h: a.sh } }));
+    const letreros = Object.values(LETREROS).concat(EXTRAS.map(x => x.el)).filter(el => el && el.offsetWidth).map(el => ({ x0: el.offsetLeft / escala, x1: (el.offsetLeft + el.offsetWidth) / escala, y0: (el.offsetTop - el.offsetHeight / 2) / escala, y1: (el.offsetTop + el.offsetHeight / 2) / escala }));
+    const gafetes = acomodarGafetes(g, { letra: letraPx * 0.6 / escala, borde: 4.5 + Math.max(4, 2 * escala) / escala + 1.5, soloNombres: VISTA === 'nombres', fijos: letreros });
+    const cajas = [...gafetes.values()].map(q => ({ x0: q.x - q.w / 2, x1: q.x + q.w / 2, y0: q.y, y1: q.y + q.h })).concat(g.map(cuerpoDe), letreros);
+    const b = sinBurbujas ? { puestas: new Map(), faltan: 0 } : acomodarBurbujas(quietos.filter(habla).map(a => ({ id: a.id, area: area(a), texto: a.elTexto.textContent, x: a.x, cabeza: cabezaDe(a), w: a.bw, h: a.bh })),
+      { ocupado: cajas, turno: Math.floor(t / TURNO_S), primero: frente, ancho: W });
+    ACOMODO = { clave, gafetes, burbujas: b.puestas, faltan: b.faltan,
+                cajas: cajas.concat([...b.puestas].map(([id, q]) => ({ x0: q.izq, x1: q.izq + agentes.get(id).bw, y0: q.arriba, y1: q.abajo + 3 }))) };
+  }
+  for (const a of agentes.values()){
+    const el = a.elNombre, q = a.fase === 'trabajando' && ACOMODO.gafetes.get(a.id), suyo = a.id === frente, junto = !!q && q.nivel === 'nombre' && !suyo && VISTA !== 'lista';
+    clase(el, 'frente', suyo); clase(el, 'solo', !a.droide && !suyo && VISTA !== 'lista' && (q ? junto : true)); clase(el, 'lote', junto && !!q.tarjeta);
+    pon(el, 'width', junto && q.tarjeta ? (q.w * escala) + 'px' : ''); pon(el, 'maxWidth', junto && q.tope ? (q.w * escala) + 'px' : '');
+    pon(el, 'left', ((junto ? q.x : a.x) * escala) + 'px'); pon(el, 'top', ((junto ? q.y : a.y + 1) * escala) + 'px');
+    pon(el, 'display', a.bajo || (VISTA === 'lista' && a.droide && !suyo) ? 'none' : '');
+    const ve = habla(a), puesta = a.fase === 'trabajando' && !a.droide ? ACOMODO.burbujas.get(a.id) : null;
+    pon(a.el, 'display', ve ? '' : 'none'); a.tallo = null; clase(a.el, 'frente', suyo);
+    if (!ve) continue;
+    let b = puesta, calla = false;
+    if (!b){                                                             // el que camina la lleva encima; se calla al pasar junto a otras
+      const abajo = cabezaDe(a) - 5; b = { izq: Math.max(2, Math.min(W - 2 - a.bw, Math.round(a.x - a.bw / 2))), abajo, arriba: Math.max(2, abajo - a.bh) };
+      calla = !suyo && (sinBurbujas || (a.fase === 'trabajando' && !a.droide) || ACOMODO.cajas.some(c => b.izq < c.x1 && b.izq + a.bw > c.x0 && b.arriba < c.y1 && b.abajo > c.y0));
+    }
+    clase(a.el, 'calla', calla);
+    const veces = puesta && puesta.veces > 1 ? String(puesta.veces) : '';
+    if ((a.el.dataset.veces || '') !== veces){ if (veces) a.el.dataset.veces = veces; else delete a.el.dataset.veces; }
+    if (!calla || !a.el._puesto.left){ colocarBurbuja(a, b); if (calla || (sinBurbujas && !suyo)) a.tallo = null; }
+  }
+}
+function ubicarCompleta(){
   const lista = [];
   // Gafetes: si dos monitos quietos quedan pegados (el sillón de Descanso), el segundo baja un renglón
   const gafetes = [];
@@ -4685,20 +4801,15 @@ function ubicarVinetas(){
       }
       fijos.push(b);
     }
-    b.a.elNombre.style.left = (b.a.x * escala) + 'px';
-    b.a.elNombre.style.top = (b.y * escala) + 'px';
-    b.a.elNombre.style.display = b.a.bajo ? 'none' : '';
+    pon(b.a.elNombre, 'left', (b.a.x * escala) + 'px'); pon(b.a.elNombre, 'top', (b.y * escala) + 'px'); pon(b.a.elNombre, 'display', b.a.bajo ? 'none' : '');
   }
   for (const a of agentes.values()){
     const visible = a.modo !== 'oculta' && !(a.callado && a.fase === 'trabajando') && !a.bajo;
-    a.el.style.display = visible ? '' : 'none';
+    pon(a.el, 'display', visible ? '' : 'none');
     a.tallo = null;
     if (!visible) continue;
     if (a.medir){ a.bw = a.el.offsetWidth / escala; a.bh = a.el.offsetHeight / escala; a.medir = false; }
-    const sentado = a.fase === 'trabajando' && a.lugar && a.lugar.sentado;
-    const mm = modeloDe(a);
-    const enLavadora = a.fase === 'trabajando' && a.lugar && a.lugar.lavadora != null;   // adentro de la lavadora: el globo va arriba del tanque
-    const cabeza = a.droide ? Math.round(a.y) - 29 : enLavadora ? Math.round(a.y) - 58 : Math.round(a.y) - (sentado ? mm.h : mm.h + 2) - (a.ultra ? 10 : 3);
+    const cabeza = cabezaDe(a);
     const izq = Math.max(2, Math.min(W - 2 - a.bw, Math.round(a.x - a.bw / 2)));
     const abajo = cabeza - 5;
     lista.push({ a, izq, abajo, arriba: abajo - a.bh, cabeza });
@@ -4719,19 +4830,9 @@ function ubicarVinetas(){
     if (b.arriba < 2){ const d = 2 - b.arriba; b.arriba += d; b.abajo += d; }
     puestas.push(b);
   }
-  for (const b of lista){
-    const a = b.a;
-    const colaX = Math.max(1, Math.min(a.bw - 8, Math.round(a.x - b.izq - 3.5)));
-    a.el.style.left = (b.izq * escala) + 'px';
-    a.el.style.top = (b.arriba * escala) + 'px';
-    a.elCola.style.left = (colaX * escala) + 'px';
-    a.el.style.transformOrigin = ((colaX + 3.5) * escala) + 'px 100%';
-    const punta = b.abajo + 4;
-    if (punta < b.cabeza - 1) a.tallo = { x: Math.round(b.izq + colaX + 3), y0: punta, y1: b.cabeza - 1 };
-  }
+  for (const b of lista) colocarBurbuja(b.a, b);
 }
 function tallos(){
-  if (TEXTO === 'nada') return;
   for (const a of agentes.values()) if (a.tallo){ const t = a.tallo; for (let y = t.y0; y < t.y1; y += 2) R(t.x, y, 1, 1, '#151015'); }
 }
 
@@ -4809,6 +4910,7 @@ function barra(){
   pintarPantalla();
   revisarEnvios();
   refrescarVivo();
+  pintarLista(); medirLista();
   $('reloj').textContent = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   const n = [...agentes.values()].filter(a => a.fase !== 'saliendo' && !a.droide).length;
   $('cuantos').textContent = (n === 0 ? 'sin agentes' : n === 1 ? '1 agente' : n + ' agentes') + (abierta(Date.now()) ? ' · abierta hasta ' + horaBonita(HORARIO.cierra) : ' · cerrada, abre ' + horaBonita(HORARIO.abre));
@@ -5453,7 +5555,7 @@ function zonaEn(p){
 lienzo.addEventListener('mousemove', ev => {
   const p = aLogico(ev), a = agenteEn(p), z = a ? null : zonaEn(p);
   zonaEncima = z;
-  const titulo = a ? `${a.nombre} — ver ficha` : z ? (typeof z.titulo === 'function' ? z.titulo() : z.titulo) : '';
+  const titulo = a ? [a.nombre, a.droide ? '' : a.textoPendiente, a.droide ? '' : conQueTrabaja(a)].filter(Boolean).join(' · ') + ' — ver ficha' : z ? (typeof z.titulo === 'function' ? z.titulo() : z.titulo) : '';
   lienzo.style.cursor = titulo ? 'pointer' : 'default';
   tip.style.display = titulo ? 'block' : 'none';
   if (titulo){ tip.textContent = titulo; tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (ev.clientY + 16) + 'px'; }
@@ -5534,26 +5636,65 @@ function panelSeguir(){
 }
 $('irSeguir').addEventListener('click', ev => { ev.preventDefault(); panelSeguir(); });
 
-/* ---------- Tamaño del texto de las viñetas (lo que dice cada monito). Se guarda en este aparato. ---------- */
-const TEXTOS = [['grande', 'Grande', 1], ['mediana', 'Mediana', 0.8], ['chica', 'Chica', 0.62], ['nada', 'Sin texto', 0]];
+/* ---------- Vista: cómo se ven los gafetes y las burbujas, y su tamaño. Se guarda en este aparato. ---------- */
+const TEXTOS = [['grande', 'Grande', 1], ['mediana', 'Mediana', 0.8], ['chica', 'Chica', 0.62]];
 let TEXTO = 'mediana';
-try { const v = localStorage.getItem('oficina.texto'); if (TEXTOS.some(x => x[0] === v)) TEXTO = v; } catch (e) {}
+try {
+  const v = localStorage.getItem('oficina.texto'), q = localStorage.getItem('oficina.vista');
+  if (TEXTOS.some(x => x[0] === v)) TEXTO = v;
+  if (VISTAS.some(x => x[0] === q)) VISTA = q; else if (v === 'nada') VISTA = 'nombres';   // quien tenía «Sin texto» se queda con puros nombres
+} catch (e) {}
 function ponerTamanoTexto(cual){
   TEXTO = cual;
-  const f = TEXTOS.find(x => x[0] === cual)[2];
-  document.documentElement.style.setProperty('--t', String(f || 1));
-  document.body.classList.toggle('sinTexto', !f);
+  document.documentElement.style.setProperty('--t', String(TEXTOS.find(x => x[0] === cual)[2]));
   try { localStorage.setItem('oficina.texto', cual); } catch (e) {}
   for (const a of agentes.values()) a.medir = true;
 }
+function ponerVista(cual, guardar){
+  VISTA = cual; document.body.dataset.vista = cual; ACOMODO.clave = '';
+  if (guardar) try { localStorage.setItem('oficina.vista', cual); } catch (e) {}
+  for (const a of agentes.values()){                                     // cada vista empieza sin lo que dejó la otra
+    for (const q of ['solo', 'lote', 'frente']) clase(a.elNombre, q, false);
+    for (const q of ['calla', 'frente']) clase(a.el, q, false);
+    pon(a.elNombre, 'width', ''); pon(a.elNombre, 'maxWidth', ''); delete a.el.dataset.veces; a.medir = a.medirNombre = true;
+  }
+  pintarLista(); medirLista();
+}
 function panelTexto(){
-  abrirPanel('TEXTO DE LOS MONITOS', '<p>Qué tan grande sale lo que dice cada monito («Esperando instrucciones», «Buscando en internet»…). Se guarda en este aparato.</p><div class="botones">' +
-    TEXTOS.map(([k, nombre]) => `<button class="boton${k === TEXTO ? ' principal' : ''}" data-texto="${k}">${nombre}</button>`).join('') +
-    '</div><p class="meta" style="margin-top:10px">Con «Sin texto» solo quedan los gafetes con el nombre; al tocar un monito sigues viendo qué hace.</p>');
+  abrirPanel('VISTA DE LOS MONITOS', '<p>Elige cómo ver quién es quién y qué hace. Se guarda en este aparato.</p>' +
+    VISTAS.map(([k, nombre, que]) => `<button class="item" data-vista="${k}" aria-pressed="${k === VISTA}"${k === VISTA ? ' style="box-shadow:inset 4px 0 0 var(--naranja)"' : ''}>${k === VISTA ? '✓ ' : ''}${nombre}<small>${que}</small></button>`).join('') +
+    '<h4 style="margin:16px 0 8px">Tamaño de las burbujas</h4><div class="botones">' + TEXTOS.map(([k, nombre]) => `<button class="boton${k === TEXTO ? ' principal' : ''}" data-texto="${k}">${nombre}</button>`).join('') + '</div>');
+  cuerpo.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => { ponerVista(b.dataset.vista, true); if (innerWidth <= 760) cerrarPanel(); else panelTexto(); }));
   cuerpo.querySelectorAll('[data-texto]').forEach(b => b.addEventListener('click', () => { ponerTamanoTexto(b.dataset.texto); panelTexto(); }));
 }
+/* La lista a un lado: por cuartos, con el mismo número que trae cada monito. Tocar un renglón = seguirlo (y otra vez, soltarlo) */
+let firmaLista = '', listaCerrada = false;
+function pintarLista(){
+  const gente = [...agentes.values()].filter(a => a.fase !== 'saliendo' && !a.droide);
+  numerar(NUMEROS, gente.map(a => a.id));
+  for (const a of gente){ const n = a.elNombre.querySelector('.num'), v = String(NUMEROS.get(a.id)); if (n && n.textContent !== v) n.textContent = v; }
+  if (VISTA !== 'lista') return;
+  const cuartos = new Map(); for (const a of gente){ const k = a.areaDestino || (a.lugar && a.lugar.area) || ''; if (!cuartos.has(k)) cuartos.set(k, []); cuartos.get(k).push(a); }
+  const orden = [...cuartos].sort((p, q) => q[1].filter(a => a.estadoTxt === 'trabajando').length - p[1].filter(a => a.estadoTxt === 'trabajando').length || String(p[0]).localeCompare(String(q[0])));
+  const html = orden.map(([k, g]) => `<h5>${esc(String(NOMBRE_AREA[k] || k || 'En camino').toUpperCase())} · ${g.length}</h5>` + g.sort((p, q) => NUMEROS.get(p.id) - NUMEROS.get(q.id)).map(a =>
+    `<button class="renglon${SIGUIENDO === a.id ? ' on' : ''}" data-renglon="${esc(a.id)}" aria-pressed="${SIGUIENDO === a.id}"><span class="n" style="--c:${a.elNombre.style.getPropertyValue('--c') || '#d97757'}">${NUMEROS.get(a.id)}</span>` +
+    `<span class="q"><span>${esc(a.nombre)}</span><small>${esc(a.textoPendiente || '')}</small>${a.modelo && MODELOS[a.modelo] ? `<small style="color:${MODELOS[a.modelo].etiqueta}">${esc(conQueTrabaja(a))}</small>` : ''}</span><span class="e" style="--e:${a.elNombre.style.getPropertyValue('--e') || '#6fd36f'}"></span></button>`).join('')).join('') || '<p class="meta">Ahorita no hay nadie.</p>';
+  if (html !== firmaLista){ firmaLista = html; const y = $('listaCuerpo').scrollTop; $('listaCuerpo').innerHTML = html; $('listaCuerpo').scrollTop = y; }
+  const cab = `<span>MONITOS · ${gente.length}</span><span>${listaCerrada ? '▴' : '▾'}</span>`; if ($('listaCab').innerHTML !== cab) $('listaCab').innerHTML = cab;
+}
+function medirLista(){   // la oficina se hace a un lado para que la lista no tape nada
+  const abierta = VISTA === 'lista', tel = innerWidth <= 760, r = document.documentElement.style, antes = r.getPropertyValue('--lista-w') + r.getPropertyValue('--lista-h');
+  $('lista').classList.toggle('cerrada', listaCerrada); $('listaCab').setAttribute('aria-expanded', String(!listaCerrada));
+  r.setProperty('--lista-w', abierta && !tel && !listaCerrada ? '254px' : '0px');
+  r.setProperty('--lista-h', abierta && tel ? $('lista').offsetHeight + 'px' : '0px');
+  $('lista').style.bottom = !tel && listaCerrada ? 'auto' : '';
+  if (antes !== r.getPropertyValue('--lista-w') + r.getPropertyValue('--lista-h')) window.dispatchEvent(new Event('resize'));
+}
+$('listaCab').addEventListener('click', () => { listaCerrada = !listaCerrada; pintarLista(); medirLista(); });
+$('listaCuerpo').addEventListener('click', e => { const b = e.target.closest('[data-renglon]'); if (!b) return; if (SIGUIENDO === b.dataset.renglon) dejarDeSeguir(); else seguir(b.dataset.renglon); pintarLista(); });
 $('irTexto').addEventListener('click', ev => { ev.preventDefault(); panelTexto(); });
 ponerTamanoTexto(TEXTO);
+ponerVista(VISTA, false);
 
 /* ---------- Panel del horario ---------- */
 function panelHorario(aviso){
