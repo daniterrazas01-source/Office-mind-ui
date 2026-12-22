@@ -20,6 +20,8 @@ Datos de ejemplo: agrega `?demo` (o `#demo`) al final de la dirección. Pruebas:
 
 Para volver a publicar: la página web sale de la rama `gh-pages`; el Artifact se arma con `node tools/armar_artefacto.mjs`.
 
+**Es una sola oficina vista en dos lugares.** Los dos salen de este código, así que todo cambio se publica en los dos en la misma vuelta: primero `git fetch` y partir de lo último de `gh-pages`, luego subir la página y volver a armar el Artifact. Nunca se cambia solo uno. El Artifact no se borra: ahí vive la base con los monitos, sus noticias y su memoria.
+
 ## Elegir supervisores
 
 En el Artifact se eligen desde la página: toca un monito y pica **★ Hacer supervisor**. Queda guardado para todos tus aparatos.
