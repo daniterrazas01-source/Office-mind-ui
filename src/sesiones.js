@@ -136,6 +136,7 @@ export function agenteDeVisita(id, v, ahora = Date.now()) {
     modelo: ['haiku', 'sonnet', 'opus', 'fable'].find((m) => plano(v.modelo).includes(m)) || null,
     equipo: limpio(v.equipo) || 'Con pase', dispositivo: 'pase', origen: 'pase', pase: true, esfuerzo: limpio(v.esfuerzo) || undefined,
     actualizado: cuando, ultima_actividad: new Date(visto).toISOString(),
+    ayudantes: trabajando && Array.isArray(v.ayudantes) ? v.ayudantes : undefined,
   };
 }
 
@@ -149,7 +150,7 @@ export function conVisitas(agentes, visitas, ahora = Date.now()) {
     if (!a) continue;
     if (donde.has(a.id)) {
       const i = donde.get(a.id);
-      if (a.estado === 'trabajando' || a.paseo) out[i] = { ...out[i], area: a.area, actividad: a.actividad, estado: a.estado, actualizado: a.actualizado, ultima_actividad: a.actualizado, modelo: out[i].modelo || a.modelo };
+      if (a.estado === 'trabajando' || a.paseo) out[i] = { ...out[i], area: a.area, actividad: a.actividad, estado: a.estado, actualizado: a.actualizado, ultima_actividad: a.actualizado, modelo: out[i].modelo || a.modelo, ayudantes: a.ayudantes || out[i].ayudantes };
     } else { donde.set(a.id, out.length); out.push(a); }
   }
   return out;

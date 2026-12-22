@@ -103,6 +103,15 @@ test('una visita vence a las 24 horas de su último aviso, como cualquier visita
   assert.deepEqual(agentes.map((a) => a.nombre), ['De hoy']);
 });
 
+test('una visita puede decir qué agentes está usando, y al terminar ya no salen', () => {
+  const v = { nombre: 'Editor', sesion: 'session_x', actividad: 'Editando', actualizado: AHORA, ayudantes: [{ nombre: 'Buscador', area: 'internet', actividad: 'Buscando música' }] };
+  const hora = new Date(AHORA).toISOString();
+  assert.equal(agenteDeVisita('e', { ...v, estado: 'trabajando', actualizado: hora }, AHORA).ayudantes.length, 1);
+  assert.equal(agenteDeVisita('e', { ...v, estado: 'terminado', actualizado: hora }, AHORA).ayudantes, undefined);
+  const [junto] = conVisitas([{ id: 'session_x', nombre: 'Editor' }], [{ id: 'e', ...v, estado: 'trabajando', actualizado: hora }], AHORA);
+  assert.equal(junto.ayudantes[0].nombre, 'Buscador');
+});
+
 test('una visita que dice de qué sesión es no se duplica', () => {
   const base = estadoDeSesiones({ ccr: { data: lista } }, AHORA).agentes;
   const junto = conVisitas(base, [{ id: 'motor', sesion: 'session_b', nombre: 'Motor 3D', area: 'internet', actividad: 'Buscando texturas', estado: 'trabajando', actualizado: '2026-11-14T11:58:00Z' }], AHORA);

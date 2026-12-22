@@ -135,6 +135,16 @@ Para agregar otro, desde cualquier sesión de Claude Code en la nube:
 1. Crear su ficha en la base del Artifact, colección `monitos`, con `ArtifactData`: `nombre`, `descripcion`, `casa` (cuarto donde vive: `terrazas`, `descanso`, `calleros`…), `aspecto` (`gorra_roja`, `lentes`, `audifonos`, `bufanda`, `moño`…), `modelo`, `esfuerzo` (`low`, `medium`, `high`, `xhigh` o `max`), `horario` (texto para leer), `frases` (lo que dice de vez en cuando), `estado: "listo"`.
 2. Crear la tarea programada (`create_trigger`, sesión nueva en cada corrida) con un mensaje como el de Nitro: avisar `estado: "trabajando"` con su `area` y `actividad` (y en ese mismo aviso su `esfuerzo`, que sale de `echo $CLAUDE_EFFORT`), hacer el trabajo, guardar el resumen en `monitos/<id>/reportes/<AAAA-MM-DD>` (`titulo`, `fecha`, `intro`, `puntos[]` con `titulo`, `resumen`, `fuente`, `url`, `cierre`, `creado`) y terminar con `estado: "listo"`.
 
+### Las tres teles grandes
+
+- **Sala de Juntas** (`teleSala`): un cuadro por agente con una escena del área que usa. Salen los agentes que ayudan a una sesión y, cuando Calleros o DragTree dicen que andan vigilando, supervisando o coordinando, todas las sesiones que trabajan (de 4 en 4). Sin nadie, la hora y cuántos trabajan.
+- **Área de Dibujo y Diseño** (`pantallaDiseno`): se ve cómo editan un video, una foto, un dibujo o un render, según lo que dice la actividad.
+- **Internet** (`pantallaGrande`): una pestaña por sesión con lo que busca; cambia si descarga, lee una página, compara precios o busca música o video. Sin nadie, lo último que se buscó desde que se abrió la página.
+
+Al tocarlas se abre la lista. Las escenas son adornos: lo real es quién, en qué área y qué dice su actividad.
+
+Una sesión que usa varios agentes a la vez puede decir cuáles con `ayudantes: [{ "nombre", "area", "actividad" }]` (hasta 6) en su documento de `visitas`; cada uno sale como monito y en la tele.
+
 ## Memoria, archivo y pantalla
 
 Tres cuartos trabajan con lo que dejan los monitos programados. Los tres se pueden tocar:

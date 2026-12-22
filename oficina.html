@@ -435,7 +435,7 @@ const AREAS = {
   'escritorio':     { letrero: 'ESCRITORIO',     x0: 11, y0: 2,  x1: 20, y1: 8,  lx: 208, ly: 168, pose: 'teclear' },
   'biblioteca':     { letrero: 'BIBLIOTECA',     x0: 1,  y0: 2,  x1: 9,  y1: 8,  lx: 48,  ly: 168, pose: 'leer' },
   'internet':       { letrero: 'INTERNET',       x0: 22, y0: 2,  x1: 30, y1: 8,  lx: 384, ly: 168, pose: 'teclear' },
-  'sala de juntas': { letrero: 'SALA DE JUNTAS', x0: 1,  y0: 15, x1: 14, y1: 20, lx: 64,  ly: 210, pose: 'hablar' },
+  'sala de juntas': { letrero: 'SALA DE JUNTAS', x0: 1,  y0: 15, x1: 14, y1: 20, lx: 168, ly: 210, pose: 'hablar' },
   'descanso':       { letrero: 'DESCANSO',       x0: 16, y0: 15, x1: 30, y1: 20, lx: 304, ly: 210, pose: 'descansar' },
   'calleros':       { letrero: 'OFICINA CALLEROS', x0: 1, y0: 27, x1: 12, y1: 36, lx: 56,  ly: 408, pose: 'teclear' },
   'cerebro delta':  { letrero: 'CEREBRO DELTA',  x0: 17, y0: 27, x1: 30, y1: 36, lx: 316, ly: 408, pose: 'leer' },
@@ -480,14 +480,14 @@ const LUGARES = {
     L(25, 8, 'izq', { tubo: true }),                                   // junto a la terminal del periférico
   ],
   'sala de juntas': [
-    L(3, 17, 'der', { ox: 2, oy: 8 }),
-    L(5, 16, 'abajo', { oy: 4, sentado: true, silla: 'madera' }),
-    L(9, 16, 'abajo', { oy: 4, sentado: true, silla: 'madera' }),
-    L(5, 19, 'arriba', { oy: -6, sentado: true, silla: 'madera' }),
-    L(9, 19, 'arriba', { oy: -6, sentado: true, silla: 'madera' }),
-    L(7, 16, 'abajo', { oy: 4, sentado: true, silla: 'madera' }),
-    L(7, 19, 'arriba', { oy: -6, sentado: true, silla: 'madera' }),
-    L(11, 17, 'izq', { ox: -2, oy: 8, sentado: true, silla: 'madera' }),
+    L(3, 18, 'der', { ox: 2, oy: 8 }),
+    L(5, 17, 'abajo', { oy: 4, sentado: true, silla: 'madera' }),
+    L(9, 17, 'abajo', { oy: 4, sentado: true, silla: 'madera' }),
+    L(5, 20, 'arriba', { oy: -6, sentado: true, silla: 'madera' }),
+    L(9, 20, 'arriba', { oy: -6, sentado: true, silla: 'madera' }),
+    L(7, 17, 'abajo', { oy: 4, sentado: true, silla: 'madera' }),
+    L(7, 20, 'arriba', { oy: -6, sentado: true, silla: 'madera' }),
+    L(11, 18, 'izq', { ox: -2, oy: 8, sentado: true, silla: 'madera' }),
   ],
   'descanso': [
     L(18, 16, 'abajo', { oy: -15, sentado: true }),
@@ -551,7 +551,7 @@ const LUGARES = {
     L(73, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
     L(70, 82, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
     L(73, 82, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(72, 64, 'arriba'),                                               // revisando el corte en la pantalla grande
+    L(72, 65, 'arriba'),                                               // revisando el corte en la pantalla grande
     L(75, 85, 'abajo'),                                                // grabando frente a la pantalla verde
   ],
   'diseno aux 1': [
@@ -1533,17 +1533,9 @@ function mesaEdicion(tx, ty, area, idx){   // escritorio de edición: dos monito
 }
 function estudioClipping(){
   /* ----- Centro de diseño (la oficina central) ----- */
-  bloquear(69, 61, 74, 62);
-  mueble(62 * T + 15, (t) => {                                         // la pantalla grande, en la pared de arriba: el clip vertical y su línea de tiempo
-    const on = hayAlguien('centro de diseno') || hayAlguien('diseno aux 1'), x = 1106, y = 960;
-    R(x + 20, y + 44, 3, 5, K); R(x + 69, y + 44, 3, 5, K);           // soportes
-    R(x, y, 92, 46, K); R(x + 1, y + 1, 90, 44, '#2b2f3a'); R(x + 1, y + 1, 90, 1, '#4a5368'); R(x + 3, y + 3, 86, 40, '#0b1220');
-    R(x + 6, y + 6, 20, 34, on ? '#1f3550' : '#141b28');               // el clip en vertical (9:16)
-    if (on){ disco(x + 16, y + 16, 4, '#f2c9a0'); R(x + 10, y + 21, 12, 12, '#d97757'); R(x + 7, y + 35, 18, 2, '#ffffff'); R(x + 9, y + 36, 14, 1, '#111'); }
-    lineaDeTiempo(x + 30, y + 8, 56, 28, on ? t : 0, 3);
-    R(x + 84, y + 5, 3, 3, on && Math.floor(t * 2) % 2 ? '#ff5b5b' : '#5a1e1e');   // REC
-    g.globalAlpha = on ? 0.12 : 0.05; R(x + 2, y + 47, 88, 10, '#7fd0ff'); g.globalAlpha = 1;   // el brillo en el piso
-  });
+  bloquear(69, 61, 76, 63);
+  mueble(64 * T + 9, pantallaDiseno);                                  // la pantalla grande: se ve cómo van editando
+  zonaLectura(PANTALLA_DISENO.x, PANTALLA_DISENO.y, PANTALLA_DISENO.w, PANTALLA_DISENO.h, 'La pantalla de diseño: qué se está haciendo', panelPantallaDiseno);
   for (const [x, y, i] of [[70, 77, 0], [73, 77, 1], [70, 81, 2], [73, 81, 3]]) mesaEdicion(x, y, 'centro de diseno', i);
   bloquear(69, 76, 69, 77);
   mueble(77 * T + 15, (t) => {                                         // el servidor de render
@@ -1571,7 +1563,7 @@ function estudioClipping(){
     for (let i = 0; i < 4; i++){ R(x + 3 + i * 10, y + 3, 8, 8, '#f7f3ea'); R(x + 4 + i * 10, y + 4, 6, 4, COLOR_CLIP[i]); R(x + 4 + i * 10, y + 9, 5, 1, '#9a9488'); }
   });
   for (const [x, y, i] of [[70, 69, 0], [74, 69, 1]]) mesaEdicion(x, y, 'diseno aux 1', i);
-  planta(76, 72);
+  planta(74, 74);
   for (const [x, y, i] of [[56, 77, 0], [59, 77, 1]]) mesaEdicion(x, y, 'diseno aux 2', i);
   bloquear(55, 74, 57, 74); storyboard(884, 1178, true);
   bloquear(55, 81, 58, 81);
@@ -1636,13 +1628,13 @@ function estudioClipping(){
     for (let f = 0; f < 3; f++) for (let i = 0; i < 4; i++) R(947 + i * 3, 1034 + f * 7, 2, 5, COLOR_CLIP[(f * 4 + i) % COLOR_CLIP.length]);
     g.globalAlpha = 0.25 + 0.1 * Math.sin(t * 2); R(946, 1032, 12, 22, '#7fe7ff'); g.globalAlpha = 1;
   });
-  bloquear(75, 61, 76, 62);
-  mueble(62 * T + 15, () => {                                          // cabina para llamadas (focus pod)
-    R(1198, 962, 34, 46, K); R(1199, 963, 32, 44, '#3a4a5a'); R(1201, 966, 28, 30, '#9fd3e6'); R(1201, 966, 28, 2, '#d6f1fa');
-    R(1213, 982, 6, 10, '#d97757'); disco(1216, 979, 3, '#f2c9a0'); R(1206, 997, 18, 8, '#2a3440');   // banquito y quien habla
-    R(1203, 968, 1, 26, 'rgba(255,255,255,0.5)'); R(1201, 1000, 28, 4, '#26323d');
+  bloquear(75, 73, 76, 74);
+  mueble(74 * T + 15, () => {                                          // cabina para llamadas (focus pod)
+    R(1198, 1154, 34, 46, K); R(1199, 1155, 32, 44, '#3a4a5a'); R(1201, 1158, 28, 30, '#9fd3e6'); R(1201, 1158, 28, 2, '#d6f1fa');
+    R(1213, 1174, 6, 10, '#d97757'); disco(1216, 1171, 3, '#f2c9a0'); R(1206, 1189, 18, 8, '#2a3440');   // banquito y quien habla
+    R(1203, 1160, 1, 26, 'rgba(255,255,255,0.5)'); R(1201, 1192, 28, 4, '#26323d');
   });
-  planta(76, 64);
+  planta(76, 65);
   zonaLectura(1104, 1166, 128, 230, 'Centro de diseño: la oficina central del Área de Dibujo y Diseño', () => mensaje('Centro de diseño', 'La oficina central del Área de Dibujo y Diseño: mesas de edición con doble monitor, la pantalla grande con el corte del día, el servidor de render y el set de pantalla verde con aro de luz para grabar. Aquí trabaja todo lo creativo: edición de video, clips, videos de GTA, fondos de pantalla, fotografía, dibujo y diseño.'));
   zonaLectura(880, 1024, 128, 144, 'Lounge de diseño: donde descansan los del Área de Dibujo y Diseño', () => mensaje('Lounge de diseño', 'El lugar para descansar del Área de Dibujo y Diseño: sillón, pufs, futbolito y barra de café. Los que hacen video, fotos, dibujo y diseño vienen aquí entre trabajo y trabajo.'));
 }
@@ -2003,15 +1995,16 @@ function construirMuebles(){
 
   /* Internet */
   bloquear(23, 2, 29, 2);
-  mueble(48, (t) => {
-    R(368, 30, 112, 18, K);
-    R(369, 31, 110, 10, '#4a5368'); R(369, 31, 110, 1, '#66718a');
-    R(369, 41, 110, 6, '#353c4c'); R(369, 41, 110, 1, '#2a2f3c');
+  zonaLectura(TELE_INTERNET.x, TELE_INTERNET.y, TELE_INTERNET.w, TELE_INTERNET.h, 'La tele: qué se está buscando en internet', panelTeleInternet);
+  mueble(52, (t) => {
+    R(368, 34, 112, 18, K);
+    R(369, 35, 110, 10, '#4a5368'); R(369, 35, 110, 1, '#66718a');
+    R(369, 45, 110, 6, '#353c4c'); R(369, 45, 110, 1, '#2a2f3c');
     for (const sx of [392, 424, 456]){
-      R(sx - 7, 34, 14, 5, K); R(sx - 6, 35, 12, 3, '#cfd6e2');
-      for (let i = 0; i < 6; i++) R(sx - 6 + i * 2, 35, 1, 1, '#9aa3b5');
+      R(sx - 7, 38, 14, 5, K); R(sx - 6, 39, 12, 3, '#cfd6e2');
+      for (let i = 0; i < 6; i++) R(sx - 6 + i * 2, 39, 1, 1, '#9aa3b5');
     }
-    for (let i = 0; i < 8; i++) R(372 + i * 13, 43, 2, 1, (Math.floor(t * 3 + i * 1.7) % 3) ? '#3ddc84' : '#1d4a30');
+    for (let i = 0; i < 8; i++) R(372 + i * 13, 47, 2, 1, (Math.floor(t * 3 + i * 1.7) % 3) ? '#3ddc84' : '#1d4a30');
   });
   bloquear(30, 2, 30, 7);
   for (let i = 0; i < 3; i++){
@@ -2038,18 +2031,21 @@ function construirMuebles(){
   });
 
   /* Sala de juntas */
-  bloquear(4, 17, 10, 18);
-  mueble(305, () => {
-    R(64, 271, 112, 34, K);
-    R(65, 272, 110, 25, '#7a5131'); R(65, 272, 110, 1, '#94653f');
-    R(65, 297, 110, 6, '#563720'); R(65, 297, 110, 1, '#43291a');
-    R(68, 303, 3, 2, K); R(169, 303, 3, 2, K);
-    R(80, 277, 8, 10, '#f3f0e6'); R(81, 279, 6, 1, '#bdb6a5'); R(81, 281, 5, 1, '#bdb6a5'); R(81, 283, 6, 1, '#bdb6a5');
-    R(110, 278, 12, 9, K); R(111, 279, 10, 7, '#c9ced8'); R(111, 279, 10, 1, '#e6e9ef');
-    R(140, 279, 3, 7, K); R(141, 280, 1, 5, '#8fd3ff'); R(150, 283, 3, 7, K); R(151, 284, 1, 5, '#8fd3ff');
-    R(126, 285, 10, 7, '#f3f0e6'); R(127, 287, 8, 1, '#d97757');
+  bloquear(4, 18, 10, 19);
+  mueble(321, () => {
+    R(64, 287, 112, 34, K);
+    R(65, 288, 110, 25, '#7a5131'); R(65, 288, 110, 1, '#94653f');
+    R(65, 313, 110, 6, '#563720'); R(65, 313, 110, 1, '#43291a');
+    R(68, 319, 3, 2, K); R(169, 319, 3, 2, K);
+    R(80, 293, 8, 10, '#f3f0e6'); R(81, 295, 6, 1, '#bdb6a5'); R(81, 297, 5, 1, '#bdb6a5'); R(81, 299, 6, 1, '#bdb6a5');
+    R(110, 294, 12, 9, K); R(111, 295, 10, 7, '#c9ced8'); R(111, 295, 10, 1, '#e6e9ef');
+    R(140, 295, 3, 7, K); R(141, 296, 1, 5, '#8fd3ff'); R(150, 299, 3, 7, K); R(151, 300, 1, 5, '#8fd3ff');
+    R(126, 301, 10, 7, '#f3f0e6'); R(127, 303, 8, 1, '#d97757');
   });
   planta(1, 20); planta(14, 20);
+  bloquear(1, 15, 6, 15);
+  mueble(261, teleSala);                                               // la tele grande, frente a la mesa
+  zonaLectura(TELE_SALA.x, 208, TELE_SALA.w, 50, 'La tele: qué está haciendo cada agente', panelTeleSala);
 
   /* Descanso */
   bloquear(17, 15, 20, 15);
@@ -2415,11 +2411,11 @@ function adornosFijos(){
   R(465, 161, 14, 11, K); R(466, 162, 12, 9, '#f6d8a8'); R(471, 164, 2, 6, '#3a8f3a'); R(469, 166, 1, 2, '#3a8f3a'); R(470, 167, 1, 1, '#3a8f3a'); R(473, 165, 1, 2, '#3a8f3a'); R(466, 169, 12, 2, '#d9a066');
   // Tapete de la entrada
   R(483, 178, 12, 28, '#6b3b2a'); for (let i = 0; i < 6; i++) R(484, 180 + i * 4, 10, 1, '#7d4a35');
-  // Sala de juntas: pizarrón con el plan
-  R(34, 216, 60, 21, K); R(35, 217, 58, 17, '#f4f6f8'); R(35, 234, 58, 2, '#aeb5bd');
-  R(58, 219, 12, 6, '#d97757'); R(40, 228, 10, 5, '#4f86d9'); R(59, 228, 10, 5, '#3ca24c'); R(78, 228, 10, 5, '#8a58cf');
-  R(63, 225, 1, 1, '#555'); R(45, 226, 39, 1, '#555'); R(45, 226, 1, 2, '#555'); R(64, 226, 1, 2, '#555'); R(83, 226, 1, 2, '#555');
-  R(40, 234, 4, 1, '#d24040'); R(46, 234, 4, 1, '#3570d4');
+  // Sala de juntas: pizarrón con el plan (del otro lado de la puerta; donde estaba va la tele grande)
+  R(147, 217, 38, 20, K); R(148, 218, 36, 16, '#f4f6f8'); R(148, 234, 36, 2, '#aeb5bd');
+  R(161, 219, 10, 5, '#d97757'); R(150, 228, 8, 4, '#4f86d9'); R(162, 228, 8, 4, '#3ca24c'); R(174, 228, 8, 4, '#8a58cf');
+  R(165, 224, 1, 2, '#555'); R(153, 226, 25, 1, '#555'); R(153, 226, 1, 2, '#555'); R(165, 226, 1, 2, '#555'); R(177, 226, 1, 2, '#555');
+  R(151, 234, 4, 1, '#d24040'); R(157, 234, 4, 1, '#3570d4');
   // Descanso: alfombra y pizarrita del café
   R(274, 258, 60, 42, '#c98f3a'); R(276, 260, 56, 38, '#e0aa4f'); R(280, 264, 48, 30, '#c98f3a'); R(282, 266, 44, 26, '#e7b866');
   R(434, 216, 26, 17, K); R(435, 217, 24, 15, '#2f3a33');
@@ -2518,37 +2514,386 @@ function globo(cx, cy, r, t){
   }
   R(cx - r + 2, cy - r + 3, 2, 1, '#a9d6ff');
 }
+/* La tele de Internet: qué anda buscando cada quien. Una pestaña por sesión; se turnan. Lo que se ve cambia con lo que
+   hace: resultados, una descarga, una página que se lee, música o video, o precios que se comparan. */
+const TELE_INTERNET = { x: 369, y: 1, w: 110, h: 34 };                  // con medidas de antes
+const BUSQUEDAS = [];                                                  // lo último que se buscó desde que se abrió la página
+const enInternet = () => [...agentes.values()].filter(a => trabajandoAhora(a) && areaDeTele(a) === 'internet');
+function queBusca(a){   // de «Buscando música libre» sale «música libre»; si no dice qué, el nombre de la sesión
+  const dice = String(a.actividadCruda || a.textoPendiente || '').trim();
+  const q = dice.replace(/^(buscando|busca|investigando|investiga|consultando|navegando|leyendo|revisando|viendo|checando|descargando|bajando|abriendo|comparando)\b\s*/i, '').replace(/^(en |por |la |el )?(internet|la web|web|línea|linea)\b[\s:,.-]*/i, '').trim();
+  return q.length > 2 ? q : a.sesionNombre || (a.nombre === 'Agente' && a.ayuda ? a.ayuda : a.nombre);
+}
+function tipoDeBusqueda(a){
+  const s = sinAcentos((a.actividadCruda || '') + ' ' + a.nombre).toLowerCase();
+  return /descarg|bajando|download/.test(s) ? 'descarga' : /precio|cotiz|compar|costo|cuanto cuesta/.test(s) ? 'precios' : /musica|cancion|audio|youtube|video/.test(s) ? 'medios' : /leyendo|revisando|documentacion|articulo|pagina/.test(s) ? 'pagina' : 'resultados';
+}
+const VUELTA_INTERNET = 9;
+function apuntarBusquedas(gente){
+  for (const a of gente){
+    const que = queBusca(a), dice = a.actividadCruda || '', u = BUSQUEDAS.find(b => b.id === a.id);
+    if (u && u.dice === dice) continue;
+    BUSQUEDAS.unshift({ id: a.id, quien: a.nombre, con: a.ayuda || a.encargo || '', que, dice, cuando: Date.now() / 1000 }); if (BUSQUEDAS.length > 12) BUSQUEDAS.pop();
+  }
+}
+function contenidoWeb(tipo, x, y, w, h, u, t, sem){   // la parte de abajo del navegador; u va de 0 a VUELTA_INTERNET
+  const listo = Math.max(0, Math.min(1, (u - 3) / 3.5));
+  if (u < 2.4){ const c = Math.floor(t * 8) % 8; for (let i = 0; i < 8; i++) R(x + w / 2 + Math.cos(i * Math.PI / 4) * 5 - 1, y + h / 2 + Math.sin(i * Math.PI / 4) * 5 - 1, 2, 2, i === c ? '#2f6fd4' : '#c3cddd'); return; }   // cargando
+  if (tipo === 'descarga'){
+    R(x + 3, y + 2, 11, h - 4, K); R(x + 4, y + 3, 9, h - 6, '#4fa3ff'); const b = Math.floor(t * 4) % 3; R(x + 8, y + 4 + b, 1, 4, '#fff'); R(x + 6, y + 7 + b, 5, 1, '#fff'); R(x + 7, y + 8 + b, 3, 1, '#fff');
+    rotulo(x + 18, y + 2, listo < 1 ? 'DESCARGANDO ' + Math.round(listo * 100) + '%' : 'LISTO', listo < 1 ? '#33415a' : '#24803f', w - 20); R(x + 18, y + 9, w - 22, 4, '#9aa8bf'); R(x + 19, y + 10, Math.round((w - 24) * listo), 2, '#3ca24c');
+  } else if (tipo === 'precios'){
+    const n = 4, a0 = Math.floor((w - 4) / n), mejor = sem % n;
+    for (let i = 0; i < n; i++){ const px = x + 2 + i * a0; R(px, y + 1, a0 - 2, h - 2, i === mejor && u > 6 ? '#bfeecb' : '#ffffff'); R(px, y + 1, a0 - 2, 1, '#c3cddd'); R(px + 2, y + 3, 6, 5, COLOR_CLIP[(i + sem) % 6]);
+      if (u > 3 + i * 0.6){ rotulo(px + 10, y + 3, '$'.repeat(i === mejor ? 1 : 2 + (i + sem) % 2), i === mejor && u > 6 ? '#24803f' : '#33415a', a0 - 11); R(px + 2, y + 10, a0 - 7 - (i * 3) % 5, 1, '#9aa8bf'); } }
+    if (u > 6) flechita(x + 2 + mejor * a0 + a0 * 0.7, y + h - 7, u > 7 && u < 7.4);
+  } else if (tipo === 'medios'){
+    tomaDeVideo(x + 2, y + 1, 28, h - 2, sem, t); R(x + 13, y + h / 2 - 3, 2, 6, '#fff'); R(x + 15, y + h / 2 - 2, 2, 4, '#fff'); R(x + 17, y + h / 2 - 1, 1, 2, '#fff');
+    for (let i = 0; i < Math.floor((w - 38) / 3); i++){ const a = 1 + Math.floor(Math.abs(Math.sin(t * 3 + i * 0.8) * Math.cos(i * 0.5 + t)) * (h - 7)); R(x + 34 + i * 3, y + h - 4 - a, 2, a, i / ((w - 38) / 3) < listo ? '#d24040' : '#9aa8bf'); } R(x + 34, y + h - 2, w - 38, 1, '#c3cddd'); R(x + 34, y + h - 2, Math.round((w - 38) * listo), 1, '#d24040');
+  } else if (tipo === 'pagina'){
+    const baja = Math.floor(Math.max(0, u - 3.4) * 4); recortado(x, y, w, h, () => { for (let i = 0; i < 14; i++){ const yy = y + 2 + i * 3 - baja; if (i % 6 === 0) R(x + 4, yy, 38, 2, '#33415a'); else R(x + 4, yy, (i % 6 < 4 ? w - 40 : w - 10) - (i * 7) % 11, 1, '#9aa8bf'); } for (const q of [1, 7]) R(x + w - 30, y + 2 + q * 3 - baja, 24, 8, COLOR_CLIP[(q + sem) % 6]); });
+    R(x + w - 2, y, 2, h, '#d5deeb'); R(x + w - 2, y + Math.min(h - 5, Math.floor(baja * 0.5)), 2, 5, '#7b8aa3');
+  } else {
+    globo(x + 8, y + Math.floor(h / 2), Math.min(6, Math.floor(h / 2) - 1), t);
+    for (let i = 0; i * 5 + 5 < h + 2; i++) if (u > 2.6 + i * 0.5){ const yy = y + 1 + i * 5; R(x + 19, yy, 4, 3, COLOR_CLIP[(i + sem) % 6]); R(x + 25, yy, Math.min(w - 30, 38 + (i * 13 + sem * 5) % 22), 1, '#2f6fd4'); R(x + 25, yy + 2, Math.min(w - 30, 26 + (i * 17 + sem * 7) % 30), 1, '#9aa8bf'); }
+    if (u > 5){ const [px, py] = porPasos(u, [[5, x + w - 8, y + h - 7], [6.4, x + 44, y + 1], [9, x + 44, y + 1]]); flechita(px, py, u > 6.6 && u < 7); }
+  }
+}
 function pantallaGrande(t){
-  const on = hayAlguien('internet');
-  const x = 386, y = 5, w = 76, h = 24;
-  R(x - 2, y - 2, w + 4, h + 4, K); R(x - 1, y - 1, w + 2, h + 2, '#2b2f3a'); R(x, y, w, h, '#0c1626');
-  R(x + 3, y + 2, w - 6, 5, '#e8eef7'); R(x + 4, y + 3, 2, 2, '#6b7a90'); R(x + 6, y + 5, 1, 1, '#6b7a90');
-  if (on){
-    const largo = Math.min((Math.floor(t * 5) % 26) * 2, w - 18);
-    R(x + 9, y + 4, largo, 1, '#3a4658');
-    if (Math.floor(t * 2) % 2) R(x + 10 + largo, y + 3, 1, 3, '#3a4658');
-  }
-  globo(x + 13, y + 15, 7, t * (on ? 1 : 0.3));
-  const cols = ['#ff5b5b', '#4fa3ff', '#ff9f43'];
-  for (let i = 0; i < 3; i++){
-    const yy = y + 10 + i * 4;
-    R(x + 25, yy, 4, 3, cols[i]);
-    R(x + 31, yy, 16 + ((i * 7 + Math.floor(t * (on ? 2 : 0.2))) % 20), 1, '#9fb3cf');
-    R(x + 31, yy + 2, 10 + (i * 5 % 9), 1, '#53647e');
-  }
+  const { x, y, w, h } = TELE_INTERNET, gente = enInternet(), X = x + 3, Y = y + 3, A = w - 6, B = h - 6;
+  apuntarBusquedas(gente);
+  R(x, y, w, h, K); R(x + 1, y + 1, w - 2, h - 2, '#2b2f3a'); R(x + 1, y + 1, w - 2, 1, '#4a5368'); R(X, Y, A, B, '#0c1626');
+  recortado(X, Y, A, B, () => {
+    if (!gente.length){                                                 // nadie busca: el mundo conectado y lo último que se buscó
+      globo(X + 14, Y + 14, 11, t * 0.4);
+      for (let i = 0; i < 3; i++){ const q = (t * 0.25 + i / 3) % 1; R(X + 14 + Math.cos(i * 2.1 + t * 0.4) * (12 + q * 4), Y + 14 + Math.sin(i * 2.1 + t * 0.4) * 12, 2, 2, '#7fe7ff'); }
+      if (!BUSQUEDAS.length){ rotulo(X + 32, Y + 6, 'EN LINEA', '#5dff7a'); rotulo(X + 32, Y + 15, 'SIN BUSQUEDAS', '#6b7a90'); return; }
+      rotulo(X + 32, Y + 1, 'LO ULTIMO', '#7fd0ff'); BUSQUEDAS.slice(0, 3).forEach((b, i) => rotuloCorre(X + 32, Y + 8 + i * 7, b.que, i ? '#9fb3cf' : '#e8eef7', A - 34, t)); return;
+    }
+    const vuelta = Math.floor(t / VUELTA_INTERNET), cual = vuelta % gente.length, a = gente[cual], u = t % VUELTA_INTERNET, sem = Math.floor(hashTexto(a.id) * 9), que = queBusca(a);
+    R(X, Y, A, 7, '#262d3d'); const vistas = Math.min(gente.length, 5), base = Math.max(0, Math.min(cual - vistas + 1, gente.length - vistas)), chica = 7, larga = A - (vistas - 1) * (chica + 1);   // las pestañas: la que se ve trae su nombre
+    for (let i = 0, px = X; i < vistas; i++){ const va = base + i === cual, an = va ? larga : chica; R(px, Y + (va ? 0 : 1), an, 7, va ? '#e8eef7' : '#3a4358'); R(px + 2, Y + 2, 3, 3, COLOR_CLIP[Math.floor(hashTexto(gente[base + i].id) * 6)]); if (va) rotuloCorre(px + 7, Y + 1, a.nombre + (a.ayuda ? ' PARA ' + a.ayuda : ''), '#33415a', an - 9, t); px += an + 1; }
+    R(X, Y + 7, A, B - 7, '#e8eef7'); R(X + 2, Y + 8, A - 4, 7, '#ffffff'); R(X + 2, Y + 14, A - 4, 1, '#b9c6da'); disco(X + 6, Y + 10, 1, '#6b7a90'); R(X + 7, Y + 12, 2, 1, '#6b7a90');
+    const letras = enLetra(que), van = Math.floor(u * 12), corto = letras.slice(0, van), caben = Math.floor((A - 18) / 4);
+    if (van < letras.length || letras.length <= caben){ const v = corto.slice(-caben), l = rotulo(X + 12, Y + 9, v, '#1f2a3d'); if (Math.floor(t * 3) % 2) R(X + 13 + l, Y + 9, 1, 5, '#2f6fd4'); }   // lo va escribiendo
+    else rotuloCorre(X + 12, Y + 9, letras, '#1f2a3d', A - 18, u - letras.length / 12);
+    contenidoWeb(tipoDeBusqueda(a), X, Y + 15, A, B - 15, u, t, sem);
+  });
+}
+function panelTeleInternet(){
+  const gente = enInternet(), ids = new Set(gente.map(a => a.id)), antes = BUSQUEDAS.filter(b => !ids.has(b.id)).slice(0, 8);
+  let html = gente.length ? '<p>Esto se está buscando ahorita:</p>' + gente.map(a => filaDeTele(a, 'internet', a.ayuda || a.encargo)).join('') : '<p>Ahorita nadie está usando Internet.</p>';
+  if (antes.length) html += '<p style="margin-top:14px">Lo último que se buscó:</p>' + antes.map(b => `<div class="tarjeta" style="border-left-color:#53647e"><i class="tipo">${esc(hace(b.cuando).toUpperCase())}</i><b>${esc(b.quien)}${b.con ? ' · con ' + esc(b.con) : ''}</b><div>${esc(b.dice || b.que)}</div></div>`).join('');
+  abrirPanel('LA TELE DE INTERNET', html);
 }
 function router(t){
   R(355, 22, 11, 6, K); R(356, 23, 9, 4, '#e8e8ee'); R(357, 17, 1, 5, K); R(363, 17, 1, 5, K);
   for (let i = 0; i < 3; i++) R(358 + i * 2, 25, 1, 1, (Math.floor(t * 6 + i * 2) % 3) ? '#3ddc84' : '#1d4a30');
 }
+/* ---------- Pantallas que sí dicen algo: la tele de la Sala de Juntas y la pantalla grande de Diseño ----------
+   LETRA es una letrita de 3 x 5 pixeles para escribir adentro del dibujo (cada renglón, 3 bits). */
+const LETRA = { A: '25755', B: '65656', C: '34443', D: '65556', E: '74647', F: '74644', G: '34553', H: '55755', I: '72227', J: '11153', K: '55655', L: '44447', M: '57755', N: '65555', 'Ñ': '70655', O: '25552',
+  P: '65644', Q: '25563', R: '65655', S: '34216', T: '72222', U: '55557', V: '55552', W: '55775', X: '55255', Y: '55222', Z: '71247', 0: '75557', 1: '26227', 2: '61247', 3: '61216', 4: '55711', 5: '74616', 6: '34757',
+  7: '71122', 8: '75757', 9: '75716', '.': '00002', ':': '02020', '-': '00700', '%': '51245', '/': '11244', '+': '02720', '>': '42124', '(': '12221', ')': '42224', '!': '22202', '?': '61202', '$': '36236' };
+const RENGLONES = new Map();
+const enLetra = s => String(s == null ? '' : s).replace(/[ñÑ]/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'Ñ').toUpperCase().replace(/[^A-ZÑ0-9.:%\/+>()!?$ -]/g, ' ').replace(/\s+/g, ' ').trim();
+function rotulo(x, y, texto, color, ancho){   // escribe en una línea; lo que no cabe en `ancho` pixeles se corta. Regresa lo que midió
+  let s = enLetra(texto);
+  if (ancho) s = s.slice(0, Math.max(0, Math.floor((ancho + 1) / 4))).trim();
+  if (!s) return 0;
+  const llave = color + s;
+  let c = RENGLONES.get(llave);
+  if (!c){                                                             // cada letrero se dibuja una vez y se guarda
+    if (RENGLONES.size > 300) RENGLONES.clear();
+    c = document.createElement('canvas'); c.width = s.length * 4; c.height = 5;
+    const q = c.getContext('2d'); q.fillStyle = color;
+    [...s].forEach((l, i) => { const f = LETRA[l]; if (f) for (let r = 0; r < 5; r++) for (let b = 0; b < 3; b++) if (+f[r] & (4 >> b)) q.fillRect(i * 4 + b, r, 1, 1); });
+    RENGLONES.set(llave, c);
+  }
+  g.drawImage(c, Math.round(x), Math.round(y));
+  return s.length * 4 - 1;
+}
+function rotuloCorre(x, y, texto, color, ancho, t){   // si no cabe, el texto va corriendo
+  const s = enLetra(texto), caben = Math.floor((ancho + 1) / 4);
+  if (s.length <= caben) return rotulo(x, y, s, color, ancho);
+  const largo = (s.length + 3) * 4, d = Math.floor(Math.max(0, (t % (largo / 9 + 2)) - 2) * 9);   // se queda quieto dos segundos y luego da la vuelta
+  recortado(x, y, ancho, 5, () => { rotulo(x - d, y, s, color); rotulo(x - d + largo, y, s, color); });
+  return ancho;
+}
+function recortado(x, y, w, h, pintar){ g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); pintar(); g.restore(); }
+function flechita(x, y, apretado){   // el cursor
+  x = Math.round(x); y = Math.round(y);
+  for (let i = 0; i < 6; i++) R(x - 1, y - 1 + i, Math.min(i, 4) + 3, 2, K);
+  for (let i = 0; i < 5; i++) R(x, y + i, i + 1, 1, apretado ? '#ffd34d' : '#ffffff');
+  R(x + 1, y + 5, 2, 2, apretado ? '#ffd34d' : '#ffffff');
+}
+const suave = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+function porPasos(u, pasos){   // pasos: [[segundo, x, y], …] -> dónde va el cursor en el segundo u
+  let p = pasos[0];
+  for (const q of pasos){ if (u <= q[0]){ const m = suave((u - p[0]) / Math.max(0.01, q[0] - p[0])); return [p[1] + (q[1] - p[1]) * m, p[2] + (q[2] - p[2]) * m]; } p = q; }
+  return [p[1], p[2]];
+}
+
+/* Editando un video. Una vuelta dura CICLO_EDICION segundos: corre la aguja, la navaja corta un clip, el pedazo que sobra se
+   quita y lo demás se recorre, se arrastra un clip nuevo hasta el final, se estira y se exporta. */
+const CICLO_EDICION = 18;
+function montaje(x, y, w, h, u, n){   // solo la línea de tiempo; regresa los puntos que sigue el cursor
+  const color = i => COLOR_CLIP[(i + n) % COLOR_CLIP.length];
+  const alto = Math.max(4, Math.floor((h - 3) * 0.5)), y0 = y + 2, y1 = y0 + alto + 1, util = w - 4;
+  const largos = [0.2, 0.34, 0.2].map(f => Math.round(util * f)), nuevo = Math.round(util * 0.17);
+  R(x, y, w, h, '#0b1220'); R(x, y, w, 1, '#33415a'); for (let i = 0; i < w; i += 6) R(x + i, y, 1, 2, '#53647e');
+  R(x + 2, y0, util, alto, '#141d2e'); if (h >= 12) R(x + 2, y1, util, Math.max(1, y + h - y1 - 1), '#101827');
+  const clip = (cx, cy, cw, c, sel) => {
+    cx = Math.round(cx); cw = Math.round(cw); if (cw < 1) return;
+    R(cx, cy, cw, alto, c); R(cx, cy, cw, 1, 'rgba(255,255,255,0.4)'); R(cx + cw - 1, cy, 1, alto, 'rgba(0,0,0,0.45)');
+    for (let i = 3; i < cw - 2; i += 5) R(cx + i, cy + 2, 2, Math.max(1, alto - 4), 'rgba(0,0,0,0.22)');          // los cuadritos
+    if (sel){ R(cx, cy, cw, 1, '#ffffff'); R(cx, cy + alto - 1, cw, 1, '#ffffff'); R(cx, cy, 1, alto, '#ffffff'); R(cx + cw - 1, cy, 1, alto, '#ffffff'); }
+  };
+  const x0 = x + 2, xb = x0 + largos[0] + 1, queda = Math.round(largos[1] * 0.55), sobra = largos[1] - queda, corte = xb + queda;
+  const cortado = u > 5, quita = suave((u - 6.6) / 1.2), recorre = suave((u - 7.9) / 0.8), estira = Math.round(suave((u - 13) / 1.2) * util * 0.09);
+  clip(x0, y0, largos[0], color(0));
+  if (!cortado) clip(xb, y0, largos[1], color(1), u > 4.2);
+  else { clip(xb, y0, queda - 1, color(1)); if (quita < 1){ g.globalAlpha = 1 - quita * 0.85; clip(corte + 1, y0 - Math.round(quita * (alto + 6)), sobra - 1, color(1), u > 5.9); g.globalAlpha = 1; } }
+  const xc = corte + 1 + Math.round((sobra) * (1 - recorre)), fin = xc + largos[2] + 1, finReal = corte + 1 + largos[2] + 1;
+  clip(xc, y0, largos[2], color(2));
+  const llego = u > 11.6;
+  if (llego) clip(finReal, y0, nuevo + estira, color(4), u < 14.5);
+  if (h >= 12) for (let i = 0; i < util; i += 2){                      // el audio
+    const tope = (llego ? finReal + nuevo + estira : fin) - x0; if (i > tope) break;
+    const a = 1 + Math.floor(Math.abs(Math.sin(i * 0.9 + n) * Math.cos(i * 0.31)) * (y + h - y1 - 2)); R(x0 + i, y + h - 1 - a, 1, a, '#3fae78');
+  }
+  if (u > 4.9 && u < 5.25) R(corte - 1, y, 3, h, '#ffffff');            // ¡zas!: el corte
+  const aguja = u < 4 ? x0 + (corte - x0) * (u / 4) : u < 14.8 ? corte : x0 + (finReal + nuevo + estira - x0) * Math.min(1, (u - 14.8) / 3);
+  R(aguja, y, 1, h, '#ff5b5b'); R(aguja - 1, y, 3, 2, '#ff5b5b');
+  return { corte, medio: y0 + Math.floor(alto / 2), sobra: corte + sobra / 2, y0, alto, finReal, nuevo, estira, color, enClip: aguja < xb ? 0 : aguja < corte ? 1 : aguja < finReal ? 2 : 4, arriba: y };
+}
+function tomaDeVideo(x, y, w, h, cual, t){   // lo que se ve en el monitor de la edición: cuatro tomas distintas
+  recortado(x, y, w, h, () => {
+    const s = y + Math.floor(h * 0.68), mx = x + Math.floor(w / 2);
+    if (cual % 4 === 0){                                                // atardecer con palmeras y un coche
+      R(x, y, w, h, '#ff9a5c'); R(x, y, w, Math.floor(h * 0.3), '#c65a86'); disco(mx + 6, s - 5, 5, '#ffe08a'); R(x, s, w, h, '#3a2f4a');
+      for (let i = 0; i < 5; i++){ const px = x + w - ((t * 12 + i * 13) % (w + 12)); R(px, s - 11, 1, 11, '#2a1830'); R(px - 3, s - 12, 7, 2, '#2f6b45'); }
+      R(mx - 9, s + 1, 16, 4, '#d24040'); R(mx - 6, s - 2, 9, 3, '#7a1f2a'); disco(mx - 5, s + 5, 1, K); disco(mx + 3, s + 5, 1, K);
+    } else if (cual % 4 === 1){                                         // una persona hablando a cámara
+      R(x, y, w, h, '#2f5a78'); R(x + 3, y + 3, 8, 6, '#ffd34d'); const b = Math.round(Math.sin(t * 4));
+      disco(mx, y + Math.floor(h * 0.42) + b, 5, '#f2c9a0'); R(mx - 5, y + Math.floor(h * 0.42) - 5 + b, 11, 3, '#4a2f1f'); R(mx - 1, y + Math.floor(h * 0.42) + 2 + b, 3, Math.floor(t * 6) % 2 ? 2 : 1, '#8a3b2a'); R(mx - 9, y + Math.floor(h * 0.7), 19, h, '#d97757');
+    } else if (cual % 4 === 2){                                         // montañas y nubes
+      R(x, y, w, h, '#8fd3ff'); for (let i = 0; i < 3; i++) R(x + ((t * 3 + i * 19) % (w + 12)) - 12, y + 2 + i * 3, 10, 2, '#ffffff');
+      for (let i = 0; i < 14; i++){ R(x + 4 + i, s - i, 1, i + 1, '#5d6f9a'); R(x + 31 - i, s - i, 1, i + 1, '#4d5f8a'); } R(x, s, w, h, '#4fae5a');
+    } else {                                                            // de noche en la ciudad
+      R(x, y, w, h, '#141a3a'); for (let i = 0; i * 7 < w; i++){ const a = 8 + (i * 7) % 12; R(x + i * 7, y + h - a, 6, a, '#2a3466'); for (let j = 0; j < a - 3; j += 3) if ((i + j + Math.floor(t)) % 3) R(x + i * 7 + 1 + (j % 2) * 2, y + h - a + 2 + j, 1, 1, '#ffd34d'); }
+      disco(x + w - 7, y + 6, 3, '#f7f3ea');
+    }
+  });
+}
+function editorVideo(x, y, w, h, t, sem){
+  const n = Math.floor(t / CICLO_EDICION) + sem, u = t % CICLO_EDICION;
+  const hl = Math.max(15, Math.floor(h * 0.4)), yl = y + h - hl, ha = hl < h ? h - hl - 2 : 0, wm = Math.min(Math.floor(w * 0.46), Math.round(ha * 1.7));
+  const xm = x + w - wm - 1, col = Math.max(1, Math.floor((xm - x - 12) / 13));
+  R(x, y, w, h, '#1c2230');
+  const m = montaje(x + 1, yl, w - 2, hl - 1, u, n);
+  R(xm - 1, y, wm + 2, ha, K); tomaDeVideo(xm, y + 1, wm, ha - 2, m.enClip + n, t);                    // el monitor
+  R(x + 1, y + 1, 7, ha - 2, '#262d3d');                                                              // herramientas: mover, navaja, mano, texto
+  const usa = u > 4 && u < 5.6 ? 1 : 0;
+  for (let i = 0; i < 4 && 3 + i * 7 < ha - 4; i++){ R(x + 2, y + 2 + i * 7, 5, 5, i === usa ? '#d97757' : '#3a4358'); R(x + 4, y + 3 + i * 7, 1, 3, '#e8eef7'); if (i % 2) R(x + 3, y + 4 + i * 7, 3, 1, '#e8eef7'); }
+  const caja = [], toma = n % 2;                                                                       // los clips que hay para usar
+  for (let i = 0; i < col * 2; i++){
+    const cx = x + 11 + (i % col) * 13, cy = y + 2 + Math.floor(i / col) * 11; if (cy + 8 > y + ha) break;
+    caja.push([cx, cy]); R(cx, cy, 11, 8, m.color(i + 3)); R(cx + 1, cy + 5, 9, 2, 'rgba(0,0,0,0.3)'); disco(cx + 3, cy + 3, 1, 'rgba(255,255,255,0.7)');
+  }
+  const de = caja[Math.min(toma, caja.length - 1)] || [x + 14, y + 4], esq = m.finReal + m.nuevo;
+  const pasos = [[0, x + w * 0.5, yl - 5], [3.2, x + w * 0.4, yl - 6], [4.6, m.corte, m.medio], [5.6, m.corte, m.medio], [6.4, m.sobra, m.medio], [7.8, m.sobra + 4, m.arriba - 8], [9.4, de[0] + 6, de[1] + 4], [9.8, de[0] + 6, de[1] + 4],
+    [11.6, m.finReal + 5, m.medio], [12.8, esq - 1, m.medio], [14.2, esq + Math.round((w - 6) * 0.09), m.medio], [15.2, x + w * 0.7, y + ha * 0.6]];
+  const [px, py] = porPasos(u, pasos);
+  if (u > 9.8 && u < 11.6){ const bw = Math.round(11 + (m.nuevo - 11) * suave((u - 9.8) / 1.8)); g.globalAlpha = 0.9; R(px - 5, py - 4, bw, m.alto, m.color(4)); R(px - 5, py - 4, bw, 1, '#ffffff'); g.globalAlpha = 1; }   // el clip que va arrastrando
+  if (u > 14.8){                                                                                      // exportando
+    const p = Math.min(1, (u - 14.8) / 2.7), bx = x + 11, bw = xm - bx - 4;
+    if (bw > 24){ R(bx - 1, y + 1, bw + 2, ha - 2, K); R(bx, y + 2, bw, ha - 4, '#2a3347'); rotulo(bx + 2, y + 5, p < 1 ? 'EXPORTANDO' : 'LISTO!', '#e8eef7', bw - 3); R(bx + 2, y + 13, bw - 4, 4, K); R(bx + 3, y + 14, Math.round((bw - 6) * p), 2, '#5dff7a'); if (ha > 26) rotulo(bx + 2, y + 20, Math.round(p * 100) + '%', '#5dff7a'); }
+  }
+  if (u < 14.8 || u > 17.5) flechita(px, py, (u > 5.8 && u < 7.8) || (u > 9.6 && u < 11.6) || (u > 12.9 && u < 14.2));
+  if (u > 4 && u < 5.6){ R(px + 6, py - 3, 5, 3, K); R(px + 7, py - 2, 3, 1, '#ffffff'); }              // trae la navaja
+}
+function editorFoto(x, y, w, h, t, sem){   // recorta la foto, le mueve la luz y le pone color
+  const C = 14, u = t % C, n = Math.floor(t / C) + sem, chica = w < 60, wf = chica ? w - 4 : Math.min(w - 32, Math.round(h * 1.75)), xf = x + 2, luz = suave((u - 6) / 1.4), tono = suave((u - 8.6) / 1.4);
+  R(x, y, w, h, '#1c2230');
+  tomaDeVideo(xf, y + 1, wf, h - 2, n, 0);
+  if (luz < 1){ g.globalAlpha = 0.42 * (1 - luz); R(xf, y + 1, wf, h - 2, '#0a0d18'); g.globalAlpha = 1; }
+  if (tono > 0){ g.globalAlpha = 0.2 * tono; R(xf, y + 1, wf, h - 2, '#ff9a3c'); g.globalAlpha = 1; }
+  const c = suave((u - 1.2) / 2.2), a = Math.round(wf * 0.14 * c), b = Math.round(h * 0.13 * c), cw = wf - a * 2, ch = h - 2 - b * 2;   // el marco del recorte
+  if (u < 13){ g.globalAlpha = u > 4.4 ? 0.88 : 0.5; R(xf, y + 1, wf, b, '#05070c'); R(xf, y + 1 + b + ch, wf, b, '#05070c'); R(xf, y + 1 + b, a, ch, '#05070c'); R(xf + a + cw, y + 1 + b, a, ch, '#05070c'); g.globalAlpha = 1; }
+  if (u < 4.6){ const xx = xf + a, yy = y + 1 + b; R(xx, yy, cw, 1, '#fff'); R(xx, yy + ch - 1, cw, 1, '#fff'); R(xx, yy, 1, ch, '#fff'); R(xx + cw - 1, yy, 1, ch, '#fff'); g.globalAlpha = 0.45; for (const f of [1 / 3, 2 / 3]){ R(xx + cw * f, yy, 1, ch, '#fff'); R(xx, yy + ch * f, cw, 1, '#fff'); } g.globalAlpha = 1; for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) R(xx + i * (cw - 3), yy + j * (ch - 3), 3, 3, '#ffd34d'); }
+  if (chica){ const [px, py] = porPasos(u, [[0, xf + wf * 0.6, y + h * 0.5], [1.2, xf + wf - 2, y + h - 4], [3.4, xf + wf - a - 2, y + h - 4 - b], [14, xf + wf * 0.6, y + h * 0.5]]); return flechita(px, py, u > 1.2 && u < 3.4); }
+  const xs = xf + wf + 3, ws = x + w - xs - 2, val = [0.25 + 0.5 * luz, 0.35 + 0.45 * tono, 0.5 + 0.25 * suave((u - 10.8) / 1)];
+  const ys = i => y + 7 + i * Math.min(11, Math.floor((h - 8) / 3));
+  ['LUZ', 'COLOR', 'NITIDO'].forEach((s, i) => { if (h > 34) rotulo(xs, ys(i) - 5, s, '#9fb3cf', ws); R(xs, ys(i) + 2, ws, 1, '#53647e'); R(xs, ys(i) + 2, Math.round(ws * val[i]), 1, COLOR_CLIP[i + 1]); R(xs + Math.round(ws * val[i]) - 1, ys(i) + 1, 3, 3, '#ffffff'); });
+  const perilla = i => [xs + ws * val[i], ys(i) + 2];
+  const [px, py] = porPasos(u, [[0, xf + wf * 0.6, y + h * 0.6], [1.2, xf + wf - 1, y + h - 3], [3.4, xf + wf - a - 1, y + h - 3 - b], [6, ...perilla(0)], [7.6, ...perilla(0)], [8.6, ...perilla(1)], [10, ...perilla(1)], [10.8, ...perilla(2)], [12, ...perilla(2)], [14, xf + wf * 0.6, y + h * 0.6]]);
+  flechita(px, py, (u > 1.2 && u < 3.4) || (u > 6 && u < 7.4) || (u > 8.6 && u < 10) || (u > 10.8 && u < 11.8));
+}
+const TRAZOS = [   // el dibujo, en trazos: color y puntos (de 0 a 1)
+  ['#4a5368', [[0.05, 0.86], [0.3, 0.84], [0.6, 0.87], [0.95, 0.85]]], ['#d97757', [[0.3, 0.84], [0.3, 0.5], [0.5, 0.28], [0.7, 0.5], [0.7, 0.84]]], ['#8a58cf', [[0.24, 0.55], [0.5, 0.25], [0.76, 0.55]]],
+  ['#4fa3ff', [[0.44, 0.84], [0.44, 0.63], [0.56, 0.63], [0.56, 0.84]]], ['#3ca24c', [[0.86, 0.85], [0.86, 0.62], [0.8, 0.52], [0.86, 0.42], [0.92, 0.52], [0.86, 0.62]]], ['#ffb52e', [[0.12, 0.2], [0.17, 0.14], [0.22, 0.2], [0.17, 0.27], [0.12, 0.2]]] ];
+function mesaDeDibujo(x, y, w, h, t, sem){   // el lápiz va trazando un dibujo en la hoja
+  const C = 16, u = (t + sem * 3) % C, wh = Math.min(w - 16, Math.round(h * 1.9)), xh = x + 11, total = TRAZOS.reduce((s, q) => s + q[1].length - 1, 0);
+  R(x, y, w, h, '#1c2230'); R(xh, y + 1, wh, h - 2, K); R(xh + 1, y + 2, wh - 2, h - 4, '#f7f3ea');
+  let falta = Math.min(1, u / 13) * total, px = xh + wh * 0.5, py = y + h * 0.5, cual = 0;
+  TRAZOS.forEach(([c, p], q) => { for (let i = 1; i < p.length && falta > 0; i++){
+    const f = Math.min(1, falta); falta -= 1; cual = q;
+    const ax = xh + p[i - 1][0] * wh, ay = y + p[i - 1][1] * h, bx = xh + p[i][0] * wh, by = y + p[i][1] * h, k0 = Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay)));
+    for (let s = 0; s <= k0 * f; s++){ px = ax + (bx - ax) * s / k0; py = ay + (by - ay) * s / k0; R(px, py, 2, 2, c); }
+  } });
+  for (let i = 0; i < 6 && i * 6 + 6 < h; i++){ R(x + 2, y + 2 + i * 6, 6, 5, i === cual ? '#ffffff' : K); R(x + 3, y + 3 + i * 6, 4, 3, TRAZOS[i][0]); }   // los colores
+  const xc = xh + wh + 3, wc = x + w - xc - 2; if (wc > 12) for (let i = 0; i < 3; i++){ R(xc, y + 3 + i * 9, wc, 7, i === cual % 3 ? '#3f5a86' : '#2a3347'); R(xc + 2, y + 5 + i * 9, 4, 3, TRAZOS[i * 2][0]); R(xc + 8, y + 6 + i * 9, Math.max(1, wc - 11), 1, '#9fb3cf'); }   // las capas
+  for (let i = 0; i < 6; i++) R(px + 1 + i, py - 1 - i, 2, 2, i < 1 ? K : i < 5 ? '#ffd34d' : '#ff5fa2');   // el lápiz
+}
+function renderizando(x, y, w, h, t, sem){   // un modelo 3D: primero los alambres, luego se va pintando por cuadritos
+  const C = 15, u = (t + sem * 4) % C, p = Math.min(1, Math.max(0, (u - 3) / 10)), wv = w > 90 ? Math.round(w * 0.68) : w, cx = x + Math.floor(wv / 2), r = Math.floor(h * 0.27), cy = y + Math.floor(h * 0.6), gira = t * 0.8;
+  const fondo = (a, b) => { R(x, y, wv, h, a); R(x, cy + r - 1, wv, h, b); };
+  recortado(x, y, wv, h, () => {
+    fondo('#3a3f4d', '#33384a'); for (let i = 0; i < 9; i++) R(x + i * wv / 8, cy + r - 1, 1, h, '#4a5368');
+    for (let f = -1; f <= 1; f += 0.25){ const m = Math.sqrt(1 - f * f) * r; R(cx - m, cy + f * r, m * 2, 1, '#ff9f43'); }
+    for (let k = 0; k < 4; k++){ const s = Math.sin(gira + k * Math.PI / 4); for (let j = -r; j <= r; j += 1) R(cx + s * Math.sqrt(r * r - j * j), cy + j, 1, 1, '#ff9f43'); }
+    const q = 8, cols = Math.ceil(wv / q), filas = Math.ceil(h / q), hechos = Math.floor(p * cols * filas);
+    if (hechos){ g.save(); g.beginPath(); for (let i = 0; i < hechos; i++) g.rect(x + (i % cols) * q, y + Math.floor(i / cols) * q, q, q); g.clip();
+      fondo('#2a2150', '#3d2f6e'); g.globalAlpha = 0.35; R(cx - r, cy + r + 1, r * 2, 2, '#0b0818'); g.globalAlpha = 1;
+const an = Math.round(r * 1.6), aro = s => { for (let i = -an; i <= an; i++){ const yy = Math.sqrt(1 - (i / an) ** 2) * r * 0.42; R(cx + i, cy + s * yy + i * 0.18, 1, 2, '#ffd34d'); } };   // un planeta con su anillo
+      aro(-1); disco(cx, cy, r, '#3f6fd0'); recortado(cx - r, cy - r, r * 2 + 1, r * 2 + 1, () => { for (let yy = -r; yy <= r; yy++){ const m = Math.floor(Math.sqrt(r * r - yy * yy)); for (let xx = -m; xx <= m; xx++) if (Math.sin((xx / r) * 2.2 + gira + yy * 0.12) + Math.cos(yy * 0.5) > 0.9) R(cx + xx, cy + yy, 1, 1, '#7fe0b0'); } });
+      disco(cx - Math.floor(r * 0.4), cy - Math.floor(r * 0.45), Math.max(1, Math.floor(r * 0.16)), '#dff0ff'); aro(1); g.restore(); }
+    if (p > 0 && p < 1){ const i = hechos, bx = x + (i % cols) * q, by = y + Math.floor(i / cols) * q; R(bx, by, q, 1, '#fff'); R(bx, by + q - 1, q, 1, '#fff'); R(bx, by, 1, q, '#fff'); R(bx + q - 1, by, 1, q, '#fff'); }
+  });
+  if (wv < w){ const a = x + wv + 3, b = w - wv - 5; R(x + wv, y, w - wv, h, '#1c2230'); rotulo(a, y + 4, 'RENDER', '#ffd34d', b); rotulo(a, y + 12, Math.round(p * 100) + '%', p >= 1 ? '#5dff7a' : '#ffffff', b); R(a, y + 20, b, 4, K); R(a + 1, y + 21, Math.round((b - 2) * p), 2, '#5dff7a'); for (let i = 0; i < b; i += 3){ const v = 2 + Math.floor(Math.abs(Math.sin(t * 2 + i)) * (h - 32)); R(a + i, y + h - 2 - v, 2, v, '#4fa3ff'); } }
+}
+const DIBUJANTES = { video: ['EDITANDO VIDEO', editorVideo], foto: ['EDITANDO FOTO', editorFoto], dibujo: ['DIBUJANDO', mesaDeDibujo], render: ['HACIENDO RENDER', renderizando] };
+function tipoDeDiseno(a){   // qué clase de trabajo creativo es, por lo que dice que hace (y si no dice, por su nombre)
+  const de = s => { s = sinAcentos(s).toLowerCase(); return /render|blender|\b3d\b/.test(s) ? 'render' : /\bfoto|imagen|portada|miniatura|thumbnail/.test(s) ? 'foto' : /dibuj|ilustra|boceto|\blogos?\b|disenando|pintando/.test(s) ? 'dibujo' : /video|clip|corte|edit|reel|short|mp4|fondo|anima/.test(s) ? 'video' : ''; };
+  return de(a.actividadCruda || a.textoPendiente || '') || de([a.nombre, a.sesionNombre, a.proyecto].filter(Boolean).join(' ')) || 'video';
+}
+const AREAS_DISENO = ['centro de diseno', 'diseno aux 1', 'diseno aux 2', 'diseno aux 3'];
+const trabajandoAhora = a => !a.droide && a.fase !== 'saliendo' && a.estadoTxt === 'trabajando';
+const enDiseno = () => [...agentes.values()].filter(a => trabajandoAhora(a) && AREAS_DISENO.includes(a.areaDestino));
+const PANTALLA_DISENO = { x: 1099, y: 959, w: 132, h: 68 }, TELE_SALA = { x: 17, y: 206, w: 94, h: 52 };   // con medidas de antes
+function pantallaDiseno(t){
+  const { x, y, w, h } = PANTALLA_DISENO, gente = enDiseno(), on = gente.length > 0;
+  R(x + 22, y + h - 2, 4, 7, K); R(x + w - 26, y + h - 2, 4, 7, K); R(x + 16, y + h + 4, 16, 2, K); R(x + w - 32, y + h + 4, 16, 2, K);
+  R(x, y, w, h, K); R(x + 1, y + 1, w - 2, h - 2, '#2b2f3a'); R(x + 1, y + 1, w - 2, 1, '#4a5368'); R(x + 3, y + 3, w - 6, h - 6, '#0b1220');
+  const X = x + 3, Y = y + 3, A = w - 6, B = h - 6;
+  if (on) recortado(X, Y, A, B, () => {
+    const a = gente[Math.floor(t / CICLO_EDICION) % gente.length], [titulo, pinta] = DIBUJANTES[tipoDeDiseno(a)];   // si son varios, uno por vuelta
+    R(X, Y, A, 8, '#262d3d'); if (Math.floor(t * 2) % 2) R(X + 2, Y + 2, 3, 3, '#ff5b5b');
+    const l = rotulo(X + 7, Y + 2, titulo, '#ffd34d', 62), quien = a.ayuda ? a.nombre + ' PARA ' + a.ayuda : a.nombre; rotuloCorre(X + 11 + l, Y + 2, quien, '#cfd8e6', A - l - 14, t);
+    pinta(X, Y + 8, A, B - 8, t, Math.floor(hashTexto(a.id) * 6));
+  });
+  else { const u = (t * 7) % ((A - 24) * 2), v = (t * 5) % ((B - 12) * 2), px = X + (u < A - 24 ? u : (A - 24) * 2 - u), py = Y + (v < B - 12 ? v : (B - 12) * 2 - v);   // en espera: el logo rebota
+    R(px, py, 24, 12, COLOR_CLIP[Math.floor(t / 6) % COLOR_CLIP.length]); for (let i = 0; i < 4; i++) R(px + 9 + i * 2, py + 2 + i, 2, 8 - i * 2, '#0b1220'); }
+  g.globalAlpha = on ? 0.12 : 0.05; R(x + 2, y + h + 6, w - 4, 9, '#7fd0ff'); g.globalAlpha = 1;       // el brillo en el piso
+}
+
+/* La tele de la Sala de Juntas: qué está haciendo cada agente, con una escena del área que está usando.
+   Salen (1) los agentes que ayudan a una sesión, a un monito o a un jefe, y (2) cuando Calleros o DragTree andan
+   vigilando o coordinando, todas las sesiones que estén trabajando. */
+const VIGILA = /vigil|supervis|monitor|coordin|al pendiente|agente|ayudante|sesion/;
+const esJefe = a => a.rol === 'supervisor' || (a.rol === 'visitante' && /calleros|drag ?tree|terrazas/i.test(sinAcentos(a.nombre + ' ' + (a.sesionNombre || ''))));
+function enLaTele(){
+  const todos = [...agentes.values()].filter(trabajandoAhora), out = [], puestos = new Set();
+  const poner = (a, jefe) => { if (!puestos.has(a.id)){ puestos.add(a.id); out.push({ a, jefe, area: areaDeTele(a) }); } };
+  for (const a of todos) if (a.ayudaId || a.encargo) poner(a, a.ayuda || a.encargo);
+  const jefe = todos.find(a => esJefe(a) && (a.areaDestino === 'sala de juntas' || VIGILA.test(sinAcentos(a.actividadCruda).toLowerCase())));
+  if (jefe) for (const a of todos) if (!esJefe(a) && !a.ayudaId && !a.encargo) poner(a, jefe.nombre);
+  if (!out.length) for (const a of todos) if (a.areaDestino === 'sala de juntas') poner(a, '');         // quien está en la junta y no dice con quién
+  return out;
+}
+function areaDeTele(a){   // el área que usa de verdad (si está en diseño pero buscando en internet, sale internet)
+  const d = a.areaDestino || 'escritorio';
+  if (AREAS_DISENO.includes(d) && (a.areaPedida === 'internet' || a.areaPedida === 'biblioteca')) return a.areaPedida;
+  return d;
+}
+const TELE_AREA = { internet: ['INTERNET', '#4fa3ff'], biblioteca: ['BIBLIOTECA', '#e0a458'], escritorio: ['ESCRITORIO', '#5dff7a'], 'sala de juntas': ['EN JUNTA', '#ffd34d'], 'centro de pensado': ['PENSANDO', '#ffe066'], almacen: ['ALMACEN', '#c98a55'],
+  'cerebro delta': ['CEREBRO', '#c79bff'], calleros: ['CALLEROS', '#d97757'], terrazas: ['TERRAZAS', '#ff5b5b'], noticias: ['NOTICIAS', '#ff5fa2'], taller: ['TALLER', '#9aa3ad'], 'taller 2': ['TALLER 2', '#9aa3ad'],
+  'centro de diseno': ['DISEÑO', '#ff5fa2'], 'diseno aux 1': ['DISEÑO', '#ff5fa2'], 'diseno aux 2': ['DISEÑO', '#ff5fa2'], 'diseno aux 3': ['DISEÑO', '#ff5fa2'] };
+function escenaDeArea(area, x, y, w, h, t, a){   // la escena se acomoda al tamaño del cuadro (desde 40 x 11)
+  const sem = Math.floor(hashTexto(a.id) * 9), cx = x + Math.floor(w / 2), cy = y + Math.floor(h / 2);
+  t += sem * 1.7;
+  recortado(x, y, w, h, () => {
+    if (area === 'internet'){                                           // el navegador: busca, salen resultados y el cursor pica uno
+      R(x, y, w, h, '#e8eef7'); R(x, y, w, 4, '#b9c6da'); R(x + 1, y + 1, 1, 1, '#ff5b5b'); R(x + 3, y + 1, 1, 1, '#ffd34d'); R(x + 6, y + 1, w - 8, 2, '#ffffff');
+      const u = t % 7, largo = Math.floor(Math.min(1, u / 2) * (w - 14)); R(x + 7, y + 1, largo, 1, '#33415a'); const gl = Math.min(8, Math.floor((h - 6) / 2)); globo(x + gl + 2, y + 5 + gl, gl, t);
+      if (u > 2) for (let i = 0; y + 6 + i * 4 < y + h - 1; i++) if (u > 2 + i * 0.35){ R(x + gl * 2 + 6, y + 6 + i * 4, Math.min(w - gl * 2 - 9, 14 + (i * 7 + sem * 3) % 16), 1, '#2f6fd4'); R(x + gl * 2 + 6, y + 8 + i * 4, Math.min(w - gl * 2 - 9, 9 + (i * 5) % 12), 1, '#9aa8bf'); }
+      if (u > 4 && h > 14){ const [px, py] = porPasos(u, [[4, x + w - 6, y + h - 4], [5.4, x + gl * 2 + 12, y + 9], [7, x + gl * 2 + 12, y + 9]]); flechita(px, py, u > 5.6 && u < 6); }
+    } else if (AREAS_DISENO.includes(area)){
+      const tipo = tipoDeDiseno(a);
+      if (h >= 26) DIBUJANTES[tipo][1](x, y, w, h, t, sem);
+      else if (tipo === 'video'){ const u = t % CICLO_EDICION, m = montaje(x, y, w, h, u, sem); const [px, py] = porPasos(u, [[0, x + w * 0.7, y + 5], [4.6, m.corte, m.medio], [5.8, m.corte, m.medio], [6.5, m.sobra, m.medio], [7.8, m.sobra, y - 6], [10, x + w - 3, y - 6], [11.6, m.finReal + 3, m.medio], [14, m.finReal + m.nuevo + 3, m.medio], [18, x + w * 0.7, y + 5]]); flechita(px, py, false); }
+      else DIBUJANTES[tipo][1](x, y, w, h, t, sem);
+    } else if (area === 'biblioteca'){                                  // un libro abierto: pasan las hojas y la lupa recorre los renglones
+      R(x, y, w, h, '#4a2f1f'); const bw = Math.min(w - 6, Math.round(h * 2.4)), bx = cx - Math.floor(bw / 2), m = Math.floor(bw / 2);
+      R(bx - 1, y + 1, bw + 2, h - 1, '#8b3a2a'); R(bx, y + 1, m, h - 2, '#f7f0dc'); R(bx + m + 1, y + 1, bw - m - 1, h - 2, '#f1e8cf'); R(bx + m, y + 1, 1, h - 2, '#b9a987');
+      for (let j = 0; y + 3 + j * 3 < y + h - 2; j++){ R(bx + 2, y + 3 + j * 3, m - 4 - (j * 3 + sem) % 4, 1, '#9a8f78'); R(bx + m + 3, y + 3 + j * 3, m - 5 - (j * 5) % 4, 1, '#9a8f78'); }
+      const u = t % 6; if (u < 0.7){ const f = Math.cos(u / 0.7 * Math.PI), a0 = Math.round(Math.abs(f) * (m - 1)); R(f > 0 ? bx + m + 1 : bx + m - a0, y, a0, h - 1, '#fffaf0'); }
+      const lx = bx + 4 + ((u * 1.6) % 1) * (bw - 8), ly = y + 3 + Math.floor(u * 1.6) % Math.max(1, Math.floor((h - 4) / 3)) * 3; disco(lx, ly, 3, K); disco(lx, ly, 2, '#bfe6ff'); R(lx + 2, ly + 2, 3, 2, K);
+    } else if (area === 'escritorio'){                                  // el código se va escribiendo
+      R(x, y, w, h, '#101521'); R(x, y, 4, h, '#1a2232'); const filas = Math.floor((h - 1) / 3), va = (t * 5) % (filas * 8 + 14), cols = ['#c79bff', '#7ed99a', '#4fa3ff', '#ffd34d', '#ff9f8a'];
+      for (let j = 0; j < filas; j++){ R(x + 1, y + 1 + j * 3, 2, 1, '#53647e'); let px = x + 6 + ((j * 2 + sem) % 3) * 3, q = Math.min(5, Math.floor(va - j * 8)); for (let i = 0; i < q; i++){ const l = 3 + (j * 5 + i * 7 + sem) % 7; if (px + l > x + w - 2) break; R(px, y + 1 + j * 3, l, 1, cols[(i + j + sem) % 5]); px += l + 2; } if (va >= j * 8 && va < j * 8 + 8 && Math.floor(t * 4) % 2) R(px, y + j * 3, 1, 3, '#ffffff'); }
+    } else if (area === 'sala de juntas'){                              // platicando
+      R(x, y, w, h, '#2a3f5a'); const e = Math.max(2, Math.min(5, Math.floor(h / 6))), yy = y + h - e, d = Math.min(Math.floor(w * 0.3), 26), habla = Math.floor(t / 1.6) % 2;
+      for (const [s, c] of [[-1, '#d97757'], [1, '#4fa3ff']]){ R(cx + s * d - e - 1, yy - 1, e * 2 + 3, e + 2, c); disco(cx + s * d, yy - e, e, '#f2c9a0'); R(cx + s * d - e, yy - e * 2, e * 2 + 1, 2, '#3a241a'); }
+      const gx = habla ? cx - 1 : cx - d + e + 3, gw = d - e - 1; R(gx, y + 1, gw, Math.max(5, Math.floor(h * 0.3)), '#ffffff'); for (let i = 0; i < 3; i++) if (Math.floor(t * 4) % 4 > i) R(gx + 2 + i * 3, y + 3, 2, 1, '#33415a');
+    } else if (area === 'centro de pensado'){                           // el foco de las ideas
+      R(x, y, w, h, '#2a2440'); const r = Math.max(3, Math.min(8, Math.floor(h * 0.3))), b = 0.5 + 0.5 * Math.sin(t * 2.4), yy = y + Math.floor(h * 0.42); g.globalAlpha = 0.15 + 0.25 * b; disco(cx, yy, r + 4, '#ffe066'); g.globalAlpha = 1; disco(cx, yy, r, b > 0.35 ? '#ffe066' : '#b59a3a'); R(cx - 1, yy + r, 3, 3, '#9aa3ad');
+      for (let i = 0; i < 6; i++){ const q = (t * 0.35 + i / 6) % 1, s = i % 2 ? 1 : -1; R(cx + s * (r + 5 + q * (w / 2 - r - 8)), yy + Math.sin(i * 2 + q * 5) * (h * 0.25), 2, 2, COLOR_CLIP[i]); }
+    } else if (area === 'cerebro delta'){                               // la red de notas
+      R(x, y, w, h, '#1d1636'); const p = [...Array(7)].map((_, i) => [x + 4 + ((i * 37 + sem * 11) % (w - 8)), y + 2 + ((i * 23 + sem * 5) % Math.max(1, h - 4))]).sort((q, s) => q[0] - s[0]);
+      for (let i = 1; i < p.length; i++){ const n = 12, on = Math.floor(t * 9) % (p.length * n); for (let j = 0; j < n; j++) R(p[i - 1][0] + (p[i][0] - p[i - 1][0]) * j / n, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * j / n, 1, 1, Math.abs(i * n + j - on) < 4 ? '#ffffff' : '#6b4fa8'); } p.forEach(([a0, b0], i) => disco(a0, b0, 1, i % 2 ? '#c79bff' : '#7fe7ff'));
+    } else if (area === 'terrazas'){                                    // la pista: el árbol de luces y el carro que sale
+      R(x, y, w, h, '#2f3440'); R(x, y + h - 4, w, 4, '#1c1f28'); for (let i = 0; i < w; i += 6) R(x + ((i - t * 30) % w + w) % w, y + h - 2, 3, 1, '#ffd34d'); const f = faseArbol(t); R(x + 3, y + 1, 4, h - 5, K);
+      for (let i = 0; i < Math.min(5, Math.floor((h - 6) / 2)); i++) R(x + 4, y + 2 + i * 2, 2, 1, f === 5 && i === 4 ? '#5dff7a' : f - 1 === i ? '#ffb52e' : '#4a4030'); const u = t % CICLO_ARBOL, px = x + 10 + (u > 3.2 ? (u - 3.2) * (u - 3.2) * 22 : 0); R(px, y + h - 6, 16, 2, '#d24040'); R(px + 4, y + h - 8, 5, 2, '#d24040'); disco(px + 2, y + h - 4, 1, K); disco(px + 13, y + h - 4, 1, K);
+    } else if (area === 'noticias'){                                    // el noticiero, con su cintillo
+      R(x, y, w, h, '#1d2f6b'); disco(cx, y + Math.floor(h * 0.36), Math.max(2, Math.floor(h * 0.17)), '#f2c9a0'); R(cx - Math.floor(h * 0.3), y + Math.floor(h * 0.55), Math.floor(h * 0.6), h, '#2a2e38'); R(x, y + h - 4, w, 4, '#d24040'); for (let i = 0; i < 6; i++) R(x + w - ((t * 14 + i * 13) % (w + 13)), y + h - 3, 9, 1, '#ffffff');
+    } else if (area === 'almacen'){                                     // cajas que se acomodan
+      R(x, y, w, h, '#3b2f26'); for (let j = 1; j <= 2; j++) R(x + 2, y + Math.floor(h * j / 2) - 1, w - 4, 1, '#8a5a32'); const n = Math.floor(t * 1.5) % 14; for (let i = 0; i < n; i++) R(x + 4 + (i % 7) * 5, y + Math.floor(h * (i < 7 ? 1 : 2) / 2) - 5, 4, 4, COLOR_CLIP[i % 6]);
+    } else if (/taller/.test(area)){                                    // el engrane
+      R(x, y, w, h, '#33383f'); const r = Math.max(3, Math.floor(h * 0.32)); for (let i = 0; i < 8; i++) R(cx + Math.cos(t + i * Math.PI / 4) * (r + 1) - 1, cy + Math.sin(t + i * Math.PI / 4) * (r + 1) - 1, 3, 3, '#9aa3ad'); disco(cx, cy, r, '#9aa3ad'); disco(cx, cy, Math.max(1, Math.floor(r / 3)), '#33383f');
+    } else {                                                            // papeles: se van palomeando los pendientes
+      R(x, y, w, h, '#6b4426'); const pw = Math.min(w - 10, 34), px = cx - Math.floor(pw / 2), filas = Math.max(1, Math.floor((h - 3) / 4)), va = Math.floor(t * 0.9) % (filas + 2); R(px, y + 1, pw, h - 1, '#f7f3ea'); for (let j = 0; j < filas; j++){ R(px + 2, y + 3 + j * 4, 2, 2, j < va ? '#3ca24c' : '#c9c0ae'); R(px + 6, y + 3 + j * 4, pw - 10 - (j * 5) % 8, 1, '#8a8272'); }
+    }
+  });
+}
 function teleSala(t){
-  const on = hayAlguien('sala de juntas');
-  R(163, 215, 56, 22, K); R(164, 216, 54, 20, '#2b2f3a'); R(166, 218, 50, 16, on ? '#0f1b2b' : '#151a22');
-  if (on){
-    const cols = ['#d97757', '#4fa3ff', '#3ca24c', '#ffd34d', '#8a58cf'];
-    for (let i = 0; i < 5; i++){ const h = 4 + ((i * 5 + Math.floor(t * 1.5)) % 10); R(170 + i * 9, 232 - h, 6, h, cols[i]); }
-    R(168, 218, 20, 1, '#9fb3cf');
-  } else R(214, 232, 1, 1, '#d24040');
+  const { x, y, w, h } = TELE_SALA, lista = enLaTele(), X = x + 3, Y = y + 3, A = w - 6, B = h - 6;
+  R(x + 20, y + h - 2, 4, 5, K); R(x + w - 24, y + h - 2, 4, 5, K); R(x + 15, y + h + 2, 14, 2, K); R(x + w - 29, y + h + 2, 14, 2, K);
+  R(x, y, w, h, K); R(x + 1, y + 1, w - 2, h - 2, '#2b2f3a'); R(x + 1, y + 1, w - 2, 1, '#4a5368'); R(X, Y, A, B, '#0b1220');
+  recortado(X, Y, A, B, () => {
+    if (!lista.length){                                                 // nadie con agentes: la hora y cuántos están trabajando
+      const d = new Date(), hora = String(d.getHours()).padStart(2, '0') + (Math.floor(t) % 2 ? ':' : '.') + String(d.getMinutes()).padStart(2, '0'), n = [...agentes.values()].filter(trabajandoAhora).length;
+      g.save(); g.translate(X + A / 2 - 28, Y + 6); g.scale(3, 3); rotulo(0, 0, hora, '#7fd0ff'); g.restore();
+      const s = 'TRABAJANDO: ' + n; rotulo(X + (A - s.length * 4) / 2, Y + 27, s, n ? '#5dff7a' : '#6b7a90'); rotulo(X + (A - 67) / 2, Y + 36, 'SIN AGENTES AHORA', '#6b7a90'); return;
+    }
+    const paginas = Math.ceil(lista.length / 4), pag = Math.floor(t / 8) % paginas, van = lista.slice(pag * 4, pag * 4 + 4), n = van.length;
+    R(X, Y, A, 7, '#262d3d'); if (Math.floor(t * 1.5) % 2) R(X + 2, Y + 2, 3, 3, '#ff5b5b'); const jefes = [...new Set(lista.map(v => v.jefe).filter(Boolean))];
+    rotulo(X + 7, Y + 1, jefes.length && Math.floor(t / 4) % 2 ? 'CON ' + jefes[Math.floor(t / 8) % jefes.length] : lista.length + (lista.length === 1 ? ' AGENTE' : ' AGENTES'), '#e8eef7', A - 10 - paginas * 4);
+    if (paginas > 1) for (let i = 0; i < paginas; i++) R(X + A - 4 * (paginas - i), Y + 3, 2, 2, i === pag ? '#ffffff' : '#53647e');
+    const cols = n > 1 ? 2 : 1, filas = n > 2 ? 2 : 1, cw = Math.floor((A - (cols - 1) * 2) / cols), ch = Math.floor((B - 8 - (filas - 1)) / filas);
+    van.forEach(({ a, jefe, area }, i) => {
+      const solo = n === 3 && i === 2, an = solo ? A : cw, px = X + (i % cols) * (cw + 2), py = Y + 8 + Math.floor(i / cols) * (ch + 1), [nombre, color] = TELE_AREA[area] || [NOMBRE_AREA[area] || area, '#9fb3cf'];
+      const alto = filas > 1 ? ch - 7 : ch - 14; R(px, py, an, ch, '#1a2130'); R(px, py, 1, 6, color);
+      const quien = a.nombre === 'Agente' && jefe ? 'DE ' + jefe : a.nombre, turno = Math.floor(t / 5 + i * 0.25) % 2;
+      if (filas > 1 && !solo){ if (turno) rotuloCorre(px + 3, py + 1, quien, '#cfd8e6', cw - 4, t % 5 + 0.5); else rotulo(px + 3, py + 1, nombre, color, cw - 3); }
+      else if (solo){ const l = rotulo(px + 3, py + 1, nombre, color, 42); rotuloCorre(px + l + 8, py + 1, quien, '#cfd8e6', an - l - 10, t); }
+      else { rotulo(px + 3, py + 1, nombre, color, an - 3); rotuloCorre(px + 2, py + ch - 6, quien, '#cfd8e6', an - 4, t); }
+      escenaDeArea(area, px, py + 7, an, alto, t, a);
+    });
+  });
+  g.globalAlpha = lista.length ? 0.14 : 0.06; R(x + 2, y + h + 4, w - 4, 8, '#7fd0ff'); g.globalAlpha = 1;
+}
+const filaDeTele = (a, area, jefe) => `<div class="tarjeta" style="border-left-color:${(TELE_AREA[area] || [0, '#9fb3cf'])[1]}"><i class="tipo">${esc(String(NOMBRE_AREA[area] || area).toUpperCase())}</i><b>${esc(a.nombre)}${jefe ? ' · con ' + esc(jefe) : ''}</b><div>${esc(a.actividadCruda || a.textoPendiente || 'Trabajando')}</div></div>`;
+function panelTeleSala(){
+  const lista = enLaTele();
+  abrirPanel('LA TELE DE LA SALA DE JUNTAS', lista.length ? `<p>Esto está haciendo cada quien ahorita:</p>` + lista.map(v => filaDeTele(v.a, v.area, v.jefe)).join('')
+    : '<p>Ahorita ninguna sesión está usando agentes y nadie anda supervisando.</p><p class="meta">Cuando una sesión use agentes, o Calleros o DragTree se pongan a vigilar, aquí y en la tele sale qué hace cada uno y en qué área.</p>');
+}
+function panelPantallaDiseno(){
+  const gente = enDiseno();
+  abrirPanel('LA PANTALLA DE DISEÑO', gente.length ? '<p>Lo que se está haciendo ahorita en el Área de Dibujo y Diseño:</p>' + gente.map(a => filaDeTele(a, a.areaDestino, a.ayuda)).join('')
+    : '<p>Ahorita nadie está trabajando en el Área de Dibujo y Diseño.</p><p class="meta">Cuando alguien edite un video, una foto, dibuje o haga un render, aquí se ve cómo lo va armando.</p>');
 }
 /* ---------- Túnel central: una banda que baja del pasillo de la ampliación al pasillo 4 ----------
    Es el tronco de la red: de él salen ramales (canales con tapa de vidrio en el piso) a la Oficina Calleros,
@@ -2735,7 +3080,6 @@ function paredesAnimadas(t){
   relojPared(264, 24);
   pantallaGrande(t);
   router(t);
-  teleSala(t);
   ventana(278, 217, 52, 15, t);
   ventana(162, 418, 28, 11, t);         // Oficina Calleros
   tableroProyectos(t);
@@ -3356,12 +3700,19 @@ const EN_ESTUDIO = { escritorio: 'centro de diseno', biblioteca: 'diseno aux 1',
    como ayudantes de esa sesión mientras trabajan. A los jefes de un equipo (DragTree, Calleros) los ayuda su agente
    de siempre (Nitro, el Ayudante), así que para ellos no sale uno extra. */
 const AYUDA_FRESCA = 3 * 60000;
+/* Si usa varios agentes a la vez, vienen en `ayudantes`: [{ nombre, area, actividad }] (lo puede escribir una sesión con pase) */
+function agentesALaVez(r, ahora){
+  if (!Array.isArray(r.ayudantes) || String(r.estado || '').toLowerCase() !== 'trabajando') return [];
+  return r.ayudantes.filter(x => x && typeof x === 'object' && x.actividad && ahora - (fecha(x.visto) || ahora) < 30 * 60000).slice(0, 6)
+    .map(x => ({ nombre: String(x.nombre || '').slice(0, 18), area: String(x.area || ''), actividad: String(x.actividad).slice(0, 60), modelo: x.modelo }));
+}
 function ayudantesDe(lista, ahora){
   const llave = r => String(r.id ?? r.nombre ?? '').trim().toLowerCase();
   const porId = new Map(lista.filter(r => r && typeof r === 'object').map(r => [llave(r), r]));
   const out = [];
   const agente = (padre, id, hace, area, modelo) => ({ id: id + '~agente', nombre: 'Agente', ayuda: String(padre.nombre || padre.id || '').slice(0, 18), ayudaId: id,
-    area: normalizarArea(area) || areaDeTexto(hace), actividad: hace, estado: 'trabajando', modelo: modelo || null, fijo: true, suelto: true, rol: 'ayudante',
+    area: normalizarArea(area) || areaDeTexto(hace), actividad: hace, estado: 'trabajando', modelo: modelo || null, fijo: true, suelto: true, rol: 'ayudante', seccion: esDeClipping(padre) ? 'Diseño' : '',   // el agente de un video también trabaja en diseño
+   
     actualizado: new Date(ahora).toISOString() });
   for (const r of porId.values()){
     if (r.padre && r.rol !== 'supervisor'){                            // sesión abierta por otra sesión (un supervisor es independiente)
@@ -3369,6 +3720,8 @@ function ayudantesDe(lista, ahora){
       if (p && String(r.estado || '').toLowerCase() === 'trabajando'){ r.ayuda = String(p.nombre || p.id).slice(0, 18); r.ayudaId = llave(p); }
     }
     if (r.rol === 'programado' || r.rol === 'ayudante') continue;
+    const varios = agentesALaVez(r, ahora);                           // si dice cuáles son todos sus agentes, sale cada uno
+    if (varios.length){ varios.forEach((x, i) => out.push(Object.assign(agente(r, llave(r) + '~' + (i + 1), x.actividad, x.area, x.modelo), { nombre: x.nombre || 'Agente ' + (i + 1), ayudaId: llave(r) }))); continue; }
     const hace = String(r.ayudante_actividad || ''), visto = fecha(r.ayudante_visto) || fecha(r.actualizado) || 0;
     if (!hace || ahora - visto > AYUDA_FRESCA) continue;
     const plan = r.casa && PLANES.get(r.casa);
@@ -3427,6 +3780,7 @@ function procesar(datos){
     a.actividadCruda = String(r.actividad || '');
     a.sesionId = String(r.sesion_id || r.id || ''); a.tePide = r.te_pide || ''; a.loUltimo = r.lo_ultimo || '';
     a.sesionNombre = r.sesion_nombre || ''; a.sesionesExtra = r.sesiones_extra || 0; a.proyecto = r.proyecto || '';
+    a.areaPedida = normalizarArea(r.area) || '';
     a.ayuda = r.ayuda || ''; a.ayudaId = r.ayudaId || '';          // a quién está ayudando (si es el agente de alguien)
     a.persona = r.persona || (a.tableta ? 'Alberto Terrazas' : 'Calleros');
     a.dispositivo = r.equipo ? String(r.equipo) : a.tableta ? 'Tableta Android' : (r.dispositivo || r.origen) ? 'Calleros — Laptop' : '';
@@ -4433,6 +4787,7 @@ const PASE = `Regístrate en mi oficina virtual para que yo vea en qué andas. H
 { "nombre": "nombre corto de esta sesión (máximo 18 letras)", "area": "escritorio", "actividad": "qué estás haciendo (máximo 40 letras)", "estado": "trabajando", "modelo": "haiku, sonnet, opus o fable", "esfuerzo": "low, medium, high, xhigh o max, si lo sabes; si no, quita este campo", "equipo": "Compu, Tablet, Teléfono o Nube", "sesion": "tu id de sesión si lo sabes (empieza con session_); si no lo sabes, quita este campo", "actualizado": "la hora de ahora en ISO 8601 UTC" }
    "area" es el cuarto donde estás: "escritorio" si escribes o programas, "biblioteca" si lees o revisas, "internet" si buscas en la web, "sala de juntas" si coordinas ayudantes, "centro de pensado" si planeas.
 3. Cuando cambies de tarea, vuelve a avisar con action "update" y el "version" que te devolvió la escritura anterior como if_version: cambia "area", "actividad" y "actualizado". No avises más de una vez cada varios minutos.
+   Si estás usando agentes (subagentes), agrega "ayudantes": [{ "nombre": "nombre corto", "area": "internet", "actividad": "qué hace (máximo 40 letras)" }], uno por cada agente que esté trabajando ahorita (máximo 6): salen en la tele de la Sala de Juntas. Cuando terminen, déjalo en [].
 4. Cuando termines lo que te pedí, "update" con { "estado": "terminado", "actualizado": "la hora de ahora" }.
 5. Si te pido que vayas a algún lugar de la oficina, que te pasees o que hagas algo ahí, haz "update" con { "estado": "paseando", "area": "el cuarto", "actividad": "lo que haces ahí (máximo 40 letras)", "actualizado": "la hora de ahora" }. Cuartos: escritorio, biblioteca, internet, sala de juntas, descanso, centro de pensado, noticias, almacen, calleros, cerebro delta, taller, taller 2, centro de diseño, diseño aux 1, diseño aux 2, diseño aux 3, lounge de diseño. Te quedas ahí hasta 3 horas o hasta que te mueva otra vez.
 
@@ -4646,7 +5001,7 @@ function lamparas(){
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; ){                       // paredes de frente
     if (!(MAPA[y][x] === '=' && piso(x, y + 1))){ x++; continue; }
     let n = 0; while (x + n < COLS && MAPA[y][x + n] === '=' && piso(x + n, y + 1)) n++;
-    const tapa = cx => [PANTALLA, { x: OX + 1106, y: PY(960), w: 92, h: 46 }, { x: OX - 124, y: PY(1018), w: 40, h: 30 }].some(P => cx * T > P.x - 12 && cx * T < P.x + P.w + 12 && y * T > P.y - 40 && y * T < P.y + P.h);   // no encima de las pantallas (noticias, clipping)
+    const tapa = cx => [PANTALLA, { x: OX + PANTALLA_DISENO.x, y: PY(PANTALLA_DISENO.y), w: PANTALLA_DISENO.w, h: PANTALLA_DISENO.h }, { x: OX + TELE_SALA.x, y: 208 + N1 * T, w: TELE_SALA.w, h: TELE_SALA.h }, { x: OX + TELE_INTERNET.x, y: TELE_INTERNET.y, w: TELE_INTERNET.w, h: TELE_INTERNET.h }, { x: OX - 124, y: PY(1018), w: 40, h: 30 }].some(P => cx * T > P.x - 12 && cx * T < P.x + P.w + 12 && y * T > P.y - 40 && y * T < P.y + P.h);   // no encima de las pantallas (noticias, clipping)
     repartir(x, n, 5, cx => { if (!tapa(cx)) L.push([cx * T, (y + 1) * T + 14, 54, cx * T, y * T + 5, 'frente']); });
     x += n;
   }
@@ -4769,6 +5124,12 @@ function armarNoche(){
     x.fillStyle = gp; x.fillRect(fx - 12, fy - 12, 24, 24);
     x.restore();
   });
+  for (const [P, y] of [[TELE_SALA, TELE_SALA.y + N1 * T], [PANTALLA_DISENO, PY(PANTALLA_DISENO.y)], [TELE_INTERNET, TELE_INTERNET.y]]){   // las pantallas grandes siguen prendidas de noche y alumbran el piso
+    const X = OX + P.x, gr = x.createRadialGradient(X + P.w / 2, y + P.h, 0, X + P.w / 2, y + P.h, P.w * 0.62);
+    x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.85; x.fillStyle = '#000'; x.fillRect(X + 3, y + 3, P.w - 6, P.h - 6);
+    gr.addColorStop(0, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 1; x.fillStyle = gr; x.fillRect(X, y + P.h, P.w, P.w * 0.5);
+    x.globalCompositeOperation = 'source-over';
+  }
   for (const [lx, ly, r, fx, fy, lado, sable] of L){
     if (sable) continue;                                               // los sables se dibujan aparte
     x.globalAlpha = 1; const X = Math.round(fx), Y = Math.round(fy);
