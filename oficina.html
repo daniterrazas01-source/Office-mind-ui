@@ -4149,19 +4149,43 @@ const EN_ESTUDIO = { descanso: 'lounge de diseno', agentes: 'lounge de diseno' }
    como ayudantes de esa sesión mientras trabajan. A los jefes de un equipo (DragTree, Calleros) los ayuda su agente
    de siempre (Nitro, el Ayudante), así que para ellos no sale uno extra. */
 const AYUDA_FRESCA = 3 * 60000;
+/* Cada agente se va al lugar de SU trabajo, no al de quien lo mandó: el que renderiza a Renderizado, el que busca en la web a
+   Internet, el que genera con IA a Higgsfield… Manda lo que hace si es muy claro (IA o render), luego su encargo (así no anda
+   brincando) y al final la herramienta que usa. Si nada de eso dice algo, se queda en el área de su jefe. */
+const DE_CONSULTA = /^(busca|investig|consult|descarg|lee|leer|revis|verific|analiz|explor|audit|compar|search|find|research|review|read|explore|check|verify|audit|look)/;
+const DE_CODIGO = /base de datos|\bapi\b|codigo|arquitectura|servidor|\bpruebas?\b|\btests?\b/;
+function areaDeAgente(padre, encargo, hace, area){
+  const pide = normalizarArea(area) || '', enc = sinAcentos(encargo).toLowerCase().trim();
+  if (AREAS_DISENO.includes(pide)) return pide;
+  const ahorita = queTipo(String(hace || '').replace(/^(editando|creando|leyendo) \S+\.\w+$/i, ''));
+  if (ahorita === 'ia' || ahorita === 'render') return ESTACION_DE[ahorita];
+  if (DE_CONSULTA.test(enc)) return pide === 'internet' || pide === 'biblioteca' ? pide : areaDeTexto(encargo) === 'internet' ? 'internet' : 'biblioteca';
+  const tipo = DE_CODIGO.test(enc) ? '' : queTipo(enc) || ahorita;
+  if (tipo) return ESTACION_DE[tipo];
+  if (pide && pide !== 'escritorio') return pide;
+  if (esDeClipping(padre)) return estacionDeDiseno(padre);
+  return enc ? areaDeTexto(encargo) : pide || areaDeTexto(hace);
+}
+/* Los agentes que manda el aviso de cada sesión (relevo/oficina_aviso.py): su id es «el de la sesión~el del agente» */
+const AGENTE_VIVO = 12 * 60000, esAgenteDeSesion = r => !!r && /.~[\w-]+$/.test(String(r.id || ''));
+function agentesPropios(r, sueltos, ahora){
+  const ids = [r.id, r.sesion_id].filter(Boolean).map(x => String(x).toLowerCase() + '~');
+  return sueltos.filter(x => ids.some(i => String(x.id).toLowerCase().startsWith(i)) && ahora - (fecha(x.actualizado) || 0) < AGENTE_VIVO)
+    .sort((a, b) => String(a.id) < String(b.id) ? -1 : 1).slice(0, 12)
+    .map(x => ({ id: String(x.id).toLowerCase(), nombre: String(x.nombre || ''), encargo: String(x.titulo || ''), area: String(x.area || ''), actividad: String(x.actividad || 'Trabajando').slice(0, 60), modelo: x.modelo, esfuerzo: x.esfuerzo, visto: x.actualizado }));
+}
 /* Si usa varios agentes a la vez, vienen en `ayudantes`: [{ nombre, area, actividad }] (lo puede escribir una sesión con pase) */
 function agentesALaVez(r, ahora){
   if (!Array.isArray(r.ayudantes) || String(r.estado || '').toLowerCase() !== 'trabajando') return [];
   return r.ayudantes.filter(x => x && typeof x === 'object' && x.actividad && ahora - (fecha(x.visto) || ahora) < 30 * 60000).slice(0, 6)
     .map(x => ({ nombre: String(x.nombre || '').slice(0, 18), area: String(x.area || ''), actividad: String(x.actividad).slice(0, 60), modelo: x.modelo }));
 }
-function ayudantesDe(lista, ahora){
+function ayudantesDe(lista, ahora, sueltos = []){
   const llave = r => String(r.id ?? r.nombre ?? '').trim().toLowerCase();
   const porId = new Map(lista.filter(r => r && typeof r === 'object').map(r => [llave(r), r]));
   const out = [];
-  const agente = (padre, id, hace, area, modelo) => ({ id: id + '~agente', nombre: 'Agente', ayuda: String(padre.nombre || padre.id || '').slice(0, 18), ayudaId: id,
-    area: normalizarArea(area) || areaDeTexto(hace), actividad: hace, estado: 'trabajando', modelo: modelo || null, fijo: true, suelto: true, rol: 'ayudante', seccion: esDeClipping(padre) ? 'Diseño' : '',   // el agente de un video también trabaja en diseño
-   
+  const agente = (padre, id, hace, area, modelo, encargo = '') => ({ id: id + '~agente', nombre: 'Agente', ayuda: String(padre.nombre || padre.id || '').slice(0, 18), ayudaId: id,
+    area: areaDeAgente(padre, encargo, hace, area), suArea: true, actividad: hace, estado: 'trabajando', modelo: modelo || null, fijo: true, suelto: true, rol: 'ayudante',
     actualizado: new Date(ahora).toISOString() });
   for (const r of porId.values()){
     if (r.padre && r.rol !== 'supervisor'){                            // sesión abierta por otra sesión (un supervisor es independiente)
@@ -4169,8 +4193,20 @@ function ayudantesDe(lista, ahora){
       if (p && String(r.estado || '').toLowerCase() === 'trabajando'){ r.ayuda = String(p.nombre || p.id).slice(0, 18); r.ayudaId = llave(p); }
     }
     if (r.rol === 'programado' || r.rol === 'ayudante') continue;
+    const propios = agentesPropios(r, sueltos, ahora), delEquipo = r.casa && PLANES.get(r.casa);
+    if (propios.length){                                              // está orquestando: cada agente en lo suyo
+      const n = propios.length, ocupado = String(r.estado || '').toLowerCase() === 'trabajando', suArea = normalizarArea(r.area);
+      if (!ocupado || /ayudante|agente/i.test(String(r.actividad || ''))){
+        r.actividad = n > 1 ? `Coordinando a ${n} agentes` : 'Coordinando a su agente'; r.estado = 'trabajando';
+        if (!suArea || suArea === 'descanso') r.area = 'sala de juntas';
+      }
+      const ultimo = propios.map(x => x.visto).sort().pop(); if ((fecha(r.actualizado) || 0) < fecha(ultimo)) r.actualizado = ultimo;
+      for (const x of delEquipo && delEquipo.real ? propios.slice(1) : propios)   // en los equipos de DragTree y Calleros, el primero lo hace su agente de siempre
+        out.push(Object.assign(agente(r, llave(r), x.actividad, x.area, x.modelo, x.encargo), { id: x.id, nombre: x.nombre || 'Agente', esfuerzo: x.esfuerzo, actualizado: x.visto }));
+      continue;
+    }
     const varios = agentesALaVez(r, ahora);                           // si dice cuáles son todos sus agentes, sale cada uno
-    if (varios.length){ varios.forEach((x, i) => out.push(Object.assign(agente(r, llave(r) + '~' + (i + 1), x.actividad, x.area, x.modelo), { nombre: x.nombre || 'Agente ' + (i + 1), ayudaId: llave(r) }))); continue; }
+    if (varios.length){ varios.forEach((x, i) => out.push(Object.assign(agente(r, llave(r) + '~' + (i + 1), x.actividad, x.area, x.modelo, x.nombre), { nombre: x.nombre || 'Agente ' + (i + 1), ayudaId: llave(r) }))); continue; }
     const hace = String(r.ayudante_actividad || ''), visto = fecha(r.ayudante_visto) || fecha(r.actualizado) || 0;
     if (!hace || ahora - visto > AYUDA_FRESCA) continue;
     const plan = r.casa && PLANES.get(r.casa);
@@ -4201,6 +4237,7 @@ function procesar(datos){
   const ahora = Date.now();
   if (datos && Array.isArray(datos.visitas)) VISITAS_DEMO = datos.visitas;
   const conPase = Object.assign({}, datos, { agentes: conVisitas(datos && datos.agentes, EN_CLAUDE && !DEMO ? VISITAS : VISITAS_DEMO, ahora) });   // + las que entraron con pase
+  const deSesion = (conPase.agentes || []).filter(esAgenteDeSesion); conPase.agentes = (conPase.agentes || []).filter(r => !esAgenteDeSesion(r));   // los agentes van con su jefe
   const lista = aplicarReglas(configActiva(), conPase, ahora).agentes;   // supervisores fijos + visitantes sin vencer
   for (const r of lista) if (r.rol === 'visitante') r.nombre = nombreDeSesion(r, configActiva().nombres);   // el tema de la conversación, no el saludo
   if (datos && Array.isArray(datos.monitos)) MONITOS_DEMO = datos.monitos;
@@ -4208,7 +4245,7 @@ function procesar(datos){
   if (datos && Array.isArray(datos.envios)) ENVIOS_DEMO = datos.envios;
   organizarEquipos(lista, ahora);                                     // quién manda a quién ahorita
   for (const m of monitosTodos()) lista.push(registroProgramado(m, ahora));   // monitos con tarea programada: siempre están
-  lista.push(...ayudantesDe(lista, ahora));                          // los agentes que una sesión o un monito está usando
+  lista.push(...ayudantesDe(lista, ahora, deSesion));                          // los agentes que una sesión o un monito está usando
   const raizTs = fecha(datos && datos.actualizado);
   ARCHIVOS = Array.isArray(datos && datos.archivos_recientes) ? datos.archivos_recientes.filter(f => f && f.nombre) : [];
   let masReciente = raizTs || 0;
@@ -4263,7 +4300,8 @@ function procesar(datos){
     if (inactivo){ area = enTerrazas ? 'terrazas' : 'descanso'; texto = 'Esperando instrucciones'; }   // Terrazas espera en su cuarto
     else if (area === 'descanso' && !texto) texto = 'Esperando instrucciones';
     if (r.rol === 'supervisor' && r.casa === 'calleros' && (inactivo || area === 'escritorio' || area === 'descanso')) area = 'calleros';   // Calleros vive en su oficina
-    if (!enTerrazas && esDeClipping(r)) area = EN_ESTUDIO[area] || (/aux|lounge/.test(area) ? area : estacionDeDiseno(r));   // lo creativo vive en su área, cada quien en su estación
+    if (r.suArea) area = normalizarArea(r.area) || area;               // un agente va a donde le toca por su trabajo (areaDeAgente)
+    else if (!enTerrazas && esDeClipping(r)) area = EN_ESTUDIO[area] || (/aux|lounge/.test(area) ? area : estacionDeDiseno(r));   // lo creativo vive en su área, cada quien en su estación
     else if (!enTerrazas && !inactivo && /higgsfield/i.test(texto)) area = 'centro de diseno';   // quien use Higgsfield, aunque su sesión sea de otra cosa
     const quiereLavar = !!r.lavar && area === 'agentes' && !inactivo, quiereCama = area === 'agentes' && !inactivo && /durm/i.test(String(r.actividad || ''));
     const cambiaLavar = quiereLavar !== !!a.quiereLavar || quiereCama !== !!a.quiereCama;

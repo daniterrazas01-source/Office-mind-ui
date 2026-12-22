@@ -76,6 +76,33 @@ test('el hook manda al relevo lo que hace la sesión', async () => {
   for (const i of [2, 3]) assert.deepEqual([recibidos[i].cuerpo.area, recibidos[i].cuerpo.actividad], ['centro de diseno', 'Creando con Higgsfield'], 'quien usa Higgsfield va a su estación');
 });
 
+test('una sesión que orquesta manda a cada agente por separado y lo quita cuando termina', { timeout: 20000 }, async (prueba) => {
+  const recibidos = [];
+  const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); res.end('{}'); }); });
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  prueba.after(() => servidor.close());
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-')), transcript = path.join(dir, 't.jsonl'), sub = path.join(dir, 't', 'subagents');
+  fs.mkdirSync(sub, { recursive: true }); fs.writeFileSync(transcript, '');
+  const ficha = (id, x) => fs.writeFileSync(path.join(sub, `agent-${id}.meta.json`), JSON.stringify({ agentType: 'general-purpose', ...x }));
+  for (const [id, description] of [['a1', 'Renderizar el intro'], ['b2', 'Buscar música libre']]) { ficha(id, { description }); fs.writeFileSync(path.join(sub, `agent-${id}.jsonl`), JSON.stringify({ type: 'assistant', message: { model: 'claude-sonnet-5-6', stop_reason: 'tool_use' } }) + '\n'); }
+  const { execFile } = await import('node:child_process');
+  const correr = (evento) => new Promise((resolve) => {
+    const env = { ...process.env, OFICINA_RELEVO_URL: `http://127.0.0.1:${servidor.address().port}`, OFICINA_RELEVO_LLAVE: 'secreto', TMPDIR: dir };
+    execFile('python3', ['relevo/oficina_aviso.py'], { env }, () => resolve()).stdin.end(JSON.stringify({ session_id: 'jefe1', transcript_path: transcript, cwd: '/home/yo/videos', ...evento }));
+  });
+  await correr({ hook_event_name: 'PreToolUse', tool_name: 'Agent', tool_input: {} });
+  await Promise.all([correr({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { description: 'Correr Blender' }, agent_id: 'a1' }), correr({ hook_event_name: 'PreToolUse', tool_name: 'WebSearch', tool_input: {}, agent_id: 'b2' })]);
+  const de = (id) => recibidos.filter((x) => x.id === id);
+  assert.deepEqual(de('ses-jefe1~a1').map((x) => [x.nombre, x.actividad, x.area, x.modelo]), [['Renderizar el intro', 'Correr Blender', 'escritorio', 'sonnet']]);
+  assert.deepEqual(de('ses-jefe1~b2').map((x) => [x.nombre, x.area]), [['Buscar música libre', 'internet']]);
+  ficha('a1', { description: 'Renderizar el intro', finished: true });
+  await correr({ hook_event_name: 'Stop' });
+  assert.equal(de('ses-jefe1~a1').at(-1).quitar, true, 'el que terminó se va');
+  assert.equal(de('ses-jefe1~b2').some((x) => x.quitar), false, 'el que sigue trabajando se queda');
+  await correr({ hook_event_name: 'SubagentStop', agent_id: 'b2' });
+  assert.equal(de('ses-jefe1~b2').at(-1).quitar, true);
+});
+
 test('sin secreto en Cloudflare, la primera llave que llega a /llave se queda y ya no se cambia', async () => {
   const env = entornoFalso('');
   assert.equal((await aviso(env, { id: 'a' }, 'cualquier-cosa-larga')).status, 401, 'sin llave todavía nadie escribe');
@@ -107,6 +134,7 @@ test('la sesión privada de Calleros no manda título, carpeta, archivos ni lo q
   const ficha = path.join(casa, '.claude', 'oficina.json'), transcript = path.join(dir, 't.jsonl');
   fs.writeFileSync(ficha, JSON.stringify({ id: 'ses-calleros', nombre: 'Calleros', privado: true }));
   fs.writeFileSync(transcript, JSON.stringify({ type: 'ai-title', aiTitle: 'SECRETO título' }) + '\n' + JSON.stringify({ type: 'assistant', message: { model: 'claude-opus-5-5' } }) + '\n');
+  fs.mkdirSync(path.join(dir, 't', 'subagents'), { recursive: true }); fs.writeFileSync(path.join(dir, 't', 'subagents', 'agent-a1.meta.json'), JSON.stringify({ description: 'SECRETO encargo' }));
   const { execFile } = await import('node:child_process');
   let n = 0;
   const correr = (evento) => new Promise((resolve) => {
@@ -121,9 +149,10 @@ test('la sesión privada de Calleros no manda título, carpeta, archivos ni lo q
   await correr({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'py supervisar.py' } });
   await correr({ hook_event_name: 'Stop' });
   await correr({ hook_event_name: 'SessionEnd' });
-  assert.equal(recibidos.length, 7);
+  assert.equal(recibidos.length, 8);
   assert.ok(!recibidos.join().includes('SECRETO'), recibidos.join('\n'));
-  const cuerpos = recibidos.map((c) => JSON.parse(c));
+  const todos = recibidos.map((c) => JSON.parse(c)), cuerpos = todos.filter((c) => !c.id.includes('~'));
+  assert.deepEqual(todos.filter((c) => c.id.includes('~')).map((c) => [c.nombre, c.titulo, c.actividad]), [['Agente', '', 'Leyendo']], 'su agente sale sin decir su encargo');
   assert.ok(cuerpos.every((c) => c.id === 'ses-calleros'));
   assert.deepEqual([cuerpos[1].nombre, cuerpos[1].titulo, cuerpos[1].actividad], ['Calleros', 'Calleros', 'Trabajando']);
   assert.deepEqual([cuerpos[4].area, cuerpos[4].actividad], ['sala de juntas', 'Supervisando las sesiones']);
@@ -131,7 +160,7 @@ test('la sesión privada de Calleros no manda título, carpeta, archivos ni lo q
   fs.writeFileSync(ficha, '{ mal escrita');                         // si la ficha se descompone, no avisa nada
   await correr({ hook_event_name: 'UserPromptSubmit', prompt: 'SECRETO' });
   servidor.close();
-  assert.equal(recibidos.length, 7);
+  assert.equal(recibidos.length, 8);
 });
 
 test('el instalador deja a Calleros sin Remote Control y no toca lo demás', () => {

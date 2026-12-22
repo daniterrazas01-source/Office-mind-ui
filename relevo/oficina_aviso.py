@@ -18,6 +18,7 @@ El monito lleva como nombre el título de la conversación o, donde no está (la
 Una carpeta puede tener su propio monito con .claude/oficina.json: { "id": "ses-calleros", "nombre": "Calleros",
 "privado": true }. Con "privado" solo viaja en qué cuarto anda: ni título, ni carpeta, ni archivos, ni qué hace.
 """
+import glob
 import json
 import os
 import re
@@ -153,6 +154,83 @@ def enviar(c, aviso):
     urllib.request.urlopen(req, timeout=8).read()
 
 
+def archivo_agente(ses, agente="*"):
+    return os.path.join(tempfile.gettempdir(), "oficina_agente_%s_%s.json" % (ses, agente))
+
+
+def registro_de_agente(transcript, agente):
+    """Lo que Claude Code guarda de un agente (subagente): (su ficha, la ruta de su conversación)."""
+    base = re.sub(r"\.jsonl$", "", str(transcript or ""))
+    if "subagents" in base.replace("\\", "/").split("/"):
+        base = re.split(r"[\\/]subagents[\\/]", base)[0]
+    if not base:
+        return {}, None
+    h = glob.glob(os.path.join(glob.escape(base), "subagents", "**", "agent-%s.meta.json" % glob.escape(agente)), recursive=True)
+    if not h:
+        return {}, None
+    try:
+        with open(h[0], encoding="utf-8") as f:
+            return json.load(f), h[0][:-len(".meta.json")] + ".jsonl"
+    except Exception:
+        return {}, None
+
+
+def ya_termino(meta, ruta):
+    """True si el agente ya acabó, o si lleva mucho sin escribir nada."""
+    if meta.get("finished") is True:
+        return True
+    try:
+        if time.time() - os.path.getmtime(ruta) > 25 * 60:
+            return True
+        with open(ruta, "rb") as f:
+            f.seek(0, 2)
+            f.seek(max(0, f.tell() - 200_000))
+            ultima = f.read().decode("utf-8", "ignore").strip().split("\n")[-1]
+        x = json.loads(ultima)
+        return x.get("type") == "assistant" and (x.get("message") or {}).get("stop_reason") == "end_turn"
+    except Exception:
+        return False
+
+
+def quitar_agentes(c, propio, ses, transcript, todos=False, solo=None):
+    """Saca de la oficina a los agentes de esta sesión que ya terminaron."""
+    for ruta in glob.glob(archivo_agente(glob.escape(ses), solo or "*")):
+        agente = os.path.basename(ruta)[len("oficina_agente_%s_" % ses):-len(".json")]
+        if not (todos or solo or ya_termino(*registro_de_agente(transcript, agente))):
+            continue
+        try:
+            os.remove(ruta)
+        except OSError:
+            continue  # otro aviso ya lo quitó
+        enviar(c, {"id": "%s~%s" % (propio, agente[:16]), "quitar": True})
+
+
+def avisar_agente(c, d, propio, ses, area, actividad, privado):
+    """Cada agente sale como su propio monito, con su encargo por nombre: la oficina lo sienta donde le toca según su trabajo."""
+    agente = re.sub(r"[^A-Za-z0-9_-]", "", str(d.get("agent_id")))
+    ruta = archivo_agente(ses, agente)
+    try:
+        if time.time() - os.path.getmtime(ruta) < CADA:
+            return
+    except OSError:
+        pass
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write("{}")
+    meta, charla = registro_de_agente(d.get("transcript_path"), agente)
+    encargo = "" if privado else str(meta.get("description") or "")
+    _, modelo = titulo_y_modelo(charla)
+    aviso = {"id": "%s~%s" % (propio, agente[:16]), "nombre": corto(encargo, 5, 24) or "Agente", "titulo": corto(encargo, 14, 90),
+             "area": area, "actividad": corto(actividad), "estado": "trabajando", "dispositivo": c["dispositivo"], "origen": c["dispositivo"]}
+    modelo = modelo or next((x for x in ("haiku", "sonnet", "opus", "fable") if x in str(meta.get("model")).lower()), None)
+    if modelo:
+        aviso["modelo"] = modelo
+    if ESFUERZO[0]:
+        aviso["esfuerzo"] = ESFUERZO[0]
+    if c["equipo"]:
+        aviso["equipo"] = c["equipo"]
+    enviar(c, aviso)
+
+
 def main():
     c = config()
     if not c["url"]:
@@ -177,7 +255,12 @@ def main():
 
     ev, tool, inp = d.get("hook_event_name"), d.get("tool_name") or "", d.get("tool_input") or {}
     if ev == "SessionEnd" and not de_ayudante:  # la sesión se cerró: su monito se va de la oficina
+        quitar_agentes(c, propio, ses, None, todos=True)
         enviar(c, {"id": propio, "quitar": True})
+        return
+    if ev == "SubagentStop":  # un agente terminó: su monito se va (si este aviso no está puesto, se nota en el siguiente)
+        if de_ayudante:
+            quitar_agentes(c, propio, ses, None, solo=re.sub(r"[^A-Za-z0-9_-]", "", str(d["agent_id"])))
         return
     area, actividad, estado, urgente, archivo = "escritorio", "Trabajando", "trabajando", False, None
     if de_ayudante and ev != "PreToolUse":
@@ -215,7 +298,10 @@ def main():
             else:
                 actividad = PRIVADO.get(area, "Trabajando")
 
-    if de_ayudante:      # se manda como dato de la sesión: ella sigue "coordinando" y la oficina pone a su agente a hacerlo
+    if de_ayudante:
+        avisar_agente(c, d, propio, ses, area, actividad, fija.get("privado"))
+    quitar_agentes(c, propio, ses, d.get("transcript_path"))
+    if de_ayudante:      # también va como dato de la sesión: ella sigue "coordinando" (lo usan los equipos de DragTree y Calleros)
         g["ayudante"] = {"actividad": corto(actividad), "area": area, "visto": time.time()}
         area, actividad, archivo = g.get("area") or "sala de juntas", g.get("actividad") or "Coordinando a su ayudante", None
     elif estado == "trabajando":
