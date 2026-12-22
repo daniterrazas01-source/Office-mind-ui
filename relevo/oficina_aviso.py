@@ -192,6 +192,8 @@ def main():
         elif tool == "Workflow":
             g["ultra"] = True
             actividad = "Trabajando en modo Ultra"
+        elif tool.lower().startswith("mcp__higgsfield"):  # su estación en el Área de Dibujo y Diseño
+            area, actividad = "centro de diseno", "Creando con Higgsfield"
         if tool in ("Write", "Edit", "NotebookEdit") and ruta:
             archivo = {"nombre": nombre, "tipo": "creado" if tool == "Write" else "editado"}
     elif ev == "UserPromptSubmit":

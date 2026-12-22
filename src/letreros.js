@@ -44,7 +44,6 @@ export const TRAMOS = {
   'espacio-e6':        { de: 818,  a: 878,  y: abajo, pega: 'izq', corto: 'ESTE 6' },
   'diseno':            { de: 884,  a: 1094, y: 952,  pega: 'centro', corto: 'DIBUJO Y DISEÑO' },   // antes de la pantalla grande
   'espacio-e11':       { de: 962,  a: 1024, y: abajo, pega: 'izq', corto: 'ESTE 11' },
-  'diseno aux 3':      { de: 1186, a: 1246, y: abajo, pega: 'izq', corto: 'AUX 3' },
 };
 
 const LETRA = 4.2, MINIMA = 9;          // tamaño de la letra: en pixeles del mapa y el mínimo en pantalla

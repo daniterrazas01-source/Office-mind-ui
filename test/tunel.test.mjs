@@ -182,5 +182,7 @@ test('estacionDe entiende los cuartos nuevos', () => {
   assert.equal(estacionDe('Estudio de Clipping'), 'ala este 2');
   assert.equal(estacionDe('Diseño aux 2'), 'clipping abajo');
   assert.equal(estacionDe('Diseño aux 3'), 'este 12');
+  assert.equal(estacionDe('Renderizado'), 'este 12');
+  assert.equal(estacionDe('Higgsfield'), 'clipping abajo');
   assert.equal(estacionDe('lounge de diseño'), 'clipping arriba');
 });

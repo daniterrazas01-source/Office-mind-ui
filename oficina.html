@@ -417,6 +417,8 @@ const MAPA = (() => {
     if (clip){   // el Estudio de Clipping es abierto: del pasillo 4 hasta abajo del Centro de diseño, sin paredes, encima del periférico
       poner(1, 61, 22, 86, 'q');
       poner(15, 65, 22, 72, 'r');                                       // el lounge conserva su duela
+      poner(1, 87, 8, 89, 'q'); poner(9, 87, 9, 89, '#');               // el pedazo de pasillo de la derecha ya es del área: un muro lo separa del periférico
+      poner(4, 90, 7, 91, 'q');                                         // y de ahí se baja a Renderizado, por un paso ancho y sin puerta
       poner(23, 60, 23, 62, '#');                                       // cerrado hacia el pasillo 4: solo se entra por abajo (el pasillo 5)
     }
     if (lado === 0){   // el ala oeste: Oeste 1 y 3 son una sola sala, sin pared (servidores arriba y cómputo abajo, piso técnico); Oeste 4 y 5, plazas con fuente
@@ -448,11 +450,11 @@ const AREAS = {
   'agentes':        { letrero: 'CUARTO DE AGENTES', x0: 1, y0: 92, x1: 9, y1: 99, pose: 'descansar' },
   'taller':         { letrero: 'TALLER',         x0: 11, y0: 92, x1: 20, y1: 99, pose: 'parado' },
   // El Estudio de Clipping (edición de video), en el segundo tramo del Ala Este
-  'centro de diseno': { letrero: 'CENTRO DE DISEÑO', x0: 69, y0: 75, x1: 76, y1: 86, oculto: true, pose: 'teclear' },   // el letrero arriba de la pantalla grande
-  'diseno aux 1':   { letrero: 'DISEÑO AUX 1',   x0: 69, y0: 65, x1: 76, y1: 72, oculto: true, pose: 'teclear' },
-  'diseno aux 2':   { letrero: 'DISEÑO AUX 2',   x0: 55, y0: 75, x1: 62, y1: 86, oculto: true, pose: 'teclear' },
-  'diseno aux 3':   { letrero: 'DISEÑO AUX 3',   x0: 69, y0: 92, x1: 76, y1: 99, pose: 'teclear' },
-  'lounge de diseno': { letrero: 'LOUNGE DE DISEÑO', x0: 55, y0: 65, x1: 62, y1: 72, oculto: true, pose: 'descansar' },
+  'centro de diseno': { letrero: 'HIGGSFIELD', x0: 69, y0: 76, x1: 76, y1: 89, oculto: true, pose: 'teclear' },   // imagen y video con IA (las claves siguen con su nombre de antes)
+  'diseno aux 1':   { letrero: 'EDICIÓN DE VIDEO', x0: 69, y0: 65, x1: 76, y1: 74, oculto: true, pose: 'teclear' },
+  'diseno aux 2':   { letrero: 'DISEÑO',         x0: 55, y0: 76, x1: 62, y1: 86, oculto: true, pose: 'teclear' },
+  'diseno aux 3':   { letrero: 'RENDERIZADO',    x0: 69, y0: 92, x1: 76, y1: 99, oculto: true, pose: 'teclear' },
+  'lounge de diseno': { letrero: 'LOUNGE DE DISEÑO', x0: 55, y0: 63, x1: 62, y1: 71, oculto: true, pose: 'descansar' },
   'taller 2':       { letrero: 'TALLER 2',       x0: -8, y0: 92, x1: -1, y1: 99, pose: 'parado' },   // ala oeste
   'noticias':       { letrero: 'NOTICIAS',       x0: 22, y0: 55, x1: 30, y1: 58, pose: 'leer' },
 };
@@ -549,43 +551,45 @@ const LUGARES = {
     L(6, 94, 'arriba', { ox: 8, lavadora: 0 }),                       // frente a cada lavadora de memoria (adentro no se ve)
     L(8, 94, 'arriba', { ox: 8, lavadora: 1 }),
   ],
-  'centro de diseno': [                                               // mesas de edición, la pantalla grande y el set de grabación
-    L(70, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(73, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(70, 82, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(73, 82, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(72, 65, 'arriba'),                                               // revisando el corte en la pantalla grande
-    L(75, 85, 'abajo'),                                                // grabando frente a la pantalla verde
+  'centro de diseno': [                                               // la estación de Higgsfield: cuatro computadoras y su pantalla
+    L(70, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(73, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(70, 82, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(73, 82, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(72, 65, 'arriba'),                                               // viendo la pantalla grande
+    L(70, 84, 'der', { oy: -4 }),                                      // viendo en la pantalla de la estación lo que se está generando
   ],
-  'diseno aux 1': [
-    L(70, 70, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(74, 70, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(70, 66, 'arriba'),                                               // frente al storyboard
+  'diseno aux 1': [                                                    // edición de video
+    L(70, 70, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(74, 70, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(71, 74, 'der', { oy: -4 }),                                      // revisando el video en la pantalla de la estación
+    L(70, 66, 'arriba'),                                               // viendo la pantalla grande
   ],
-  'diseno aux 2': [
-    L(56, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(59, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(56, 83, 'arriba', { sentado: true, puf: '#ff5fa2' }),            // viendo los clips en la tele
-    L(58, 83, 'arriba', { sentado: true, puf: '#7fe7ff' }),
+  'diseno aux 2': [                                                    // diseño en general
+    L(56, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(59, 78, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(56, 85, 'arriba', { sentado: true, puf: '#e08a5f' }),            // viendo cómo va quedando en la pantalla
+    L(58, 85, 'arriba', { sentado: true, puf: '#5f9ea0' }),
+    L(61, 83, 'arriba'),                                               // esperando su póster en la impresora
   ],
-  'diseno aux 3': [
-    L(70, 97, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(74, 97, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),
-    L(70, 93, 'arriba'),
-    L(70, 95, 'izq', { tubo: true }),
+  'diseno aux 3': [                                                    // renderizado
+    L(70, 98, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(74, 98, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'moderna' }),
+    L(73, 93, 'der', { oy: -4 }),                                      // viendo cómo va saliendo el render en la pantalla
+    L(70, 95, 'izq', { tubo: true }),                                  // la estación del periférico
   ],
-  'lounge de diseno': [                                               // para que descansen los agentes de clipping
-    L(56, 71, 'arriba', { oy: 6, sentado: true }),                     // el sillón, de espaldas, viendo al cuarto
-    L(57, 71, 'arriba', { oy: 6, sentado: true }),
-    L(58, 71, 'arriba', { oy: 6, sentado: true }),
-    L(60, 71, 'arriba', { oy: 6, sentado: true }),                     // el sillón extra
-    L(61, 71, 'arriba', { oy: 6, sentado: true }),
-    L(62, 71, 'arriba', { oy: 6, sentado: true }),
-    L(56, 67, 'der', { sentado: true, puf: '#ff5fa2' }),
-    L(56, 69, 'der', { sentado: true, puf: '#7fe7ff' }),
-    L(59, 67, 'abajo'),                                                // jugando futbolito
-    L(59, 70, 'arriba'),
-    L(61, 66, 'arriba'),                                               // haciendo un café
+  'lounge de diseno': [                                               // para que descansen los del Área de Dibujo y Diseño
+    L(56, 70, 'arriba', { oy: 6, sentado: true }),                     // el sillón, de espaldas, viendo al cuarto
+    L(57, 70, 'arriba', { oy: 6, sentado: true }),
+    L(58, 70, 'arriba', { oy: 6, sentado: true }),
+    L(60, 70, 'arriba', { oy: 6, sentado: true }),                     // el sillón extra
+    L(61, 70, 'arriba', { oy: 6, sentado: true }),
+    L(62, 70, 'arriba', { oy: 6, sentado: true }),
+    L(56, 66, 'der', { sentado: true, puf: '#e08a5f' }),
+    L(56, 68, 'der', { sentado: true, puf: '#5f9ea0' }),
+    L(59, 66, 'abajo'),                                                // jugando futbolito
+    L(59, 69, 'arriba'),
+    L(61, 65, 'arriba'),                                               // haciendo un café
   ],
   'taller 2': [
     L(-5, 94, 'abajo'),
@@ -619,7 +623,10 @@ function normalizarArea(a){
   if (s.includes('noticia') || s.includes('pantalla') || s.includes('cartelera')) return 'noticias';
   if (s.includes('agentes') || s.includes('ayudantes')) return 'agentes';
   if (s.includes('lounge')) return 'lounge de diseno';
-  if (s.includes('centro de diseno') || s.includes('clipping') || s.includes('edicion') || s.includes('dibujo') || s.includes('area de diseno')) return 'centro de diseno';
+  if (s.includes('centro de diseno') || s.includes('higgsfield') || s.includes('clipping') || s.includes('area de dibujo') || s.includes('area de diseno')) return 'centro de diseno';
+  if (s.includes('render')) return 'diseno aux 3';
+  if (s.includes('edicion')) return 'diseno aux 1';
+  if (s.includes('dibujo')) return 'diseno aux 2';
   { const aux = /aux(?:iliar)? ?([123])\b/.exec(s); if (aux) return 'diseno aux ' + aux[1]; }
   if (/taller\s*2/.test(s)) return 'taller 2';
   if (s.includes('taller') || s.includes('droide')) return 'taller';
@@ -690,7 +697,7 @@ function escritorioMueble(tx, ty, idx, area = 'escritorio'){
 
 function silla(l){
   const { x, y, dir } = l;
-  const c = l.silla === 'oficina' ? '#4b5163' : l.silla === 'jefe' ? '#2a2630' : '#8d5a2e';
+  const c = l.silla === 'oficina' ? '#4b5163' : l.silla === 'moderna' ? '#d9d4c8' : l.silla === 'jefe' ? '#2a2630' : '#8d5a2e';
   const c2 = tono(c, 22), c3 = tono(c, -18);
   if (l.silla === 'jefe'){   // sillón de piel, respaldo alto
     mueble(y - 0.5, () => {
@@ -704,7 +711,7 @@ function silla(l){
     mueble(y - 0.5, () => { R(x - 6, y - 8, 12, 7, K); R(x - 5, y - 7, 10, 5, c3); });
     mueble(y + 0.5, () => {
       R(x - 6, y - 2, 12, 4, K); R(x - 5, y - 1, 10, 2, c); R(x - 5, y - 1, 10, 1, c2);
-      if (l.silla === 'oficina'){ R(x - 1, y + 2, 2, 1, K); R(x - 4, y + 3, 8, 1, '#2b2d35'); }
+      if (l.silla === 'oficina' || l.silla === 'moderna'){ R(x - 1, y + 2, 2, 1, K); R(x - 4, y + 3, 8, 1, '#2b2d35'); }
       else { R(x - 5, y + 2, 1, 1, K); R(x + 4, y + 2, 1, 1, K); }
     });
   } else if (dir === 'abajo'){
@@ -1822,10 +1829,16 @@ function brillosOeste(t){
   g.globalAlpha = 1;
 }
 
-/* ---------- Estudio de Clipping (edición de video), en el segundo tramo del Ala Este ----------
-   Centro de diseño (la oficina central), tres oficinas de diseño auxiliares y el lounge, donde descansan los agentes
-   de clipping. Estilo startup: piso oscuro de cuarto de edición, monitores con la línea de tiempo, pantalla verde. */
+/* ---------- Área de Dibujo y Diseño (antes Estudio de Clipping), en el segundo tramo del Ala Este ----------
+   Un espacio abierto con cuatro estaciones, cada una para lo suyo, y el lounge para descansar. Tiene una sola entrada, la del periférico:
+     · azul: EDICIÓN DE VIDEO, dos computadoras y su pantalla para revisar cómo va el video;
+     · verde: DISEÑO en general, dos computadoras con tableta de dibujo, el muro de ideas, la impresora de pósters y su pantalla;
+     · grafito: HIGGSFIELD (imagen y video con IA), cuatro computadoras y su pantalla;
+     · lila: RENDERIZADO, dos computadoras, la granja de render y su pantalla, bajando por el paso ancho.
+   Muebles de oficina de ahora: escritorios de roble con patas de metal, pantallas delgadas, sillas claras y mamparas de tablillas. */
 const COLOR_CLIP = ['#d97757', '#4fa3ff', '#7ed99a', '#c79bff', '#ffd34d', '#ff5fa2'];
+const LIMA = '#d4ff3f', ROBLE = '#c69564', ROBLE_CLARO = '#e0b588', ROBLE_OSCURO = '#8f6238', MACETA_CLARA = '#e4dfd3';
+const LUZ_ESTACION = { video: '#6db8ff', diseno: '#7fe7c4', ia: LIMA, render: '#c79bff' };
 function lineaDeTiempo(x, y, w, h, t, semilla){   // pistas de video con clips de colores y la aguja que corre
   R(x, y, w, h, '#0b1220');
   const pistas = Math.max(2, Math.floor((h - 2) / 3));
@@ -1838,69 +1851,187 @@ function lineaDeTiempo(x, y, w, h, t, semilla){   // pistas de video con clips d
   }
   R(x + 1 + Math.floor((t * 6 + semilla * 4) % (w - 2)), y, 1, h, '#ff5b5b');
 }
-function mesaEdicion(tx, ty, area, idx){   // escritorio de edición: dos monitores con la línea de tiempo, teclado, audífonos
-  bloquear(tx, ty, tx + 1, ty);
-  const cx = (tx + 1) * T, top = ty * T - 2;
-  mueble(ty * T + 16, (t) => {
-    R(cx - 16, top, 32, 18, K); R(cx - 15, top + 1, 30, 10, '#3a3f4d'); R(cx - 15, top + 1, 30, 1, '#55607a');
-    R(cx - 15, top + 11, 30, 6, '#262a35'); R(cx - 15, top + 11, 30, 1, '#1c1f28');
-    const on = ocupadoLugar(area, idx);
-    for (const mx of [cx - 15, cx + 1]){                                // dos monitores
-      R(mx, top - 12, 14, 11, K);
-      if (on) lineaDeTiempo(mx + 1, top - 11, 12, 8, t, idx * 2 + (mx > cx ? 1 : 0)); else R(mx + 1, top - 11, 12, 8, '#1a1d26');
-      R(mx + 6, top - 1, 2, 2, K);
+const ESCENITAS = [['#ff9a5c', '#5a3a5c', '#ffe08a'], ['#8fd3ff', '#4fae5a', '#ffffff'], ['#1a2150', '#3a3f7a', '#f7f3ea'], ['#c79bff', '#5b3f8f', '#ff5fa2']];
+function escenita(x, y, w, h, k){                                       // una toma chiquita: cielo, suelo y algo en medio
+  const [cielo, suelo, algo] = ESCENITAS[((k % 4) + 4) % 4], s = Math.round(h * 0.65);
+  R(x, y, w, h, cielo); R(x, y + s, w, h - s, suelo); R(x + Math.floor(w * 0.55), y + Math.max(1, s - 4), 3, 3, algo); R(x + 2, y + s - 2, Math.floor(w * 0.3), 2, suelo);
+}
+function pantallita(x, y, w, h, tipo, lado, t, i){                       // lo que se ve en cada monitor: cambia según la estación
+  if (tipo === 'video'){
+    if (!lado) return lineaDeTiempo(x, y, w, h, t, i * 2);
+    escenita(x, y, w, h - 2, Math.floor(t / 5) + i); R(x, y + h - 2, w, 2, '#10141d'); R(x, y + h - 1, Math.floor((t * 2 + i * 3) % (w + 1)), 1, '#6db8ff');
+  } else if (tipo === 'diseno'){
+    R(x, y, w, h, '#232a3a'); const c = Math.floor(t / 3) + i;
+    if (!lado){ R(x + 2, y + 1, 10, 8, '#f7f3ea'); disco(x + 8, y + 4, 2, COLOR_CLIP[c % 6]); R(x + 3, y + 2, 3, 2, COLOR_CLIP[(c + 2) % 6]); R(x + 3, y + 7, 4 + c % 3, 1, '#33415a'); R(x + 4 + Math.round(3 + Math.sin(t * 1.7 + i) * 4), y + 4 + Math.round(Math.cos(t * 1.3) * 2), 1, 2, K); }
+    else { for (let k = 0; k < 6; k++) R(x + 1 + (k % 3) * 3, y + 1 + Math.floor(k / 3) * 3, 2, 2, COLOR_CLIP[k]); for (let k = 0; k < 4; k++) R(x + 11, y + 1 + k * 2, 2, 1, k === c % 4 ? '#ffffff' : '#53647e'); R(x + 1, y + 8, w - 2, 1, '#53647e'); R(x + 1 + c % 9, y + 7, 2, 3, '#ffffff'); }
+  } else if (tipo === 'render'){
+    const u = (t + i * 3) % 11, k = Math.floor(Math.min(1, u / 9) * 35);
+    if (!lado){                                                         // el render, cuadrito por cuadrito
+      R(x, y, w, h, '#2a2150'); R(x, y + 7, w, h - 7, '#3d2f6e'); disco(x + 7, y + 5, 3, i ? '#ff7a59' : '#3f6fd0'); R(x + 5, y + 3, 2, 1, '#dff0ff'); R(x + 2, y + 6, 11, 1, '#ffd34d');
+      for (let q = k; q < 35; q++) R(x + (q % 7) * 2, y + Math.floor(q / 7) * 2, 2, 2, q === k ? '#ffffff' : (q + Math.floor(q / 7)) % 2 ? '#33384a' : '#3a3f4d');
+    } else {                                                            // el modelo en alambres, dando vueltas
+      R(x, y, w, h, '#12151d'); const xs = [0, 1, 2, 3].map(q => Math.round(Math.cos(t * 0.9 + i + q * Math.PI / 2) * 4)), a = Math.min(...xs), b = Math.max(...xs);
+      for (const q of xs) R(x + 7 + q, y + 2, 1, 5, '#ff9f43'); R(x + 7 + a, y + 2, b - a + 1, 1, '#ff9f43'); R(x + 7 + a, y + 6, b - a + 1, 1, '#ff9f43');
+      R(x + 1, y + h - 2, w - 2, 1, '#33384a'); R(x + 1, y + h - 2, Math.round((w - 2) * k / 35), 1, '#c79bff');
     }
-    R(cx - 7, top + 4, 14, 4, K); R(cx - 6, top + 5, 12, 2, '#d9d9e0');                     // teclado
-    R(cx + 9, top + 5, 3, 4, K); R(cx + 10, top + 6, 1, 2, '#9aa3ad');                     // ratón
-    R(cx - 14, top + 3, 5, 1, K); R(cx - 14, top + 4, 1, 3, K); R(cx - 10, top + 4, 1, 3, K); R(cx - 15, top + 6, 3, 3, '#ff5fa2'); R(cx - 11, top + 6, 3, 3, '#ff5fa2');   // audífonos
+  } else {
+    if (!lado){                                                         // la imagen va saliendo del ruido
+      const u = (t + i * 2.3) % 8, p = Math.min(1, u / 5.5); escenita(x, y, w, h - 1, Math.floor((t + i * 2.3) / 8) + i);
+      ruido(x, y, w, h - 1, 2, p, t, i); R(x, y + h - 1, w, 1, '#10141d'); R(x, y + h - 1, Math.round(w * p), 1, LIMA);
+    } else {                                                            // lo que ya se generó
+      R(x, y, w, h, '#0e1016'); const sel = Math.floor(t / 2 + i) % 6;
+      for (let k = 0; k < 6; k++){ const q = x + 1 + (k % 3) * 4, v = y + 1 + Math.floor(k / 3) * 4, [a, b, c] = ESCENITAS[(k + i) % 4]; R(q, v, 4, 3, a); R(q, v + 2, 4, 1, b); R(q + 2, v, 1, 1, c); if (k === sel) R(q, v + 3, 4, 1, LIMA); }
+      R(x + 1, y + h - 1, 3 + Math.floor(t * 3) % 8, 1, '#9fb3cf');
+    }
+  }
+}
+function ruido(x, y, w, h, q, p, t, sem){                                // cuadritos de ruido que se van quitando (p: de 0 a 1)
+  if (p >= 1) return;
+  const cols = Math.ceil(w / q), filas = Math.ceil(h / q), f = Math.floor(t * 7);
+  for (let j = 0; j < filas; j++) for (let i = 0; i < cols; i++){
+    const n = (i * 73 + j * 151 + sem * 37) % 101 / 101; if (n < p) continue;
+    const g0 = 40 + ((i * 31 + j * 17 + f * 53) % 160); R(x + i * q, y + j * q, Math.min(q, w - i * q), Math.min(q, h - j * q), (i + j + f) % 5 ? `rgb(${g0},${g0},${g0 + 12})` : COLOR_CLIP[(i + j * 2 + f) % 6]);
+  }
+}
+function mesaEdicion(tx, ty, area, idx, tipo = 'video'){   // escritorio de roble con dos pantallas delgadas; lo demás, según la estación
+  bloquear(tx, ty, tx + 1, ty);
+  const cx = (tx + 1) * T, top = ty * T - 2, luz = LUZ_ESTACION[tipo];
+  mueble(ty * T + 16, (t) => {
+    const on = ocupadoLugar(area, idx);
+    R(cx - 14, top + 8, 2, 10, K); R(cx - 14, top + 17, 6, 1, K); R(cx + 13, top + 8, 2, 10, K);                          // patas de metal
+    R(cx + 3, top + 8, 10, 9, K); R(cx + 4, top + 9, 8, 7, '#e9e5da'); R(cx + 4, top + 12, 8, 1, '#bdb7a8'); R(cx + 7, top + 10, 2, 1, '#8a8f9a'); R(cx + 7, top + 14, 2, 1, '#8a8f9a');   // cajonera blanca
+    R(cx - 16, top, 32, 9, K); R(cx - 15, top + 1, 30, 5, ROBLE); R(cx - 15, top + 1, 30, 1, on ? luz : ROBLE_CLARO); R(cx - 15, top + 6, 30, 2, ROBLE_OSCURO);
+    R(cx - 13, top + 3, 5, 1, '#b28052'); R(cx + 5, top + 5, 7, 1, '#b28052');                                             // la veta
+    for (const lado of [0, 1]){                                          // dos pantallas delgadas, en un solo brazo
+      const mx = cx - 16 + lado * 16; R(mx, top - 15, 16, 13, K); R(mx + 1, top - 14, 14, 10, '#1a1f2b'); R(mx + 1, top - 4, 14, 1, '#565f70');
+      if (on) pantallita(mx + 1, top - 14, 14, 10, tipo, lado, t, idx); else { R(mx + 2, top - 13, 4, 1, '#2f3848'); R(mx + 13, top - 5, 1, 1, luz); }
+    }
+    R(cx - 1, top - 2, 2, 3, K); R(cx - 4, top + 1, 8, 1, '#20242e');
+    if (tipo === 'diseno'){                                              // tableta de dibujo con su lápiz y el abanico de colores
+      R(cx - 9, top + 2, 15, 6, K); R(cx - 8, top + 3, 13, 4, on ? '#31405e' : '#262c39');
+      const px = cx - 6 + (on ? Math.round(4 + Math.sin(t * 2.1 + idx) * 4) : 9), py = top + 3 + (on ? Math.round(1 + Math.cos(t * 3.1) * 1) : 1); R(px, py, 1, 1, '#ffffff'); R(px + 1, py - 1, 1, 1, '#ffd34d'); R(px + 2, py - 2, 1, 1, '#ffd34d');
+      for (let i = 0; i < 4; i++) R(cx + 8 + i, top + 3 + i % 2, 1, 4, COLOR_CLIP[i + 1]);
+    } else {
+      R(cx - 8, top + 2, 14, 4, K); R(cx - 7, top + 3, 12, 2, '#eceae4'); if (on && Math.floor(t * 8 + idx) % 2) R(cx - 6 + Math.floor(t * 13) % 10, top + 3, 1, 1, '#8a8f9a');   // teclado
+      R(cx + 7, top + 3, 2, 3, K); R(cx + 7, top + 3, 2, 1, '#eceae4');                                                    // ratón
+      if (tipo === 'video'){                                             // la perilla para recorrer el video y los audífonos
+        R(cx + 10, top + 2, 5, 5, K); R(cx + 11, top + 3, 3, 3, '#6b7487'); R(cx + 11 + (on ? Math.floor(t * 5) % 3 : 0), top + 3, 1, 1, '#ffffff');
+        R(cx - 14, top + 2, 5, 1, K); R(cx - 15, top + 3, 2, 3, '#ff7a59'); R(cx - 10, top + 3, 2, 3, '#ff7a59');
+      } else { R(cx - 14, top + 1, 4, 5, K); R(cx - 13, top + 2, 2, 3, idx % 2 ? '#ffffff' : '#2b2f3a'); if (!(idx % 2)) R(cx - 13, top + 2, 2, 1, luz); }   // la taza o la bocinita
+    }
   });
 }
+function letreroEstacion(x, y, w, texto, color, base){   // mampara de tablillas de madera con el nombre de la estación, iluminado
+  const tw = texto.length * 4 - 1, tx = x + Math.round((w - tw) / 2);
+  mueble(base, (t) => {
+    R(x + 5, y + 14, 2, 3, K); R(x + w - 7, y + 14, 2, 3, K); R(x, y, w, 14, K);
+    for (let i = 0; i * 3 < w - 2; i++) R(x + 1 + i * 3, y + 1, Math.min(2, w - 2 - i * 3), 12, i % 2 ? '#a8784c' : '#b5855a');
+    R(x + 1, y + 1, w - 2, 1, ROBLE_CLARO);
+    R(tx - 5, y + 2, tw + 10, 10, K); R(tx - 4, y + 3, tw + 8, 8, '#12151d'); g.globalAlpha = 0.14; R(tx - 4, y + 3, tw + 8, 8, color); g.globalAlpha = 1;
+    rotulo(tx, y + 5, texto, color); if (SIN_ANIMAR || Math.floor(t * 1.5) % 4) R(tx - 3, y + 11, tw + 6, 1, color);
+  });
+}
+/* Las pantallas de las estaciones: la de video (azul) corre lo que se está editando; la de diseño (verde), lo que se está dibujando;
+   la de Higgsfield (grafito), la imagen que se está generando; y la de Renderizado (lila), el modelo que se va pintando */
+const TELE_VIDEO = { x: 1152, y: 1148, w: 78, h: 43 }, TELE_ARTE = { x: 884, y: 1296, w: 58, h: 34 }, TELE_IA = { x: 1142, y: 1326, w: 88, h: 46 }, TELE_RENDER = { x: 1186, y: 1458, w: 44, h: 36 };
+function marcoDePantalla({ x, y, w, h }){ R(x, y, w, h, K); R(x + 1, y + 1, w - 2, h - 2, '#262c39'); R(x + 1, y + 1, w - 2, 1, '#565f70'); R(x + 2, y + 2, w - 4, h - 4, '#0b1220'); }
+function patasDePantalla({ x, y, w, h }, d){ for (const px of [x + d, x + w - d - 3]){ R(px, y + h, 3, 4, K); R(px - 4, y + h + 3, 11, 2, K); } }
+function teleIA(t){
+  const { x, y, w, h } = TELE_IA; patasDePantalla(TELE_IA, 15); marcoDePantalla(TELE_IA);
+  if (!trabajandoEn('centro de diseno')){ rotulo(x + Math.round((w - 39) / 2), y + 20, 'HIGGSFIELD', '#8fae2c'); R(x + 24, y + 28, w - 48, 1, '#3a4358'); R(x + 24 + Math.floor((t * 8) % (w - 56)), y + 28, 8, 1, LIMA); return; }   // en espera
+  generadorIA(x + 2, y + 2, w - 4, h - 4, t, 3); g.globalAlpha = 0.12; R(x + 2, y + h + 5, w - 4, 5, LIMA); g.globalAlpha = 1;
+}
+function teleRender(t){
+  const { x, y, w, h } = TELE_RENDER; patasDePantalla(TELE_RENDER, 7); marcoDePantalla(TELE_RENDER);
+  if (!trabajandoEn('diseno aux 3')){ const a = x + 15, b = y + 10; for (const [dx, dy] of [[0, 4], [4, 0]]){ R(a + dx, b + dy, 11, 1, '#8f7cab'); R(a + dx, b + dy + 10, 11, 1, '#8f7cab'); R(a + dx, b + dy, 1, 11, '#8f7cab'); R(a + dx + 10, b + dy, 1, 11, '#8f7cab'); } return; }   // en espera: un cubo
+  renderizando(x + 2, y + 2, w - 4, h - 4, t, 1); g.globalAlpha = 0.14; R(x + 1, y + h + 5, w - 2, 5, '#c79bff'); g.globalAlpha = 1;
+}
+function teleVideo(t){
+  const { x, y, w, h } = TELE_VIDEO, X = x + 2, Y = y + 2, A = w - 4, B = h - 4;
+  patasDePantalla(TELE_VIDEO, 15); marcoDePantalla(TELE_VIDEO);
+  if (!trabajandoEn('diseno aux 1')){ const mx = x + w / 2; R(mx - 8, y + 15, 16, 12, '#22304a'); for (let i = 0; i < 4; i++) R(mx - 2 + i, y + 17 + i, 1, 8 - i * 2, '#6db8ff'); return; }   // en espera
+  const C = 24, u = t % C; tomaDeVideo(X, Y, A, B - 7, Math.floor(t / 6), t);
+  R(X, Y + B - 7, A, 7, '#10141d'); for (let i = 0; i < 3; i++) R(X + 2 + i, Y + B - 6 + i, 1, 5 - i * 2, '#ffffff');       // play, por dónde va y el tiempo
+  R(X + 8, Y + B - 4, A - 28, 1, '#3a4358'); R(X + 8, Y + B - 4, Math.round((A - 28) * u / C), 1, '#6db8ff'); R(X + 7 + Math.round((A - 28) * u / C), Y + B - 5, 2, 3, '#ffffff');
+  rotulo(X + A - 17, Y + B - 6, '0:' + String(Math.floor(u)).padStart(2, '0'), '#cfd8e6');
+  g.globalAlpha = 0.12; R(x + 2, y + h + 5, w - 4, 5, '#7fd0ff'); g.globalAlpha = 1;
+}
+function teleArte(t){
+  const { x, y, w, h } = TELE_ARTE;
+  R(x + 2, y + h + 7, 2, 4, K); R(x + w - 4, y + h + 7, 2, 4, K); R(x - 3, y + h - 1, w + 6, 9, K); R(x - 2, y + h, w + 4, 7, ROBLE); R(x - 2, y + h, w + 4, 1, ROBLE_CLARO);   // el mueble
+  for (const q of [19, 40]) R(x + q, y + h + 1, 1, 6, ROBLE_OSCURO); marcoDePantalla(TELE_ARTE);
+  if (!trabajandoEn('diseno aux 2')){ for (let i = 0; i < 6; i++) disco(x + 17 + i * 5, y + 17, 2, COLOR_CLIP[i]); return; }   // en espera: la paleta
+  const a = [...agentes.values()].find(q => trabajandoAhora(q) && q.areaDestino === 'diseno aux 2'), foto = a && tipoDeDiseno(a) === 'foto' || Math.floor(t / 16) % 2 === 1;
+  recortado(x + 2, y + 2, w - 4, h - 4, () => (foto ? editorFoto : mesaDeDibujo)(x + 2, y + 2, w - 4, h - 4, t, 0));
+  g.globalAlpha = 0.12; R(x, y + h + 11, w, 5, '#7fe7c4'); g.globalAlpha = 1;
+}
 function estudioClipping(){
-  /* ----- Centro de diseño (la oficina central) ----- */
   bloquear(69, 61, 76, 63);
   mueble(64 * T + 9, pantallaDiseno);                                  // la pantalla grande: se ve cómo van editando
   zonaLectura(PANTALLA_DISENO.x, PANTALLA_DISENO.y, PANTALLA_DISENO.w, PANTALLA_DISENO.h, 'La pantalla de diseño: qué se está haciendo', panelPantallaDiseno);
-  for (const [x, y, i] of [[70, 77, 0], [73, 77, 1], [70, 81, 2], [73, 81, 3]]) mesaEdicion(x, y, 'centro de diseno', i);
+  /* ----- Edición de video (azul) ----- */
+  bloquear(70, 67, 75, 67); letreroEstacion(1120, 1070, 96, 'EDICION DE VIDEO', LUZ_ESTACION.video, 67 * T + 15);
+  for (const [x, y, i] of [[70, 69, 0], [74, 69, 1]]) mesaEdicion(x, y, 'diseno aux 1', i, 'video');
+  bloquear(72, 73, 76, 74); mueble(74 * T + 14, teleVideo);
+  planta(76, 65, MACETA_CLARA);
+  /* ----- Higgsfield (grafito): imagen y video con IA ----- */
+  bloquear(70, 75, 74, 75); letreroEstacion(1120, 1199, 80, 'HIGGSFIELD', LUZ_ESTACION.ia, 75 * T + 15);
+  for (const [x, y, i] of [[70, 77, 0], [73, 77, 1], [70, 81, 2], [73, 81, 3]]) mesaEdicion(x, y, 'centro de diseno', i, 'ia');
   bloquear(69, 76, 69, 77);
-  mueble(77 * T + 15, (t) => {                                         // el servidor de render
-    R(1106, 1210, 14, 36, K); R(1107, 1211, 12, 34, '#2a2e38'); R(1107, 1211, 12, 1, '#4a5368');
-    for (let i = 0; i < 7; i++){ R(1109, 1214 + i * 4, 8, 2, '#1a1d26'); R(1115, 1214 + i * 4, 2, 2, (Math.floor(t * 5) + i) % 3 ? '#5dff7a' : '#1f5a2a'); }
+  mueble(77 * T + 15, (t) => {                                         // la torre que genera, con puerta de vidrio
+    const anda = trabajandoEn('centro de diseno');
+    R(1105, 1209, 14, 37, K); R(1106, 1210, 12, 35, '#1b1f29'); R(1106, 1210, 12, 1, '#565f70'); R(1107, 1212, 10, 31, '#0e1016');
+    for (let i = 0; i < 4; i++){ const y = 1214 + i * 7; R(1108, y, 8, 5, '#262c39'); R(1109, y + 1, 3, 3, '#12151d'); R(1109 + (anda ? Math.floor(t * 9 + i) % 3 : 1), y + 1, 1, 3, '#565f70'); R(1113, y + 1, 2, 1, anda ? LIMA : '#4a5530'); R(1113, y + 3, anda ? 1 + Math.floor(t * 4 + i) % 2 : 1, 1, '#6db8ff'); }
+    R(1107, 1212, 1, 31, 'rgba(255,255,255,0.18)');
   });
-  bloquear(74, 84, 76, 84);
-  mueble(84 * T + 15, () => {                                          // pantalla verde para grabar
-    R(1184, 1322, 3, 38, K); R(1229, 1322, 3, 38, K); R(1184, 1322, 48, 3, K);
-    R(1187, 1325, 42, 30, '#2fbf5a'); R(1187, 1325, 42, 2, '#5fe07f'); R(1187, 1353, 42, 2, '#249a48');
-    R(1187, 1355, 42, 4, '#2fbf5a');
+  bloquear(71, 84, 76, 85); mueble(85 * T + 15, teleIA);
+  /* ----- El paso a Renderizado: lo que antes era pasillo ----- */
+  bloquear(74, 89, 76, 89);
+  mueble(89 * T + 15, () => {                                          // jardinera de roble
+    R(1187, 1425, 44, 14, K); R(1188, 1426, 42, 12, ROBLE); R(1188, 1426, 42, 1, ROBLE_CLARO); for (let i = 1; i < 7; i++) R(1188 + i * 6, 1427, 1, 11, ROBLE_OSCURO); R(1188, 1437, 42, 1, '#6f4a2a');
+    for (let i = 0; i < 8; i++){ const px = 1192 + i * 5, a = 5 + (i * 7) % 6; R(px - 2, 1426 - a, 5, a, '#23592c'); R(px - 1, 1424 - a, 3, a + 1, i % 3 ? '#3b9147' : '#2c7136'); R(px, 1425 - a, 1, a - 1, '#4fae5a'); }
   });
-  bloquear(73, 86);
-  mueble(86 * T + 15, (t) => {                                         // aro de luz con el celular en el tripié
-    const on = hayAlguien('centro de diseno');
-    R(1175, 1386, 1, 4, K); R(1171, 1389, 9, 1, K); R(1175, 1366, 1, 20, K);
-    disco(1175, 1360, 7, K); disco(1175, 1360, 6, on ? '#fff6d0' : '#8a8a8a'); disco(1175, 1360, 4, K); R(1173, 1357, 4, 6, '#1c2a3a');
-    if (on){ g.globalAlpha = 0.15 + 0.05 * Math.sin(t * 3); disco(1175, 1360, 12, '#fff6d0'); g.globalAlpha = 1; }
+  planta(69, 89, MACETA_CLARA);
+  /* ----- Diseño en general (verde) ----- */
+  bloquear(55, 75, 61, 75);
+  mueble(75 * T + 14, () => {                                          // el muro de ideas: bocetos, pósters y muestras de color
+    R(890, 1176, 92, 39, K); R(891, 1177, 90, 10, '#12151d'); rotulo(896, 1180, 'DISENO', LUZ_ESTACION.diseno); R(912, 1178, 3, 1, LUZ_ESTACION.diseno);
+    for (let i = 0; i < 6; i++) disco(944 + i * 6, 1181, 1, COLOR_CLIP[i]);
+    R(891, 1187, 90, 27, '#efe8da'); R(891, 1187, 90, 1, '#ffffff');
+    R(895, 1190, 14, 20, '#cfc6b4'); R(895, 1189, 14, 20, '#24314a'); disco(902, 1196, 4, '#ff9a5c'); R(897, 1204, 10, 1, '#ffffff'); R(897, 1206, 6, 1, '#9fb3cf');       // póster
+    R(913, 1190, 20, 12, '#cfc6b4'); escenita(913, 1189, 20, 12, 1); R(913, 1204, 9, 6, '#ffd34d'); R(924, 1204, 9, 6, '#c79bff'); R(915, 1206, 5, 1, K);
+    R(937, 1189, 16, 20, '#ffffff'); R(937, 1209, 16, 1, '#cfc6b4'); for (let i = 0; i < 7; i++){ R(944 - Math.floor(i / 2), 1192 + i, 2, 1, K); R(945 + Math.floor(i / 2), 1192 + i, 2, 1, K); } R(943, 1196, 5, 1, K); R(939, 1202, 12, 1, '#9aa3ad'); R(939, 1204, 9, 1, '#9aa3ad'); R(939, 1206, 11, 1, '#9aa3ad');   // la A grande
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) R(957 + i * 6, 1189 + j * 5, 5, 4, tono(COLOR_CLIP[(i + 1) % 6], 24 - j * 18));                             // muestras de color
+    for (const [px, c] of [[901, '#ff5b5b'], [922, '#4fa3ff'], [945, '#ffd34d']]) R(px, 1188, 2, 2, c);                      // tachuelas
   });
-  planta(69, 86);
-  /* ----- Diseño aux 1, 2 y 3 (oficinas auxiliares) ----- */
-  const storyboard = (x, y, dePie) => mueble(y + (dePie ? 22 : 18), () => {   // pizarrón con las escenas del clip (en la pared o de pie)
-    if (dePie){ R(x + 4, y + 13, 2, 9, K); R(x + 36, y + 13, 2, 9, K); R(x + 1, y + 21, 8, 1, K); R(x + 33, y + 21, 8, 1, K); }
-    R(x, y, 42, 14, K); R(x + 1, y + 1, 40, 12, '#c9a06a');
-    for (let i = 0; i < 4; i++){ R(x + 3 + i * 10, y + 3, 8, 8, '#f7f3ea'); R(x + 4 + i * 10, y + 4, 6, 4, COLOR_CLIP[i]); R(x + 4 + i * 10, y + 9, 5, 1, '#9a9488'); }
+  for (const [x, y, i] of [[56, 77, 0], [59, 77, 1]]) mesaEdicion(x, y, 'diseno aux 2', i, 'diseno');
+  bloquear(60, 81, 62, 81);
+  mueble(81 * T + 15, (t) => {                                         // la impresora de pósters
+    const on = trabajandoEn('diseno aux 2'), sale = on ? Math.min(1, (t % 12) / 8) : 0.35, k = Math.floor(t / 12);
+    R(966, 1298, 2, 13, K); R(998, 1298, 2, 13, K); R(963, 1310, 8, 1, K); R(995, 1310, 8, 1, K);
+    R(962, 1286, 42, 13, K); R(963, 1287, 40, 11, '#eceae4'); R(963, 1287, 40, 1, '#ffffff'); R(963, 1292, 40, 2, '#262c39'); R(963, 1296, 40, 2, '#c9c5ba');
+    R(997, 1289, 4, 2, on ? '#5dff7a' : '#59617a'); for (let i = 0; i < 4; i++) R(965 + i * 3, 1289, 2, 2, ['#35c2ff', '#ff5fa2', '#ffd34d', '#262c39'][i]);
+    const alto = 3 + Math.round(sale * 11); R(972, 1294, 22, alto + 1, K); recortado(973, 1294, 20, alto, () => escenita(973, 1294 + alto - 14, 20, 14, k));
+    if (on && sale < 1) R(966 + Math.floor(Math.abs(Math.sin(t * 3)) * 30), 1292, 4, 2, '#8a93a6');                          // el cabezal va y viene
   });
-  for (const [x, y, i] of [[70, 69, 0], [74, 69, 1]]) mesaEdicion(x, y, 'diseno aux 1', i);
-  planta(74, 74);
-  for (const [x, y, i] of [[56, 77, 0], [59, 77, 1]]) mesaEdicion(x, y, 'diseno aux 2', i);
-  bloquear(55, 74, 57, 74); storyboard(884, 1178, true);
-  bloquear(55, 81, 58, 81);
-  mueble(81 * T + 15, (t) => {                                         // la tele para ver cómo quedaron los clips
-    const on = hayAlguien('diseno aux 2');
-    R(882, 1286, 60, 6, K); R(883, 1287, 58, 4, '#5b3a22');            // mueble
-    R(889, 1262, 46, 26, K); R(890, 1263, 44, 23, on ? '#0b1220' : '#151a24');
-    if (on){ R(905, 1264, 13, 21, '#1f3550'); disco(911, 1271, 3, '#f2c9a0'); R(907, 1275, 9, 7, '#7fe7ff'); R(906, 1282, 11, 1, '#ffffff'); }
+  bloquear(55, 82, 58, 83); mueble(83 * T + 15, teleArte);
+  planta(55, 86, MACETA_CLARA);
+  /* ----- Renderizado (lila), bajando por el paso ----- */
+  bloquear(74, 92, 76, 93); mueble(93 * T + 15, teleRender);
+  bloquear(71, 95, 74, 95); letreroEstacion(1136, 1518, 64, 'RENDERIZADO', LUZ_ESTACION.render, 95 * T + 15);
+  for (const [x, y, i] of [[70, 97, 0], [74, 97, 1]]) mesaEdicion(x, y, 'diseno aux 3', i, 'render');
+  bloquear(72, 97, 73, 97);
+  mueble(97 * T + 15, (t) => {                                         // la granja de render: seis tarjetas con sus ventiladores, entre las dos mesas
+    const anda = trabajandoEn('diseno aux 3');
+    R(1155, 1540, 26, 27, K); R(1156, 1541, 24, 25, '#262c39'); R(1156, 1541, 24, 1, '#565f70');
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 2; c++){
+      const X = 1157 + c * 11, Y = 1543 + f * 7, v = anda ? Math.floor(t * 12 + f + c) % 2 : 0;
+      R(X, Y, 11, 6, '#0e1016'); R(X + 1, Y + 1, 4, 4, '#3a4358'); if (v){ R(X + 1, Y + 1, 1, 1, '#8a93a6'); R(X + 4, Y + 4, 1, 1, '#8a93a6'); } else { R(X + 4, Y + 1, 1, 1, '#8a93a6'); R(X + 1, Y + 4, 1, 1, '#8a93a6'); } R(X + 2, Y + 2, 2, 2, '#12151d');
+      R(X + 7, Y + 1, 3, 1, anda ? '#c79bff' : '#4a3f5e'); R(X + 7, Y + 3, anda ? 1 + Math.floor(t * 4 + f * 2 + c) % 3 : 1, 1, anda ? '#5dff7a' : '#3a4a3a');
+    }
   });
-  planta(55, 86);
-  for (const [x, y, i] of [[70, 96, 0], [74, 96, 1]]) mesaEdicion(x, y, 'diseno aux 3', i);
-  storyboard(1106, 1457); planta(76, 99);
-  /* ----- Lounge de diseño: donde descansan los agentes de clipping ----- */
+  planta(76, 99, MACETA_CLARA);
+  /* ----- Lounge: pegado al periférico de arriba ----- */
   mueble(61 * T - 1, (t) => {                                          // letrero de neón y foquitos en la pared de arriba del estudio
     const b = 0.75 + 0.25 * Math.sin(t * 2.3), y = 963;
     g.globalAlpha = b;
@@ -1910,57 +2041,44 @@ function estudioClipping(){
     g.globalAlpha = 1;
     for (let i = 0; i < 14; i++) R(932 + i * 6, y + (i % 2), 2, 2, COLOR_CLIP[(i + Math.floor(t)) % COLOR_CLIP.length]);
   });
-  bloquear(60, 65, 62, 65);
-  mueble(65 * T + 15, (t) => {                                         // barra de café con su cafetera
-    R(960, 1046, 48, 9, K); R(961, 1047, 46, 3, '#e7e2d6'); R(961, 1050, 46, 4, '#7b4f2b');
-    R(963, 1034, 12, 13, K); R(964, 1035, 10, 11, '#9aa3ad'); R(966, 1037, 6, 3, '#2a2e38'); R(968, 1042, 2, 3, K);   // cafetera
-    R(979, 1040, 5, 6, K); R(980, 1041, 3, 4, '#ffffff'); R(986, 1040, 5, 6, K); R(987, 1041, 3, 4, '#ff5fa2');      // tazas
-    if (Math.floor(t * 0.5) % 2){ g.globalAlpha = 0.5; R(981, 1035, 1, 3, '#ffffff'); R(983, 1033, 1, 3, '#ffffff'); g.globalAlpha = 1; }
-    R(995, 1036, 9, 10, K); R(996, 1037, 7, 8, '#3f8f3f'); R(997, 1034, 5, 3, '#6fcf7b');                               // matita
+  bloquear(59, 64, 62, 64);
+  mueble(64 * T + 15, (t) => {                                         // el refri y la barra de café, de roble con cubierta blanca
+    R(944, 1012, 16, 28, K); R(945, 1013, 14, 26, '#3a4250'); R(945, 1013, 14, 1, '#7c8596'); R(947, 1015, 10, 20, '#16202c');
+    for (let f = 0; f < 3; f++) for (let i = 0; i < 3; i++) R(948 + i * 3, 1016 + f * 7, 2, 4, COLOR_CLIP[(f * 4 + i) % COLOR_CLIP.length]);
+    for (let f = 0; f < 3; f++) R(947, 1020 + f * 7, 10, 1, '#59617a'); g.globalAlpha = 0.2 + 0.05 * Math.sin(t * 2); R(947, 1015, 10, 20, '#9fd8ff'); g.globalAlpha = 1; R(957, 1022, 1, 8, '#c9ced6');
+    R(960, 1028, 50, 12, K); R(961, 1029, 48, 3, '#f4f1ea'); R(961, 1032, 48, 7, ROBLE); for (let i = 0; i < 8; i++) R(966 + i * 6, 1032, 1, 7, ROBLE_OSCURO); R(961, 1038, 48, 1, '#6f4a2a');
+    R(963, 1016, 15, 13, K); R(964, 1017, 13, 11, '#c9ced6'); R(964, 1017, 13, 2, '#eef1f4'); R(966, 1020, 9, 3, '#262c39'); R(967, 1021, 1, 1, '#5dff7a'); R(970, 1023, 2, 2, K); R(969, 1026, 4, 2, '#ffffff');   // la máquina de espresso
+    R(980, 1020, 5, 9, K); R(981, 1021, 3, 3, '#7a4a2a'); R(981, 1024, 3, 4, '#3a4250');                                      // el molino
+    R(987, 1024, 4, 5, K); R(988, 1025, 2, 3, '#e08a5f'); R(992, 1024, 4, 5, K); R(993, 1025, 2, 3, '#ffffff');              // tazas
+    if (Math.floor(t * 0.5) % 2){ g.globalAlpha = 0.5; R(970, 1012, 1, 3, '#ffffff'); R(972, 1010, 1, 3, '#ffffff'); g.globalAlpha = 1; }
+    R(1000, 1022, 8, 7, K); R(1001, 1024, 6, 4, MACETA_CLARA); R(1000, 1017, 3, 6, '#3b9147'); R(1005, 1016, 3, 7, '#2c7136'); R(1003, 1014, 2, 9, '#4fae5a');   // la matita
   });
-  bloquear(58, 68, 60, 69);
-  mueble(69 * T + 15, (t) => {                                         // futbolito
-    R(928, 1090, 48, 28, K); R(929, 1091, 46, 26, '#7b4f2b'); R(932, 1094, 40, 20, '#2fa84f');
-    R(951, 1094, 1, 20, '#e8f6e8'); R(932, 1103, 40, 1, '#e8f6e8'); R(929, 1100, 3, 8, '#e7e2d6'); R(972, 1100, 3, 8, '#e7e2d6');
-    for (let i = 0; i < 4; i++){ const x = 936 + i * 10; R(x, 1088, 1, 32, '#c9ced6'); R(x - 1, 1098 + (i % 2) * 6, 3, 3, i < 2 ? '#d24040' : '#3f7ad2'); }
-    const u = (t * 0.7) % 1; R(Math.round(934 + Math.abs(u * 2 - 1) * 34), 1102 + Math.round(Math.sin(t * 3) * 3), 2, 2, '#ffffff');   // la pelotita
+  bloquear(58, 67, 60, 68);
+  mueble(68 * T + 15, (t) => {                                         // futbolito
+    for (const px of [929, 971]) R(px, 1098, 4, 6, K);
+    R(928, 1074, 48, 26, K); R(929, 1075, 46, 24, ROBLE); R(929, 1075, 46, 1, ROBLE_CLARO); R(932, 1078, 40, 18, '#2f9a55'); R(932, 1078, 40, 1, '#23743f');
+    R(951, 1078, 1, 18, '#e8f6e8'); R(932, 1087, 40, 1, '#e8f6e8'); R(929, 1084, 3, 8, '#e7e2d6'); R(972, 1084, 3, 8, '#e7e2d6');
+    for (let i = 0; i < 4; i++){ const x = 936 + i * 10; R(x, 1072, 1, 30, '#c9ced6'); R(x - 1, 1070, 3, 2, K); R(x - 1, 1082 + (i % 2) * 6, 3, 3, i < 2 ? '#e2583e' : '#3f7ad2'); }
+    const u = (t * 0.7) % 1; R(Math.round(934 + Math.abs(u * 2 - 1) * 34), 1086 + Math.round(Math.sin(t * 3) * 3), 2, 2, '#ffffff');   // la pelotita
   });
-  bloquear(56, 72, 58, 72);
-  mueble(71 * T + 2, () => {                                           // el sillón: los cojines (atrás de quien se sienta)
-    R(893, 1144, 54, 12, K); R(894, 1145, 52, 10, '#ff7a59'); R(894, 1145, 52, 1, '#ffa287');
-    R(911, 1145, 1, 10, '#d65e40'); R(928, 1145, 1, 10, '#d65e40');
-  });
-  mueble(72 * T + 15, () => {                                          // respaldo y brazos (delante)
-    R(893, 1154, 54, 13, K); R(894, 1155, 52, 11, '#e8654a'); R(894, 1155, 52, 1, '#ff8a6c'); R(894, 1164, 52, 2, '#b84a33');
-    R(890, 1144, 6, 23, K); R(891, 1145, 4, 21, '#b84a33'); R(944, 1144, 6, 23, K); R(945, 1145, 4, 21, '#b84a33');
-    R(900, 1151, 8, 5, '#7fe7ff'); R(932, 1151, 8, 5, '#ffd34d');
-  });
-  bloquear(60, 72, 62, 72);
-  mueble(71 * T + 2, () => {                                           // el sillón extra: cojines
-    R(957, 1144, 54, 12, K); R(958, 1145, 52, 10, '#2f8f8a'); R(958, 1145, 52, 1, '#55b8b2'); R(975, 1145, 1, 10, '#22706c'); R(992, 1145, 1, 10, '#22706c');
-  });
-  mueble(72 * T + 15, () => {                                          // respaldo y brazos
-    R(957, 1154, 54, 13, K); R(958, 1155, 52, 11, '#267a76'); R(958, 1155, 52, 1, '#3fa39e'); R(958, 1164, 52, 2, '#1b5a57');
-    R(954, 1144, 6, 23, K); R(955, 1145, 4, 21, '#1b5a57'); R(1008, 1144, 6, 23, K); R(1009, 1145, 4, 21, '#1b5a57');
-    R(964, 1151, 8, 5, '#ff5fa2'); R(996, 1151, 8, 5, '#ffd34d');
-  });
-  planta(55, 65);
-  /* ----- Detalles de startup ----- */
-  bloquear(59, 65);
-  mueble(65 * T + 15, (t) => {                                         // refri de vidrio con bebidas
-    R(944, 1030, 16, 26, K); R(945, 1031, 14, 24, '#cfe3ee'); R(946, 1032, 12, 22, '#2a3a48');
-    for (let f = 0; f < 3; f++) for (let i = 0; i < 4; i++) R(947 + i * 3, 1034 + f * 7, 2, 5, COLOR_CLIP[(f * 4 + i) % COLOR_CLIP.length]);
-    g.globalAlpha = 0.25 + 0.1 * Math.sin(t * 2); R(946, 1032, 12, 22, '#7fe7ff'); g.globalAlpha = 1;
-  });
-  bloquear(75, 73, 76, 74);
-  mueble(74 * T + 15, () => {                                          // cabina para llamadas (focus pod)
-    R(1198, 1154, 34, 46, K); R(1199, 1155, 32, 44, '#3a4a5a'); R(1201, 1158, 28, 30, '#9fd3e6'); R(1201, 1158, 28, 2, '#d6f1fa');
-    R(1213, 1174, 6, 10, '#d97757'); disco(1216, 1171, 3, '#f2c9a0'); R(1206, 1189, 18, 8, '#2a3440');   // banquito y quien habla
-    R(1203, 1160, 1, 26, 'rgba(255,255,255,0.5)'); R(1201, 1192, 28, 4, '#26323d');
-  });
-  planta(76, 65);
-  zonaLectura(1104, 1166, 128, 230, 'Centro de diseño: la oficina central del Área de Dibujo y Diseño', () => mensaje('Centro de diseño', 'La oficina central del Área de Dibujo y Diseño: mesas de edición con doble monitor, la pantalla grande con el corte del día, el servidor de render y el set de pantalla verde con aro de luz para grabar. Aquí trabaja todo lo creativo: edición de video, clips, videos de GTA, fondos de pantalla, fotografía, dibujo y diseño.'));
-  zonaLectura(880, 1024, 128, 144, 'Lounge de diseño: donde descansan los del Área de Dibujo y Diseño', () => mensaje('Lounge de diseño', 'El lugar para descansar del Área de Dibujo y Diseño: sillón, pufs, futbolito y barra de café. Los que hacen video, fotos, dibujo y diseño vienen aquí entre trabajo y trabajo.'));
+  const sillon = (x, tela, cojines) => {                              // sillón modular de tela, con base de roble (visto por atrás)
+    const claro = tono(tela, 20), oscuro = tono(tela, -28);
+    mueble(70 * T + 2, () => { R(x + 3, 1128, 54, 12, K); R(x + 4, 1129, 52, 10, claro); R(x + 4, 1129, 52, 1, tono(tela, 38)); R(x + 21, 1129, 1, 10, oscuro); R(x + 38, 1129, 1, 10, oscuro); });   // asientos (atrás de quien se sienta)
+    mueble(71 * T + 15, () => {                                        // respaldo y brazos (delante)
+      R(x + 5, 1150, 2, 3, K); R(x + 53, 1150, 2, 3, K); R(x + 3, 1138, 54, 13, K); R(x + 4, 1139, 52, 8, tela); R(x + 4, 1139, 52, 1, claro); R(x + 4, 1147, 52, 3, ROBLE_OSCURO); R(x + 4, 1147, 52, 1, ROBLE);
+      R(x + 21, 1140, 1, 7, oscuro); R(x + 38, 1140, 1, 7, oscuro);
+      for (const bx of [x, x + 54]){ R(bx, 1129, 6, 21, K); R(bx + 1, 1130, 4, 19, tela); R(bx + 1, 1130, 4, 1, claro); R(bx + 1, 1147, 4, 2, ROBLE_OSCURO); }
+      R(x + 9, 1135, 8, 5, cojines[0]); R(x + 43, 1135, 8, 5, cojines[1]); R(x + 9, 1135, 8, 1, tono(cojines[0], 26)); R(x + 43, 1135, 8, 1, tono(cojines[1], 26));
+    });
+  };
+  bloquear(56, 71, 58, 71); sillon(890, '#b9b2a4', ['#e08a5f', '#3f5f78']);
+  bloquear(60, 71, 62, 71); sillon(954, '#4f7a80', ['#ffd34d', '#e9e5da']);
+  planta(55, 64, MACETA_CLARA);
+  zonaLectura(1104, 1066, 128, 134, 'Edición de video: la estación azul', () => mensaje('Edición de video', 'La estación azul del Área de Dibujo y Diseño: dos computadoras para editar y una pantalla que va corriendo el video. Aquí se sientan las sesiones que editan videos, clips o fondos animados.'));
+  zonaLectura(1104, 1200, 128, 180, 'Higgsfield: la estación de imagen y video con IA', () => mensaje('Higgsfield', 'La estación de Higgsfield: cuatro computadoras para generar imagen y video con IA. En su pantalla se ve cómo la imagen va saliendo del ruido. Aquí se sientan las sesiones que están usando Higgsfield.'));
+  zonaLectura(1120, 1456, 112, 144, 'Renderizado: la estación lila', () => mensaje('Renderizado', 'La estación de Renderizado del Área de Dibujo y Diseño: dos computadoras, la granja de render y su pantalla, donde se ve cómo se va pintando el modelo. Aquí se sientan las sesiones que hacen render, 3D o que están exportando un video.'));
+  zonaLectura(880, 1176, 128, 216, 'Diseño: la estación verde', () => mensaje('Diseño', 'La estación verde del Área de Dibujo y Diseño: dos computadoras con tableta de dibujo, el muro de ideas, la impresora de pósters y una pantalla donde se ve cómo va quedando. Aquí se sientan las sesiones de dibujo, logos, fotografía y diseño en general.'));
+  zonaLectura(880, 1010, 136, 146, 'Lounge de diseño: donde descansan los del Área de Dibujo y Diseño', () => mensaje('Lounge de diseño', 'El lugar para descansar del Área de Dibujo y Diseño: sillones, pufs, futbolito y barra de café. Los que hacen video, fotos, dibujo y diseño vienen aquí entre trabajo y trabajo.'));
 }
 
 /* ---------- La basura: lo viejo que se junta en la Sala de Noticias y en el Almacén ---------- */
@@ -2670,26 +2788,25 @@ function pintarEstatica(){
   g = antes;
 }
 
-/* Las zonas del Estudio de Clipping se marcan en el piso, como en un startup: alfombras, losetas y un set de concreto */
+/* Las zonas del Estudio de Clipping se marcan en el piso, como en un startup: con alfombras de oficina */
 function alfombrasClipping(){
-  const losetas = (x0, y0, x1, y1, a, b, raya) => {                    // alfombra de losetas (casillas de antes)
-    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++){
-      R(x * T, y * T, T, T, (x + y) & 1 ? a : b); R(x * T, y * T, T, 1, raya); R(x * T, y * T, 1, T, raya);
-      if ((x * 3 + y) % 4 === 0) R(x * T + 5, y * T + 6, 3, 1, raya);
-    }
+  const lisa = (x, y, w, h, orilla, base) => {                          // alfombra de oficina: tablones del mismo tono, con orilla delgada
+    R(x, y, w, h, orilla); recortado(x + 2, y + 2, w - 4, h - 4, () => {
+      for (let j = 0; j * 8 < h; j++) for (let i = -1; i * 32 < w; i++) R(x + i * 32 + (j % 2) * 16, y + j * 8, 32, 8, tono(base, [0, 5, -4, 3, -6][(i * 3 + j * 2 + 15) % 5]));
+      for (let j = 0; j * 8 < h; j++) for (let i = 0; i * 32 < w + 32; i++) R(x + i * 32 + (j % 2) * 16, y + j * 8, 1, 8, tono(base, -10));
+    });
   };
-  const tapete = (x, y, w, h, orilla, fondo, dibujo) => {               // tapete con orilla (pixeles de antes)
-    R(x, y, w, h, orilla); R(x + 3, y + 3, w - 6, h - 6, fondo);
-    for (let i = x + 8; i < x + w - 8; i += 12) for (let j = y + 8; j < y + h - 8; j += 12){ R(i, j + 2, 5, 1, dibujo); R(i + 2, j, 1, 5, dibujo); }
-    for (let i = x; i < x + w; i += 4){ R(i, y - 2, 2, 2, orilla); R(i, y + h, 2, 2, orilla); }   // flecos
+  const moderno = (x, y, w, h, orilla, fondo, dibujo) => {              // tapete de sala: liso, con una línea adentro y arcos grandes
+    R(x, y, w, h, orilla); R(x + 1, y + 1, w - 2, h - 2, fondo);
+    recortado(x + 1, y + 1, w - 2, h - 2, () => { for (const [cx, cy] of [[x + w - 14, y + 10], [x + 12, y + h - 8]]) for (const rr of [44, 38, 28, 22]) disco(cx, cy, rr + 0.3, rr % 4 ? fondo : dibujo); });
+    R(x + 4, y + 4, w - 8, 1, orilla); R(x + 4, y + h - 5, w - 8, 1, orilla); R(x + 4, y + 4, 1, h - 8, orilla); R(x + w - 5, y + 4, 1, h - 8, orilla);
   };
-  tapete(884, 1060, 120, 110, '#b5563a', '#e9d6b4', '#d08a5c');          // lounge: tapete cálido bajo el sillón, los pufs y el futbolito
-  losetas(70, 66, 76, 71, '#4a5f80', '#455a7a', '#3a4d6b');              // aux 1: losetas azules bajo las mesas
-  losetas(70, 76, 75, 83, '#5b5e66', '#55585f', '#4a4d54');              // centro de diseño: losetas grafito
-  tapete(884, 1228, 112, 120, '#4e7a5a', '#a7c4a0', '#7fa37a');          // aux 2: tapete verde salvia, de las mesas a la tele
-  R(1180, 1338, 52, 54, '#8e9298'); R(1180, 1338, 52, 1, '#a4a8ae');      // set de grabación: concreto pulido
-  for (let i = 0; i < 4; i++) R(1182 + i * 14, 1340 + (i % 2) * 20, 6, 1, '#7c8086');
-  losetas(70, 93, 75, 98, '#6a5a7e', '#645476', '#574a6a');              // aux 3: losetas lila
+  moderno(884, 1043, 124, 114, '#c98f6b', '#e6dcc8', '#dccdb2');         // lounge, bajo los sillones, los pufs y el futbolito
+  lisa(1112, 1056, 120, 146, '#6d86ad', '#4a5f80');                      // edición de video: azul, de las mesas a su pantalla
+  lisa(1104, 1204, 128, 182, '#7b7f89', '#54575f');                      // Higgsfield: grafito
+  lisa(882, 1200, 126, 178, '#6f9a7c', '#8fb091');                       // diseño: verde salvia, del muro de ideas a los pufs
+  lisa(1120, 1476, 112, 116, '#8f7cab', '#66567a');                      // renderizado: lila
+  for (const [x, a, b] of [[1120, ROBLE_OSCURO, ROBLE], [1181, ROBLE, ROBLE_OSCURO]]){ R(x, 1440, 1, 32, a); R(x + 1, 1440, 1, 32, ROBLE_CLARO); R(x + 2, 1440, 1, 32, b); }   // el marco del paso
 }
 function adornosFijos(){
   // Libreros de la biblioteca
@@ -3079,10 +3196,26 @@ const an = Math.round(r * 1.6), aro = s => { for (let i = -an; i <= an; i++){ co
   });
   if (wv < w){ const a = x + wv + 3, b = w - wv - 5; R(x + wv, y, w - wv, h, '#1c2230'); rotulo(a, y + 4, 'RENDER', '#ffd34d', b); rotulo(a, y + 12, Math.round(p * 100) + '%', p >= 1 ? '#5dff7a' : '#ffffff', b); R(a, y + 20, b, 4, K); R(a + 1, y + 21, Math.round((b - 2) * p), 2, '#5dff7a'); for (let i = 0; i < b; i += 3){ const v = 2 + Math.floor(Math.abs(Math.sin(t * 2 + i)) * (h - 32)); R(a + i, y + h - 2 - v, 2, v, '#4fa3ff'); } }
 }
-const DIBUJANTES = { video: ['EDITANDO VIDEO', editorVideo], foto: ['EDITANDO FOTO', editorFoto], dibujo: ['DIBUJANDO', mesaDeDibujo], render: ['HACIENDO RENDER', renderizando] };
+function generadorIA(x, y, w, h, t, sem){   // Higgsfield: se escribe la idea, la imagen sale del ruido y se va a la galería
+  const C = 13, u = (t + sem * 2.1) % C, n = Math.floor((t + sem * 2.1) / C) + sem, abajo = h > 34 ? 9 : 5, wg = w > 70 ? 15 : 0, wv = w - wg - 2, hv = h - abajo - 2, p = Math.max(0, Math.min(1, (u - 2.6) / 6.4));
+  R(x, y, w, h, '#0e1016'); if (u < 2.6) R(x + 1, y + 1, wv, hv, '#181b24'); else { tomaDeVideo(x + 1, y + 1, wv, hv, n, t); ruido(x + 1, y + 1, wv, hv, w > 70 ? 4 : 3, p, t, sem); }
+  if (wg) for (let i = 0; 2 + i * 10 + 8 < h; i++) if (i || p >= 1 || u < 2.6){ escenita(x + w - wg + 1, y + 1 + i * 10, wg - 2, 8, n - i + (u < 2.6 ? 0 : 1)); if (!i && p >= 1) R(x + w - wg + 1, y + 9, wg - 2, 1, LIMA); }
+  const yb = y + h - abajo; R(x + 1, yb, w - 2, abajo - 1, '#20242f');                                // la barra: primero la idea, luego cuánto falta
+  if (abajo > 6){ const idea = ['UN COCHE AL ATARDECER', 'ALGUIEN HABLANDO A CAMARA', 'MONTANAS CON NUBES', 'LA CIUDAD DE NOCHE'][((n % 4) + 4) % 4]; if (u < 2.6) rotulo(x + 3, yb + 1, idea.slice(0, Math.floor(u * 12)), '#e8eef7', w - 6); else rotulo(x + 3, yb + 1, p < 1 ? 'GENERANDO ' + Math.round(p * 100) + '%' : 'LISTO!', p < 1 ? '#e8eef7' : LIMA, w - 6); }
+  R(x + 1, y + h - 2, Math.round((w - 2) * p), 1, LIMA);
+}
+const DIBUJANTES = { ia: ['GENERANDO CON IA', generadorIA], video: ['EDITANDO VIDEO', editorVideo], foto: ['EDITANDO FOTO', editorFoto], dibujo: ['DIBUJANDO', mesaDeDibujo], render: ['HACIENDO RENDER', renderizando] };
+const ES_IA = /higgsfield|hig?gs?field|\bcon ia\b|inteligencia artificial|\bgenera(ndo|r)\b.{0,24}\b(imagen|imagenes|video|videos|foto|fotos|clip|clips)\b/;
+const queTipo = s => { s = sinAcentos(s).toLowerCase(); return ES_IA.test(s) ? 'ia' : /render|blender|\b3d\b|\bexporta(ndo|r)\b/.test(s) ? 'render' : /\bfoto|imagen|portada|miniatura|thumbnail/.test(s) ? 'foto' : /dibuj|ilustra|boceto|\blogos?\b|disen|pintando|poster|cartel|plantilla/.test(s) ? 'dibujo' : /video|clip|corte|edit|reel|short|mp4|fondo|anima/.test(s) ? 'video' : ''; };
 function tipoDeDiseno(a){   // qué clase de trabajo creativo es, por lo que dice que hace (y si no dice, por su nombre)
-  const de = s => { s = sinAcentos(s).toLowerCase(); return /render|blender|\b3d\b/.test(s) ? 'render' : /\bfoto|imagen|portada|miniatura|thumbnail/.test(s) ? 'foto' : /dibuj|ilustra|boceto|\blogos?\b|disenando|pintando/.test(s) ? 'dibujo' : /video|clip|corte|edit|reel|short|mp4|fondo|anima/.test(s) ? 'video' : ''; };
-  return de(a.actividadCruda || a.textoPendiente || '') || de([a.nombre, a.sesionNombre, a.proyecto].filter(Boolean).join(' ')) || 'video';
+  return queTipo(a.actividadCruda || a.textoPendiente || '') || queTipo([a.nombre, a.sesionNombre, a.proyecto].filter(Boolean).join(' ')) || 'video';
+}
+/* A qué estación le toca: Higgsfield, renderizado, edición de video o diseño. "Editando app.js" no dice nada de
+   video: ahí manda el nombre de la sesión, para que no ande brincando de una estación a otra. */
+const ESTACION_DE = { ia: 'centro de diseno', video: 'diseno aux 1', render: 'diseno aux 3', foto: 'diseno aux 2', dibujo: 'diseno aux 2' };
+function estacionDeDiseno(r){
+  const hace = String(r.actividad || '').replace(/^(editando|creando|leyendo) \S+\.\w+$/i, '');
+  return ESTACION_DE[queTipo(hace) || queTipo([r.nombre, r.titulo, r.sesion_nombre, r.proyecto, r.casa].filter(Boolean).join(' ')) || 'dibujo'];
 }
 const AREAS_DISENO = ['centro de diseno', 'diseno aux 1', 'diseno aux 2', 'diseno aux 3'];
 const trabajandoAhora = a => !a.droide && a.fase !== 'saliendo' && a.estadoTxt === 'trabajando';
@@ -3125,7 +3258,7 @@ function areaDeTele(a){   // el área que usa de verdad (si está en diseño per
 }
 const TELE_AREA = { internet: ['INTERNET', '#4fa3ff'], biblioteca: ['BIBLIOTECA', '#e0a458'], escritorio: ['ESCRITORIO', '#5dff7a'], 'sala de juntas': ['EN JUNTA', '#ffd34d'], 'centro de pensado': ['PENSANDO', '#ffe066'], almacen: ['ALMACEN', '#c98a55'],
   'cerebro delta': ['CEREBRO', '#c79bff'], calleros: ['CALLEROS', '#d97757'], terrazas: ['TERRAZAS', '#ff5b5b'], noticias: ['NOTICIAS', '#ff5fa2'], taller: ['TALLER', '#9aa3ad'], 'taller 2': ['TALLER 2', '#9aa3ad'],
-  'centro de diseno': ['DISEÑO', '#ff5fa2'], 'diseno aux 1': ['DISEÑO', '#ff5fa2'], 'diseno aux 2': ['DISEÑO', '#ff5fa2'], 'diseno aux 3': ['DISEÑO', '#ff5fa2'] };
+  'centro de diseno': ['HIGGSFIELD', LIMA], 'diseno aux 1': ['VIDEO', '#6db8ff'], 'diseno aux 2': ['DISEÑO', '#7fe7c4'], 'diseno aux 3': ['RENDER', '#c79bff'] };
 function escenaDeArea(area, x, y, w, h, t, a){   // la escena se acomoda al tamaño del cuadro (desde 40 x 11)
   const sem = Math.floor(hashTexto(a.id) * 9), cx = x + Math.floor(w / 2), cy = y + Math.floor(h / 2);
   t += sem * 1.7;
@@ -4000,16 +4133,15 @@ function moverAgente(a, dt){
 }
 
 /* ---------- Leer estado.json ---------- */
-let primeraLectura = true, ultimosDatos = null, ultimaOK = 0, fallos = 0, leyendo = false, ultimoReporte = 0;
+let primeraLectura = true, ultimosDatos = null, ultimaOK = 0, fallos = 0, leyendo = 0, ultimoReporte = 0, volvio = 0;
 function fecha(s){ if (!s) return null; const v = Date.parse(s); return isNaN(v) ? null : v; }
 
 /* Lo creativo vive en el Área de Dibujo y Diseño (antes Estudio de Clipping): clips, edición de video, videos de GTA,
    fondos de pantalla, fotografía, dibujo, diseño, animación, render… Se reconoce por el nombre, título o proyecto de la
    sesión o del monito. Trabaja en sus zonas y descansa o espera en el lounge, no en Descanso ni en el Cuarto de Agentes. */
-const ES_CLIPPING = /\bclip|edicion|editar video|video|\bgta\b|fondos? (de pantalla|animad)|wallpaper|fotograf|\bfotos?\b|dibuj|disen|ilustra|animaci|render|blender|reel|shorts|tiktok|miniatura|thumbnail|\blogos?\b|youtube|plantilla/i;
+const ES_CLIPPING = /\bclip|edicion|editar video|video|\bgta\b|fondos? (de pantalla|animad)|wallpaper|fotograf|\bfotos?\b|dibuj|disen|ilustra|animaci|render|blender|reel|shorts|tiktok|miniatura|thumbnail|\blogos?\b|youtube|plantilla|portada|\bposter|\bcartel|higgsfield/i;
 const esDeClipping = r => ES_CLIPPING.test(sinAcentos([r.nombre, r.titulo, r.sesion_nombre, r.proyecto, r.casa, r.seccion].filter(Boolean).join(' ')));
-const EN_ESTUDIO = { escritorio: 'centro de diseno', biblioteca: 'diseno aux 1', internet: 'diseno aux 2', 'sala de juntas': 'diseno aux 3', 'centro de pensado': 'diseno aux 1',
-  descanso: 'lounge de diseno', agentes: 'lounge de diseno' };
+const EN_ESTUDIO = { descanso: 'lounge de diseno', agentes: 'lounge de diseno' };   // lo demás, según lo que hace: estacionDeDiseno()
 /* Agentes (subagentes) en la oficina: si una sesión o un monito está usando un agente, el agente sale como su propio
    monito («Agente», con «Ayudando a …» en el gafete y un hilo que lo une a quien ayuda) y hace lo que el agente hace.
    Llega por los campos ayudante_actividad / ayudante_area / ayudante_visto (los ponen los hooks de las sesiones y los
@@ -4131,7 +4263,8 @@ function procesar(datos){
     if (inactivo){ area = enTerrazas ? 'terrazas' : 'descanso'; texto = 'Esperando instrucciones'; }   // Terrazas espera en su cuarto
     else if (area === 'descanso' && !texto) texto = 'Esperando instrucciones';
     if (r.rol === 'supervisor' && r.casa === 'calleros' && (inactivo || area === 'escritorio' || area === 'descanso')) area = 'calleros';   // Calleros vive en su oficina
-    if (!enTerrazas && esDeClipping(r)) area = EN_ESTUDIO[area] || (/diseno/.test(area) ? area : 'centro de diseno');   // los de clipping viven en su estudio
+    if (!enTerrazas && esDeClipping(r)) area = EN_ESTUDIO[area] || (/aux|lounge/.test(area) ? area : estacionDeDiseno(r));   // lo creativo vive en su área, cada quien en su estación
+    else if (!enTerrazas && !inactivo && /higgsfield/i.test(texto)) area = 'centro de diseno';   // quien use Higgsfield, aunque su sesión sea de otra cosa
     const quiereLavar = !!r.lavar && area === 'agentes' && !inactivo, quiereCama = area === 'agentes' && !inactivo && /durm/i.test(String(r.actividad || ''));
     const cambiaLavar = quiereLavar !== !!a.quiereLavar || quiereCama !== !!a.quiereCama;
     a.quiereLavar = quiereLavar; a.quiereCama = quiereCama;
@@ -4175,11 +4308,11 @@ function juntar(base, terr){
    La página solo LEE la lista (conector "Claude Code Remote"); no manda mensajes ni cambia nada. */
 const CONECTOR = 'Claude Code Remote';
 const PASAJERO = new Set(['server_unavailable', 'upstream_error', 'rate_limited', 'cancelled']);
-let mcp = null, mcpListo = false, sesionesCrudas = null, sesionesFalla = '', consultando = false, conModelo = false;
+let mcp = null, mcpListo = false, sesionesCrudas = null, sesionesFalla = '', consultando = 0, conModelo = false;
 const MODELOS_SESION = new Map();   // id de sesión -> { modelo, visto }
 async function consultarSesiones(){
-  if (!mcp || consultando || DEMO) return;
-  consultando = true;
+  if (!mcp || DEMO || consultando && Date.now() - consultando < 40000) return;   // si el teléfono se durmió a media consulta, esa ya no contesta: a los 40 s se vuelve a preguntar
+  const turno = consultando = Date.now();
   try {
     const r = await mcp.callTool(CONECTOR, 'list_sessions', { limit: 50 }, { cache: false });
     const primera = !sesionesCrudas;
@@ -4193,7 +4326,7 @@ async function consultarSesiones(){
   } catch (e) {
     const c = (e && e.code) || 'upstream_error';
     if (PASAJERO.has(c)) fallos++; else sesionesFalla = c;   // lo pasajero se reintenta solo; lo demás espera a que piques el botón
-  } finally { consultando = false; pintarConexion(); }
+  } finally { if (consultando === turno) consultando = 0; pintarConexion(); }
 }
 async function buscarModelos(){   // de a poquito: máximo 2 por vuelta, y solo de las sesiones que se ven
   if (!conModelo) return;
@@ -4271,8 +4404,8 @@ async function conectarClaude(){
 }
 
 async function leerEstado(){
-  if (location.protocol === 'file:' || leyendo) return;
-  leyendo = true;
+  if (location.protocol === 'file:' || leyendo && Date.now() - leyendo < 40000) return;
+  const turno = leyendo = Date.now();
   try {
     await configLista;
     let datos;
@@ -4308,7 +4441,7 @@ async function leerEstado(){
   } catch (e) {
     fallos++;
     if (ultimosDatos) procesar(ultimosDatos);   // aunque no haya señal, aplica la regla de los 60 s
-  } finally { leyendo = false; }
+  } finally { if (leyendo === turno) leyendo = 0; }
 }
 
 /* ---------- Viñetas y gafetes (HTML encima del lienzo) ---------- */
@@ -4461,6 +4594,7 @@ function barra(){
   const senal = $('senal'), st = $('senalTexto');
   if (location.protocol === 'file:'){ senal.className = 'senal mal'; st.textContent = 'Abre con iniciar_oficina.bat'; }
   else if (ultimaOK && Date.now() - ultimaOK < (EN_CLAUDE && !DEMO ? CADA_SESIONES_MS * 2 + 5000 : CADA_MS + 3500)){ senal.className = 'senal ok'; st.textContent = DEMO ? 'EJEMPLO' : 'EN VIVO'; $('aviso').style.display = 'none'; }
+  else if (Date.now() - volvio < 15000){ senal.className = 'senal'; st.textContent = 'CONECTANDO…'; }   // acabas de volver a la página: todavía no contesta nadie
   else if (ultimaOK || fallos > 2){ senal.className = 'senal mal'; st.textContent = EN_NUBE ? 'SIN SEÑAL' : 'SIN SEÑAL: ¿cerraste la ventana del servidor?'; }
   if (ultimoReporte){
     const s = Math.max(0, Math.round((Date.now() - ultimoReporte) / 1000));
@@ -4492,7 +4626,7 @@ function obsidianURL(boveda, ruta){ return 'obsidian://open?vault=' + encodeURIC
 
 /* Ficha de un monito (solo lectura) */
 const NOMBRE_AREA = { escritorio: 'Escritorio', biblioteca: 'Biblioteca', internet: 'Internet', 'sala de juntas': 'Sala de juntas',
-                      descanso: 'Descanso', taller: 'Taller', 'taller 2': 'Taller 2', 'centro de diseno': 'Centro de diseño', 'diseno aux 1': 'Diseño aux 1', 'diseno aux 2': 'Diseño aux 2', 'diseno aux 3': 'Diseño aux 3', 'lounge de diseno': 'Lounge de diseño', calleros: 'Oficina Calleros', 'cerebro delta': 'Cerebro Delta', terrazas: 'Oficina Terrazas', 'centro de pensado': 'Centro de Pensado', almacen: 'Almacén', noticias: 'Sala de Noticias', agentes: 'Cuarto de Agentes' };
+                      descanso: 'Descanso', taller: 'Taller', 'taller 2': 'Taller 2', 'centro de diseno': 'Higgsfield', 'diseno aux 1': 'Edición de video', 'diseno aux 2': 'Diseño', 'diseno aux 3': 'Renderizado', 'lounge de diseno': 'Lounge de diseño', calleros: 'Oficina Calleros', 'cerebro delta': 'Cerebro Delta', terrazas: 'Oficina Terrazas', 'centro de pensado': 'Centro de Pensado', almacen: 'Almacén', noticias: 'Sala de Noticias', agentes: 'Cuarto de Agentes' };
 function fechaCorta(s){
   const v = typeof s === 'number' ? s * (s < 1e12 ? 1000 : 1) : Date.parse(s);
   if (!v || isNaN(v)) return '—';
@@ -5340,7 +5474,7 @@ const recintoEn = (tx, ty) => tx >= 0 && ty >= 0 && tx < COLS && ty < ROWS ? REC
 /* El Área de Dibujo y Diseño es un solo espacio sin paredes: cada zona tiene sus luces, y la franja del periférico hace de
    pasillo (siempre prendida). [col, fila, col, fila] */
 const ESTUDIO = RECINTOS[recintoEn(75 + ALA, FILA(80))];
-const ZONAS_LUZ = [[55, 61, 63, 73], [55, 74, 63, 86], [68, 61, 76, 73], [68, 74, 76, 86]].map(([x0, y0, x1, y1]) => [x0 + ALA, FILA(y0), x1 + ALA, FILA(y1)]);
+const ZONAS_LUZ = [[55, 61, 63, 72], [55, 73, 63, 86], [68, 61, 76, 74], [68, 75, 76, 89], [68, 90, 76, 99]].map(([x0, y0, x1, y1]) => [x0 + ALA, FILA(y0), x1 + ALA, FILA(y1)]);
 for (const r of RECINTOS){
   const casillas = r.piso.concat(r.pared), xs = casillas.map(c => c[0]), ys = casillas.map(c => c[1]);
   r.camino = new Path2D(); for (const [x, y, w, h] of rectasDe(casillas)) r.camino.rect(x * T, y * T, w * T, h * T);   // piso y pared (y lo que sobresale por arriba: acomodarApliques)
@@ -5476,7 +5610,8 @@ const BRILLAN = [
   [472, 238, 26, '#b06cff', 0.4], [408, 242, 22, '#8fd3ff', 0.25],      // el arcade y la máquina de Descanso
   [112, 1468, 30, '#6fe8ff', 0.45], [144, 1468, 30, '#6fe8ff', 0.45],   // las lavadoras de memoria
   [131, 813, 34, '#b9b4ff', 0.35], [488, 76, 30, '#5dff9b', 0.22],       // la pantalla de datos de Terrazas y los equipos de Internet
-  [229, 1448, 20, '#5dff7a', 0.3], [1215, 1176, 30, '#8fe3ff', 0.4], [912, 1274, 28, '#8fd3ff', 0.35],   // el monitor del Taller, el tanque y la tele chica del estudio
+  [229, 1448, 20, '#5dff7a', 0.3], [1191, 1172, 44, '#8fd3ff', 0.3], [913, 1312, 34, '#8fe8d0', 0.3], [1186, 1349, 44, '#dff58a', 0.25], [1208, 1476, 32, '#c9b0ff', 0.32],   // el monitor del Taller y las pantallas de las estaciones de diseño
+  [1168, 1078, 40, '#6db8ff', 0.35], [1160, 1207, 34, LIMA, 0.3], [908, 1182, 26, '#7fe7c4', 0.3], [1168, 1526, 30, '#c79bff', 0.32],   // los letreros de las estaciones
 ];
 const VENTANAS = [[196, 17, 42, 12], [278, 217, 52, 15], [162, 418, 28, 11]];   // Escritorio, Descanso y Oficina Calleros
 let capaOscura = null, sombra = null, HALO = null, LINTERNA = null, nivelNoche = 0;
@@ -5659,7 +5794,7 @@ escenario.scrollLeft = centroX();   // al abrir, el cuerpo de en medio al centro
 vigilarLados();
 window.addEventListener('resize', ajustarEscala);
 if (location.protocol === 'file:') $('aviso').style.display = 'flex';
-document.addEventListener('visibilitychange', () => { if (!document.hidden){ leerEstado(); if (EN_CLAUDE && !sesionesFalla) consultarSesiones(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden){ volvio = Date.now(); leerEstado(); if (EN_CLAUDE && !sesionesFalla) consultarSesiones(); } });
 const configLista = cargarConfig();
 setInterval(cargarConfig, 60000);
 leerEstado();

@@ -49,7 +49,7 @@ export const ESTACIONES = {
   'clipping arriba':   { tx: 67, ty: 65, lado: 'izq',   nombre: 'Diseño (arriba)', pie: { tx: 68, ty: 65 } },   // en la pared del letrero
   'clipping abajo':    { tx: 67, ty: 89, lado: 'izq',   nombre: 'Diseño (entrada)', pie: { tx: 68, ty: 89 } },  // junto a la entrada
   'este 11':           { tx: 62, ty: 99, lado: 'der',   nombre: 'Este 11',           pie: { tx: 61, ty: 99 } },
-  'este 12':           { tx: 69, ty: 99, lado: 'izq',   nombre: 'Diseño aux 3',      pie: { tx: 70, ty: 99 } },
+  'este 12':           { tx: 69, ty: 99, lado: 'izq',   nombre: 'Renderizado',       pie: { tx: 70, ty: 99 } },
   'ala este 2':        { tx: 64, ty: 102, lado: 'abajo', nombre: 'Área de Dibujo y Diseño', pie: { tx: 67, ty: 103 }, boca: { tx: 65, ty: 102 } },
 };
 
@@ -176,8 +176,8 @@ export function estacionDe(texto){
   if (s.includes('arriba') && (s.includes('clipping') || s.includes('diseno'))) return 'clipping arriba';
   if (s.includes('entrada') && (s.includes('clipping') || s.includes('diseno'))) return 'clipping abajo';
   if (s.includes('lounge') || /aux(iliar)? ?1\b/.test(s)) return 'clipping arriba';
-  if (/aux(iliar)? ?3\b/.test(s)) return 'este 12';
-  if (s.includes('centro de diseno') || s.includes('clipping') || s.includes('edicion de video') || /aux(iliar)? ?2\b/.test(s)) return 'clipping abajo';
+  if (/aux(iliar)? ?3\b/.test(s) || s.includes('render')) return 'este 12';
+  if (s.includes('centro de diseno') || s.includes('clipping') || s.includes('edicion de video') || s.includes('higgsfield') || /aux(iliar)? ?2\b/.test(s)) return 'clipping abajo';
   if (s.includes('calleros')) return 'calleros';
   if (s.includes('cerebro')) return 'cerebro delta';
   if (s.includes('terraza') || s.includes('dragtree')) return 'terrazas';
