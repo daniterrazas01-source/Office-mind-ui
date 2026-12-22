@@ -4366,6 +4366,7 @@ const EN_ESTUDIO = { descanso: 'lounge de diseno', agentes: 'lounge de diseno' }
    puede escribir un monito en su ficha). Las sesiones que otra sesión abrió (parent_session_id) también se marcan
    como ayudantes de esa sesión mientras trabajan. A los jefes de un equipo (DragTree, Calleros) los ayuda su agente
    de siempre (Nitro, el Ayudante), así que para ellos no sale uno extra. */
+const enSegundoPlano = r => /segundo plano/i.test(String(r.modo || ''));   // cerró su turno, pero dejó algo procesándose
 const AYUDA_FRESCA = 3 * 60000;
 /* Cada agente se va al lugar de SU trabajo, no al de quien lo mandó: el que renderiza a Renderizado, el que busca en la web a
    Internet, el que genera con IA a Higgsfield… Manda lo que hace si es muy claro (IA, render o 3D), luego su encargo (así no anda
@@ -4489,7 +4490,7 @@ function procesar(datos){
     a.ayuda = r.ayuda || ''; a.ayudaId = r.ayudaId || '';          // a quién está ayudando (si es el agente de alguien)
     a.persona = r.persona || (a.tableta ? 'Alberto Terrazas' : 'Calleros');
     a.dispositivo = r.equipo ? String(r.equipo) : a.tableta ? 'Tableta Android' : (r.dispositivo || r.origen) ? 'Calleros — Laptop' : '';
-    a.ultraPedido = String(r.modo || '').toLowerCase() === 'ultra' || !!r.ultra;
+    a.ultraPedido = /\bultra\b/i.test(String(r.modo || '')) || !!r.ultra;
     a.esfuerzo = esfuerzoDe(r.esfuerzo);
     const firma = (r.area || '') + '|' + (r.actividad || '') + '|' + (r.actualizado || '');
     if (firma !== a.firma){ a.firma = firma; a.vistoCambio = ahora; }
@@ -4497,8 +4498,9 @@ function procesar(datos){
     if (ts > masReciente) masReciente = ts;
     a.ts = r.ausente ? 0 : (fecha(r.ultima_actividad) ?? ts);
     // lo de la tableta llega por GitHub con varios minutos de retraso; las sesiones del relevo avisan cuando empiezan algo y cuando
-    // terminan ("esperando"), así que un proceso largo (renderizar, procesar video) sigue contando como trabajo hasta 25 minutos
-    const aguanta = a.tableta && EN_NUBE ? 420 : r.relevo && String(r.estado || '').toLowerCase() === 'trabajando' ? 1500 : SEGUNDOS_INACTIVO;
+    // terminan ("esperando"), así que un proceso largo (renderizar, procesar video) sigue contando como trabajo hasta 25 minutos; si la
+    // sesión avisó que lo dejó en segundo plano, hasta 3 horas (ya no avisa nada hasta que acaba)
+    const aguanta = a.tableta && EN_NUBE ? 420 : r.relevo && String(r.estado || '').toLowerCase() === 'trabajando' ? (enSegundoPlano(r) ? 10800 : 1500) : SEGUNDOS_INACTIVO;
     const inactivo = !r.fijo && (!!r.ausente || (ahora - ts) / 1000 > aguanta);
     a.ausente = !!r.ausente;
     a.callado = a.rol === 'visitante' && inactivo && ahora - a.ts > CALLADO_MIN * 60000;
@@ -5313,7 +5315,7 @@ function organizarEquipos(lista, ahora){
     if (!jefe) continue;
     tomados.add(jefe);
     jefe.casa = eq.casa;
-    const fresco = !jefe.ausente && ahora - (fecha(jefe.actualizado) || 0) < (EN_NUBE ? 420000 : SEGUNDOS_INACTIVO * 1000);
+    const fresco = !jefe.ausente && ahora - (fecha(jefe.actualizado) || 0) < (enSegundoPlano(jefe) ? 10800000 : EN_NUBE ? 420000 : SEGUNDOS_INACTIVO * 1000);
     if (fresco && String(jefe.estado || '').toLowerCase() === 'trabajando'){
       jefe.vigila = eq.casa === 'calleros' && /supervisando/i.test(String(jefe.actividad || ''));   // su sesión está revisando a las demás
       const real = encargoReal(eq, jefe, ahora);

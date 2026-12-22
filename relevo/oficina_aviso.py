@@ -110,6 +110,25 @@ def leer_tema(sesion):
         return None
 
 
+# Lo que se deja prendido (un servidor de pruebas, ver un registro) no es trabajo: nunca termina.
+NO_TERMINA = re.compile(r"http\.server|\btail\b[^|;&]* -\w*[fF]|--watch\b|(?:^|[\s;&|])watch |\bngrok\b|\b(?:npm|pnpm|yarn|bun)\s+(?:run\s+)?(?:dev|start|serve|preview)\b|"
+                        r"\b(?:vite|next dev|live-server|uvicorn|flask run|runserver|jupyter)\b", re.I)
+
+
+def en_segundo_plano(d):
+    """Lo que la sesión dejó corriendo al cerrar su turno (un video procesándose, sus agentes…): (área, qué hace). None si no dejó nada."""
+    lista = [x for x in d.get("background_tasks") or [] if isinstance(x, dict)
+             and str(x.get("status") or "running").lower() in ("running", "pending", "queued", "in_progress")]
+    procesos = [x for x in lista if x.get("type") in ("shell", "workflow", "cloud session", "MCP task")
+                and not NO_TERMINA.search(str(x.get("command") or ""))]
+    if procesos:
+        que = str(procesos[-1].get("description") or procesos[-1].get("name") or "").strip()
+        return "escritorio", "Procesando: " + que if que else "Procesando en segundo plano"
+    if any(x.get("type") == "subagent" for x in lista):
+        return "sala de juntas", "Coordinando a sus agentes"
+    return None
+
+
 def corto(texto, palabras=10, letras=60):
     t = " ".join(str(texto or "").split()[:palabras])
     return t if len(t) <= letras else t[:letras - 1] + "…"
@@ -265,6 +284,12 @@ def main():
     area, actividad, estado, urgente, archivo = "escritorio", "Trabajando", "trabajando", False, None
     if de_ayudante and ev != "PreToolUse":
         return
+    # Cerró su turno pero dejó algo corriendo: sigue trabajando hasta que eso acabe (la sesión se despierta sola y vuelve a avisar)
+    fondo = en_segundo_plano(d) if ev == "Stop" else None
+    if ev == "Notification" and d.get("notification_type") == "idle_prompt" and time.time() - (g.get("fondo") or 0) < 3 * 3600:
+        return
+    if not de_ayudante and ev != "Notification":
+        g["fondo"] = time.time() if fondo else 0
     if ev == "PreToolUse":
         ruta = inp.get("file_path") or inp.get("notebook_path") or ""
         nombre = os.path.basename(str(ruta).replace("\\", "/")) if ruta else "un archivo"
@@ -285,6 +310,8 @@ def main():
         actividad, g["ultra"] = "Leyendo el mensaje", False
         if not g.get("primer") and str(d.get("prompt") or "").strip():
             g["primer"] = corto(sin_saludo(d.get("prompt")), 5, 40)  # por si la sesión no tiene título: sus primeras palabras
+    elif fondo:
+        area, actividad, urgente = fondo[0], fondo[1], True
     elif ev in ("Stop", "SessionStart", "SessionEnd") or (ev == "Notification" and d.get("notification_type") == "idle_prompt"):
         area, actividad, estado, urgente, g["ultra"] = "descanso", "Esperando instrucciones", "esperando", True, False
     elif ev == "Notification":
@@ -299,6 +326,8 @@ def main():
                 area, actividad = "sala de juntas", "Supervisando las sesiones"
             else:
                 actividad = PRIVADO.get(area, "Trabajando")
+        elif fondo:
+            actividad = PRIVADO.get(area, "Procesando en segundo plano")
 
     if de_ayudante:
         avisar_agente(c, d, propio, ses, area, actividad, fija.get("privado"))
@@ -333,7 +362,8 @@ def main():
     aviso = {"id": propio, "nombre": corto(nombre, 6, 18), "titulo": corto(nombre, 12, 60),
              "proyecto": carpeta,
              "area": area, "actividad": corto(actividad), "estado": estado,
-             "modo": "ultra" if g.get("ultra") and estado == "trabajando" else "normal",
+             # "segundo plano" le dice a la página que no va a haber avisos nuevos hasta que termine
+             "modo": "normal" if estado != "trabajando" else " ".join([m for m in ("ultra" if g.get("ultra") else "", "segundo plano" if g.get("fondo") else "") if m]) or "normal",
              "dispositivo": c["dispositivo"], "origen": c["dispositivo"]}
     if g.get("modelo"):
         aviso["modelo"] = g["modelo"]

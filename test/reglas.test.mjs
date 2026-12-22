@@ -116,6 +116,8 @@ test('Calleros solo supervisa las sesiones de la laptop que están trabajando', 
   const r = (id, dispositivo, estado, min, rol = 'visitante') => ({ id, dispositivo, estado, rol, actualizado: hace(min) });
   const lista = [r('si', 'laptop', 'trabajando', 1), r('nube', 'nube', 'trabajando', 1), r('espera', 'laptop', 'esperando', 1), r('vieja', 'laptop', 'trabajando', 40), r('jefe', 'laptop', 'trabajando', 1, 'supervisor')];
   assert.deepEqual(enLaptopTrabajando(lista, ahora).map((x) => x.id), ['si']);
+  const fondo = (min) => ({ ...r('video', 'laptop', 'trabajando', min), modo: 'segundo plano' });   // dejó un video procesándose: ya no avisa hasta que acaba
+  assert.deepEqual([90, 200].map((m) => enLaptopTrabajando([fondo(m)], ahora).length), [1, 0]);
   assert.deepEqual(enLaptopTrabajando(null), []);
 });
 

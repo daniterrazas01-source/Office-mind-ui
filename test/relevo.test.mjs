@@ -81,6 +81,38 @@ test('el hook manda al relevo lo que hace la sesión', async () => {
   for (const i of [2, 3]) assert.deepEqual([recibidos[i].cuerpo.area, recibidos[i].cuerpo.actividad], ['centro de diseno', 'Creando con Higgsfield'], 'quien usa Higgsfield va a su estación');
 });
 
+test('quien deja algo en segundo plano sigue trabajando hasta que acaba', { timeout: 20000 }, async (prueba) => {
+  const recibidos = [];
+  const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); res.end('{}'); }); });
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  prueba.after(() => servidor.close());
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-')), { execFile } = await import('node:child_process');
+  const correr = (evento, cwd = '/home/yo/fondos') => new Promise((resolve) => {
+    const env = { ...process.env, OFICINA_RELEVO_URL: `http://127.0.0.1:${servidor.address().port}`, OFICINA_RELEVO_LLAVE: 'secreto', TMPDIR: dir };
+    execFile('python3', ['relevo/oficina_aviso.py'], { env }, () => resolve()).stdin.end(JSON.stringify({ session_id: 'fondo1', cwd, ...evento }));
+  });
+  const ultimo = () => { const x = recibidos.at(-1); return [x.estado, x.area, x.actividad, x.modo]; };
+  const video = { id: 'b1', type: 'shell', status: 'running', description: 'Armar los dos videos en 4K', command: './arma.sh' };
+  const servidorWeb = { id: 'b2', type: 'shell', status: 'running', description: 'Servidor de prueba', command: 'python3 -m http.server 8765' };
+  await correr({ hook_event_name: 'Stop', background_tasks: [video, servidorWeb] });
+  assert.deepEqual(ultimo(), ['trabajando', 'escritorio', 'Procesando: Armar los dos videos en 4K', 'segundo plano']);
+  await correr({ hook_event_name: 'Notification', notification_type: 'idle_prompt' });
+  assert.equal(recibidos.length, 1, 'el aviso de "sin actividad" no lo manda a descansar');
+  await correr({ hook_event_name: 'Stop', background_tasks: [servidorWeb] });
+  assert.deepEqual(ultimo(), ['esperando', 'descanso', 'Esperando instrucciones', 'normal'], 'un servidor prendido no es trabajo');
+  await correr({ hook_event_name: 'Stop', background_tasks: [{ id: 'a1', type: 'subagent', status: 'running', description: 'Buscar música' }] });
+  assert.deepEqual(ultimo(), ['trabajando', 'sala de juntas', 'Coordinando a sus agentes', 'segundo plano']);
+  await correr({ hook_event_name: 'Stop', background_tasks: [] });
+  assert.equal(ultimo()[0], 'esperando');
+  await correr({ hook_event_name: 'Notification', notification_type: 'idle_prompt' });
+  assert.equal(ultimo()[0], 'esperando');
+  const privada = path.join(dir, 'privada'); fs.mkdirSync(path.join(privada, '.claude'), { recursive: true });
+  fs.writeFileSync(path.join(privada, '.claude', 'oficina.json'), JSON.stringify({ id: 'ses-calleros', nombre: 'Calleros', privado: true }));
+  await correr({ session_id: 'priv1', hook_event_name: 'Stop', background_tasks: [video] }, privada);
+  assert.deepEqual(ultimo(), ['trabajando', 'escritorio', 'Procesando en segundo plano', 'segundo plano'], 'la privada no dice qué procesa');
+  assert.equal(JSON.stringify(recibidos.at(-1)).includes('4K'), false);
+});
+
 test('una sesión que orquesta manda a cada agente por separado y lo quita cuando termina', { timeout: 20000 }, async (prueba) => {
   const recibidos = [];
   const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); res.end('{}'); }); });

@@ -247,6 +247,8 @@ Pendiente: los envíos sueltos (colección `envios`) se ven en el Artifact, pero
 
 ## Sesiones con pase
 
+**Procesos largos:** si una sesión cierra su turno y deja algo corriendo (un video en 4K, sus agentes), el hook lo ve en `background_tasks` del evento `Stop` y avisa `trabajando` con `modo: "segundo plano"`. Como ya no hay avisos hasta que acaba, la página se lo cree hasta 3 horas (`enSegundoPlano`). Un servidor de pruebas prendido no cuenta (`NO_TERMINA`).
+
 El Artifact muestra solas las sesiones de Claude Code en la nube y las de Remote Control. Para cualquier otra, el botón **＋ Sesión** de la oficina da un texto (el pase) que se pega como mensaje en esa sesión. La sesión se registra escribiendo un documento en la colección `visitas` de la base del Artifact (`nombre`, `area`, `actividad`, `estado`, `modelo`, `equipo`, `sesion`, `actualizado`) y lo actualiza cuando cambia de tarea. La oficina la muestra como visitante: trabajando hasta media hora después de su último aviso, y se va a las 24 horas. Si dice de qué sesión es (`sesion`) y esa ya salía sola, no se duplica. **Paseando:** si se le pide a la sesión que vaya a un cuarto o se pasee, escribe `estado: "paseando"` con `area` y `actividad`; su monito va a ese cuarto y se queda ahí hasta 3 horas o hasta que la muevan otra vez (el paso 5 del pase lo explica). Sirve en sesiones que tengan la herramienta `ArtifactData`. Las reglas están en `src/sesiones.js` (`agenteDeVisita`, `conVisitas`), con pruebas.
 
 ## Relevo para la página web
