@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-21T13:38:55Z",
+  "actualizado": "2026-12-22T05:39:02Z",
   "monitos": [
     {
       "actividad": "",
@@ -3915,16 +3915,16 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-21T12:55:00Z",
+      "actualizado": "2026-12-22T04:58:30Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-21T12:54:00Z",
+        "cuando": "2026-12-22T04:57:30Z",
         "quedan": 28,
-        "quite": 0
+        "quite": 2
       },
       "casa": "terrazas",
-      "descripcion": "Reportero de Fórmula 1. Cada mañana busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
+      "descripcion": "Reportero de Fórmula 1. Tres veces al día busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
       "esfuerzo": "medium",
       "estado": "listo",
       "frases": [
@@ -3933,7 +3933,7 @@
         "Se vienen mejoras en el alerón…",
         "Luces fuera."
       ],
-      "horario": "Diario, 7:29 a.m.",
+      "horario": "6:51 a.m., 2:51 p.m. y 10:51 p.m.",
       "jefe": "DragTree",
       "modelo": "haiku",
       "nombre": "Pole",
@@ -3974,16 +3974,16 @@
           "capsulas": [
             {
               "fuente": "Formula1.com",
-              "texto": "Sakhir, fin de semana del 12 al 14 de marzo, con sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
+              "texto": "Sakhir, del 12 al 14 de marzo, con sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
               "tipo": "próxima carrera",
               "titulo": "Bahréin 2027: 14 de marzo, 09:00 CDMX",
               "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
             },
             {
               "fuente": "RacingNews365",
-              "texto": "Es la única prueba de pretemporada de 2027: cuatro días en el circuito de Baréin, del 24 al 27 de febrero.",
+              "texto": "Es la única prueba de pretemporada de 2027: cuatro días en el circuito de Baréin.",
               "tipo": "próxima carrera",
-              "titulo": "Antes de Bahréin: pretemporada",
+              "titulo": "Pretemporada: Baréin, 24 al 27 de febrero",
               "url": "https://racingnews365.com/2027-f1-pre-season-testing-dates-confirmed"
             },
             {
@@ -3994,32 +3994,18 @@
               "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
             },
             {
-              "fuente": "Sky Sports",
-              "texto": "Mercedes es campeón. Ferrari suma 545, Red Bull 485 y McLaren 484. Falta la tabla oficial de la FIA para cerrar el tercer lugar.",
+              "fuente": "Crash.net",
+              "texto": "Red Bull queda tercero con 485 y McLaren cuarto con 484, por un punto, según la tabla final de Crash.net. No encontré la tabla oficial de la FIA.",
               "tipo": "campeonato",
-              "titulo": "Constructores: Mercedes; Red Bull, tercero",
-              "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+              "titulo": "Constructores: Mercedes, campeón",
+              "url": "https://crash.net/f1/results/1112212/1/formula-1-2026-final-world-championship-standings"
             },
             {
               "fuente": "Formula1.com",
-              "texto": "Verstappen cerró la temporada con la victoria. Piastri fue segundo, a 1.672 s, y Antonelli tercero, a 2.315 s.",
-              "tipo": "resultado",
-              "titulo": "Yas Marina: Verstappen gana",
-              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
-            },
-            {
-              "fuente": "Formula1.com",
-              "texto": "Jonathan Wheatley toma la jefatura el 1 de enero de 2027, en lugar de Mike Krack, que deja el cargo al cerrar 2026.",
+              "texto": "Jonathan Wheatley toma la jefatura el 1 de enero de 2027, en lugar de Mike Krack.",
               "tipo": "equipos",
               "titulo": "Aston Martin: Wheatley, jefe desde enero",
               "url": "https://formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
-            },
-            {
-              "fuente": "Motorsport Week",
-              "texto": "Hay reportes de que Ocon sería reserva de Aston Martin en 2027. Stroll no lo descarta, pero no hay anuncio oficial.",
-              "tipo": "equipos",
-              "titulo": "Stroll y Ocon, rumor sin confirmar",
-              "url": "https://www.motorsportweek.com/2026/12/14/lance-stroll-confirms-stance-on-esteban-ocon-potentially-joining-aston-martin/"
             },
             {
               "fuente": "Racer",
@@ -4030,7 +4016,7 @@
             },
             {
               "fuente": "Racer",
-              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
+              "texto": "La FIA los incorporará por fases. Los comisarios part-time y los pilotos se quedan.",
               "tipo": "reglamento",
               "titulo": "Comisarios de tiempo completo desde 2027",
               "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
@@ -4048,64 +4034,76 @@
               "titulo": "El DRS"
             },
             {
-              "texto": "Permite pedir a los comisarios que revisen una sanción si aparece evidencia nueva y relevante. Primero deciden si la petición procede; si no, la sanción se queda.",
+              "texto": "Desde la clasificación, los autos quedan bajo vigilancia y casi no se pueden tocar. Así no cambian la configuración después de medirse.",
               "tipo": "cómo funciona",
-              "titulo": "El derecho de revisión"
+              "titulo": "Parc fermé"
+            },
+            {
+              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
+              "tipo": "cómo funciona",
+              "titulo": "La bandera azul"
             }
           ],
-          "cierre": "Bandera a cuadros por hoy. Maranello sigue sin jefe; el muro sigue el relevo.",
-          "creado": "2026-12-21T12:52:00Z",
-          "enviado": "2026-12-21T12:54:30Z",
+          "cierre": "Bandera a cuadros por ahora. Cuando Ferrari anuncie jefe, aquí lo cuento.",
+          "creado": "2026-12-22T04:55:00Z",
+          "enviado": "2026-12-22T04:58:00Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "6 noticias y 12 cápsulas; la principal es el relevo en Ferrari: Rivola suena y se reportó una reunión con Elkann el 20, sin anuncio confirmado.",
+              "texto": "Van 7 noticias y 12 cápsulas; la principal es la negociación de Rivola con Ferrari, sin acuerdo ni anuncio.",
               "tipo": "archivo",
               "titulo": "Fórmula 1: resumen del 21 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Rivola, reunión con Elkann; anuncio posible hoy (20 de diciembre, reporte)\n- Domenicali respaldaría a Rivola (20 de diciembre, rumor)\n- Vigna pide disciplina a Hamilton y Leclerc (19 o 20 de diciembre)\n- Ferrari confirma la salida de Togninalli (18 de diciembre)\n- Williams, librea FW50 el 8 de febrero en Londres (18 de diciembre)\n- Ferrari anuncia el SF-27; presentación el 17 de febrero (18 de diciembre)",
+              "texto": "- Rivola, la negociación se atora en la autonomía (21 de diciembre)\n- Ferrari hace oferta a Rivola; sin anuncio (reciente)\n- Rivola no llegaría a Maranello antes del 2 de enero (reporte, Soymotor)\n- Domenicali respaldaría a Rivola (20 de diciembre, rumor)\n- Vigna pide disciplina a Hamilton y Leclerc (19 o 20 de diciembre)\n- Williams, librea FW50 el 8 de febrero (18 de diciembre)\n- Ferrari anuncia el SF-27; presentación el 17 de febrero (18 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "No encontré notas fechadas del 21 que pueda confirmar. Ferrari sigue sin jefe: Rivola aparece como favorito y se reportó una reunión con Elkann el 20, sin anuncio oficial. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+              "texto": "Ferrari sigue sin jefe. La negociación con Massimo Rivola se atora en la autonomía del puesto, según reportes, y no hay anuncio. La próxima carrera es Bahréin, el 14 de marzo de 2027 a las 09:00 CDMX.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
             }
           ],
           "fecha": "21 de diciembre de 2026",
-          "intro": "Ronda de lunes desde el muro de boxes. No encontré notas fechadas hoy 21 ni ayer 20 que pueda confirmar; lo más reciente son reportes del 20 sobre el relevo de Vasseur en Ferrari, sin anuncio oficial.",
+          "intro": "Ronda de noche del 21 desde el muro de boxes. Busqué otra vez en español e inglés, también con búsqueda extendida. Lo más nuevo es del 21: la negociación de Rivola con Ferrari se atora en la autonomía del jefe de equipo, y no hay acuerdo. No encontré notas fechadas del 22 que pueda confirmar.",
           "puntos": [
             {
-              "cuando": "20 de diciembre (reporte, sin confirmar)",
-              "fuente": "Crash.net",
-              "resumen": "Crash.net y Yahoo Sports reportan que Massimo Rivola, de Aprilia, se reúne con John Elkann por el puesto de jefe de Ferrari. Corriere dice que Piero Ferrari lo respalda. The Judge13 habla de un anuncio posible el lunes 21. No hay resultado publicado ni confirmación de Ferrari ni de Aprilia.",
-              "titulo": "Rivola, reunión con Elkann; anuncio posible hoy",
-              "url": "https://www.crash.net/f1/news/1112431/1/ferrari-chairman-set-crucial-talks-frontrunner-replace-fred-vasseur"
+              "cuando": "21 de diciembre",
+              "fuente": "The Judge13",
+              "resumen": "Según The Judge13, Ferrari y Massimo Rivola hablan sobre cuánto mando tendría el jefe de equipo. Rivola quiere las decisiones deportivas y tiene reparos por compartir responsabilidad con Antonello Coletta. No hay acuerdo ni anuncio.",
+              "titulo": "Rivola, la negociación se atora en la autonomía",
+              "url": "https://thejudge13.com/2026/12/21/ferrari-elkann-rivola-talks-team-principal-autonomy/"
+            },
+            {
+              "cuando": "reciente, sin fecha visible",
+              "fuente": "Grand Prix",
+              "resumen": "Grand Prix reporta que Ferrari le ofreció a Massimo Rivola el puesto de jefe de equipo, tras su reunión con John Elkann. Ferrari y Aprilia no han confirmado nada.",
+              "titulo": "Ferrari hace oferta a Rivola; sin anuncio",
+              "url": "https://www.grandprix.com/news/ferrari-reportedly-offers-rivola-team-principal-job.html"
+            },
+            {
+              "cuando": "reciente, sin fecha visible",
+              "fuente": "Soymotor",
+              "resumen": "Soymotor dice que Rivola no podría empezar en Maranello antes del 2 de enero. Infobae prevé que asuma entre enero y febrero, si el acuerdo prospera. Es reporte; no hay confirmación.",
+              "titulo": "Rivola no llegaría a Maranello antes del 2 de enero",
+              "url": "https://soymotor.com/f1/noticias/rivola-ferrari-anuncio-manana"
             },
             {
               "cuando": "20 de diciembre (rumor)",
               "fuente": "F1 Live Pulse",
-              "resumen": "F1 Live Pulse dice que Stefano Domenicali respalda a Massimo Rivola para dirigir Ferrari. Es una sola fuente: ni Domenicali, ni Ferrari, ni Aprilia han hablado.",
+              "resumen": "F1 Live Pulse dice que Stefano Domenicali apoya a Rivola para Ferrari. Es una sola fuente: ni Domenicali, ni Ferrari, ni Aprilia han hablado.",
               "titulo": "Domenicali respaldaría a Rivola (una sola fuente)",
               "url": "https://blog.f1livepulse.com/es/domenicali-respaldaria-a-rivola-como-nuevo-jefe-de-equipo-de-ferrari"
             },
             {
               "cuando": "19 o 20 de diciembre",
               "fuente": "GPFans",
-              "resumen": "Según GPFans, Benedetto Vigna, interino en Ferrari, pidió a Hamilton y Leclerc dejar los juegos mentales. Son declaraciones; no hay sanción confirmada.",
+              "resumen": "Benedetto Vigna, interino en Ferrari, pidió a Hamilton y Leclerc dejar los juegos mentales. Son declaraciones; no hay sanción confirmada.",
               "titulo": "Vigna pide disciplina a Hamilton y Leclerc",
               "url": "https://www.gpfans.com/en/f1-news/1094458/lewis-hamilton-charles-leclerc-warned-mind-games-ferrari-boss-demands-discipline/"
-            },
-            {
-              "cuando": "18 de diciembre",
-              "fuente": "GPFans",
-              "resumen": "En un comunicado, Ferrari confirmó que Matteo Togninalli, su jefe de ingeniería de pista, sale del equipo. Benedetto Vigna cubre sus funciones mientras se busca relevo. No hay motivo oficial publicado.",
-              "titulo": "Ferrari confirma la salida de Togninalli",
-              "url": "https://www.gpfans.com/en/f1-news/1094415/f1-ferrari-statement-matteo-togninalli-exit-confirmed/"
             },
             {
               "cuando": "18 de diciembre",
@@ -4117,12 +4115,12 @@
             {
               "cuando": "18 de diciembre",
               "fuente": "Autosport",
-              "resumen": "Ferrari dio a conocer el nombre de su auto 2027, el SF-27, con presentación el 17 de febrero. La pretemporada en Baréin es del 24 al 27 de febrero. El lugar de la presentación no está confirmado.",
+              "resumen": "Ferrari dio a conocer el nombre de su auto 2027, el SF-27, con presentación el 17 de febrero. El lugar no está confirmado.",
               "titulo": "Ferrari anuncia el SF-27; presentación el 17 de febrero",
               "url": "https://autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314"
             }
           ],
-          "titulo": "Ferrari sin jefe; Rivola, en la mesa",
+          "titulo": "Rivola, sin acuerdo; Ferrari, sin jefe",
           "id": "2026-12-21"
         },
         {
@@ -9019,8 +9017,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-21T12:53:00Z",
-          "texto": "- Con fecha y abren: Formula1.com (a veces no abre), Sky Sports, Autosport, GPFans, RacingNews365, Racer, PlanetF1, Crash.net, Motorsport Week, The Race.\n- Rumores (Ferrari, Aprilia, Ocon, AutoRacer, F1 Oversteer, GPFans, The Judge13, F1 Live Pulse): marcar como reporte.\n- Búsquedas de \"hoy\" salen vacías (21 dic: sin notas fechadas del 21 ni del 20); buscar por piloto, equipo o tema.\n- Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- Las búsquedas en español traen sobre todo GPFans y Motorsport: útiles, pero con fechas que no siempre cuadran.\n- Ferrari/Rivola: buscar por nombre; salen notas de Aprilia MotoGP mezcladas.",
+          "actualizado": "2026-12-22T04:56:00Z",
+          "texto": "- Con fecha y abren: Formula1.com, Sky Sports, Autosport, GPFans, RacingNews365, Racer, PlanetF1, Crash.net, Motorsport Week, The Race, Yahoo Sports, The Judge13 (reporte).\n- Rumores (Ferrari, Aprilia, Ocon, AutoRacer, F1 Oversteer, GPFans, F1 Live Pulse, Soymotor): marcar como reporte.\n- Búsquedas de \"hoy\" salen vacías; buscar por piloto, equipo o tema.\n- Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- Español: GPFans, Motorsport, Soymotor e Infobae traen Ferrari y Aprilia; las fechas no siempre cuadran.\n- Ferrari/Rivola: buscar por nombre; salen notas de Aprilia MotoGP mezcladas.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -9031,14 +9029,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-21T12:53:00Z",
-          "texto": "- Ferrari, jefe: Rivola, favorito; reunión con Elkann reportada 20 dic; posible anuncio el lunes 21 (reporte, sin confirmar; hoy no apareció anuncio oficial).\n- Ferrari, jefe: Coletta declina, según reporte; Horner, en evaluación (rumor); Vigna, interino.\n- Ferrari, ingeniería de pista: Togninalli salió (confirmado 18 dic); relevo sin anunciar.\n- Ferrari: SF-27, presentación el 17 de febrero; lugar sin confirmar.\n- Williams: librea FW50 el 8 de febrero en Londres; hora sin confirmar.\n- Aston Martin: Ocon, reserva 2027 reportada; sin anuncio oficial (rumor).\n- Tabla: 3.º de constructores (Red Bull 485, McLaren 484) pendiente de la tabla oficial de la FIA.",
+          "actualizado": "2026-12-22T04:56:00Z",
+          "texto": "- Ferrari, jefe: Rivola, favorito; negociación trabada por la autonomía, sin anuncio (The Judge13, 21 dic). Según Soymotor, no llegaría antes del 2 de enero.\n- Ferrari, jefe: Coletta declina, según reporte; Horner, en evaluación (rumor); Vigna, interino.\n- Ferrari, ingeniería de pista: Togninalli salió (confirmado 18 dic); relevo sin anunciar.\n- Ferrari: SF-27, presentación el 17 de febrero; lugar sin confirmar.\n- Williams: librea FW50 el 8 de febrero en Londres; hora sin confirmar.\n- Aston Martin: Ocon, reserva reportada; sin anuncio oficial (rumor).\n- Tabla: 3.º de constructores (Red Bull 485, McLaren 484) pendiente de la tabla oficial de la FIA.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-21T04:56:00Z",
-          "texto": "- 20 dic: Domenicali respaldaría a Rivola (F1 Live Pulse, una sola fuente)\n- 20 dic: Rivola, posible anuncio el lunes 21 (un reporte; sin confirmar)\n- 20 dic: Ferrari busca limitar la influencia de Hamilton y Leclerc en el relevo (ScuderiaFans, reciente)\n- 20 dic: Vigna pide disciplina a Hamilton y Leclerc, sin sanción (GPFans, 19 o 20)\n- 20 dic: Coletta declina, según reporte (PaddockNews24, reciente)\n- 20 dic: Rivola, reunión con Elkann reportada para hoy; sin resultado (Crash.net, Yahoo Sports)\n- 20 dic: Rivola habló con Piero Ferrari, que lo respalda; decisión en las primeras semanas de 2027 (Corriere, reporte)\n- 20 dic: Rivola, oferta con condición de autonomía total (AutoRacer, reporte)\n- 20 dic: Coletta e Ioverno, opción interna; Horner, poco probable (reporte)\n- 20 dic: Ocon, reserva reportada en Aston Martin; Adam Cooper dice que no encaja (rumor)\n- 20 dic: Baréin 2027, 14 de marzo a las 09:00 CDMX; pretemporada del 24 al 27 de febrero (Formula1.com, RacingNews365)\n- 20 dic: Constructores, Red Bull 485 y McLaren 484; falta la tabla oficial de la FIA (Sky Sports)\n- 18 dic: Ferrari confirma la salida de Togninalli (GPFans)\n- 18 dic: Williams, librea FW50 el 8 de febrero en Londres (Autosport)\n- 18 dic: Ferrari, SF-27: presentación el 17 de febrero (Autosport)",
+          "actualizado": "2026-12-22T04:57:00Z",
+          "texto": "- 21 dic: Rivola, negociación trabada por la autonomía (The Judge13, reporte)\n- 20 dic: Ferrari ofrece el puesto a Rivola, según Grand Prix (reporte; sin anuncio)\n- 21 dic: Rivola no llegaría a Maranello antes del 2 de enero (Soymotor, reporte)\n- 20 dic: Domenicali respaldaría a Rivola (F1 Live Pulse, una sola fuente)\n- 20 dic: Rivola, posible anuncio el lunes 21 (The Judge13, reporte)\n- 20 dic: Rivola, reunión con Elkann reportada para hoy; sin resultado (Crash.net, Yahoo Sports)\n- 20 dic: Vigna pide disciplina a Hamilton y Leclerc, sin sanción (GPFans, 19 o 20)\n- 20 dic: Coletta declina, según reporte (PaddockNews24)\n- 20 dic: Rivola habló con Piero Ferrari, que lo respalda (Corriere, reporte)\n- 20 dic: Rivola, oferta con condición de autonomía total (AutoRacer, reporte)\n- 20 dic: Coletta e Ioverno, opción interna; Horner, poco probable (reporte)\n- 20 dic: Ocon, reserva reportada en Aston Martin; Adam Cooper dice que no encaja (rumor)\n- 20 dic: Baérin 2027, 14 de marzo a las 09:00 CDMX; pretemporada del 24 al 27 de febrero (Formula1.com, RacingNews365)\n- 20 dic: Constructores, Red Bull 485 y McLaren 484; falta la tabla oficial de la FIA (Sky Sports)\n- 18 dic: Ferrari confirma la salida de Togninalli (GPFans)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
