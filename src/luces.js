@@ -1,7 +1,7 @@
 // La luz de la oficina, como en la vida real: los pasillos siempre están iluminados y cada cuarto tiene su propia luz,
 // que se prende cuando entra alguien y se apaga cuando se queda vacío. Funciones puras: aquí no se pinta nada.
 
-export const TENUE = 0.3;          // cuarto donde todos duermen o descansan: a media luz
+export const TENUE = 0.2;          // cuarto donde todos duermen o descansan: a media luz
 export const ESPERA = 1500;        // lo que tarda en apagarse después de que sale el último (ms)
 export const PARPADEO = 340;       // al prender, la luz titubea tantito (ms)
 
