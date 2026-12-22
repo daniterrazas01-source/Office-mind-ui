@@ -228,7 +228,7 @@ textarea.campo{min-height:70px;resize:vertical}
 <header>
   <div class="titulo"><span class="logo"></span>OFICINA · MONITOREO</div>
   <div class="senal" id="senal"><span class="punto"></span><span id="senalTexto">Conectando…</span></div>
-  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Pensado</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irTexto" href="#texto" role="button" title="Tamaño del texto de los monitos">Aa</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a><a id="irClaude" href="https://claude.ai/artifact/KbxrcsXckzZSE5F65iZwCE" target="_blank" rel="noopener" hidden>Todas mis sesiones ↗</a></nav>
+  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Pensado</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irTexto" href="#texto" role="button" title="Tamaño del texto de los monitos">Aa</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a></nav>
   <div class="derecha"><span id="ultimo"></span><span id="cuantos"></span><span id="reloj"></span></div>
 </header>
 <div id="tip"></div>
@@ -1945,7 +1945,7 @@ function panelDroide(foco){
     const se = new Date((Date.parse(p.tirado) || Date.now()) + DIAS_PAPELERA * 86400000).toISOString();
     return `<div class="tarjeta" style="border-left-color:#6b6474"><i class="tipo">${esc(String(p.tipo || '').toUpperCase())}${p.de ? ' · ' + esc(p.de) : ''} · se borra ${esc(fechaCorta(se))}</i><b>${esc(p.titulo || p.ruta)}</b>${!real || p.datos ? `<div class="botones" style="margin-top:6px"><button class="boton" data-rescatar="${esc(p.id)}">Rescatar</button></div>` : ''}</div>`;
   }).join('') : '<p class="vacio">Vacía.</p>';
-  if (!real) html += `<p class="meta" style="margin-top:14px">${DEMO ? 'Datos de ejemplo: lo que recoge solo se esconde aquí.' : 'En esta página lo que recoge solo se esconde en este aparato. Se tira de verdad cuando abres la oficina en Claude («Todas mis sesiones»).'}</p>`;
+  if (!real) html += `<p class="meta" style="margin-top:14px">${DEMO ? 'Datos de ejemplo: lo que recoge solo se esconde aquí.' : 'En esta página lo que recoge solo se esconde en este aparato. Se tira de verdad cuando abres la oficina en Claude.'}</p>`;
   if (DROIDE_CFG.bitacora.length) html += '<h4 style="margin:16px 0 8px">Últimas limpiezas</h4>' + DROIDE_CFG.bitacora.slice(0, 6).map(x => `<div class="fila"><span>${esc(fechaCorta(x.cuando))}</span><span>${x.recogio || 0} a la papelera${x.compacto ? ` · ${x.compacto} borrados` : ''}</span></div>`).join('');
   abrirPanel(DROIDE.nombre.toUpperCase() + ' · DROIDE', botonSeguir(rolo) + html); ligarSeguir(rolo);
   $('droideLimpia').addEventListener('click', () => { d.forzar = true; cerrarPanel(); });
@@ -4793,11 +4793,11 @@ const PASE = `Regístrate en mi oficina virtual para que yo vea en qué andas. H
 
 Si no tienes la herramienta ArtifactData, dime en una línea "no puedo entrar a la oficina" y sigue normal.`;
 function panelPase(){
-  abrirPanel('AGREGAR UNA SESIÓN', `<p><b>Las que salen solas:</b> tus sesiones de Claude Code en la nube y las de la compu que tengan Remote Control encendido. Se ven en «Todas mis sesiones», sin hacer nada.</p>
+  abrirPanel('AGREGAR UNA SESIÓN', `<p><b>Las que salen solas:</b> ${EN_CLAUDE ? 'tus sesiones de Claude Code en la nube y las de la compu que tengan Remote Control encendido.' : 'las sesiones de la nube que abras en el entorno «Oficina Monitoreo» y las de la laptop. No tienes que hacer nada.'}</p>
     <p><b>Las demás:</b> copia este pase y pégalo como mensaje en la sesión que quieras ver. La sesión se registra sola y avisa cuando cambia de tarea. Sirve en cualquier sesión de Claude que tenga la herramienta de Artifacts. Se va de la oficina 24 horas después de su último aviso.</p>
     <div class="botones"><button class="boton principal" id="copiarPase">Copiar el pase</button></div>
     <textarea id="textoPase" readonly style="width:100%;height:230px;margin-top:10px;background:#1c1622;color:#e9dfcf;border:1px solid #4a3d5c;padding:8px;font:12px/1.4 ui-monospace,monospace"></textarea>
-    <p class="meta" style="margin-top:10px">Las sesiones con pase se ven al momento en «Todas mis sesiones». En esta página web aparecen cuando el mensajero copia los datos.</p>`);
+    <p class="meta" style="margin-top:10px">${EN_CLAUDE ? 'Las sesiones con pase se ven al momento.' : 'Ojo: por ahora las sesiones con pase no llegan a esta página, solo a la oficina de Claude.'}</p>`);
   const caja = $('textoPase'); caja.value = PASE;
   $('copiarPase').addEventListener('click', async () => {
     let listo = false;
@@ -5186,7 +5186,6 @@ construirEstaciones();
 calcularCandidatos();
 PUNTOS_PASEO = PUNTOS_PASEO.filter(p => caminable(p[0], p[1]));
 crearDroide();
-$('irClaude').hidden = EN_CLAUDE;
 pintarEstatica();
 prepararSables();
 ajustarEscala();

@@ -30,6 +30,7 @@ codigo = codigo.replace(/^import\s*\{([^}]+)\}\s*from\s*'\.\/(src\/[\w.-]+)';\s*
 if (/^import\s/m.test(codigo)) throw new Error('Quedó un import sin resolver');
 
 const pagina = `<title>Oficina · Monitoreo</title>
+<meta name="claude:search" content="Oficina virtual en pixel art para ver en vivo en qué anda cada sesión de Claude Code: cada una es un monito que camina al cuarto de lo que hace. Tiene escritorios, biblioteca, una tele de Internet con lo que se está buscando, una Sala de Juntas cuya tele muestra qué hace cada agente y un Área de Dibujo y Diseño con pantalla de edición. Tablero de monitoreo, oficina animada, dashboard de agentes.">
 <style>${estilo}</style>
 ${cuerpo.trim()}
 <script>
