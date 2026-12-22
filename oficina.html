@@ -599,10 +599,10 @@ const LUGARES = {
   'terrazas': [                                                        // equipo DragTree
     L(6, 47, 'arriba', { oy: -3, sentado: true, silla: 'oficina' }),
     L(8, 47, 'arriba', { oy: -3, sentado: true, silla: 'oficina' }),
-    L(2, 44, 'arriba'),                                                // frente a los estantes de archivos
-    L(5, 49, 'abajo'),
-    L(4, 55, 'arriba'),                                                // en el otro carril, viendo el carro
-    L(7, 44, 'arriba'),                                                // en el otro estante
+    L(2, 44, 'arriba'),                                                // frente al estante de archivos
+    L(5, 49, 'izq'),                                                   // con la tableta conectada al motor
+    L(4, 56, 'arriba'),                                                // enfrente del dinamómetro, viendo el carro
+    L(7, 44, 'arriba'),                                                // en el tablero de herramientas
     L(8, 49, 'der', { tubo: true }),
   ],
 };
@@ -648,11 +648,11 @@ function mueble(sortY, dibujar){   // con medidas de antes: se dibuja recorrido 
 }
 function muebleN(sortY, dibujar){ MUEBLES.push({ sortY, dibujar }); }   // con medidas de ahora
 
-function planta(tx, ty){
+function planta(tx, ty, maceta = '#b5652d'){
   bloquear(tx, ty);
   const x = tx * T + 8, y = ty * T + 15;
   mueble(y, () => {
-    R(x - 5, y - 7, 10, 7, K); R(x - 4, y - 6, 8, 5, '#b5652d'); R(x - 4, y - 6, 8, 1, '#d07d40');
+    R(x - 5, y - 7, 10, 7, K); R(x - 4, y - 6, 8, 5, maceta); R(x - 4, y - 6, 8, 1, tono(maceta, 27));
     R(x - 6, y - 16, 12, 10, '#2c7136'); R(x - 7, y - 13, 14, 5, '#2c7136'); R(x - 3, y - 18, 6, 3, '#3b9147');
     R(x - 4, y - 15, 3, 3, '#4fae5a'); R(x + 1, y - 12, 3, 2, '#4fae5a'); R(x - 1, y - 17, 2, 2, '#6cc776');
   });
@@ -837,35 +837,86 @@ function cerebroGrande(t){
   g.globalAlpha = 1;
 }
 
-/* ---------- Oficina Terrazas: estantes con una carpeta por cada archivo de la sesión ---------- */
+/* ---------- Oficina Terrazas: mitad programador, mitad mecánico ----------
+   Arriba: el estante (una carpeta por cada archivo de la sesión), el tablero de herramientas y el escritorio. En medio, el
+   motor conectado a la tableta. Abajo, el carro en el dinamómetro. De noche la alumbran nada más los sables (sables()). */
+const AZUL_T = '#4fa8ff', ROJO_T = '#ff4a4a', NOGAL = '#8a5f40';
 function trabajandoEn(area){ for (const a of agentes.values()) if (a.fase === 'trabajando' && a.lugar && a.lugar.area === area && a.estadoTxt === 'trabajando') return true; return false; }
-function estanteArchivos(x0, n, tx0, tx1){
-  bloquear(tx0, 43, tx1, 43);
-  const y0 = 664, w = 44, h = 38, POR_REPISA = 10;
-  mueble(y0 + h, () => {
-    R(x0, y0, w, h, K); R(x0 + 1, y0 + 1, w - 2, h - 2, '#7a4f2a'); R(x0 + 1, y0 + 1, w - 2, 1, '#9a6a3c');
-    const archivos = archivosTableta();
+function estanteArchivos(){   // marco negro, repisas de nogal y una tira de luz azul abajo de cada una
+  bloquear(1, 43, 3, 43);
+  const x0 = 18, y0 = 664, w = 44, h = 38, POR_REPISA = 10;
+  mueble(y0 + h, (t) => {
+    R(x0, y0, w, h, K); R(x0 + 1, y0 + 1, w - 2, h - 2, '#1a1d25'); R(x0 + 1, y0 + 1, w - 2, 1, '#3a404d');
+    const archivos = archivosTableta(), lleno = archivos.length > POR_REPISA * 2;
     for (let rep = 0; rep < 3; rep++){
       const fy = y0 + 2 + rep * 12;
-      R(x0 + 2, fy, w - 4, 10, '#3d2614');
-      for (let i = 0; i < POR_REPISA; i++){
-        const k = n * 30 + rep * POR_REPISA + i, bx = x0 + 2 + i * 4;
-        const f = archivos[k];
-        if (f){                                                      // carpeta de un archivo real
-          const c = COLORES_CARPETA[Math.floor(hashTexto(String(f.nombre)) * COLORES_CARPETA.length)];
-          const alto = 7 + (k % 3);
-          R(bx, fy + 10 - alto, 3, alto, c); R(bx, fy + 10 - alto, 1, alto, tono(c, -35)); R(bx + 1, fy + 12 - alto, 1, 2, '#fff8e6');
-        } else if (n === 0 && rep === 2 && i < 6){                   // archivo muerto: carpetas grises de siempre
-          R(bx, fy + 3, 3, 7, i % 2 ? '#8d9cab' : '#7a8997'); R(bx + 1, fy + 5, 1, 2, '#e9eef2');
-        }
+      R(x0 + 2, fy, w - 4, 10, '#262b36');
+      for (let i = 0; i < POR_REPISA; i++){                          // carpeta de un archivo real
+        const k = rep * POR_REPISA + i, bx = x0 + 2 + i * 4, f = archivos[k]; if (!f) continue;
+        const c = COLORES_CARPETA[Math.floor(hashTexto(String(f.nombre)) * COLORES_CARPETA.length)], alto = 7 + (k % 3);
+        R(bx, fy + 10 - alto, 3, alto, c); R(bx, fy + 10 - alto, 1, alto, tono(c, -35)); R(bx + 1, fy + 12 - alto, 1, 2, '#fff8e6');
       }
-      R(x0 + 1, fy + 10, w - 2, 2, '#a8763f');
+      if (rep === 2 && !lleno){                                      // mientras la de abajo esté libre: el respaldo, unos manuales y un carrito
+        R(x0 + 3, fy + 2, 13, 8, K); R(x0 + 4, fy + 3, 11, 6, '#3b414e'); R(x0 + 4, fy + 3, 11, 1, '#59617a');
+        for (let i = 0; i < 3; i++) R(x0 + 5 + i * 3, fy + 6, 2, 1, (Math.floor(t * 3) + i * 2) % 5 ? AZUL_T : '#27415f');
+        for (const [i, c] of [[0, '#d23b3b'], [1, '#e9eef2'], [2, '#2f6fb0']]){ R(x0 + 18 + i * 3, fy + 3, 2, 7, c); R(x0 + 18 + i * 3, fy + 5, 2, 1, tono(c, -40)); }
+        R(x0 + 29, fy + 6, 11, 3, ROJO_T); R(x0 + 32, fy + 4, 5, 2, ROJO_T); R(x0 + 33, fy + 4, 3, 1, '#1b2a3a'); R(x0 + 30, fy + 8, 2, 2, '#0e0f14'); R(x0 + 37, fy + 8, 2, 2, '#0e0f14');
+      }
+      R(x0 + 1, fy + 10, w - 2, 2, NOGAL); R(x0 + 1, fy + 10, w - 2, 1, '#a97a55');
+      if (rep < 2) R(x0 + 3, fy + 12, w - 6, 1, '#3d78b5');
     }
-    if (n === 1 && archivos.length <= 30){                           // casco y copa mientras ese estante esté libre
-      const cx = x0 + 6, cy = y0 + 4;
-      R(cx, cy + 1, 9, 7, K); R(cx + 1, cy + 2, 7, 5, '#d23b3b'); R(cx + 1, cy + 2, 7, 1, '#f07272'); R(cx + 4, cy + 4, 4, 2, '#1b2a3a'); R(cx + 5, cy + 4, 2, 1, '#8fd3ff');
-      R(x0 + 30, cy + 2, 6, 3, '#e0b93a'); R(x0 + 32, cy + 5, 2, 2, '#e0b93a'); R(x0 + 31, cy + 7, 4, 1, '#a07d1d'); R(x0 + 31, cy + 2, 1, 1, '#fbe08a');
+  });
+}
+function tableroHerramientas(){   // tablero perforado con la herramienta colgada; abajo, el casco, la copa y los cajones
+  bloquear(6, 43, 8, 43);
+  const x0 = 98, y0 = 664, w = 44, h = 38;
+  mueble(y0 + h, () => {
+    R(x0, y0, w, h, K); R(x0 + 1, y0 + 1, w - 2, 19, '#454d5c'); R(x0 + 1, y0 + 1, w - 2, 1, '#667086');
+    for (let i = 0; i < 13; i++) for (let j = 0; j < 5; j++) R(x0 + 3 + i * 3, y0 + 4 + j * 3, 1, 1, '#363c49');
+    const plata = '#cdd4de', sombra = '#8c95a3';
+    for (let i = 0; i < 5; i++){                                      // llaves, de mayor a menor
+      const lx = x0 + 3 + i * 4, l = 14 - i * 2; R(lx, y0 + 4, 3, 3, plata); R(lx + 1, y0 + 4, 1, 1, '#454d5c'); R(lx + 1, y0 + 7, 1, l - 5, plata); R(lx, y0 + 2 + l, 3, 2, sombra);
     }
+    for (let i = 0; i < 3; i++){ const dx = x0 + 25 + i * 3; R(dx, y0 + 4, 2, 5, i === 1 ? AZUL_T : ROJO_T); R(dx, y0 + 9, 1, 6 - i, plata); }   // desarmadores
+    R(x0 + 35, y0 + 4, 7, 3, plata); R(x0 + 35, y0 + 6, 7, 1, sombra); R(x0 + 38, y0 + 7, 2, 10, NOGAL);                                              // martillo
+    R(x0 + 1, y0 + 20, w - 2, 10, '#262b36'); R(x0 + 1, y0 + 20, w - 2, 1, '#8e2f35');                                                              // la repisa, con su tira de luz roja
+    const cx = x0 + 4, cy = y0 + 21;                                                                                                                    // casco
+    R(cx, cy + 1, 10, 8, K); R(cx + 1, cy + 2, 8, 6, '#d23b3b'); R(cx + 1, cy + 2, 8, 1, '#f07272'); R(cx + 4, cy + 4, 5, 2, '#1b2a3a'); R(cx + 5, cy + 4, 2, 1, '#8fd3ff'); R(cx + 1, cy + 7, 8, 1, '#f3f3f3');
+    R(x0 + 18, cy + 4, 9, 4, '#2b303c'); R(x0 + 18, cy + 4, 9, 1, '#4d5566'); R(x0 + 24, cy + 7, 2, 2, '#2b303c'); R(x0 + 27, cy + 5, 2, 1, plata); R(x0 + 19, cy + 6, 3, 1, ROJO_T);   // pistola de impacto
+    R(x0 + 33, cy + 2, 7, 3, '#e0b93a'); R(x0 + 35, cy + 5, 3, 2, '#e0b93a'); R(x0 + 34, cy + 7, 5, 2, '#a07d1d'); R(x0 + 34, cy + 2, 1, 1, '#fbe08a');                               // la copa
+    R(x0 + 1, y0 + 30, w - 2, 2, NOGAL); R(x0 + 1, y0 + 30, w - 2, 1, '#a97a55');
+    for (let i = 0; i < 3; i++){ R(x0 + 1 + i * 14, y0 + 32, 14, 5, '#2b303c'); R(x0 + 1 + i * 14, y0 + 32, 13, 1, '#444c5c'); R(x0 + 5 + i * 14, y0 + 34, 6, 1, '#aab3c4'); }
+  });
+}
+function curvaPotencia(x, y, w, h, avance){   // caballos (rojo) y torque (azul), como salen del dinamómetro; avance: 0 a 1
+  for (let i = 1; i < 3; i++) R(x, y + Math.round(h * i / 3), w, 1, '#1f2838');
+  for (let i = 0; i < Math.round(w * avance); i++){
+    const u = i / (w - 1), hp = 0.12 + 0.86 * Math.pow(Math.sin(Math.min(1, u * 1.08) * Math.PI / 2), 1.7) - (u > 0.9 ? (u - 0.9) * 1.6 : 0), tq = 0.34 + 0.42 * Math.sin(Math.min(1, u * 1.12) * Math.PI * 0.82);
+    R(x + i, y + h - 1 - Math.round(tq * (h - 1)), 1, 1, AZUL_T); R(x + i, y + h - 1 - Math.round(hp * (h - 1)), 1, 1, ROJO_T);
+  }
+}
+function escritorioTerrazas(){   // de nogal con patas de metal: pantalla ancha con código, otra con la curva de potencia y la compu con sus ventiladores
+  bloquear(5, 46, 8, 46);
+  mueble(46 * T + 14, (t) => {
+    const x0 = 80, y0 = 733, uno = ocupadoLugar('terrazas', 0), dos = ocupadoLugar('terrazas', 1);
+    for (const lx of [x0 + 2, x0 + 60]){ R(lx, y0 + 8, 3, 9, K); R(lx + 1, y0 + 8, 1, 8, '#6b7487'); }
+    R(x0, y0, 66, 10, K); R(x0 + 1, y0 + 1, 64, 6, NOGAL); R(x0 + 1, y0 + 1, 64, 1, '#b08560'); R(x0 + 1, y0 + 7, 64, 2, '#4d3424');
+    for (let i = 0; i < 5; i++) R(x0 + 6 + i * 13, y0 + 3 + i % 2, 6, 1, '#7b5438');                                            // la veta
+    R(x0 + 2, y0 - 15, 10, 18, K); R(x0 + 3, y0 - 14, 8, 16, '#171a22'); R(x0 + 3, y0 - 14, 8, 1, '#4d5566');                  // la compu
+    [[AZUL_T, y0 - 12], [ROJO_T, y0 - 5]].forEach(([c, vy], i) => { R(x0 + 5, vy, 4, 1, c); R(x0 + 5, vy + 5, 4, 1, c); R(x0 + 4, vy + 1, 1, 4, c); R(x0 + 9, vy + 1, 1, 4, c); const q = Math.floor(t * (uno || dos ? 9 : 3) + i) % 2; R(x0 + 6 + q, vy + 2, 1, 2, tono(c, -70)); });
+    R(x0 + 23, y0 - 3, 3, 5, K); R(x0 + 18, y0 + 1, 13, 1, '#20242e');                                                           // pantalla ancha
+    R(x0 + 13, y0 - 18, 25, 16, K); R(x0 + 14, y0 - 17, 23, 13, uno ? '#0f1a2a' : '#1a202c'); R(x0 + 14, y0 - 4, 23, 1, '#39414f');
+    if (uno){ codigo(x0 + 16, y0 - 15, 13, t, 0); R(x0 + 31, y0 - 17, 1, 13, '#22344f'); for (let i = 0; i < 5; i++) R(x0 + 33, y0 - 15 + i * 2, 1 + (i * 5 + 2) % 3, 1, i === Math.floor(t) % 5 ? '#ffffff' : '#4a6a94'); R(x0 + 16, y0 - 6, 1 + Math.floor(t * 4) % 12, 1, AZUL_T); }
+    else { R(x0 + 15, y0 - 16, 5, 1, '#2f3848'); R(x0 + 24, y0 - 11, 3, 1, Math.floor(t) % 2 ? '#3a4a63' : '#27303f'); }
+    R(x0 + 55, y0 - 3, 3, 5, K); R(x0 + 51, y0 + 1, 11, 1, '#20242e');                                                           // la de los datos
+    R(x0 + 46, y0 - 18, 19, 16, K); R(x0 + 47, y0 - 17, 17, 13, dos ? '#0f1622' : '#1a202c'); R(x0 + 47, y0 - 4, 17, 1, '#39414f');
+    if (dos) curvaPotencia(x0 + 48, y0 - 16, 15, 11, Math.min(1, (t % 6) / 3.5)); else R(x0 + 48, y0 - 16, 4, 1, '#2f3848');
+    for (const [kx, on] of [[x0 + 17, uno], [x0 + 49, dos]]){                                                                       // teclados
+      R(kx, y0 + 2, 15, 4, K); R(kx + 1, y0 + 3, 13, 2, '#2b303c');
+      for (let i = 0; i < 6; i++) R(kx + 1 + i * 2, y0 + 3 + i % 2, 1, 1, i < 3 ? AZUL_T : ROJO_T);
+      if (on && Math.floor(t * 8) % 2) R(kx + 2 + Math.floor(t * 13) % 11, y0 + 3, 1, 1, '#ffffff');
+    }
+    R(x0 + 40, y0 - 1, 4, 5, K); R(x0 + 41, y0, 2, 3, '#e9eef2'); R(x0 + 44, y0, 1, 2, K);                                         // el café
   });
 }
 
@@ -883,37 +934,74 @@ function numerito(x, y, texto, c){
 function disco(cx, cy, r, c){ for (let yy = -r; yy <= r; yy++){ const m = Math.floor(Math.sqrt(r * r - yy * yy) + 0.4); R(cx - m, cy + yy, m * 2 + 1, 1, c); } }
 const CICLO_ARBOL = 7;   // segundos: pre-stage, stage, tres ámbar, verde
 function faseArbol(t){ const u = t % CICLO_ARBOL; return u < 1 ? 0 : u < 2 ? 1 : u < 2.4 ? 2 : u < 2.8 ? 3 : u < 3.2 ? 4 : 5; }
+/* El carro, de perfil. Se dibuja una sola vez, columna por columna; las llantas van aparte porque giran */
+const CARRO = (() => {
+  const w = 90, h = 36, c = document.createElement('canvas'), q = c.getContext('2d'); c.width = w; c.height = h;
+  const p = (x, y, a, b, color) => { q.fillStyle = color; q.fillRect(x, y, a, b); };
+  const linea = [[0, 19], [3, 16], [19, 15], [32, 5], [37, 3], [51, 3], [55, 5], [65, 14], [84, 17], [88, 20], [89, 24]];
+  const techo = x => { let i = 0; while (i < linea.length - 2 && x > linea[i + 1][0]) i++; const [a, b] = linea[i], [m, n] = linea[i + 1]; return Math.round(b + (n - b) * (x - a) / (m - a)); };
+  const rojo = '#d23b3b', luz = '#f47c7c', sombra = '#8e2626', vidrio = '#17222f';
+  for (let x = 0; x < w; x++){ const y = techo(x); p(x, y - 1, 1, 31 - y, K); }                                       // contorno
+  for (let x = 1; x < w - 1; x++){
+    const y = Math.max(techo(x - 1), techo(x), techo(x + 1));
+    p(x, y, 1, 28 - y, rojo); p(x, y, 1, 1, luz); if (y < 17) p(x, 17, 1, 1, '#e25656');
+    p(x, 20, 1, 2, '#fff3e6'); p(x, 25, 1, 2, sombra); p(x, 27, 1, 2, '#1c1e26');                                       // franja de carreras, sombra y estribo
+    if (x > 26 && x < 63 && x !== 44 && x !== 45 && y + 2 < 14) p(x, y + 2, 1, 14 - y - 2, vidrio);                      // ventanas
+  }
+  for (let i = 0; i < 7; i++){ p(39 - i, 6 + i, 2, 1, '#4f86b5'); p(53 - i, 6 + i, 2, 1, '#4f86b5'); }                   // reflejo de los vidrios
+  p(44, 14, 1, 13, sombra); p(62, 15, 1, 12, sombra); p(47, 17, 4, 1, sombra);                                          // puerta y manija
+  p(67, 9, 11, 7, K); p(68, 10, 9, 5, '#9aa3b5'); p(68, 10, 9, 1, '#dfe5ee'); p(75, 11, 2, 3, '#2a2e38');               // toma de aire
+  p(1, 9, 11, 2, K); p(2, 9, 9, 1, '#4d5566'); p(3, 11, 2, 5, K); p(9, 11, 2, 4, K);                                    // alerón
+  p(86, 20, 3, 3, '#ffe9a0'); p(1, 18, 2, 4, '#ff5b5b'); p(63, 24, 5, 1, '#d7dde8');                                    // faro, calavera y escape
+  p(5, 20, 25, 12, K); p(4, 24, 27, 8, K); p(64, 22, 17, 9, K);                                                           // los huecos de las llantas
+  return c;
+})();
+function llantaCarro(cx, cy, r, rin, giro){
+  disco(cx, cy, r, K); disco(cx, cy, r - 1, '#26262c'); disco(cx, cy, rin, '#aeb6c4'); disco(cx, cy, rin - 1, '#4d5566');
+  for (let i = 0; i < 5; i++){ const a = giro + i * Math.PI * 0.4; for (let d = 1; d < rin; d++) R(cx + Math.round(Math.cos(a) * d), cy + Math.round(Math.sin(a) * d), 1, 1, '#dfe5ee'); }
+  R(cx, cy, 1, 1, ROJO_T);
+}
 function tallerDragTree(){
-  /* El carro: de perfil, viendo hacia la línea de salida */
-  bloquear(2, 52, 6, 53);
-  mueble(865, (t) => {
-    const anda = trabajandoEn('terrazas'), fase = faseArbol(t);
-    const x0 = 42, tiembla = anda && fase >= 1 && fase <= 4 && Math.floor(t * 14) % 2 ? 1 : 0, y = 864 - tiembla;
-    const rojo = '#d23b3b', rojoLuz = '#f07272', rojoSombra = '#8e2626';
-    g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(x0 + 2, 863, 62, 3);
-    if (anda && fase >= 2){                                           // humo de la llanta trasera al salir
-      for (let i = 0; i < 4; i++){ const f = (t * 1.6 + i / 4) % 1; g.globalAlpha = 0.55 * (1 - f); R(Math.round(x0 + 6 - f * 18), Math.round(858 - f * 10 - (i % 2) * 2), 4, 4, '#e8e8ee'); }
-      g.globalAlpha = 1;
-    }
-    R(x0 + 1, y - 17, 62, 12, K);                                     // contorno del cuerpo
-    R(x0 + 17, y - 24, 24, 8, K);                                     // contorno de la cabina
-    R(x0 + 2, y - 16, 60, 10, rojo); R(x0 + 2, y - 16, 60, 2, rojoLuz); R(x0 + 2, y - 8, 60, 2, rojoSombra);
-    R(x0 + 42, y - 16, 20, 1, rojoSombra);                            // el cofre baja un poco
-    R(x0 + 18, y - 23, 22, 7, rojo); R(x0 + 18, y - 23, 22, 1, rojoLuz);
-    R(x0 + 20, y - 21, 8, 5, '#1b2a3a'); R(x0 + 30, y - 21, 8, 5, '#1b2a3a'); R(x0 + 21, y - 21, 3, 2, '#8fd3ff'); R(x0 + 31, y - 21, 3, 2, '#8fd3ff');
-    R(x0 + 2, y - 12, 60, 2, '#fff3e6');                              // franja de carreras
-    R(x0 + 44, y - 21, 8, 5, K); R(x0 + 45, y - 20, 6, 3, '#9aa3b5'); R(x0 + 45, y - 20, 6, 1, '#d7dde8');   // toma de aire en el cofre
-    R(x0 - 2, y - 21, 6, 2, K); R(x0 - 1, y - 19, 2, 4, K);          // alerón
-    R(x0 + 61, y - 13, 2, 3, '#ffe066'); R(x0 + 1, y - 13, 2, 3, '#ff5b5b');
-    R(x0 - 6, y - 3, 8, 1, '#9aa3b5'); R(x0 - 7, y - 3, 2, 3, K);    // barra antivuelco de arrancones
-    disco(x0 + 13, y - 6, 6, K); disco(x0 + 13, y - 6, 5, '#26262c'); disco(x0 + 13, y - 6, 2, '#b9bfcc');   // llanta trasera ancha
-    disco(x0 + 50, y - 5, 5, K); disco(x0 + 50, y - 5, 4, '#26262c'); disco(x0 + 50, y - 5, 1, '#b9bfcc');
+  /* El motor V8 en su soporte, conectado a la tableta: aquí se juntan el mecánico y el programador */
+  bloquear(2, 49, 4, 49);
+  mueble(49 * T + 15, (t) => {
+    const usa = ocupadoLugar('terrazas', 3), brinca = usa && Math.floor(t * 12) % 2 ? 1 : 0, y = 796 - brinca;
+    g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(32, 796, 50, 3);
+    R(36, 788, 2, 9, K); R(56, 788, 2, 9, K); R(33, 795, 28, 3, K); R(34, 796, 26, 1, ROJO_T);                               // soporte
+    R(33, 798, 2, 1, K); R(59, 798, 2, 1, K);
+    R(35, y - 17, 24, 11, K); R(36, y - 16, 22, 9, '#7c8596'); R(36, y - 16, 22, 1, '#b4bccb'); R(36, y - 9, 22, 2, '#565e6e');   // bloque
+    for (let i = 0; i < 4; i++){ R(38 + i * 5, y - 13, 3, 3, '#4a5160'); R(37 + i * 5, y - 12, 2, 5, '#c98a4b'); }              // cilindros y múltiples de escape
+    R(34, y - 21, 26, 5, K); R(35, y - 20, 24, 3, '#c53030'); R(35, y - 20, 24, 1, '#f07272'); for (let i = 0; i < 4; i++) R(38 + i * 6, y - 19, 2, 1, '#1b1c22');   // tapas y cables
+    R(41, y - 27, 12, 7, K); R(42, y - 26, 10, 5, '#aeb6c4'); R(42, y - 26, 10, 1, '#e4e9f0'); R(44, y - 24, 2, 3, '#2a2e38'); R(48, y - 24, 2, 3, '#2a2e38');       // supercargador
+    disco(61, y - 11, 4, K); disco(61, y - 11, 3, '#3b414e'); R(60 + Math.floor(t * (usa ? 14 : 0)) % 3, y - 12, 1, 2, '#cdd4de');                                    // polea
+    R(66, 780, 14, 17, K); R(67, 781, 12, 2, '#59617a'); R(67, 784, 12, 5, '#c0392b'); R(67, 790, 12, 5, '#c0392b'); R(70, 786, 6, 1, '#e9eef2'); R(70, 792, 6, 1, '#e9eef2');   // carrito
+    R(67, 797, 2, 2, '#0e0f14'); R(77, 797, 2, 2, '#0e0f14');
+    R(66, 768, 14, 11, K); R(67, 769, 12, 9, usa ? '#0f1622' : '#1a202c');                                                     // la tableta
+    if (usa) curvaPotencia(68, 770, 10, 7, (t % 3) / 2.2 > 1 ? 1 : (t % 3) / 2.2); else R(68, 770, 3, 1, '#3ddc84');
+    for (let i = 0; i < 7; i++) R(59 + i, y - 6 + Math.round(Math.sin(i / 6 * Math.PI) * 3), 1, 2, AZUL_T);   // el cable
+  });
+  /* El carro, amarrado en el dinamómetro: cuando alguien trabaja, prende el árbol y las llantas giran en los rodillos */
+  bloquear(2, 53, 7, 54);
+  mueble(54 * T + 14, (t) => {
+    const anda = trabajandoEn('terrazas'), fase = faseArbol(t), jala = anda && fase === 5;
+    const x0 = 33, tiembla = anda && fase >= 1 && Math.floor(t * 14) % 2 ? 1 : 0, y = 878;
+    g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x0 + 2, y - 1, 86, 3);
+    if (anda && fase >= 2) for (let i = 0; i < 5; i++){               // humo de la llanta trasera
+      const f = (t * 1.6 + i / 5) % 1; g.globalAlpha = 0.5 * (1 - f); R(Math.round(x0 + 8 - f * 16), Math.round(y - 6 - f * 14 - (i % 2) * 3), 4 + Math.round(f * 3), 4 + Math.round(f * 3), '#e8e8ee'); }
+    g.globalAlpha = 1;
+    R(x0 - 9, y - 5, 12, 1, '#9aa3b5'); R(x0 - 10, y - 6, 2, 5, K);                                                             // barra para que no se levante
+    g.drawImage(CARRO, x0, y - 34 - tiembla);
+    const giro = jala ? t * 26 : anda && fase >= 2 ? t * 9 : 0.4;
+    llantaCarro(x0 + 17, y - 9, 9, 5, giro); llantaCarro(x0 + 72, y - 7, 7, 4, 0.4);
+    for (const dx of [9, 20]){ R(x0 + dx, y - 1, 7, 4, K); R(x0 + dx + 1, y, 5, 2, '#8c95a3'); R(x0 + dx + 1 + (jala ? Math.floor(t * 22) % 5 : 2), y, 1, 2, '#e4e9f0'); }   // rodillos
+    R(x0 + 88, y - 12, 1, 12, '#e6c229'); R(x0 + 87, y - 1, 3, 2, K);                                                            // la correa de enfrente
+    if (jala && Math.floor(t * 9) % 3 === 0){ R(x0 + 58, y - 11, 5, 3, '#ff8a3a'); R(x0 + 60, y - 10, 3, 1, '#fff2b0'); }        // flamita del escape
   });
   /* El árbol de luces: corre la secuencia cuando alguien trabaja; si no, se queda en pre-stage */
   bloquear(8, 54);
   mueble(879, (t) => {
     const anda = trabajandoEn('terrazas'), fase = anda ? faseArbol(t) : 0;
-    const cx = 136;
+    const cx = 138;
     R(cx - 4, 876, 9, 3, K); R(cx - 3, 877, 7, 1, '#6b7280'); R(cx - 1, 870, 3, 7, K); R(cx, 870, 1, 7, '#9aa3b5');
     R(cx - 7, 832, 15, 39, K); R(cx - 6, 833, 13, 37, '#1c1e26'); R(cx, 833, 1, 37, '#3a3f4d');
     const foco = (fila, on, c, apagado) => { for (const dx of [-5, 2]){ R(cx + dx, 834 + fila * 5, 4, 4, on ? c : apagado); if (on) R(cx + dx + 1, 834 + fila * 5, 1, 1, '#ffffff'); } };
@@ -924,28 +1012,31 @@ function tallerDragTree(){
     foco(6, false, '#ff4d4d', '#4a1414');
     if (fase === 5){ g.globalAlpha = 0.25; R(cx - 10, 857, 21, 8, '#4dff6a'); g.globalAlpha = 1; }
   });
-  /* Tablero de tiempos: reacción y tiempo de la última pasada */
+  /* La pantalla de datos: la curva de potencia que va saliendo, y la reacción (azul) y el tiempo (rojo) de la última pasada */
   bloquear(7, 51, 9, 51);
   mueble(833, (t) => {
-    const anda = trabajandoEn('terrazas'), pasada = Math.floor(t / CICLO_ARBOL), fase = anda ? faseArbol(t) : 5;
+    const anda = trabajandoEn('terrazas'), pasada = Math.floor(t / CICLO_ARBOL), fase = anda ? faseArbol(t) : 5, u = t % CICLO_ARBOL;
     const rnd = azar(pasada * 977 + 5), rt = (0.38 + rnd() * 0.2).toFixed(3).slice(1), et = (9.4 + rnd() * 2.4).toFixed(2);
-    R(112, 806, 46, 20, K); R(113, 807, 44, 18, '#11131a'); R(113, 807, 44, 1, '#2a2f3c');
-    R(118, 826, 2, 7, K); R(150, 826, 2, 7, K);
-    for (let i = 0; i < 11; i++) R(113 + i * 4, 807, 2, 2, i % 2 ? '#f3f3f3' : '#11131a');   // orilla a cuadros
-    R(115, 811, 5, 1, '#6b7280'); R(137, 811, 5, 1, '#6b7280');
-    if (fase === 5 || !anda){ numerito(115, 815, rt, '#ffae2b'); numerito(136, 815, et, '#4dff6a'); }
-    else if (Math.floor(t * 3) % 2){ R(118, 817, 8, 1, '#4a3210'); R(140, 817, 10, 1, '#134a1e'); }
+    R(114, 824, 2, 9, K); R(146, 824, 2, 9, K); R(111, 831, 8, 2, K); R(143, 831, 8, 2, K);
+    R(105, 801, 53, 24, K); R(106, 802, 51, 22, '#0d1119'); R(106, 802, 51, 1, '#394152');
+    curvaPotencia(108, 805, 27, 17, !anda ? 1 : fase === 5 ? Math.min(1, (u - 3.2) / 2.6) : 0);
+    R(136, 804, 1, 18, '#273044');
+    if (fase === 5 || !anda){ numerito(139, 805, rt, AZUL_T); numerito(139, 815, et, ROJO_T); }
+    else if (Math.floor(t * 3) % 2){ R(141, 807, 8, 1, '#27415f'); R(141, 817, 10, 1, '#5f2a30'); }
   });
-  /* Caja de herramientas y llantas de repuesto */
-  bloquear(1, 56, 2, 56);
-  mueble(56 * T + 15, () => {
-    R(18, 888, 28, 22, K); R(19, 889, 26, 20, '#c0392b'); R(19, 889, 26, 2, '#e05a4a');
-    for (let i = 0; i < 3; i++){ R(21, 893 + i * 5, 22, 4, '#9c2b20'); R(29, 894 + i * 5, 6, 1, '#d7dde8'); }
-    R(20, 910, 4, 3, K); R(40, 910, 4, 3, K);
+  /* La gaveta de herramienta, el tanque de nitro y las llantas de repuesto */
+  bloquear(2, 58, 4, 58);
+  mueble(58 * T + 14, () => {
+    R(34, 918, 44, 23, K); R(35, 919, 42, 21, '#2b303c'); R(35, 919, 42, 2, NOGAL); R(35, 919, 42, 1, '#a97a55');
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++){ const c = j ? '#343b49' : '#b23232'; R(36 + j * 21, 922 + i * 6, 19, 5, c); R(36 + j * 21, 922 + i * 6, 19, 1, tono(c, 26)); R(41 + j * 21, 924 + i * 6, 9, 1, '#d7dde8'); }
+    R(36, 941, 4, 2, K); R(72, 941, 4, 2, K);
+    R(40, 914, 12, 5, K); R(41, 915, 10, 3, '#4d5566'); R(43, 912, 6, 2, K);                                                     // la caja de dados
+    R(60, 916, 9, 2, '#cdd4de'); R(58, 915, 3, 4, '#aab3c4');                                                                       // una llave que se quedó afuera
   });
-  bloquear(9, 56);
-  mueble(56 * T + 15, () => {
-    for (let i = 0; i < 3; i++){ const yy = 906 - i * 6; R(142, yy - 6, 16, 7, K); R(143, yy - 5, 14, 5, '#26262c'); R(146, yy - 4, 8, 3, '#3a3a42'); R(143, yy - 5, 14, 1, '#4a4a55'); }
+  bloquear(7, 58, 8, 58);
+  mueble(58 * T + 14, () => {
+    R(117, 912, 9, 30, K); R(118, 913, 7, 28, '#2f7fd6'); R(118, 913, 2, 28, '#7dbcff'); R(118, 921, 7, 5, '#f3f3f3'); R(119, 923, 5, 1, '#2f7fd6'); R(119, 908, 5, 5, K); R(120, 909, 3, 3, '#cdd4de');   // nitro
+    for (let i = 0; i < 3; i++){ const yy = 941 - i * 7; R(128, yy - 7, 17, 8, K); R(129, yy - 6, 15, 6, '#26262c'); R(129, yy - 6, 15, 1, '#4a4a55'); R(132, yy - 4, 9, 2, '#3a3a42'); R(129, yy - 2, 15, 1, i === 1 ? '#8e2f35' : '#33343c'); }
   });
 }
 
@@ -2365,22 +2456,9 @@ function construirMuebles(){
   planta(11, 43); planta(20, 43); planta(11, 58); planta(20, 58);                      // gran pasillo
   caja(2, 71); caja(3, 71, true); cubeta(8, 66); escalera(19, 66); caja(12, 71); cubeta(13, 70);
   caja(29, 66); caja(29, 67, true); caja(23, 71); escalera(23, 66);
-  /* ===== Oficina Terrazas: archivos en estantes, y abajo el taller de DragTree ===== */
-  estanteArchivos(18, 0, 1, 3); estanteArchivos(98, 1, 6, 8);
-  bloquear(6, 46, 8, 46);
-  mueble(46 * T + 14, (t) => {                       // escritorio con base de carga y bandeja
-    const n = Math.min(archivosTableta().length, 7);
-    R(96, 733, 48, 15, K); R(97, 734, 46, 7, '#b07a48'); R(97, 734, 46, 1, '#c99460'); R(97, 741, 46, 6, '#8a5a32');
-    R(99, 747, 3, 3, K); R(138, 747, 3, 3, K);
-    R(102, 731, 12, 3, K); R(103, 732, 10, 1, '#3b3b46');                     // base de carga
-    R(104, 717, 8, 15, K); R(105, 718, 6, 12, '#1d2a22');                      // el celular
-    const on = Math.floor(t * 1.2) % 2 === 0;
-    R(106, 720, 4, 3, on ? '#3ddc84' : '#2fb36b'); R(106, 721, 1, 1, '#1d2a22'); R(109, 721, 1, 1, '#1d2a22');
-    R(106, 725, 4, 1, '#3ddc84'); R(107, 727, 2, 1, '#9be7c0');
-    R(119, 729, 20, 5, K); R(120, 730, 18, 3, '#c9cfd6');                      // bandeja
-    for (let i = 0; i < n; i++){ R(121, 728 - i * 2, 16, 2, '#f7f3ea'); R(121, 729 - i * 2, 16, 1, '#d8d2c4'); }
-  });
-  planta(1, 50); planta(5, 58); planta(9, 58); planta(1, 58);   // la de arriba a la derecha bajó: ahí está el sable rojo
+  /* ===== Oficina Terrazas: arriba el escritorio de programar, abajo el taller de DragTree ===== */
+  estanteArchivos(); tableroHerramientas(); escritorioTerrazas();
+  for (const [tx, ty] of [[1, 50], [5, 58], [9, 58], [1, 58]]) planta(tx, ty, '#39404e');   // arriba a la derecha no va ninguna: ahí está el sable rojo
   tallerDragTree();
   centroDePensado();
   salaDeNoticias();
@@ -2408,7 +2486,7 @@ function construirMuebles(){
 /* ---------- Capa fija: pisos, paredes y adornos que no se mueven ---------- */
 const estatica = document.createElement('canvas'); estatica.width = W; estatica.height = H;
 const CARA = { biblioteca: '#d4c3a0', escritorio: '#e2d4b4', internet: '#b8c3d4', pasillo: '#dccfb2', sala: '#ccd2dc', descanso: '#ead3ae',
-               calleros: '#d8c39b', cerebro: '#3a3157', vacio: '#cfcbc2', agentes: '#9fb1c9', taller: '#8f98a3', estudio: '#3c3752', lounge: '#e7c79d', terrazas: '#e9d9bd', pensado: '#3b5166', noticias: '#4a4f66' };
+               calleros: '#d8c39b', cerebro: '#3a3157', vacio: '#cfcbc2', agentes: '#9fb1c9', taller: '#8f98a3', estudio: '#3c3752', lounge: '#e7c79d', terrazas: '#343b49', pensado: '#3b5166', noticias: '#4a4f66' };
 function caraDe(xa, y){
   const x = xa - ALA;                                                  // columna del cuerpo de en medio
   if (x < 0 || x >= NUCLEO){                                            // las alas
@@ -2443,6 +2521,10 @@ function baldosa(x, y){
     case '=': {
       const cc = caraDe(x, FILA_V(y));
       R(px, py, T, T, cc); R(px, py, T, 2, tono(cc, -38));
+      if (cc === CARA.terrazas){                                        // tablillas de nogal sobre grafito, con zoclo de metal
+        for (let i = 0; i < T; i += 4){ R(px + i, py + 2, 3, 11, NOGAL); R(px + i, py + 2, 1, 11, '#a27350'); }
+        R(px, py + 13, T, 3, '#20242e'); R(px, py + 13, T, 1, '#59617a'); break;
+      }
       for (let i = 2; i < T; i += 4) R(px + i, py + 3, 1, 9, tono(cc, -12));
       R(px, py + 12, T, 4, '#7d6248'); R(px, py + 12, T, 1, '#9a7c5d');
       break;
@@ -2487,14 +2569,13 @@ function baldosa(x, y){
       R(px, py, T, T, '#231c38'); R(px, py, T, 1, '#2d2547'); R(px, py, 1, T, '#2d2547');
       if ((x * 3 + y * 5) % 7 === 0) R(px + 7, py + 7, 2, 2, '#6b4fd8');
       break;
-    case 't':   // Oficina Terrazas: duela ancha de madera clara
-      for (let i = 0; i < 2; i++){
-        const yy = py + i * 8, fila = y * 2 + i;
-        R(px, yy, T, 8, (fila & 1) ? '#c9995a' : '#d1a364'); R(px, yy, T, 1, '#dcb174'); R(px, yy + 7, T, 1, '#a57a43');
-        if ((x + fila * 3) % 4 === 0) R(px + ((fila * 5) % 12), yy + 1, 1, 6, '#a57a43');          // junta entre tablas
-        if ((x * 7 + fila * 5) % 11 === 0){ R(px + 6, yy + 3, 3, 2, '#b3864c'); R(px + 7, yy + 3, 1, 1, '#8f6836'); }   // nudo
-      }
+    case 't': { // Oficina Terrazas: losas grandes de concreto pulido
+      const lx = x >> 1, ly = y >> 1, c = ['#6c7382', '#68707e', '#707786'][(lx * 5 + ly * 7) % 3];
+      R(px, py, T, T, c); if (!(x & 1)) R(px, py, 1, T, '#565c6a'); if (!(y & 1)){ R(px, py, T, 1, '#565c6a'); R(px, py + 1, T, 1, '#7b8393'); }
+      if ((x * 7 + y * 5) % 6 === 0) R(px + 4 + (x * 3) % 8, py + 5 + (y * 5) % 8, 2, 1, tono(c, -8));
+      if ((x * 3 + y * 11) % 7 === 0) R(px + 9, py + 11, 1, 1, tono(c, 12));
       break;
+    }
     case 'n':   // Sala de Noticias: alfombra oscura
       R(px, py, T, T, ((x + y) & 1) ? '#2e3346' : '#2a2f41'); R(px + 3, py + 4, 1, 1, '#3d445c'); R(px + 11, py + 11, 1, 1, '#3d445c');
       break;
@@ -2648,9 +2729,8 @@ function adornosFijos(){
   // Cuarto de Agentes: tapete redondo para estar
   R(36, 1508, 108, 62, '#2a2f45'); R(38, 1510, 104, 58, '#c9a86a'); R(42, 1514, 96, 50, '#7a5a9a'); R(46, 1518, 88, 42, '#8f6bb0');
   for (let i = 0; i < 6; i++) R(50 + i * 14, 1564, 6, 2, '#c9a86a');
-  // Oficina Terrazas: tapete verde tipo pasto
-  R(40, 770, 96, 34, '#4f6d3c'); R(42, 772, 92, 30, '#6a8f50');
-  for (let i = 0; i < 22; i++) R(46 + (i * 13) % 86, 775 + (i * 7) % 24, 1, 2, '#83a96a');
+  // Oficina Terrazas: tapete de hule bajo el escritorio
+  R(84, 746, 62, 26, '#3b414e'); R(85, 747, 60, 24, '#444b59'); for (let i = 0; i < 28; i++) R(88 + (i % 14) * 4, 751 + Math.floor(i / 14) * 12, 2, 1, '#505868');
   // Centro de Pensado: cables del foco de ideas hacia la consola, la escotilla y el almacén; zona del almacén marcada en el piso
   const cable = (x0, y0, x1, y1) => { const pasos = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= pasos; i += 3) R(Math.round(x0 + (x1 - x0) * i / pasos), Math.round(y0 + (y1 - y0) * i / pasos), 1, 1, '#d9a441'); };
   cable(392, 770, 440, 790); cable(380, 760, 362, 732); cable(404, 760, 446, 730); cable(392, 772, 392, 812);
@@ -2673,13 +2753,15 @@ function adornosFijos(){
   const flecha = (cx, cy, abajo) => { for (let i = 0; i < 4; i++){ const yy = abajo ? cy + 3 - i : cy + i; R(cx - i, yy, 1 + i * 2, 1, '#b09f7c'); } R(cx - 1, abajo ? cy - 5 : cy + 4, 3, 5, '#b09f7c'); };
   for (const cy of [724, 804, 884]){ flecha(208, cy, true); flecha(304, cy, false); }
   pintarTunel();
-  // Oficina Terrazas: pista de arrancones (dos carriles, línea de salida y orilla a cuadros)
-  R(20, 836, 136, 64, '#22242b'); R(21, 837, 134, 62, '#3b3e48');
-  for (let i = 0; i < 40; i++) R(24 + (i * 37) % 128, 839 + (i * 23) % 58, 2, 1, '#454852');
-  for (let i = 0; i < 126; i += 10) R(24 + i, 868, 6, 1, '#e6c229');
-  R(124, 837, 2, 62, '#f3f3f3'); R(118, 837, 1, 62, '#8a8d97');
-  for (let i = 0; i < 31; i++) for (let j = 0; j < 2; j++) R(148 + j * 3, 837 + i * 2, 3, 2, (i + j) % 2 ? '#f3f3f3' : '#15161b');
-  R(26, 846, 22, 3, '#2a2c33'); R(26, 858, 26, 3, '#2a2c33');   // marcas de llanta
+  // Oficina Terrazas: el taller, con piso epóxico, y el dinamómetro del carro. Lo separa del escritorio una tira de luz (mitad azul, mitad roja)
+  R(16, 812, 144, 132, '#434a59');
+  for (let i = 0; i < 150; i++) R(17 + (i * 37) % 142, 815 + (i * 53) % 128, 1 + i % 2, 1, i % 3 ? '#505868' : '#383e4b');
+  R(16, 809, 144, 4, '#1c1f28'); R(16, 810, 72, 1, '#3d78b5'); R(88, 810, 72, 1, '#b23a3f');
+  R(20, 852, 108, 44, K); R(21, 853, 106, 42, '#4b5262'); R(21, 853, 106, 1, '#717a8e'); R(23, 856, 102, 36, '#404757');
+  for (let j = 0; j < 9; j++) for (let i = 0; i < 25; i++) R(25 + i * 4 + (j % 2) * 2, 858 + j * 4, 2, 1, '#4b5262');            // lámina antiderrapante
+  for (const [ex, ey] of [[21, 853], [123, 853], [21, 891], [123, 891]]) R(ex, ey, 4, 4, '#e6c229');
+  R(38, 876, 26, 9, K); R(39, 877, 24, 7, '#12141a');                                                                                 // el hueco de los rodillos
+  for (let i = 0; i < 20; i++) R(116 + (i > 14 ? 1 : 0), 852 - i, 1, 1, '#14161c');                                                 // el cable a la pantalla
   // Ampliación: franja de obra a todo lo ancho y cinta marcando lo que se va a construir
   for (let i = 0; i < 60; i++) R(16 + i * 8, 1200, 5, 3, i % 2 ? K : '#e6c229');
   cinta(34, 1232, 150, 74); cinta(330, 1232, 146, 74); cinta(110, 1330, 290, 46);
@@ -4816,7 +4898,7 @@ function htmlReporte(r){
    Abajo, lo suyo. Los agentes tienen dos pestañas: Perfil y Noticias (un día a la vez, con flechas). El archivo
    completo vive en el Almacén y sus notas en el Centro de Pensado; aquí solo hay un botón para ir. */
 const RETRATO = { w: 40, h: 44 };
-const PISO_RETRATO = { terrazas: '#2f4a3c', calleros: '#4a3426', descanso: '#3d3556' };
+const PISO_RETRATO = { terrazas: '#3a4352', calleros: '#4a3426', descanso: '#3d3556' };
 function pintarRetrato(a, t){
   const c = $('fcRetrato'); if (!c) return;
   const antes = g, m = modeloDe(a);
@@ -5221,7 +5303,7 @@ function dibujar(t){
 /* ---------- La luz: los pasillos siempre iluminados y cada cuarto con su propia luz ----------
    Como en la vida real (reglas en src/luces.js): el cuarto vacío está a oscuras, parejo (sin haces de luz por las puertas) y
    con lo justo para distinguirlo, como junto al periférico en el Área de Dibujo;
-   cuando entra un monito se prende (con su titubeo) y se apaga cuando sale el último. De día, los vacíos quedan en penumbra. Si los que quedan están dormidos, se quedan bajitas; y de noche, donde se descansa (Descanso, Cuarto
+   cuando entra un monito se prende (con su titubeo) y se apaga cuando sale el último. La Oficina Terrazas de noche se alumbra nada más con sus sables (sables()). De día, los vacíos quedan en penumbra. Si los que quedan están dormidos, se quedan bajitas; y de noche, donde se descansa (Descanso, Cuarto
    de Agentes y el lounge) nunca se prenden completas, haya quien haya. BB-8 no prende nada: trae su propia luz.
    · capaOscura: cómo se ve todo apagado (menos los pasillos), con la luz que entra por las ventanas y lo que
      brilla solo (pantallas, el cerebro, las lavadoras…). Se arma una vez.
@@ -5242,7 +5324,7 @@ for (const r of RECINTOS){
   r.camino = new Path2D(); for (const [x, y, w, h] of rectasDe(casillas)) r.camino.rect(x * T, y * T, w * T, h * T);   // piso y pared (y lo que sobresale por arriba: acomodarApliques)
   r.suelo = new Path2D(); for (const [x, y, w, h] of rectasDe(r.piso)) r.suelo.rect(x * T, y * T, w * T, h * T);
   r.x = Math.min(...xs) * T; r.y = Math.min(...ys) * T; r.w = (Math.max(...xs) + 1) * T - r.x; r.h = (Math.max(...ys) + 1) * T - r.y;
-  r.luces = r.id === 0 ? [] : (r === ESTUDIO ? ZONAS_LUZ : [[r.x / T, r.y / T, (r.x + r.w) / T - 1, (r.y + r.h) / T - 1]]).map((zona, i) => ({ zona, despiertos: 0, dormidos: 0, color: TINTE[r.letra] || CALIDO, reposo: r.letra === 'd' || r.letra === 'g' || r === ESTUDIO && i === 0 }));   // reposo = donde se descansa: Descanso, Cuarto de Agentes y el lounge
+  r.luces = r.id === 0 ? [] : (r === ESTUDIO ? ZONAS_LUZ : [[r.x / T, r.y / T, (r.x + r.w) / T - 1, (r.y + r.h) / T - 1]]).map((zona, i) => ({ zona, despiertos: 0, dormidos: 0, color: TINTE[r.letra] || CALIDO, reposo: r.letra === 'd' || r.letra === 'g' || r === ESTUDIO && i === 0, sables: r.letra === 't', hoja: 0 }));   // reposo = donde se descansa: Descanso, Cuarto de Agentes y el lounge
 }
 for (const r of RECINTOS) if (r.letra === 'D') r.luces[0].vecinas = [...new Set(r.piso.flatMap(([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]).map(([x, y]) => recintoEn(x, y)).filter(i => i > 0 && i !== r.id))].map(i => RECINTOS[i].luces[0]);   // la puerta entre dos cuartos se ve prendida si alguno lo está
 function luzEn(x, y){                                                    // la luz del cuarto donde está ese punto (null en los pasillos)
@@ -5278,7 +5360,7 @@ function acomodarApliques(){
     if (!(MAPA[y][x] === '=' && hay(x, y + 1))){ x++; continue; }
     let n = 0; while (x + n < COLS && MAPA[y][x + n] === '=' && hay(x + n, y + 1)) n++;
     const Y = y * T + 5;
-    for (const X of acomodarLamparas(x * T, n * T, 5 * T, p => libreEn(p - 7, Y - 4, 14, 10))) L.push({ x: X, y: Y, lado: 'frente', r: recintoEn(x, y + 1), de: Math.max(0, x * T - X + 24), a: Math.min(48, (x + n) * T - X + 24) });   // de, a: hasta dónde llega su resplandor sin salirse de la pared
+    if (RECINTOS[recintoEn(x, y + 1)].letra !== 't') for (const X of acomodarLamparas(x * T, n * T, 5 * T, p => libreEn(p - 7, Y - 4, 14, 10))) L.push({ x: X, y: Y, lado: 'frente', r: recintoEn(x, y + 1), de: Math.max(0, x * T - X + 24), a: Math.min(48, (x + n) * T - X + 24) });   // de, a: hasta dónde llega su resplandor sin salirse de la pared
     x += n;
   }
   for (const lado of [-1, 1]) for (let x = 1; x < COLS - 1; x++) for (let y = 0; y < ROWS; ){   // los lados de los pasillos altos
@@ -5306,8 +5388,10 @@ function aplique({ x, y, lado }, on){
   }
 }
 /* Los sables de luz de la Oficina Terrazas (azul a la izquierda, rojo a la derecha): de día solo se ve la empuñadura en la
-   pared; de noche se prenden junto con la luz del cuarto (el azul apunta hacia arriba y el rojo hacia abajo). */
-const COLOR_SABLE = { azul: ['#4fa8ff', '80,165,255'], rojo: ['#ff4040', '255,64,64'] };
+   pared; de noche son la única luz del cuarto y alumbran parejo, cada uno su lado. Se prenden como en la película: la hoja
+   sale de la empuñadura poco a poco y la luz del cuarto va subiendo con ella (`hoja`: 0 guardada, 1 toda afuera); al
+   quedarse solo el cuarto, se guardan igual. El azul apunta hacia arriba y el rojo hacia abajo. */
+const COLOR_SABLE = { azul: ['#4fa8ff', '70,140,255', '#e6f2ff'], rojo: ['#ff4040', '255,54,48', '#ffeaea'] }, LARGO_SABLE = 62, SALE_SABLE = 1900, GUARDA_SABLE = 1100;   // ms
 let SABLES = [];
 function prepararSables(){
   const y = Math.round((FILA(43) + 4.75) * T);
@@ -5319,19 +5403,40 @@ function prepararSables(){
     R(x, s.arriba ? h0 : h0 + 12, 4, 2, '#5d6878');                                 // la boca por donde sale la hoja
     R(x + 3, h0 + 3, 1, 2, s.color === 'azul' ? '#5dff7a' : '#ff5b5b');             // el botón
   });
+  const piso = luzEn(SABLES[0].x + T, y);
+  mueble(813, () => {                                                   // la tira de luz del piso: se prende con ellos, desde su pared hacia en medio
+    const n = Math.round(72 * Math.max(0, piso.hoja * 1.25 - 0.25)); if (!n) return;
+    for (const [x, c, claro] of [[16, '#4fa8ff', '#b4daff'], [160 - n, '#ff4040', '#ffb0b0']]){ g.globalAlpha = 0.45; R(x, 807, n, 7, c); g.globalAlpha = 1; R(x, 809, n, 3, c); R(x, 810, n, 1, claro); }
+  });
 }
-function sables(t){   // las hojas, encima de la sombra: brillan y pintan de su color ese lado del cuarto
+function avanzarSables(l, dt){                                           // hay alguien y ya es de noche: salen; si no, se guardan
+  const sale = nivelNoche > 0.6 && l.meta > 0, antes = l.hoja;
+  l.hoja = SIN_ANIMAR ? +sale : Math.max(0, Math.min(1, l.hoja + (sale ? dt * 1000 / SALE_SABLE : -dt * 1000 / GUARDA_SABLE)));
+  return l.hoja !== antes;
+}
+function luzDeSables(l){                                                 // lo que alumbra cada sable: su lado del cuarto, la tira del piso y una orilla del dinamómetro
+  const r = RECINTOS[recintoEn(Math.floor(SABLES[0].x / T), Math.floor(SABLES[0].y / T))];
   for (const s of SABLES){
-    const luz = luzEn(s.x + (s.lado === 'izq' ? T : -T), s.y), on = nivelNoche * ((luz && luz.nivel) || 0);
-    if (on < 0.02) continue;
-    const [c, rgb] = COLOR_SABLE[s.color], x = s.lado === 'izq' ? s.x - 1 : s.x - 3, largo = Math.round(58 * Math.min(1, on * 1.2));   // la hoja sale al prenderse
-    const y0 = s.arriba ? s.y + 2 - largo : s.y - 2, brillo = on * (0.9 + 0.1 * Math.sin(t * 37 + x)), cy = y0 + largo / 2;
-    const gr = g.createRadialGradient(x + 2, cy, 0, x + 2, cy, 62); gr.addColorStop(0, `rgba(${rgb},0.4)`); gr.addColorStop(1, `rgba(${rgb},0)`);
-    g.globalAlpha = brillo; g.fillStyle = gr; g.fillRect(s.lado === 'izq' ? x : x - 58, cy - 62, 62, 124);
-    g.globalAlpha = 0.18 * brillo; g.fillStyle = c; g.fillRect(x - 5, y0 - 3, 14, largo + 6);
-    g.globalAlpha = 0.45 * brillo; R(x - 1, y0, 6, largo, c);
-    g.globalAlpha = brillo; R(x, y0, 4, largo, c); R(x + 1, y0 + 1, 2, largo - 2, '#ffffff');
-    R(x + 1, s.arriba ? y0 : y0 + largo - 1, 2, 1, c);                              // la punta redonda
+    const [c, q] = lienzoAparte(r.w, r.h), izq = s.lado === 'izq', rgb = COLOR_SABLE[s.color][1];
+    q.translate(-r.x, -r.y); q.clip(r.camino); q.globalCompositeOperation = 'lighter';
+    const foco = (x, y, ancho, alto, a) => { q.save(); q.translate(x, y); q.scale(1, alto / ancho); const gr = q.createRadialGradient(0, 0, 0, 0, 0, ancho); gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(0.5, `rgba(${rgb},${a * 0.45})`); gr.addColorStop(1, `rgba(${rgb},0)`); q.fillStyle = gr; q.fillRect(-ancho, -ancho, ancho * 2, ancho * 2); q.restore(); };
+    foco(s.x, SABLES[0].y - 28, 104, 150, 0.9);                         // los dos a la misma altura y con la misma fuerza
+    foco(izq ? r.x : r.x + r.w, PY(880), 96, 84, izq ? 0.55 : 0.72);        // y su reflejo en el taller (el piso es azulado: al rojo se le sube para que se vean iguales)
+    l[s.color] = c;
+  }
+}
+function sables(t){   // las hojas y su luz, encima de la sombra
+  const l = luzEn(SABLES[0].x + T, SABLES[0].y); if (!l || !l.hoja) return;
+  const v = vista, X = SABLES[0].x, Y = SABLES[0].y; if (X > v.x + v.w + 20 || X + 160 < v.x || Y - 130 > v.y + v.h || Y + 220 < v.y) return;
+  for (const s of SABLES){
+    const [c, rgb, centro] = COLOR_SABLE[s.color], izq = s.lado === 'izq', x = izq ? s.x - 1 : s.x - 3, largo = Math.max(1, Math.round(LARGO_SABLE * l.hoja)), saliendo = l.hoja < 1;
+    const y0 = s.arriba ? s.y + 2 - largo : s.y - 2, tiembla = SIN_ANIMAR ? 1 : saliendo ? 0.82 + 0.18 * Math.sin(t * 61 + x) : 0.95 + 0.05 * Math.sin(t * 23 + x);   // al salir la hoja vibra; ya afuera, apenas respira
+    g.globalCompositeOperation = 'lighter';
+    if (l[s.color]){ g.globalAlpha = 0.42 * l.hoja * tiembla; g.drawImage(l[s.color], l.x, l.y); }
+    for (const [ancho, a] of [[22, 0.08], [14, 0.14], [9, 0.26]]){ g.globalAlpha = a * tiembla; g.fillStyle = `rgb(${rgb})`; g.fillRect(x + 2 - ancho / 2, y0 - (ancho - 4) / 2, ancho, largo + ancho - 4); }   // el halo, por capas
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 0.75; R(x - 1, y0, 6, largo, c); g.globalAlpha = 1; R(x, y0, 4, largo, c); R(x + 1, y0 + 1, 2, Math.max(1, largo - 2), centro);
+    if (saliendo){ const py = s.arriba ? y0 - 1 : y0 + largo - 1; g.globalAlpha = tiembla; R(x, py, 4, 2, '#ffffff'); }   // la punta, más viva mientras sale
     g.globalAlpha = 1;
   }
 }
@@ -5341,7 +5446,7 @@ const BRILLAN = [
   [384, 497, 44, '#b98cff', 0.5],                                       // el cerebro del Cerebro Delta
   [472, 238, 26, '#b06cff', 0.4], [408, 242, 22, '#8fd3ff', 0.25],      // el arcade y la máquina de Descanso
   [112, 1468, 30, '#6fe8ff', 0.45], [144, 1468, 30, '#6fe8ff', 0.45],   // las lavadoras de memoria
-  [135, 816, 34, '#ffb15a', 0.4], [488, 76, 30, '#5dff9b', 0.22],       // el tablero de tiempos de Terrazas y los equipos de Internet
+  [131, 813, 34, '#b9b4ff', 0.35], [488, 76, 30, '#5dff9b', 0.22],       // la pantalla de datos de Terrazas y los equipos de Internet
   [229, 1448, 20, '#5dff7a', 0.3], [1215, 1176, 30, '#8fe3ff', 0.4], [912, 1274, 28, '#8fd3ff', 0.35],   // el monitor del Taller, el tanque y la tele chica del estudio
 ];
 const VENTANAS = [[196, 17, 42, 12], [278, 217, 52, 15], [162, 418, 28, 11]];   // Escritorio, Descanso y Oficina Calleros
@@ -5411,7 +5516,7 @@ function* armarLuces(){   // por partes, para no trabar la oficina al abrir
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++)
       radial(q, c0 * T + (i + 0.5) * ancho / nx, y0 + (j + 0.5) * alto / ny, abierta ? 104 : 84, l.color, abierta ? [[0, 0.85], [0.45, 0.6], [1, 0]] : [[0, 0.5], [0.4, 0.3], [1, 0]]);
     for (const a of LAMPARAS) if (a.luz === l) abanico(q, a, 44, CALIDO, [[0, 0.5], [0.4, 0.25], [1, 0]]);
-    l.c = c; yield;
+    l.c = c; if (l.sables) luzDeSables(l); yield;
   }
   const [halo, h] = lienzoAparte(48, 48); radial(h, 24, 24, 24, '#ffd27a', [[0, 0.6], [0.35, 0.25], [1, 0]]); HALO = halo; LINTERNA = lienzoAparte(80, 80);
   capaOscura = osc; sombra = som; sombra.x = s; sombra.sube = 0; sombra.base = -1;
@@ -5420,12 +5525,17 @@ function prepararLuces(){   // va armando de a poquito; mientras, la oficina se 
   const pasos = armarLuces(), sigue = () => { try { const t = performance.now(); while (performance.now() - t < 10) if (pasos.next().done) return; setTimeout(sigue, 0); } catch (e) { console.warn('Sin luces:', e); } };
   setTimeout(sigue, 60);
 }
-const sombraDe = l => (nivelNoche + (1 - nivelNoche) * DE_DIA) * (1 - 0.92 * (l ? l.nivel || 0 : 1));   // qué tan a oscuras está un cuarto ahorita: 0 claro, 1 lo más oscuro
+const sombraDe = l => (nivelNoche + (1 - nivelNoche) * DE_DIA) * (1 - 0.92 * (!l ? 1 : l.sables ? (l.nivel || 0) * (1 - nivelNoche) + 0.5 * l.hoja * nivelNoche : l.nivel || 0));   // qué tan a oscuras está un cuarto ahorita: 0 claro, 1 lo más oscuro
 function pintarSombra(r){
   const s = sombra.x, n = nivelNoche;
   s.save(); s.clip(r.camino); s.clearRect(r.x, r.y, r.w, r.h);
   s.globalAlpha = n + (1 - n) * DE_DIA; s.drawImage(capaOscura, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
-  for (const l of r.luces) if (l.nivel > 0){
+  for (const l of r.luces) if (l.sables){                              // Terrazas: de día, su luz de siempre; de noche, nada más la de los sables
+    s.globalCompositeOperation = 'destination-out';
+    if (n < 1) for (const a of [0.94, 1]){ s.globalAlpha = (l.nivel || 0) * (1 - n) * a; s.drawImage(l.c, l.x, l.y); }
+    if (l.hoja > 0){ s.globalAlpha = 0.14 * l.hoja * n; s.fillRect(r.x, r.y, r.w, r.h); s.globalAlpha = 0.6 * l.hoja * n; if (l.azul){ s.drawImage(l.azul, l.x, l.y); s.drawImage(l.rojo, l.x, l.y); } }
+    s.globalCompositeOperation = 'source-over';
+  } else if (l.nivel > 0){
     s.globalCompositeOperation = 'destination-out'; s.globalAlpha = l.nivel * 0.94; s.drawImage(l.c, l.x, l.y);
     if (n < 1){ s.globalAlpha = l.nivel * (1 - n); s.drawImage(l.c, l.x, l.y); }   // de día, prendido queda como si no hubiera sombra
     s.globalCompositeOperation = 'source-over'; s.globalAlpha = 0.06 * l.nivel * n; if (n > 0) s.drawImage(l.c, l.x, l.y);
@@ -5450,7 +5560,7 @@ function iluminar(ahora, dt){   // quién está en cada cuarto y cómo va su luz
     let cambia = cambioNoche;
     for (const l of r.luces){ const antes = l.nivel; let meta = metaDeLuz(l.despiertos, l.dormidos);
       if (r.letra === 'z' && !meta && sala().trabajan.length) meta = TENUE;   // con los servidores trabajando, su cuarto queda a media luz
-      if (l.vecinas && !l.despiertos) l.meta = l.nivel = Math.max(0, ...l.vecinas.map(v => v.nivel || 0)); else avanzarLuz(l, meta, ahora, dt, SIN_ANIMAR); if (l.nivel !== antes) cambia = true; }
+      if (l.vecinas && !l.despiertos) l.meta = l.nivel = Math.max(0, ...l.vecinas.map(v => v.nivel || 0)); else avanzarLuz(l, meta, ahora, dt, SIN_ANIMAR); if (l.nivel !== antes) cambia = true; if (l.sables && avanzarSables(l, dt)) cambia = true; }
     if (cambia && r.id) pintarSombra(r);
   }
   if (cambioNoche){                                                    // muros y pasillos: solo de noche

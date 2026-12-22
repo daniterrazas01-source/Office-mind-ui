@@ -78,7 +78,13 @@ Si una sesión o un monito está usando un agente (subagente), el agente sale co
 
 **Descanso** tiene dos sillones frente a frente, con la mesita en medio (el rojo de arriba y uno azul de espaldas abajo): ocho lugares para que los que descansan se sienten y no anden por cualquier lado.
 
-En la **Oficina Terrazas** hay dos **sables de luz** en las paredes de los lados (`prepararSables()`, `sables()`): el azul a la izquierda apuntando hacia arriba y el rojo a la derecha apuntando hacia abajo. De día solo se ve la empuñadura; de noche se prenden junto con la luz del cuarto.
+La **Oficina Terrazas** es mitad programador, mitad mecánico (`estanteArchivos()`, `tableroHerramientas()`, `escritorioTerrazas()`, `tallerDragTree()`):
+
+- **Arriba, el escritorio:** pared de tablillas de nogal, piso de concreto pulido, el estante negro (una carpeta de color por cada archivo reciente de la sesión, hasta 30; mientras sobren repisas, abajo van el respaldo, unos manuales y un carrito), el tablero con la herramienta colgada y el escritorio con dos pantallas que prenden cuando alguien se sienta: código y la curva de potencia. La escotilla del túnel de abajo sigue junto al sable azul.
+- **En medio:** el motor V8 en su soporte, conectado a la tableta del carrito.
+- **Abajo, el taller:** el carro en el dinamómetro. Cuando alguien trabaja ahí corre el árbol de luces, y con la verde las llantas giran en los rodillos y la pantalla de datos va sacando la curva; a un lado salen la reacción (azul) y el tiempo (rojo).
+
+En las paredes de los lados están los dos **sables de luz** (`prepararSables()`, `sables()`): el azul a la izquierda apuntando hacia arriba y el rojo a la derecha apuntando hacia abajo. De día solo se ve la empuñadura. De noche son la única luz del cuarto (ahí no se cuelgan lámparas) y los dos alumbran con la misma fuerza (`luzDeSables()`). Se prenden como en la película: al entrar alguien, la hoja sale poco a poco de la empuñadura (`SALE_SABLE`, 1.9 s) y con ella sube la luz del cuarto y la tira del piso; cuando sale el último, se guardan igual (`GUARDA_SABLE`).
 
 ### La luz
 
