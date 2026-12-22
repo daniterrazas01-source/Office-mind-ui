@@ -2,6 +2,7 @@
   "venceHoras": 24,
   "avisoHoras": 3,
   "ocultas": ["ses-e418ae164c13"],
+  "nombres": { "ses-d629308e80e8": "Mensajero" },
   "nube": {
     "relevo": "https://oficina-relevo.kalleros.workers.dev"
   },

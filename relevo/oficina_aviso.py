@@ -12,6 +12,9 @@ Necesita dos datos, por variable de entorno o en ~/.claude/oficina_relevo.json:
   OFICINA_RELEVO_LLAVE  la llave de escritura (en la nube no hace falta: la pone el proxy)
 Opcional: OFICINA_EQUIPO (cómo se llama este aparato en el gafete) y OFICINA_DISPOSITIVO.
 
+El monito lleva como nombre el título de la conversación o, donde no está (la nube), el tema que la sesión guarda con
+  python3 ~/.claude/oficina_aviso.py --tema "Tarea de álgebra"
+
 Una carpeta puede tener su propio monito con .claude/oficina.json: { "id": "ses-calleros", "nombre": "Calleros",
 "privado": true }. Con "privado" solo viaja en qué cuarto anda: ni título, ni carpeta, ni archivos, ni qué hace.
 """
@@ -69,6 +72,41 @@ def ficha_fija(d):
 
 PRIVADO = {"biblioteca": "Leyendo", "internet": "Buscando en internet", "sala de juntas": "Coordinando a sus agentes",
            "centro de pensado": "Planeando"}
+
+
+SALUDO = re.compile(r"^(?:hola|oye|hey|ey|bueno|buenas(?: tardes| noches)?|buenos d[ií]as|qu[eé] (?:onda|tal|hubo)|c[oó]mo est[aá]s|ok|a ver|mira|"
+                    r"claude|cloud|claudio|porfa(?:vor|s)?|por favor)\b[\W_]*", re.I)
+RODEO = re.compile(r"^(?:se me hace|me gustar[ií]a|me puedes|quisiera|quiero|necesito|puedes|podr[ií]as|ay[uú]dame|vamos|hay|tengo una (?:duda|pregunta)|"
+                   r"una (?:duda|pregunta)|creo|pues|primero|que|a|con|de|sobre|es)\b[\W_]*", re.I)
+
+
+def sin_saludo(texto):
+    """'Oye, Claude, me gustaría que revises la tarea' -> 'Revises la tarea'. Si era puro saludo, ''."""
+    t = re.sub(r"^[\W_]+", "", " ".join(str(texto or "").split()))
+    for r in (SALUDO, RODEO):
+        while r.match(t):
+            t = r.sub("", t, count=1)
+    return t[:1].upper() + t[1:]
+
+
+# En la nube el título de la conversación no queda en la máquina: se le pide a la sesión que diga su tema (una vez, y otra si se le pasó).
+PEDIR_TEMA = ("Oficina virtual del usuario: el monito de esta conversación lleva como nombre su tema principal. Cuando sepas de qué "
+              "trata, corre: python3 ~/.claude/oficina_aviso.py --tema \"TEMA\" (de 2 a 4 palabras en español, p. ej. \"Tarea de "
+              "álgebra\"). Sale en una página pública: sin datos personales. Si luego cambia el tema principal, córrelo otra vez. "
+              "No hace falta comentarlo.")
+
+
+def archivo_tema(sesion):
+    ses = re.sub(r"[^A-Za-z0-9]", "", str(sesion or ""))[:12] or "x"
+    return os.path.join(tempfile.gettempdir(), "oficina_tema_%s.txt" % ses)  # aparte: el aviso reescribe el otro archivo
+
+
+def leer_tema(sesion):
+    try:
+        with open(archivo_tema(sesion), encoding="utf-8") as f:
+            return corto(f.read(), 6, 40) or None
+    except Exception:
+        return None
 
 
 def corto(texto, palabras=10, letras=60):
@@ -159,7 +197,7 @@ def main():
     elif ev == "UserPromptSubmit":
         actividad, g["ultra"] = "Leyendo el mensaje", False
         if not g.get("primer") and str(d.get("prompt") or "").strip():
-            g["primer"] = corto(d.get("prompt"), 5, 24)  # por si la sesión no tiene título: sus primeras palabras
+            g["primer"] = corto(sin_saludo(d.get("prompt")), 5, 40)  # por si la sesión no tiene título: sus primeras palabras
     elif ev in ("Stop", "SessionStart", "SessionEnd") or (ev == "Notification" and d.get("notification_type") == "idle_prompt"):
         area, actividad, estado, urgente, g["ultra"] = "descanso", "Esperando instrucciones", "esperando", True, False
     elif ev == "Notification":
@@ -182,6 +220,12 @@ def main():
         g["area"], g["actividad"] = area, actividad
     else:
         g.pop("ayudante", None)
+    tema = leer_tema(d.get("session_id"))
+    if c["dispositivo"] == "nube" and not (tema or fija or de_ayudante or g.get("titulo")) and (
+            g.get("pedido", 0) < 2 if ev == "UserPromptSubmit" else ev == "PreToolUse" and not g.get("pedido")):
+        g["pedido"] = g.get("pedido", 0) + 1
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": ev, "additionalContext": PEDIR_TEMA}}, ensure_ascii=False))
+
     if not urgente and time.time() - g.get("enviado", 0) < CADA:
         with open(guarda, "w", encoding="utf-8") as f:
             json.dump(g, f, ensure_ascii=False)
@@ -191,7 +235,7 @@ def main():
     carpeta = os.path.basename(str(d.get("cwd") or "").replace("\\", "/"))
     if carpeta.lower() in ("user", "root", "home", "workspace", "tmp", ""):
         carpeta = ""  # una sesión sin repositorio en la nube: la carpeta no dice nada
-    nombre = g["titulo"] or carpeta or g.get("primer") or ("Sesión " + ses[:4])
+    nombre = g["titulo"] or tema or carpeta or sin_saludo(g.get("primer")) or "Sesión nueva"
     if fija:
         nombre = fija["nombre"]
     if fija.get("privado"):
@@ -221,7 +265,12 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        if len(sys.argv) > 2 and sys.argv[1] == "--tema":  # lo corre la propia sesión, con el tema de la conversación
+            with open(archivo_tema(os.environ.get("CLAUDE_CODE_SESSION_ID")), "w", encoding="utf-8") as f:
+                f.write(sys.argv[2])
+            print("Tema guardado.")
+        else:
+            main()
     except Exception:
         pass
     sys.exit(0)

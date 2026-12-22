@@ -262,6 +262,7 @@ import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando
 import { estadoDemo } from './src/demo.js';
 import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js';
 import { TRAMOS, acomodarLetrero } from './src/letreros.js';
+import { nombreDeSesion } from './src/nombres.js';
 import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
 import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js';
 import { PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js';
@@ -3752,6 +3753,7 @@ function procesar(datos){
   if (datos && Array.isArray(datos.visitas)) VISITAS_DEMO = datos.visitas;
   const conPase = Object.assign({}, datos, { agentes: conVisitas(datos && datos.agentes, EN_CLAUDE && !DEMO ? VISITAS : VISITAS_DEMO, ahora) });   // + las que entraron con pase
   const lista = aplicarReglas(configActiva(), conPase, ahora).agentes;   // supervisores fijos + visitantes sin vencer
+  for (const r of lista) if (r.rol === 'visitante') r.nombre = nombreDeSesion(r, configActiva().nombres);   // el tema de la conversación, no el saludo
   if (datos && Array.isArray(datos.monitos)) MONITOS_DEMO = datos.monitos;
   if (datos && Array.isArray(datos.avisos)) AVISOS_DEMO = datos.avisos;
   if (datos && Array.isArray(datos.envios)) ENVIOS_DEMO = datos.envios;
