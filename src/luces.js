@@ -1,7 +1,7 @@
 // La luz de la oficina, como en la vida real: los pasillos siempre están iluminados y cada cuarto tiene su propia luz,
 // que se prende cuando entra alguien y se apaga cuando se queda vacío. Funciones puras: aquí no se pinta nada.
 
-export const TENUE = 0.15;         // cuarto donde todos duermen o descansan: las lámparas bajitas, apenas más que la luz tenue de techo
+export const TENUE = 0.3;          // cuarto donde todos duermen o descansan: a media luz
 export const ESPERA = 1500;        // lo que tarda en apagarse después de que sale el último (ms)
 export const PARPADEO = 340;       // al prender, la luz titubea tantito (ms)
 
@@ -80,7 +80,7 @@ export function rectasDe(casillas) {
   return out;
 }
 
-// Los huecos por donde un cuarto da al pasillo: [lado, casilla, desde, hasta]. La página ya no la usa (la luz tenue es pareja);
+// Los huecos por donde un cuarto da al pasillo: [lado, casilla, desde, hasta]. La página ya no la usa (los cuartos van sin haces de luz);
 // se queda para que quien todavía tenga guardada la página anterior pueda abrirla.
 export function bocasDe(recinto, esPasilloEn) {
   const out = [];
