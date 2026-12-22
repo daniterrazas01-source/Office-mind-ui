@@ -65,14 +65,15 @@ test('el hook manda al relevo lo que hace la sesión', async () => {
   await correr({ hook_event_name: 'PreToolUse', tool_name: 'WebSearch', tool_input: {} });
   await correr({ hook_event_name: 'Stop' });
   await correr({ session_id: 'otra5678-ef', hook_event_name: 'PreToolUse', tool_name: 'mcp__Higgsfield__generate_image', tool_input: {} });   // otra sesión: la misma espera 15 s entre avisos
+  await correr({ session_id: 'lap98765-ef', hook_event_name: 'PreToolUse', tool_name: 'mcp__claude_ai_Higgsfield__generate_video', tool_input: {} });   // así se llama el conector en la laptop
   servidor.close();
-  assert.equal(recibidos.length, 3);
+  assert.equal(recibidos.length, 4);
   assert.equal(recibidos[0].ruta, '/aviso');
   assert.equal(recibidos[0].llave, 'Bearer secreto');
   assert.deepEqual([recibidos[0].cuerpo.area, recibidos[0].cuerpo.actividad, recibidos[0].cuerpo.modelo, recibidos[0].cuerpo.nombre, recibidos[0].cuerpo.equipo],
     ['internet', 'Buscando en internet', 'opus', 'Prueba del hook', 'Aparato de prueba']);
   assert.deepEqual([recibidos[1].cuerpo.area, recibidos[1].cuerpo.estado], ['descanso', 'esperando']);
-  assert.deepEqual([recibidos[2].cuerpo.area, recibidos[2].cuerpo.actividad], ['centro de diseno', 'Creando con Higgsfield'], 'quien usa Higgsfield va a su estación');
+  for (const i of [2, 3]) assert.deepEqual([recibidos[i].cuerpo.area, recibidos[i].cuerpo.actividad], ['centro de diseno', 'Creando con Higgsfield'], 'quien usa Higgsfield va a su estación');
 });
 
 test('sin secreto en Cloudflare, la primera llave que llega a /llave se queda y ya no se cambia', async () => {
