@@ -5559,7 +5559,7 @@ ponerTamanoTexto(TEXTO);
 function panelHorario(aviso){
   const ya = abierta(Date.now());
   abrirPanel('HORARIO DE LA OFICINA', `<p>Ahorita está <b>${ya ? 'abierta' : 'cerrada'}</b>. Abre a las ${horaBonita(HORARIO.abre)} y cierra a las ${horaBonita(HORARIO.cierra)} (hora de este aparato).</p>
-    <p><b>Abierta:</b> los jefes mandan a sus agentes y cada quien hace lo suyo. <b>Cerrada:</b> descansan, se pasean o acomodan cosas, y la oficina se ve de noche: los pasillos iluminados y los cuartos vacíos con la luz apagada; la luz se prende donde entra alguien, y donde duermen o descansan se queda bajita. Lo que una sesión o una tarea programada hace de verdad se ve siempre.</p>
+    <p><b>Abierta:</b> los jefes mandan a sus agentes y cada quien hace lo suyo; todo está prendido, menos los cuartos libres y los que están en obra. <b>Cerrada:</b> descansan, se pasean o acomodan cosas, y la oficina se ve de noche: los pasillos iluminados y los cuartos vacíos con la luz apagada; la luz se prende donde entra alguien, y donde duermen o descansan se queda bajita. Lo que una sesión o una tarea programada hace de verdad se ve siempre.</p>
     <div class="fila"><span>Abre</span><span><input type="time" id="horAbre" value="${esc(HORARIO.abre)}" style="font:inherit;background:#1c1622;color:#e9dfcf;border:1px solid #4a3d5c;padding:4px 6px"></span></div>
     <div class="fila"><span>Cierra</span><span><input type="time" id="horCierra" value="${esc(HORARIO.cierra)}" style="font:inherit;background:#1c1622;color:#e9dfcf;border:1px solid #4a3d5c;padding:4px 6px"></span></div>
     <div class="botones"><button class="boton principal" id="horGuardar">Guardar horario</button><button class="boton" id="horNoche">Ver cómo se ve de noche</button></div>
@@ -5680,7 +5680,7 @@ function dibujar(t){
 /* ---------- La luz: los pasillos siempre iluminados y cada cuarto con su propia luz ----------
    Como en la vida real (reglas en src/luces.js): el cuarto vacío está a oscuras, parejo (sin haces de luz por las puertas) y
    con lo justo para distinguirlo, como junto al periférico en el Área de Dibujo;
-   cuando entra un monito se prende (con su titubeo) y se apaga cuando sale el último. La Oficina Terrazas de noche se alumbra arriba con sus sables (sables()) y abajo con la luz del taller. De día, los vacíos quedan en penumbra. Si los que quedan están dormidos, se quedan bajitas; y de noche, donde se descansa (Descanso, Cuarto
+   cuando entra un monito se prende (con su titubeo) y se apaga cuando sale el último. La Oficina Terrazas de noche se alumbra arriba con sus sables (sables()) y abajo con la luz del taller. Eso es de noche: de día está prendido todo lo que tiene uso, haya gente o no, y nada más los libres y los en obra (SIN_USO) quedan en penumbra. De noche, si los que quedan están dormidos, se quedan bajitas; y de noche, donde se descansa (Descanso, Cuarto
    de Agentes y el lounge) nunca se prenden completas, haya quien haya. BB-8 no prende nada: trae su propia luz.
    · capaOscura: cómo se ve todo apagado (menos los pasillos), con la luz que entra por las ventanas y lo que
      brilla solo (pantallas, el cerebro, las lavadoras…). Se arma una vez.
@@ -5688,6 +5688,7 @@ function dibujar(t){
    · sombra: lo que se pinta encima de la oficina = la capa oscura menos las luces prendidas. Solo se rehace el cuarto
      cuya luz está cambiando. */
 const NOCHE_MURO = 0.74, NOCHE_CUARTO = 0.6, DE_DIA = 0.7;             // qué tan oscuro: muros y pasillos sin lámpara · cuartos apagados · de día, menos
+const SIN_USO = 'va';                                                   // los cuartos libres (v) y en obra (a): los únicos que de día se quedan a oscuras si no hay nadie
 const SIN_ANIMAR = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TINTE = { i: '#cfe4ff', z: '#cfe4ff', w: '#e2ebff', x: '#dccbff', v: '#fff3dc', a: '#fff3dc', t: '#ffe8c4' }, CALIDO = '#ffd79a';   // el color de la luz de cada tipo de cuarto
 const esPasillo = c => c === 'h' || c === 'D' || c === 'E' || c === 'u', { recintos: RECINTOS, de: RECINTO_DE } = recintosDe(MAPA, esPasillo, c => CAMINABLE.has(c) || c === 'u');
@@ -5930,7 +5931,7 @@ function pintarSombra(r){
   s.restore();
 }
 function iluminar(ahora, dt){   // quién está en cada cuarto y cómo va su luz
-  const meta = !abierta(ahora) || ahora < nochePrueba ? 1 : 0;
+  const noche = !abierta(ahora) || ahora < nochePrueba, meta = noche ? 1 : 0;
   nivelNoche += (meta - nivelNoche) * 0.04;                           // anochece y amanece poco a poco
   if (Math.abs(meta - nivelNoche) < 0.01 || !sombra) nivelNoche = meta;
   if (!sombra) return;
@@ -5939,14 +5940,17 @@ function iluminar(ahora, dt){   // quién está en cada cuarto y cómo va su luz
     if (a.droide || a.bajo || a.viaja) continue;                       // quien va por el periférico no prende los cuartos por donde pasa
     const l = luzEn(a.x, a.y - 2); if (!l) continue;
     const duerme = a.fase === 'trabajando' && !a.paseo && (a.zzz || a.lugar && (a.lugar.cama || a.lugar.lavadora != null));
-    if (duerme || meta && l.reposo) l.dormidos++; else l.despiertos++;
+    if (duerme || noche && l.reposo) l.dormidos++; else l.despiertos++;
   }
   const cambioNoche = sombra.base !== nivelNoche;
   for (const r of RECINTOS){
     let cambia = cambioNoche;
     for (const l of r.luces){ const antes = l.nivel; let meta = metaDeLuz(l.despiertos, l.dormidos);
+      if (!noche && !SIN_USO.includes(r.letra)) meta = 1;                 // de día, todo lo que tiene uso está prendido, haya gente o no
       if (r.letra === 'z' && !meta && sala().trabajan.length) meta = TENUE;   // con los servidores trabajando, su cuarto queda a media luz
-      if (l.vecinas && !l.despiertos) l.meta = l.nivel = Math.max(0, ...l.vecinas.map(v => v.nivel || 0)); else avanzarLuz(l, meta, ahora, dt, SIN_ANIMAR); if (l.nivel !== antes) cambia = true; if (l.sables && avanzarSables(l, dt)) cambia = true; }
+      if (noche && l.deDia) l.meta = meta;                                // al anochecer se apaga lo que nada más estaba prendido por ser de día
+      l.deDia = !noche;
+      if (l.vecinas && !l.despiertos) l.meta = l.nivel = Math.max(0, ...l.vecinas.map(v => v.nivel || 0)); else avanzarLuz(l, meta, ahora, dt, SIN_ANIMAR || !l.despiertos); if (l.nivel !== antes) cambia = true; if (l.sables && avanzarSables(l, dt)) cambia = true; }
     if (cambia && r.id) pintarSombra(r);
   }
   if (cambioNoche){                                                    // muros y pasillos: solo de noche
