@@ -39,7 +39,7 @@ export const ESTACIONES = {
   'ala oeste':         { tx: -10, ty: 102, lado: 'abajo', nombre: 'Ala Oeste',       pie: { tx: -13, ty: 103 }, boca: { tx: -12, ty: 102 } },
   // Ala este (de izquierda a derecha: primero el de adentro)
   'este 1':            { tx: 39, ty: 72, lado: 'der',   nombre: 'Este 1',            pie: { tx: 38, ty: 72 } },
-  'este 2':            { tx: 46, ty: 72, lado: 'izq',   nombre: 'Este 2',            pie: { tx: 47, ty: 72 } },
+  'este 2':            { tx: 46, ty: 72, lado: 'izq',   nombre: 'Diseño 3D',         pie: { tx: 47, ty: 72 } },
   'este 3':            { tx: 39, ty: 84, lado: 'der',   nombre: 'Este 3',            pie: { tx: 38, ty: 84 } },
   'este 4':            { tx: 46, ty: 84, lado: 'izq',   nombre: 'Este 4',            pie: { tx: 47, ty: 84 } },
   'este 5':            { tx: 39, ty: 99, lado: 'der',   nombre: 'Este 5',            pie: { tx: 38, ty: 99 } },
@@ -172,6 +172,7 @@ export function estacionDe(texto){
   if (/\btaller\b/.test(s)) return 'taller';
   const libre = /espacio(?: libre)? ([a-z])\b/.exec(s);
   if (libre && ESTACIONES['espacio ' + libre[1]]) return 'espacio ' + libre[1];
+  if (/\b3d\b/.test(s) && !s.includes('render')) return 'este 2';          // el Área de Diseño 3D está donde estaba Este 2
   if (s.includes('estudio de clipping') || /area de (dibujo|diseno)/.test(s)) return 'ala este 2';   // el Área de Dibujo y Diseño (antes Estudio de Clipping): dos estaciones
   if (s.includes('arriba') && (s.includes('clipping') || s.includes('diseno'))) return 'clipping arriba';
   if (s.includes('entrada') && (s.includes('clipping') || s.includes('diseno'))) return 'clipping abajo';

@@ -37,9 +37,9 @@ export const TRAMOS = {
   // Ala este
   'ala-este':          { de: 514,  a: 862,  y: 952,  pega: 'centro' },
   'espacio-e1':        { de: 594,  a: 656,  y: arriba, pega: 'izq', corto: 'ESTE 1' },
-  'espacio-e2':        { de: 818,  a: 878,  y: arriba, pega: 'izq', corto: 'ESTE 2' },
+  'diseno 3d':         { de: 740,  a: 860,  y: arriba, pega: 'centro', corto: 'DISEÑO 3D' },   // donde estaba Este 2
   'este-3':            { de: 512,  a: 640,  y: 1176, pega: 'centro', corto: 'ESTE 3' },
-  'este-4':            { de: 736,  a: 864,  y: 1176, pega: 'centro', corto: 'ESTE 4' },
+  'este-4':            { de: 736,  a: 864,  y: 1240, pega: 'centro', corto: 'ESTE 4' },
   'espacio-e5':        { de: 594,  a: 656,  y: abajo, pega: 'izq', corto: 'ESTE 5' },
   'espacio-e6':        { de: 818,  a: 878,  y: abajo, pega: 'izq', corto: 'ESTE 6' },
   'diseno':            { de: 884,  a: 1094, y: 952,  pega: 'centro', corto: 'DIBUJO Y DISEÑO' },   // antes de la pantalla grande

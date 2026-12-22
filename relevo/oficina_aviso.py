@@ -275,6 +275,8 @@ def main():
         elif tool == "Workflow":
             g["ultra"] = True
             actividad = "Trabajando en modo Ultra"
+        elif tool.startswith("mcp__") and re.search(r"blender|3d(?![a-z0-9])|glb", tool, re.I):  # modelar en 3D (Blender o el 3D de Higgsfield): Área de Diseño 3D
+            area, actividad = "diseno 3d", "Modelando en 3D"
         elif tool.startswith("mcp__") and "higgsfield" in tool.split("__")[1].lower():  # su estación en el Área de Dibujo y Diseño
             area, actividad = "centro de diseno", "Creando con Higgsfield"
         if tool in ("Write", "Edit", "NotebookEdit") and ruta:

@@ -66,7 +66,12 @@ test('el hook manda al relevo lo que hace la sesión', async () => {
   await correr({ hook_event_name: 'Stop' });
   await correr({ session_id: 'otra5678-ef', hook_event_name: 'PreToolUse', tool_name: 'mcp__Higgsfield__generate_image', tool_input: {} });   // otra sesión: la misma espera 15 s entre avisos
   await correr({ session_id: 'lap98765-ef', hook_event_name: 'PreToolUse', tool_name: 'mcp__claude_ai_Higgsfield__generate_video', tool_input: {} });   // así se llama el conector en la laptop
+  await correr({ session_id: 'mod11111-ef', hook_event_name: 'PreToolUse', tool_name: 'mcp__Higgsfield__generate_3d', tool_input: {} });   // un modelo 3D: al Área de Diseño 3D
+  await correr({ session_id: 'mod22222-ef', hook_event_name: 'PreToolUse', tool_name: 'mcp__blender__execute_code', tool_input: {} });
   servidor.close();
+  const de3D = recibidos.splice(4);
+  assert.equal(de3D.length, 2);
+  for (const r of de3D) assert.deepEqual([r.cuerpo.area, r.cuerpo.actividad], ['diseno 3d', 'Modelando en 3D']);
   assert.equal(recibidos.length, 4);
   assert.equal(recibidos[0].ruta, '/aviso');
   assert.equal(recibidos[0].llave, 'Bearer secreto');

@@ -178,6 +178,8 @@ test('estacionDe entiende los cuartos nuevos', () => {
   assert.equal(estacionDe('Ala Este 2'), 'ala este 2');
   assert.equal(estacionDe('Centro de diseño'), 'clipping abajo');
   assert.equal(estacionDe('clipping'), 'clipping abajo');
+  assert.equal(estacionDe('Área de Diseño 3D'), 'este 2');                 // está donde estaba Este 2
+  assert.equal(estacionDe('Render 3D'), 'este 12');
   assert.equal(estacionDe('Clipping (arriba)'), 'clipping arriba');
   assert.equal(estacionDe('Estudio de Clipping'), 'ala este 2');
   assert.equal(estacionDe('Diseño aux 2'), 'clipping abajo');

@@ -421,6 +421,11 @@ const MAPA = (() => {
       poner(4, 90, 7, 91, 'q');                                         // y de ahí se baja a Renderizado, por un paso ancho y sin puerta
       poner(23, 60, 23, 62, '#');                                       // cerrado hacia el pasillo 4: solo se entra por abajo (el pasillo 5)
     }
+    if (lado === 1){   // Este 2 y Este 4 van volteados de tamaño: arriba, grande, el Área de Diseño 3D; abajo, chico, Este 4 (en obra)
+      poner(1, 65, 8, 76, 'q'); poner(1, 77, 8, 77, '#'); poner(1, 78, 8, 78, '='); poner(1, 79, 8, 86, 'a');
+      poner(4, 63, 5, 63, '#'); poner(4, 64, 5, 64, '=');               // sin puerta al pasillo 4: el Área de Dibujo y Diseño sigue teniendo una sola entrada
+      poner(0, 71, 0, 71, '='); poner(0, 72, 0, 74, 'D');               // y por aquí se pasa de una a la otra
+    }
     if (lado === 0){   // el ala oeste: Oeste 1 y 3 son una sola sala, sin pared (servidores arriba y cómputo abajo, piso técnico); Oeste 4 y 5, plazas con fuente
       poner(1, 65, 8, 86, 'z');
       poner(15, 75, 22, 86, 'p'); poner(1, 92, 8, 99, 'p');
@@ -454,6 +459,7 @@ const AREAS = {
   'diseno aux 1':   { letrero: 'EDICIÓN DE VIDEO', x0: 69, y0: 65, x1: 76, y1: 74, oculto: true, pose: 'teclear' },
   'diseno aux 2':   { letrero: 'DISEÑO',         x0: 55, y0: 76, x1: 62, y1: 86, oculto: true, pose: 'teclear' },
   'diseno aux 3':   { letrero: 'RENDERIZADO',    x0: 69, y0: 92, x1: 76, y1: 99, oculto: true, pose: 'teclear' },
+  'diseno 3d':      { letrero: 'ÁREA DE DISEÑO 3D', x0: 46, y0: 65, x1: 53, y1: 76, pose: 'teclear' },   // unida al Área de Dibujo y Diseño, donde estaba Este 2
   'lounge de diseno': { letrero: 'LOUNGE DE DISEÑO', x0: 55, y0: 63, x1: 62, y1: 71, oculto: true, pose: 'descansar' },
   'taller 2':       { letrero: 'TALLER 2',       x0: -8, y0: 92, x1: -1, y1: 99, pose: 'parado' },   // ala oeste
   'noticias':       { letrero: 'NOTICIAS',       x0: 22, y0: 55, x1: 30, y1: 58, pose: 'leer' },
@@ -578,6 +584,15 @@ const LUGARES = {
     L(73, 93, 'der', { oy: -4 }),                                      // viendo cómo va saliendo el render en la pantalla
     L(70, 95, 'izq', { tubo: true }),                                  // la estación del periférico
   ],
+  'diseno 3d': [
+    L(47, 75, 'arriba', { oy: -3, sentado: true, silla: 'moderna' }),  // las dos computadoras para modelar
+    L(51, 75, 'arriba', { oy: -3, sentado: true, silla: 'moderna' }),
+    L(52, 72, 'arriba'),                                               // en la mesa: escaneando una pieza y acabando las que ya salieron
+    L(48, 72, 'arriba', { ox: -7 }),                                   // viendo la pantalla
+    L(48, 67, 'arriba', { ox: 5, imprime: 0 }),                        // frente a cada impresora
+    L(50, 67, 'arriba', { ox: 5, imprime: 1 }),
+    L(52, 67, 'arriba', { ox: 0, imprime: 2 }),
+  ],
   'lounge de diseno': [                                               // para que descansen los del Área de Dibujo y Diseño
     L(56, 70, 'arriba', { oy: 6, sentado: true }),                     // el sillón, de espaldas, viendo al cuarto
     L(57, 70, 'arriba', { oy: 6, sentado: true }),
@@ -623,6 +638,7 @@ function normalizarArea(a){
   if (s.includes('noticia') || s.includes('pantalla') || s.includes('cartelera')) return 'noticias';
   if (s.includes('agentes') || s.includes('ayudantes')) return 'agentes';
   if (s.includes('lounge')) return 'lounge de diseno';
+  if (/\b3d\b/.test(s) && !s.includes('render')) return 'diseno 3d';
   if (s.includes('centro de diseno') || s.includes('higgsfield') || s.includes('clipping') || s.includes('area de dibujo') || s.includes('area de diseno')) return 'centro de diseno';
   if (s.includes('render')) return 'diseno aux 3';
   if (s.includes('edicion')) return 'diseno aux 1';
@@ -1357,17 +1373,17 @@ function tallerDeDroides(){
    dos lados: arriba libres, en medio una ampliación en obra y abajo libres. En el oeste ya hay cosas: Servidores y
    Cómputo (1 y 3, juntos), las fuentes (4 y 5) y el Taller 2. */
 function alas(){
-  for (const [cx, id] of [[-4, 'espacio-o2'], [35, 'espacio-e1'], [49, 'espacio-e2']]) caballete(cx, 68, id);
+  for (const [cx, id] of [[-4, 'espacio-o2'], [35, 'espacio-e1']]) caballete(cx, 68, id);
   for (const [cx, id] of [[35, 'espacio-e5'], [49, 'espacio-e6'], [58, 'espacio-e11']]) caballete(cx, 95, id);
   // la obra de en medio (solo en el Ala Este)
   caja(33, 76); caja(34, 76, true); escalera(37, 78); cubeta(33, 85);
-  caja(52, 76); escalera(48, 77); cubeta(51, 85); caja(52, 86); caja(51, 86, true);
-  for (const [x0, x1] of [[32, 39], [46, 53]]) mueble(75 * T, () => {   // las rayas de la obra en el piso
-    const a = x0 * T + 10, b = (x1 + 1) * T - 10, y0 = 75 * T + 26, y1 = 87 * T - 22;
+  caja(52, 80); escalera(49, 81); cubeta(51, 85); caja(52, 86); caja(51, 86, true);
+  for (const [x0, x1, fila] of [[32, 39, 75], [46, 53, 79]]) mueble(fila * T, () => {   // las rayas de la obra en el piso
+    const a = x0 * T + 10, b = (x1 + 1) * T - 10, y0 = fila * T + 26, y1 = 87 * T - 22;
     for (let x = a; x < b; x += 8){ R(x, y0, 4, 1, '#e0b93a'); R(x, y1, 4, 1, '#e0b93a'); }
     for (let y = y0; y < y1; y += 8){ R(a, y, 1, 4, '#e0b93a'); R(b, y, 1, 4, '#e0b93a'); }
   });
-  for (const [cx, cy] of [[-1, 71], [32, 71], [53, 71], [-22, 99], [32, 99], [53, 99], [55, 99]]) planta(cx, cy);
+  for (const [cx, cy] of [[-1, 71], [32, 71], [-22, 99], [32, 99], [53, 99], [55, 99]]) planta(cx, cy);
   tallerDos();
   salaServidores();
   salaComputo();
@@ -1375,6 +1391,7 @@ function alas(){
   fuente(-288, 1538, 26, 17, false);     // Oeste 5: una fuente chica
   plazasFuentes();
   estudioClipping();
+  salaTresD();
 }
 /* Taller 2: para el próximo droide. Banco de trabajo, tablero de herramientas, dos bases de carga y su gabinete */
 function tallerDos(){
@@ -2081,6 +2098,158 @@ function estudioClipping(){
   zonaLectura(880, 1010, 136, 146, 'Lounge de diseño: donde descansan los del Área de Dibujo y Diseño', () => mensaje('Lounge de diseño', 'El lugar para descansar del Área de Dibujo y Diseño: sillones, pufs, futbolito y barra de café. Los que hacen video, fotos, dibujo y diseño vienen aquí entre trabajo y trabajo.'));
 }
 
+/* ---------- Área de Diseño 3D: donde estaba Este 2, unida al Área de Dibujo y Diseño ----------
+   Todo el camino de una pieza, de la idea a la mano:
+     · se modela en las dos computadoras (abajo) y se ve en la pantalla;
+     · se imprime arriba, en tres impresoras: una cerrada, una abierta y una de resina, con su estante de filamentos;
+     · y la pieza que sale pasa a la mesa, donde también está el escáner 3D.
+   Una impresora empieza una pieza cuando un monito está enfrente y, como las de verdad, la termina aunque él se vaya. */
+const LUZ_3D = '#ffae57', TELE_3D = { x: 739, y: 1105, w: 60, h: 39 }, PIEZA_TARDA = 45;   // segundos que tarda cada impresión
+const PIEZAS = [                                                          // nombre, colores y, de arriba a abajo, qué tan gruesa es y de qué color es cada parte
+  ['DROIDE', ['#f2efe6', '#e8731a'], [1.6, 2.8, 3.4, 3.4, 2.2, 4, 5, 5.4, 5.4, 5.4, 5, 4, 2.4], '0010000101000'],
+  ['COHETE', ['#e6ebf2', '#ff5b5b'], [0.6, 1.2, 1.8, 2.2, 2.6, 2.6, 2.6, 2.6, 2.6, 3, 4, 4.6, 2], '1111000000111'],
+  ['TROFEO', ['#ffd34d', '#8f6238'], [4.6, 4.8, 4.6, 4.2, 3.4, 2.4, 1.2, 1, 1, 1.6, 3.4, 3.8, 3.8], '0000000000011'],
+  ['PEON', ['#6db8ff', '#3f7ad2'], [1.4, 2.4, 2.6, 2.2, 1.2, 2.8, 1.4, 1.6, 2, 2.6, 3.4, 4.4, 4.4], '0000010000011'],
+  ['PISTON', ['#c3cad3', '#6b7487'], [4.6, 4.6, 4.2, 4.6, 4.2, 4.6, 4.6, 4.6, 4.6, 4.4, 4.4, 3.4, 3.4], '0010100000000'],
+  ['FLORERO', ['#7fe7c4', '#3fa58a'], [3.2, 2.6, 2, 1.8, 2.2, 3, 4, 4.6, 4.8, 4.6, 4, 3.2, 2.8], '1000001010001'],
+];
+const laPieza = n => PIEZAS[((n % PIEZAS.length) + PIEZAS.length) % PIEZAS.length];
+const anchoPieza = (n, alto, i) => { const g3 = laPieza(n)[2], e = alto / g3.length; return g3[g3.length - 1 - Math.min(g3.length - 1, Math.floor(i / e))] * e; };   // su radio a la altura i
+function pieza3D(n, cx, base, alto, { hasta = 1, desde = 0, giro = 0.4, alambre } = {}){   // da vueltas y tiene caras con su luz; `hasta`: qué tanto va hecha, de abajo para arriba
+  const [, colores, gruesos, partes] = laPieza(n), d = Math.PI / 8, e = alto / gruesos.length;
+  for (let i = Math.round(alto * desde); i < Math.round(alto * hasta); i++){
+    const r = anchoPieza(n, alto, i), y = base - 1 - i, c = colores[+partes[partes.length - 1 - Math.min(partes.length - 1, Math.floor(i / e))]];
+    for (let k = 0; k < 8; k++){
+      let m = (giro + k * Math.PI / 4) % (Math.PI * 2); if (m > Math.PI) m -= Math.PI * 2; if (Math.cos(m) <= -0.35) continue;
+      const a = Math.max(-Math.PI / 2, m - d), b = Math.min(Math.PI / 2, m + d); if (b <= a) continue;
+      const x0 = Math.round(cx + Math.sin(a) * r), x1 = Math.round(cx + Math.sin(b) * r);
+      if (alambre){ R(x0, y, 1, 1, alambre); if (i % Math.max(3, Math.round(alto / 6)) === 0 || i === Math.round(alto) - 1) R(x0, y, x1 - x0 + 1, 1, alambre); else R(x1, y, 1, 1, alambre); }
+      else if (x1 > x0 || r < 1) R(x0, y, Math.max(1, x1 - x0), 1, tono(c, Math.round(-Math.sin(m) * 3) * 13 - 6));
+    }
+  }
+}
+/* Las tres impresoras. n = qué pieza, p = cuánto lleva (0 a 1), espera = lo que lleva lista en la cama */
+const IMPRESORAS = [0, 1, 2].map(i => ({ lugar: LUGARES['diseno 3d'].findIndex(l => l.imprime === i), n: i * 2, p: 1, espera: 0, t: null, sigue: false })), TERMINADAS = [5, 3, 1];
+function avanzarImpresora(m, t){
+  const dt = m.t === null ? 0 : Math.max(0, Math.min(PIEZA_TARDA, t - m.t)), hay = ocupadoLugar('diseno 3d', m.lugar); m.t = t;
+  if (m.p >= 1 && hay){ m.espera += dt; if (m.espera > 4 || !m.sigue){ if (m.sigue){ TERMINADAS.unshift(m.n); TERMINADAS.length = 3; } m.sigue = true; m.espera = 0; m.n += 1; m.p = dt > 2 ? ((dt + m.lugar * 13) % PIEZA_TARDA) / PIEZA_TARDA : 0; } }   // la quita de la cama, la pasa a la mesa y empieza otra
+  else if (m.p < 1) m.p = Math.min(1, m.p + dt / PIEZA_TARDA);
+  return m.p < 1;
+}
+const imprimiendo = () => IMPRESORAS.filter(m => m.p < 1);
+function boquilla(m, t, cx, y, alto){                                    // por dónde va: recorre la capa que está poniendo
+  const r = Math.max(1, anchoPieza(m.n, alto, Math.min(alto - 1, Math.floor(m.p * alto)))); return Math.round(cx + Math.sin(t * 5 + m.lugar) * r);
+}
+function carrete(cx, cy, r, c, t){ disco(cx, cy, r, K); disco(cx, cy, r - 1, c); disco(cx, cy, Math.max(1, r - 3), tono(c, -34)); R(cx, cy, 1, 1, '#e9e5da'); if (t != null) R(cx + Math.round(Math.cos(t * 1.4) * (r - 2)), cy + Math.round(Math.sin(t * 1.4) * (r - 2)), 1, 1, '#ffffff'); }
+function impresoraCerrada(x, y, m, t){                                   // de gabinete, con puerta de vidrio: la cama va bajando mientras la pieza crece
+  const on = avanzarImpresora(m, t), alto = 13, cx = x + 14, arriba = y + 10, cama = arriba + Math.max(1, Math.round(alto * m.p));
+  R(x, y, 28, 31, K); R(x + 1, y + 1, 26, 29, '#dfe3e8'); R(x + 1, y + 1, 26, 1, '#ffffff'); R(x + 1, y + 28, 26, 2, '#aab1bc');
+  R(x + 3, y + 6, 22, 21, K); R(x + 4, y + 7, 20, 19, on ? '#39445a' : '#1c212c'); if (on) R(x + 4, y + 7, 20, 1, '#fff3d0');
+  R(x + 17, y + 2, 8, 3, '#12151d'); R(x + 18, y + 3, on ? 1 + Math.round(m.p * 5) : 6, 1, on ? LUZ_3D : '#5dff7a'); R(x + 3, y + 3, 5, 1, '#aab1bc');   // su pantallita: cuánto lleva
+  recortado(x + 4, y + 7, 20, 19, () => {
+    R(x + 4, y + 9, 20, 1, '#8a93a6'); pieza3D(m.n, cx, cama, alto, { hasta: m.p }); R(cx - 8, cama, 16, 1, '#e0b93a'); R(cx - 8, cama + 1, 16, 1, '#6b5a24'); R(cx - 1, cama + 2, 2, 14, '#8a93a6');
+    const bx = on ? boquilla(m, t, cx, 0, alto) : x + 7; R(bx - 2, y + 8, 5, 2, '#f2f4f7'); R(bx, y + 10, 1, 1, on ? '#ffde7a' : '#8a93a6');
+  });
+  g.globalAlpha = 0.16; R(x + 6, y + 8, 2, 17, '#ffffff'); R(x + 9, y + 8, 1, 17, '#ffffff'); g.globalAlpha = 1; R(x + 23, y + 14, 1, 5, '#e9e5da');   // el reflejo y la jaladera
+}
+function impresoraAbierta(x, y, m, t){                                   // de marco abierto, con su carrete arriba: el brazo va subiendo
+  const on = avanzarImpresora(m, t), alto = 13, cx = x + 14, cama = y + 25, brazo = cama - 3 - Math.round(alto * m.p), bx = on ? boquilla(m, t, cx, 0, alto) : x + 6;
+  R(x + 2, y + 5, 3, 21, K); R(x + 23, y + 5, 3, 21, K); R(x + 3, y + 5, 1, 21, '#6b7487'); R(x + 24, y + 5, 1, 21, '#6b7487'); R(x + 2, y + 4, 24, 3, K); R(x + 3, y + 5, 22, 1, '#8a93a6');
+  carrete(cx + 5, y + 3, 4, laPieza(m.n)[1][1], on ? t : null); if (on) linea(cx + 1, y + 4, bx, brazo - 2, '#e9e5da');
+  R(x, y + 27, 28, 4, K); R(x + 1, y + 28, 26, 2, '#ff8a3c'); R(x + 1, y + 28, 26, 1, '#ffb27a'); R(x + 18, y + 28, 7, 2, '#12151d'); R(x + 19, y + 28, on ? 1 + Math.round(m.p * 4) : 5, 1, on ? LUZ_3D : '#5dff7a');
+  R(cx - 9, cama, 18, 1, '#3a4358'); R(cx - 9, cama + 1, 18, 1, K); pieza3D(m.n, cx, cama, alto, { hasta: m.p });
+  R(x + 2, brazo, 24, 2, K); R(x + 3, brazo, 22, 1, '#b8c0c8'); R(bx - 2, brazo - 2, 5, 4, K); R(bx - 1, brazo - 1, 3, 2, '#ff8a3c'); R(bx, brazo + 2, 1, 1, on ? '#ffde7a' : '#8a93a6');
+}
+function impresoraResina(x, y, m, t){                                    // de resina: la pieza sale de cabeza, jalada hacia arriba, con luz ultravioleta
+  const on = avanzarImpresora(m, t), alto = 11, sale = Math.round(alto * m.p), tina = y + 19, placa = tina - sale - (on && Math.floor(t * 0.7) % 2 ? 1 : 0);
+  R(x, y + 19, 18, 12, K); R(x + 1, y + 20, 16, 10, '#3a4050'); R(x + 1, y + 20, 16, 1, '#565f70'); R(x + 4, y + 24, 10, 4, '#12151d'); R(x + 5, y + 25, on ? 1 + Math.round(m.p * 7) : 8, 2, on ? '#c79bff' : '#5dff7a');
+  R(x + 1, y + 1, 16, 18, K); R(x + 2, y + 2, 14, 17, on ? '#5a2f1d' : '#3d2319');
+  recortado(x + 2, y + 2, 14, 17, () => {
+    R(x + 13, y + 2, 1, 17, '#8a93a6'); R(x + 4, placa - 2, 10, 2, '#c9ced6'); R(x + 8, y + 2, 2, Math.max(0, placa - 4 - y), '#8a93a6');
+    for (let i = 0; i < sale; i++){ const r = Math.max(1, anchoPieza(m.n, alto, i) * 0.95); R(Math.round(x + 9 - r), placa + i, Math.round(r * 2), 1, tono('#b9a6ff', i % 2 ? -10 : 8)); }
+    if (on){ g.globalAlpha = 0.55 + 0.35 * Math.sin(t * 4); R(x + 3, y + 17, 12, 2, '#a86bff'); g.globalAlpha = 1; } else R(x + 3, y + 17, 12, 2, '#5b4a7a');
+  });
+  g.globalAlpha = 0.34; R(x + 2, y + 2, 14, 17, '#ff8a3c'); g.globalAlpha = 0.3; R(x + 4, y + 3, 1, 13, '#ffffff'); g.globalAlpha = 1; R(x + 1, y + 1, 16, 1, '#ffb27a');   // la tapa naranja
+}
+/* Lo que se ve en las pantallas: el modelo (primero los alambres, luego ya con sus caras) y la impresión, con lo que lleva de verdad la impresora */
+function modelando3D(x, y, w, h, t, sem){
+  const C = 20, v = t + sem * 7, u = v % C, n = Math.floor(v / C) + sem, panel = w > 70 ? Math.round(w * 0.32) : w > 50 ? 15 : 0, wv = w - panel, cx = x + Math.floor(wv / 2), alto = Math.max(7, Math.floor(h * 0.74)), base = y + h - Math.max(1, Math.floor(h * 0.12)), giro = t * 0.9;
+  recortado(x, y, w, h, () => {
+    R(x, y, wv, h, '#2b303c'); const piso = Math.max(y, base - Math.floor(h * 0.16)); R(x, piso, wv, y + h - piso, '#323846'); R(x, piso, wv, 1, '#434b5e'); if (h > 14){ R(x, base + 1, wv, 1, '#434b5e'); for (let i = -4; i <= 4; i++) linea(cx + i * Math.round(wv / 11), piso, cx + i * Math.round(wv / 7), y + h, '#434b5e'); }
+    if (u < 17) pieza3D(n, cx, base, alto, { hasta: Math.min(1, u / 6), desde: u > 7 ? Math.min(1, (u - 7) / 7) : 0, giro, alambre: LUZ_3D });
+    if (u > 7) pieza3D(n, cx, base, alto, { hasta: Math.min(1, (u - 7) / 7), giro });
+    if (h > 14){ R(x + 2, y + h - 3, 5, 1, '#ff5b5b'); R(x + 2, y + h - 7, 1, 5, '#7ed99a'); }                                             // los ejes
+    const py = base - Math.round(alto * (u < 7 ? Math.min(1, u / 6) : Math.min(1, (u - 7) / 7))); if (u < 14 && h > 20) flechita(cx + Math.round(Math.sin(t * 2.6) * wv * 0.16), Math.max(y + 1, py), Math.floor(t * 3) % 2);
+    if (panel){ const a = x + wv + 2, b = panel - 3; R(x + wv, y, panel, h, '#1c2230'); if (panel > 24){ rotulo(a, y + 3, laPieza(n)[0], LUZ_3D, b); rotulo(a, y + 11, u < 7 ? 'ALAMBRE' : u < 14 ? 'CARAS' : 'LISTO', u < 14 ? '#cfd8e6' : '#5dff7a', b); }
+      for (let j = 0, yy = y + (panel > 24 ? 20 : 3); yy < y + h - 2; j++, yy += 4){ R(a, yy, b, 2, '#2f3848'); R(a, yy, 2 + Math.floor((0.5 + 0.5 * Math.sin(t * 0.8 + j * 1.9 + sem)) * (b - 2)), 2, [LUZ_3D, '#6db8ff', '#7ed99a'][j % 3]); } }
+  });
+}
+function imprimiendo3D(x, y, w, h, t, sem){
+  const van = imprimiendo(), m = van.length ? van[Math.floor(t / 9) % van.length] : { n: Math.floor((t + sem * 9) / PIEZA_TARDA) + sem, p: ((t + sem * 9) % PIEZA_TARDA) / PIEZA_TARDA, lugar: sem };
+  const panel = w > 50 ? Math.max(20, Math.round(w * 0.32)) : 0, wv = w - panel, cx = x + Math.floor(wv / 2), alto = Math.max(6, Math.floor(h * 0.62)), base = y + h - Math.max(2, Math.floor(h * 0.12)), arriba = base - Math.round(alto * m.p), bx = boquilla(m, t, cx, 0, alto);
+  recortado(x, y, w, h, () => {
+    R(x, y, wv, h, '#1a2130'); pieza3D(m.n, cx, base, alto, { desde: m.p, alambre: '#36425a' }); pieza3D(m.n, cx, base, alto, { hasta: m.p }); R(x + 3, base, wv - 6, 1, '#e0b93a'); R(x + 3, base + 1, wv - 6, 1, '#6b5a24');   // en gris, lo que falta
+    if (h > 14){ R(x, arriba - 6, wv, 1, '#8a93a6'); R(bx - 3, arriba - 7, 7, 4, K); R(bx - 2, arriba - 6, 5, 2, '#ff8a3c'); R(bx - 1, arriba - 3, 3, 1, '#b8c0c8'); } R(bx, arriba - 2, 1, 1, '#ffde7a'); R(bx - 1, arriba - 1, 3, 1, '#ffb27a');
+    if (panel){ const a = x + wv + 2, b = panel - 3; R(x + wv, y, panel, h, '#1c2230'); rotulo(a, y + 2, Math.floor(m.p * 100) + '%', '#5dff7a', b); if (h > 20) rotulo(a, y + 9, 'CAPA', '#9fb3cf', b); if (h > 26) rotulo(a, y + 16, String(1 + Math.floor(m.p * 120)), '#ffffff', b); if (h > 34) rotulo(a, y + 23, '215C', LUZ_3D, b); R(a, y + h - 4, b, 2, '#2f3848'); R(a, y + h - 4, Math.round(b * m.p), 2, '#5dff7a'); }
+    else { R(x, y + h - 1, w, 1, '#2f3848'); R(x, y + h - 1, Math.round(w * m.p), 1, '#5dff7a'); }
+  });
+}
+function tele3D(t){
+  const { x, y, w, h } = TELE_3D, X = x + 2, Y = y + 2, A = w - 4, B = h - 4, modela = [0, 1, 2, 3].some(i => ocupadoLugar('diseno 3d', i)), imprime = imprimiendo().length > 0;
+  patasDePantalla(TELE_3D, 8); marcoDePantalla(TELE_3D);
+  if (!modela && !imprime){                                             // en espera: el cubo da vueltas
+    const cx = X + A / 2, cy = Y + 13, p = [0, 1, 2, 3].map(k => [Math.cos(t * 0.7 + k * Math.PI / 2) * 9, Math.sin(t * 0.7 + k * Math.PI / 2) * 3]);
+    p.forEach(([a, b], k) => { const [c, d] = p[(k + 1) % 4]; for (const s of [-6, 6]) linea(Math.round(cx + a), Math.round(cy + b + s), Math.round(cx + c), Math.round(cy + d + s), '#b87a3c'); R(cx + a, cy + b - 6, 1, 12, '#b87a3c'); });
+    rotulo(X + Math.round((A - 35) / 2), Y + B - 7, 'DISENO 3D', '#b87a3c'); return;
+  }
+  (imprime && (!modela || Math.floor(t / 10) % 2) ? imprimiendo3D : modelando3D)(X, Y, A, B, t, 1);
+  g.globalAlpha = 0.14; R(x + 1, y + h + 5, w - 2, 5, LUZ_3D); g.globalAlpha = 1;
+}
+function mesa3D(cx, idx){                                                // la computadora para modelar: pantalla ancha y curva, su torre con luces, teclado y el ratón 3D
+  const top = 74 * T - 2;
+  mueble(74 * T + 16, (t) => {
+    const on = ocupadoLugar('diseno 3d', idx);
+    R(cx - 21, top + 8, 2, 10, K); R(cx - 21, top + 17, 6, 1, K); R(cx + 20, top + 8, 2, 10, K); R(cx + 16, top + 17, 6, 1, K);
+    R(cx - 23, top, 46, 9, K); R(cx - 22, top + 1, 44, 5, ROBLE); R(cx - 22, top + 1, 44, 1, on ? LUZ_3D : ROBLE_CLARO); R(cx - 22, top + 6, 44, 2, ROBLE_OSCURO); R(cx - 18, top + 4, 6, 1, '#b28052');
+    R(cx - 22, top - 17, 31, 15, K); R(cx - 23, top - 16, 1, 13, K); R(cx + 9, top - 16, 1, 13, K); R(cx - 21, top - 16, 29, 12, '#1a1f2b'); R(cx - 21, top - 4, 29, 1, '#565f70');
+    if (on) modelando3D(cx - 21, top - 16, 29, 12, t, idx * 2); else { R(cx - 19, top - 14, 5, 1, '#2f3848'); R(cx + 6, top - 6, 1, 1, LUZ_3D); }
+    R(cx - 8, top - 2, 3, 3, K); R(cx - 11, top + 1, 9, 1, '#20242e');
+    R(cx + 11, top - 16, 12, 20, K); R(cx + 12, top - 15, 10, 18, '#20242e'); R(cx + 12, top - 15, 10, 1, '#565f70'); R(cx + 13, top - 13, 8, 15, '#0e1016');                 // la torre
+    for (let i = 0; i < 2; i++){ const y = top - 12 + i * 7, f = on ? Math.floor(t * 11 + i) % 2 : 0; R(cx + 14, y, 6, 6, on ? LUZ_3D : '#4a3a26'); R(cx + 15, y + 1, 4, 4, '#12151d'); if (f){ R(cx + 15, y + 1, 1, 1, '#ffd9a8'); R(cx + 18, y + 4, 1, 1, '#ffd9a8'); } else { R(cx + 18, y + 1, 1, 1, on ? '#ffd9a8' : '#6b5538'); R(cx + 15, y + 4, 1, 1, on ? '#ffd9a8' : '#6b5538'); } }
+    g.globalAlpha = 0.18; R(cx + 13, top - 13, 1, 15, '#ffffff'); g.globalAlpha = 1;
+    R(cx - 14, top + 2, 14, 4, K); R(cx - 13, top + 3, 12, 2, '#eceae4'); if (on && Math.floor(t * 8 + idx) % 2) R(cx - 12 + Math.floor(t * 13) % 10, top + 3, 1, 1, '#8a8f9a');
+    R(cx + 2, top + 2, 2, 3, K); R(cx + 2, top + 2, 2, 1, '#eceae4'); R(cx + 6, top + 1, 5, 5, K); R(cx + 7, top + 2, 3, 2, '#8a93a6'); R(cx + 7, top + 4, 3, 1, on ? '#6db8ff' : '#3a4358');   // el ratón y el ratón 3D
+    pieza3D(idx + 3, cx - 19, top + 5, 7, { giro: 0.4 });
+  });
+}
+function salaTresD(){
+  bloquear(46, 65, 53, 66);
+  mueble(66 * T + 15, (t) => {                                         // el estante de filamentos y el banco de las impresoras
+    R(738, 1027, 26, 44, K); R(739, 1028, 24, 42, '#8f6238'); R(740, 1029, 22, 40, '#4b3320'); R(739, 1028, 24, 1, ROBLE_CLARO);
+    for (let f = 0; f < 4; f++){ for (let i = 0; i < 3; i++){ const c = [...COLOR_CLIP, '#f2efe6', '#59617a', '#3fa58a', '#e2583e', '#aab1bc', '#b9a6ff'][(f * 5 + i) % 12], X = 741 + i * 7, Y = 1030 + f * 10; R(X, Y, 6, 7, K); R(X + 1, Y + 1, 4, 5, c); R(X + 1, Y + 1, 4, 1, tono(c, 30)); R(X + 1, Y + 3, 4, 1, tono(c, -26)); R(X + 1, Y + 5, 4, 1, tono(c, -26)); } R(740, 1037 + f * 10, 22, 1, ROBLE); }
+    R(765, 1055, 98, 16, K); R(766, 1056, 96, 4, '#f4f1ea'); R(766, 1060, 96, 9, ROBLE); R(766, 1060, 96, 1, ROBLE_OSCURO); for (const q of [787, 841]) R(q, 1061, 1, 8, ROBLE_OSCURO); R(766, 1069, 96, 1, '#6f4a2a');
+    R(789, 1061, 51, 7, K); rotulo(791, 1062, 'IMPRESION 3D', LUZ_3D);
+    impresoraCerrada(767, 1026, IMPRESORAS[0], t); impresoraAbierta(799, 1026, IMPRESORAS[1], t); impresoraResina(831, 1027, IMPRESORAS[2], t);
+    R(851, 1043, 11, 14, K); R(852, 1044, 9, 9, '#12151d'); IMPRESORAS.forEach((m, i) => { R(853, 1045 + i * 3, 7, 2, '#2f3848'); R(853, 1045 + i * 3, Math.round(7 * m.p), 2, m.p < 1 ? LUZ_3D : '#5dff7a'); }); R(852, 1054, 9, 1, '#565f70');   // la tableta con lo que lleva cada una
+  });
+  bloquear(46, 70, 49, 71); mueble(71 * T + 15, tele3D);
+  bloquear(51, 70, 53, 71);
+  mueble(71 * T + 14, (t) => {                                         // la mesa: el escáner 3D con su plato que gira, y las piezas que ya salieron
+    const on = ocupadoLugar('diseno 3d', 2), n = Math.floor(t / 30), giro = on ? t * 1.2 : 0.4, cx = 831, base = 1132;
+    R(819, 1143, 2, 8, K); R(859, 1143, 2, 8, K); R(816, 1132, 47, 12, K); R(817, 1133, 45, 5, '#f4f1ea'); R(817, 1138, 45, 5, ROBLE); R(817, 1138, 45, 1, ROBLE_OSCURO);
+    R(cx - 7, base, 15, 4, K); R(cx - 6, base + 1, 13, 2, '#3a4358'); R(cx - 6 + Math.floor((giro * 3) % 13), base + 1, 1, 1, '#ffffff'); pieza3D(n, cx, base, 14, { giro });
+    R(818, 1116, 2, 18, K); R(817, 1114, 7, 5, K); R(818, 1115, 5, 3, '#dfe3e8'); R(822, 1116, 1, 1, on ? '#ff5b5b' : '#6b7487');                                                 // el brazo del escáner
+    if (on){ const y = base - 1 - Math.floor(t * 7) % 14, r = Math.round(anchoPieza(n, 14, base - 1 - y)); g.globalAlpha = 0.35; linea(823, 1117, cx - r, y, '#ff5b5b'); g.globalAlpha = 1; R(cx - r, y, r * 2, 1, '#ff5b5b'); }
+    TERMINADAS.forEach((q, i) => pieza3D(q, 844 + i * 7 + (i > 0 ? 1 : 0), 1135 + (i % 2) * 2, 9)); R(841, 1139, 9, 2, '#e0b93a'); R(842, 1139, 1, 1, K); R(845, 1139, 1, 1, K);              // y la regla
+  });
+  bloquear(46, 74, 48, 74); bloquear(50, 74, 52, 74); mesa3D(760, 0); mesa3D(824, 1);
+  planta(53, 76, MACETA_CLARA);
+  zonaLectura(765, 1026, 98, 46, () => 'Impresoras 3D: ' + (imprimiendo().length ? imprimiendo().map(m => laPieza(m.n)[0].toLowerCase() + ' ' + Math.floor(m.p * 100) + '%').join(' · ') : 'listas'), () => mensaje('Impresoras 3D', 'Tres impresoras: una cerrada, una abierta y una de resina. Cuando un monito viene a imprimir, la suya empieza una pieza y la va subiendo capa por capa; ya empezada, la termina aunque él se vaya. La pieza que sale pasa a la mesa.'));
+  zonaLectura(738, 1026, 27, 46, 'Los filamentos', () => mensaje('Filamentos', 'El estante con los carretes de filamento para las impresoras 3D.'));
+  zonaLectura(815, 1112, 48, 40, 'Escáner 3D y piezas terminadas', () => mensaje('Escáner 3D y acabados', 'Aquí se escanea una pieza para pasarla a la computadora y se dejan las últimas tres que salieron de las impresoras.'));
+  zonaLectura(736, 1104, 128, 128, 'Diseño 3D: para modelar', () => mensaje('Área de Diseño 3D', 'Unida al Área de Dibujo y Diseño. Abajo se modela en dos computadoras, en la pantalla se ve cómo va quedando y arriba se imprime. Aquí vienen las sesiones y los agentes que trabajan en 3D: modelar, Blender, CAD, archivos STL o imprimir. Los renders siguen en Renderizado.'));
+}
+
 /* ---------- La basura: lo viejo que se junta en la Sala de Noticias y en el Almacén ---------- */
 const PILAS = { noticias: { x: 448, y: 908 }, almacen: { x: 474, y: 798 } };   // medidas de antes
 const RECOGIDO = new Set();           // lo que el droide ya recogió: deja de verse aunque la base tarde en avisar
@@ -2633,6 +2802,7 @@ function caraDe(xa, y){
     const c = x < 0 ? xa : ALA + NUCLEO + ALA * (Math.floor((x - NUCLEO) / ALA) + 1) - 1 - xa;   // columna del tramo (0 = muro de afuera)
     if (y === 60 || y === 87 || (c >= 10 && c <= 13)) return CARA.pasillo;
     if (x >= NUCLEO + ALA && (y === 74 || ((y === 64 || y === 91) && c <= 8))) return CARA.estudio;   // Estudio de Clipping
+    if (x >= 46 && x <= 54 && (y === 64 || y === 71)) return CARA.estudio;   // Área de Diseño 3D
     if (x >= NUCLEO + ALA && y === 64) return CARA.lounge;
     return y === 91 && x < 0 && c >= 15 ? CARA.taller : CARA.vacio;
   }
@@ -2647,7 +2817,7 @@ function caraDe(xa, y){
   return x <= 14 ? CARA.sala : CARA.descanso;
 }
 function baldosa(x, y){
-  const c = MAPA[y][x], px = x * T, py = y * T;
+  const c = MAPA[y][x] === 'D' && x === ALA + 54 ? 'q' : MAPA[y][x], px = x * T, py = y * T;   // el paso al Área de Diseño 3D sigue con la misma duela
   switch (c){
     case ' ':   // afuera de la oficina (arriba de las alas)
       R(px, py, T, T, '#17131d');
@@ -2806,6 +2976,11 @@ function alfombrasClipping(){
   lisa(1104, 1204, 128, 182, '#7b7f89', '#54575f');                      // Higgsfield: grafito
   lisa(882, 1200, 126, 178, '#6f9a7c', '#8fb091');                       // diseño: verde salvia, del muro de ideas a los pufs
   lisa(1120, 1476, 112, 116, '#8f7cab', '#66567a');                      // renderizado: lila
+  lisa(739, 1122, 122, 108, '#d0885e', '#a65f45');                       // diseño 3D: terracota donde se modela…
+  R(739, 1042, 122, 76, '#d3d8de'); R(740, 1043, 120, 74, '#a9b0ba');    // …y piso de taller, claro, donde se imprime
+  for (let j = 0; j < 5; j++) R(740, 1043 + j * 16, 120, 1, '#9aa1ac'); for (let i = 0; i < 8; i++) R(740 + i * 16, 1043, 1, 74, '#9aa1ac');
+  R(768, 1075, 92, 13, '#3a3f4a'); R(769, 1076, 90, 11, '#474d5a'); for (let i = 0; i < 22; i++) R(771 + i * 4, 1078 + (i % 2) * 4, 2, 1, '#565d6c');   // tapete de hule
+  for (const [y, a, b] of [[1152, ROBLE_OSCURO, ROBLE], [1197, ROBLE, ROBLE_OSCURO]]){ R(864, y, 16, 1, a); R(864, y + 1, 16, 1, ROBLE_CLARO); R(864, y + 2, 16, 1, b); }   // el marco del paso
   for (const [x, a, b] of [[1120, ROBLE_OSCURO, ROBLE], [1181, ROBLE, ROBLE_OSCURO]]){ R(x, 1440, 1, 32, a); R(x + 1, 1440, 1, 32, ROBLE_CLARO); R(x + 2, 1440, 1, 32, b); }   // el marco del paso
 }
 function adornosFijos(){
@@ -3204,20 +3379,25 @@ function generadorIA(x, y, w, h, t, sem){   // Higgsfield: se escribe la idea, l
   if (abajo > 6){ const idea = ['UN COCHE AL ATARDECER', 'ALGUIEN HABLANDO A CAMARA', 'MONTANAS CON NUBES', 'LA CIUDAD DE NOCHE'][((n % 4) + 4) % 4]; if (u < 2.6) rotulo(x + 3, yb + 1, idea.slice(0, Math.floor(u * 12)), '#e8eef7', w - 6); else rotulo(x + 3, yb + 1, p < 1 ? 'GENERANDO ' + Math.round(p * 100) + '%' : 'LISTO!', p < 1 ? '#e8eef7' : LIMA, w - 6); }
   R(x + 1, y + h - 2, Math.round((w - 2) * p), 1, LIMA);
 }
-const DIBUJANTES = { ia: ['GENERANDO CON IA', generadorIA], video: ['EDITANDO VIDEO', editorVideo], foto: ['EDITANDO FOTO', editorFoto], dibujo: ['DIBUJANDO', mesaDeDibujo], render: ['HACIENDO RENDER', renderizando] };
+const DIBUJANTES = { ia: ['GENERANDO CON IA', generadorIA], video: ['EDITANDO VIDEO', editorVideo], foto: ['EDITANDO FOTO', editorFoto], dibujo: ['DIBUJANDO', mesaDeDibujo], render: ['HACIENDO RENDER', renderizando],
+  '3d': ['MODELANDO EN 3D', modelando3D], imprime: ['IMPRIMIENDO EN 3D', imprimiendo3D] };
 const ES_IA = /higgsfield|hig?gs?field|\bcon ia\b|inteligencia artificial|\bgenera(ndo|r)\b.{0,24}\b(imagen|imagenes|video|videos|foto|fotos|clip|clips)\b/;
-const queTipo = s => { s = sinAcentos(s).toLowerCase(); return ES_IA.test(s) ? 'ia' : /render|blender|\b3d\b|\bexporta(ndo|r)\b/.test(s) ? 'render' : /\bfoto|imagen|portada|miniatura|thumbnail/.test(s) ? 'foto' : /dibuj|ilustra|boceto|\blogos?\b|disen|pintando|poster|cartel|plantilla/.test(s) ? 'dibujo' : /video|clip|corte|edit|reel|short|mp4|fondo|anima/.test(s) ? 'video' : ''; };
+/* Lo de 3D: modelar (Blender, CAD, un .stl…) o imprimir. Hacer el render sigue siendo de Renderizado, y una imagen o un video con IA, de Higgsfield. */
+const ES_3D = /\b3d\b|blender|\bstl\b|\bcad\b|openscad|freecad|tinkercad|fusion 360|solidworks|\bzbrush\b|\bescul(pir|piendo)\b|\bthree\.?js\b|\.(stl|obj|3mf|scad|step|stp|blend|glb|gltf|fbx)\b/;
+const ES_IMPRESION = /(imprim|impres(ion|ora)).{0,40}\b(3d|stl|filamento|resina|pla|petg)\b|imprim\w* (la |las |una |unas |otra |otras )?piezas?\b|\b3d\b.{0,30}(imprim|impres)|filamento|\bslicer\b|\blaminando\b|gcode/;
+const queTipo = s => { s = sinAcentos(s).toLowerCase(); return ES_IMPRESION.test(s) ? 'imprime' : ES_3D.test(s) && !/render/.test(s) && !(ES_IA.test(s) && /imagen|foto|video|clip/.test(s)) ? '3d' : ES_IA.test(s) ? 'ia' : /render|\bexporta(ndo|r)\b/.test(s) ? 'render' : /\bfoto|imagen|portada|miniatura|thumbnail/.test(s) ? 'foto' : /dibuj|ilustra|boceto|\blogos?\b|disen|pintando|poster|cartel|plantilla/.test(s) ? 'dibujo' : /video|clip|corte|edit|reel|short|mp4|fondo|anima/.test(s) ? 'video' : ''; };
 function tipoDeDiseno(a){   // qué clase de trabajo creativo es, por lo que dice que hace (y si no dice, por su nombre)
   return queTipo(a.actividadCruda || a.textoPendiente || '') || queTipo([a.nombre, a.sesionNombre, a.proyecto].filter(Boolean).join(' ')) || 'video';
 }
-/* A qué estación le toca: Higgsfield, renderizado, edición de video o diseño. "Editando app.js" no dice nada de
+/* A qué estación le toca: Higgsfield, renderizado, 3D, edición de video o diseño. "Editando app.js" no dice nada de
    video: ahí manda el nombre de la sesión, para que no ande brincando de una estación a otra. */
-const ESTACION_DE = { ia: 'centro de diseno', video: 'diseno aux 1', render: 'diseno aux 3', foto: 'diseno aux 2', dibujo: 'diseno aux 2' };
+const ESTACION_DE = { ia: 'centro de diseno', video: 'diseno aux 1', render: 'diseno aux 3', foto: 'diseno aux 2', dibujo: 'diseno aux 2', '3d': 'diseno 3d', imprime: 'diseno 3d' };
+const sinArchivo = hace => { const s = String(hace || ''); return ES_3D.test(s.toLowerCase()) ? s : s.replace(/^(editando|creando|leyendo) \S+\.\w+$/i, ''); };   // un .stl o un .blend sí dicen algo
 function estacionDeDiseno(r){
-  const hace = String(r.actividad || '').replace(/^(editando|creando|leyendo) \S+\.\w+$/i, '');
+  const hace = sinArchivo(r.actividad);
   return ESTACION_DE[queTipo(hace) || queTipo([r.nombre, r.titulo, r.sesion_nombre, r.proyecto, r.casa].filter(Boolean).join(' ')) || 'dibujo'];
 }
-const AREAS_DISENO = ['centro de diseno', 'diseno aux 1', 'diseno aux 2', 'diseno aux 3'];
+const AREAS_DISENO = ['centro de diseno', 'diseno aux 1', 'diseno aux 2', 'diseno aux 3', 'diseno 3d'];
 const trabajandoAhora = a => !a.droide && a.fase !== 'saliendo' && a.estadoTxt === 'trabajando';
 const enDiseno = () => [...agentes.values()].filter(a => trabajandoAhora(a) && AREAS_DISENO.includes(a.areaDestino));
 const PANTALLA_DISENO = { x: 1099, y: 959, w: 132, h: 68 }, TELE_SALA = { x: 17, y: 206, w: 94, h: 52 };   // con medidas de antes
@@ -3258,7 +3438,7 @@ function areaDeTele(a){   // el área que usa de verdad (si está en diseño per
 }
 const TELE_AREA = { internet: ['INTERNET', '#4fa3ff'], biblioteca: ['BIBLIOTECA', '#e0a458'], escritorio: ['ESCRITORIO', '#5dff7a'], 'sala de juntas': ['EN JUNTA', '#ffd34d'], 'centro de pensado': ['PENSANDO', '#ffe066'], almacen: ['ALMACEN', '#c98a55'],
   'cerebro delta': ['CEREBRO', '#c79bff'], calleros: ['CALLEROS', '#d97757'], terrazas: ['TERRAZAS', '#ff5b5b'], noticias: ['NOTICIAS', '#ff5fa2'], taller: ['TALLER', '#9aa3ad'], 'taller 2': ['TALLER 2', '#9aa3ad'],
-  'centro de diseno': ['HIGGSFIELD', LIMA], 'diseno aux 1': ['VIDEO', '#6db8ff'], 'diseno aux 2': ['DISEÑO', '#7fe7c4'], 'diseno aux 3': ['RENDER', '#c79bff'] };
+  'centro de diseno': ['HIGGSFIELD', LIMA], 'diseno aux 1': ['VIDEO', '#6db8ff'], 'diseno aux 2': ['DISEÑO', '#7fe7c4'], 'diseno aux 3': ['RENDER', '#c79bff'], 'diseno 3d': ['DISEÑO 3D', '#ffae57'] };
 function escenaDeArea(area, x, y, w, h, t, a){   // la escena se acomoda al tamaño del cuadro (desde 40 x 11)
   const sem = Math.floor(hashTexto(a.id) * 9), cx = x + Math.floor(w / 2), cy = y + Math.floor(h / 2);
   t += sem * 1.7;
@@ -3958,6 +4138,7 @@ function asignarLugar(a, area){
   if (idx < 0 && principal(a) && !occ[0]) idx = 0;
   if (idx < 0 && a.quiereLavar){ const i = lista.findIndex((l, k) => l.lavadora != null && !occ[k]); if (i >= 0) idx = i; }   // a la lavadora que esté libre
   if (idx < 0 && a.quiereCama){ const i = lista.findIndex((l, k) => l.cama && !occ[k]); if (i >= 0) idx = i; }   // a dormir, si la cama está libre
+  if (idx < 0 && a.quiereImprimir) idx = lista.findIndex((l, k) => l.imprime != null && !occ[k]);   // a la impresora 3D que esté libre
   if (idx < 0 && a.vigila && area === 'sala de juntas') idx = lista.findIndex((l, k) => l.dir === 'arriba' && !occ[k]);   // sentado de frente a la tele
   const puede = l => !l.tubo && l.lavadora == null && !l.cama && (!l.jefe || a.rol === 'supervisor');
   for (let i = reservarPrincipal ? 1 : 0; idx < 0 && i < lista.length; i++) if (!occ[i] && puede(lista[i])) idx = i;
@@ -4139,7 +4320,7 @@ function fecha(s){ if (!s) return null; const v = Date.parse(s); return isNaN(v)
 /* Lo creativo vive en el Área de Dibujo y Diseño (antes Estudio de Clipping): clips, edición de video, videos de GTA,
    fondos de pantalla, fotografía, dibujo, diseño, animación, render… Se reconoce por el nombre, título o proyecto de la
    sesión o del monito. Trabaja en sus zonas y descansa o espera en el lounge, no en Descanso ni en el Cuarto de Agentes. */
-const ES_CLIPPING = /\bclip|edicion|editar video|video|\bgta\b|fondos? (de pantalla|animad)|wallpaper|fotograf|\bfotos?\b|dibuj|disen|ilustra|animaci|render|blender|reel|shorts|tiktok|miniatura|thumbnail|\blogos?\b|youtube|plantilla|portada|\bposter|\bcartel|higgsfield/i;
+const ES_CLIPPING = /\bclip|edicion|editar video|video|\bgta\b|fondos? (de pantalla|animad)|wallpaper|fotograf|\bfotos?\b|dibuj|disen|ilustra|animaci|render|blender|reel|shorts|tiktok|miniatura|thumbnail|\blogos?\b|youtube|plantilla|portada|\bposter|\bcartel|higgsfield|\b3d\b|\bstl\b|\bcad\b/i;
 const esDeClipping = r => ES_CLIPPING.test(sinAcentos([r.nombre, r.titulo, r.sesion_nombre, r.proyecto, r.casa, r.seccion].filter(Boolean).join(' ')));
 const EN_ESTUDIO = { descanso: 'lounge de diseno', agentes: 'lounge de diseno' };   // lo demás, según lo que hace: estacionDeDiseno()
 /* Agentes (subagentes) en la oficina: si una sesión o un monito está usando un agente, el agente sale como su propio
@@ -4150,15 +4331,15 @@ const EN_ESTUDIO = { descanso: 'lounge de diseno', agentes: 'lounge de diseno' }
    de siempre (Nitro, el Ayudante), así que para ellos no sale uno extra. */
 const AYUDA_FRESCA = 3 * 60000;
 /* Cada agente se va al lugar de SU trabajo, no al de quien lo mandó: el que renderiza a Renderizado, el que busca en la web a
-   Internet, el que genera con IA a Higgsfield… Manda lo que hace si es muy claro (IA o render), luego su encargo (así no anda
+   Internet, el que genera con IA a Higgsfield… Manda lo que hace si es muy claro (IA, render o 3D), luego su encargo (así no anda
    brincando) y al final la herramienta que usa. Si nada de eso dice algo, se queda en el área de su jefe. */
 const DE_CONSULTA = /^(busca|investig|consult|descarg|lee|leer|revis|verific|analiz|explor|audit|compar|search|find|research|review|read|explore|check|verify|audit|look)/;
 const DE_CODIGO = /base de datos|\bapi\b|codigo|arquitectura|servidor|\bpruebas?\b|\btests?\b/;
 function areaDeAgente(padre, encargo, hace, area){
   const pide = normalizarArea(area) || '', enc = sinAcentos(encargo).toLowerCase().trim();
   if (AREAS_DISENO.includes(pide)) return pide;
-  const ahorita = queTipo(String(hace || '').replace(/^(editando|creando|leyendo) \S+\.\w+$/i, ''));
-  if (ahorita === 'ia' || ahorita === 'render') return ESTACION_DE[ahorita];
+  const ahorita = queTipo(sinArchivo(hace));
+  if (['ia', 'render', '3d', 'imprime'].includes(ahorita)) return ESTACION_DE[ahorita];
   if (DE_CONSULTA.test(enc)) return pide === 'internet' || pide === 'biblioteca' ? pide : areaDeTexto(encargo) === 'internet' ? 'internet' : 'biblioteca';
   const tipo = DE_CODIGO.test(enc) ? '' : queTipo(enc) || ahorita;
   if (tipo) return ESTACION_DE[tipo];
@@ -4301,11 +4482,13 @@ function procesar(datos){
     else if (area === 'descanso' && !texto) texto = 'Esperando instrucciones';
     if (r.rol === 'supervisor' && r.casa === 'calleros' && (inactivo || area === 'escritorio' || area === 'descanso')) area = 'calleros';   // Calleros vive en su oficina
     if (r.suArea) area = normalizarArea(r.area) || area;               // un agente va a donde le toca por su trabajo (areaDeAgente)
-    else if (!enTerrazas && esDeClipping(r)) area = EN_ESTUDIO[area] || (/aux|lounge/.test(area) ? area : estacionDeDiseno(r));   // lo creativo vive en su área, cada quien en su estación
-    else if (!enTerrazas && !inactivo && /higgsfield/i.test(texto)) area = 'centro de diseno';   // quien use Higgsfield, aunque su sesión sea de otra cosa
+    else if (!enTerrazas && esDeClipping(r)) area = EN_ESTUDIO[area] || (/aux|lounge|3d/.test(area) ? area : estacionDeDiseno(r));   // lo creativo vive en su área, cada quien en su estación
+    else if (!enTerrazas && !inactivo && area === 'escritorio' && /^(3d|imprime)$/.test(queTipo(texto))) area = 'diseno 3d';   // quien modele o imprima en 3D, aunque su sesión sea de otra cosa
+    else if (!enTerrazas && !inactivo && area !== 'diseno 3d' && /higgsfield/i.test(texto)) area = 'centro de diseno';   // quien use Higgsfield, aunque su sesión sea de otra cosa
     const quiereLavar = !!r.lavar && area === 'agentes' && !inactivo, quiereCama = area === 'agentes' && !inactivo && /durm/i.test(String(r.actividad || ''));
-    const cambiaLavar = quiereLavar !== !!a.quiereLavar || quiereCama !== !!a.quiereCama;
-    a.quiereLavar = quiereLavar; a.quiereCama = quiereCama;
+    const quiereImprimir = area === 'diseno 3d' && !inactivo && queTipo(texto) === 'imprime';
+    const cambiaLavar = quiereLavar !== !!a.quiereLavar || quiereCama !== !!a.quiereCama || quiereImprimir !== !!a.quiereImprimir;
+    a.quiereLavar = quiereLavar; a.quiereCama = quiereCama; a.quiereImprimir = quiereImprimir;
     const cambiaTubo = (quiereTubo && !inactivo && !!ESTACIONES[area]) !== !!a.quiereTubo || cambiaLavar;
     a.quiereTubo = quiereTubo && !inactivo && !!ESTACIONES[area];
     const estado = inactivo ? 'inactivo' : String(r.estado || 'trabajando').toLowerCase();
@@ -4664,7 +4847,7 @@ function obsidianURL(boveda, ruta){ return 'obsidian://open?vault=' + encodeURIC
 
 /* Ficha de un monito (solo lectura) */
 const NOMBRE_AREA = { escritorio: 'Escritorio', biblioteca: 'Biblioteca', internet: 'Internet', 'sala de juntas': 'Sala de juntas',
-                      descanso: 'Descanso', taller: 'Taller', 'taller 2': 'Taller 2', 'centro de diseno': 'Higgsfield', 'diseno aux 1': 'Edición de video', 'diseno aux 2': 'Diseño', 'diseno aux 3': 'Renderizado', 'lounge de diseno': 'Lounge de diseño', calleros: 'Oficina Calleros', 'cerebro delta': 'Cerebro Delta', terrazas: 'Oficina Terrazas', 'centro de pensado': 'Centro de Pensado', almacen: 'Almacén', noticias: 'Sala de Noticias', agentes: 'Cuarto de Agentes' };
+                      descanso: 'Descanso', taller: 'Taller', 'taller 2': 'Taller 2', 'centro de diseno': 'Higgsfield', 'diseno aux 1': 'Edición de video', 'diseno aux 2': 'Diseño', 'diseno aux 3': 'Renderizado', 'diseno 3d': 'Diseño 3D', 'lounge de diseno': 'Lounge de diseño', calleros: 'Oficina Calleros', 'cerebro delta': 'Cerebro Delta', terrazas: 'Oficina Terrazas', 'centro de pensado': 'Centro de Pensado', almacen: 'Almacén', noticias: 'Sala de Noticias', agentes: 'Cuarto de Agentes' };
 function fechaCorta(s){
   const v = typeof s === 'number' ? s * (s < 1e12 ? 1000 : 1) : Date.parse(s);
   if (!v || isNaN(v)) return '—';
@@ -5224,8 +5407,8 @@ async function cargarCalleros(){
 const EXTRAS = [];   // letreros que no son áreas de trabajo
 function letreroExtra(id, texto){ const el = document.createElement('div'); el.className = 'letrero'; capa.appendChild(el); const x = { el, id, texto }; EXTRAS.push(x); return x; }
 const LETREROS_ESPACIO = Object.fromEntries(['espacio-d', 'espacio-e', 'espacio-f', 'espacio-h', 'espacio-o2',
-  'espacio-e1', 'espacio-e2', 'espacio-e5', 'espacio-e6', 'espacio-e11'].map(id => [id, letreroExtra(id, '')]));   // los cuartos libres
-const NOMBRE_ESPACIO = { 'espacio-o2': 'OESTE 2', 'espacio-e1': 'ESTE 1', 'espacio-e2': 'ESTE 2', 'espacio-e5': 'ESTE 5', 'espacio-e6': 'ESTE 6',
+  'espacio-e1', 'espacio-e5', 'espacio-e6', 'espacio-e11'].map(id => [id, letreroExtra(id, '')]));   // los cuartos libres
+const NOMBRE_ESPACIO = { 'espacio-o2': 'OESTE 2', 'espacio-e1': 'ESTE 1', 'espacio-e5': 'ESTE 5', 'espacio-e6': 'ESTE 6',
   'espacio-e11': 'ESTE 11' };
 const LETRERO_SERV = letreroExtra('servidores', 'SERVIDORES'), LETRERO_GPU = letreroExtra('computo', 'CÓMPUTO');
 for (const [id, t] of [['oeste-4', 'OESTE 4 · FUENTE'], ['oeste-5', 'OESTE 5 · FUENTE'], ['este-3', 'ESTE 3 · EN OBRA'], ['este-4', 'ESTE 4 · EN OBRA'],
@@ -5649,6 +5832,7 @@ const BRILLAN = [
   [112, 1468, 30, '#6fe8ff', 0.45], [144, 1468, 30, '#6fe8ff', 0.45],   // las lavadoras de memoria
   [131, 813, 34, '#b9b4ff', 0.35], [488, 76, 30, '#5dff9b', 0.22],       // la pantalla de datos de Terrazas y los equipos de Internet
   [229, 1448, 20, '#5dff7a', 0.3], [1191, 1172, 44, '#8fd3ff', 0.3], [913, 1312, 34, '#8fe8d0', 0.3], [1186, 1349, 44, '#dff58a', 0.25], [1208, 1476, 32, '#c9b0ff', 0.32],   // el monitor del Taller y las pantallas de las estaciones de diseño
+  [769, 1125, 40, '#ffc07a', 0.3], [779, 1044, 24, '#fff0cf', 0.35], [837, 1046, 20, '#b06cff', 0.35], [811, 1066, 30, '#ffae57', 0.25],   // la pantalla y las impresoras de Diseño 3D
   [1168, 1078, 40, '#6db8ff', 0.35], [1160, 1207, 34, LIMA, 0.3], [908, 1182, 26, '#7fe7c4', 0.3], [1168, 1526, 30, '#c79bff', 0.32],   // los letreros de las estaciones
 ];
 const VENTANAS = [[196, 17, 42, 12], [278, 217, 52, 15], [162, 418, 28, 11]];   // Escritorio, Descanso y Oficina Calleros
