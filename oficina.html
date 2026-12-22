@@ -90,14 +90,13 @@ body.sinTexto .vineta{display:none!important}
   margin-left:calc(var(--s)*1.5px);background:var(--e,#6fd36f);vertical-align:middle}
 
 /* Letreros de las áreas */
-.letrero{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#6b4426;color:#ffe3b8;
-  font-weight:700;letter-spacing:.08em;font-size:max(9px,calc(var(--s)*4.2px));line-height:1.25;
-  padding:calc(var(--s)*.8px) calc(var(--s)*2.6px);
+.letrero{position:absolute;transform:translateY(-50%);white-space:pre;text-align:center;background:#6b4426;color:#ffe3b8;
+  font-weight:700;letter-spacing:.05em;line-height:1.2;padding:calc(var(--s)*.8px) 0;   /* el texto, el tamaño y el ancho los pone acomodarLetreros() */
   box-shadow:0 calc(var(--s)*-1px) 0 #2e1b0e,0 calc(var(--s)*1px) 0 #2e1b0e,
              calc(var(--s)*-1px) 0 0 #2e1b0e,calc(var(--s)*1px) 0 0 #2e1b0e,inset 0 calc(var(--s)*-1px) 0 #4e2f18;z-index:1}
 .letrero.activo{background:#93602f;color:#fff8e1}
-.letrero.activo::after{content:"";position:absolute;right:calc(var(--s)*-4px);top:50%;width:calc(var(--s)*2px);height:calc(var(--s)*2px);
-  margin-top:calc(var(--s)*-1px);background:#7dff8a;box-shadow:0 0 0 calc(var(--s)*.5px) #1f5a2a}
+.letrero.activo::after{content:"";position:absolute;right:calc(var(--s)*-1px);top:calc(var(--s)*-1px);width:calc(var(--s)*2px);height:calc(var(--s)*2px);
+  background:#7dff8a;box-shadow:0 0 0 calc(var(--s)*.5px) #1f5a2a}
 
 .vacia{position:absolute;left:50%;top:22.1%;transform:translate(-50%,-50%);background:rgba(23,19,29,.88);color:#f3e9d7;
   font-size:max(11px,calc(var(--s)*4.6px));padding:calc(var(--s)*2px) calc(var(--s)*4px);display:none;z-index:2;white-space:nowrap}
@@ -262,6 +261,7 @@ textarea.campo{min-height:70px;resize:vertical}
 import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando, esDeLaptop } from './src/reglas.js';
 import { estadoDemo } from './src/demo.js';
 import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js';
 import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
 import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js';
 import { PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js';
@@ -432,26 +432,26 @@ function caminable(x, y){ return x >= 0 && y >= 0 && x < COLS && y < ROWS && CAM
 
 /* ---------- Áreas y lugares donde se sienta/para cada agente ---------- */
 const AREAS = {
-  'escritorio':     { letrero: 'ESCRITORIO',     x0: 11, y0: 2,  x1: 20, y1: 8,  lx: 208, ly: 168, pose: 'teclear' },
-  'biblioteca':     { letrero: 'BIBLIOTECA',     x0: 1,  y0: 2,  x1: 9,  y1: 8,  lx: 48,  ly: 168, pose: 'leer' },
-  'internet':       { letrero: 'INTERNET',       x0: 22, y0: 2,  x1: 30, y1: 8,  lx: 384, ly: 168, pose: 'teclear' },
-  'sala de juntas': { letrero: 'SALA DE JUNTAS', x0: 1,  y0: 15, x1: 14, y1: 20, lx: 168, ly: 210, pose: 'hablar' },
-  'descanso':       { letrero: 'DESCANSO',       x0: 16, y0: 15, x1: 30, y1: 20, lx: 304, ly: 210, pose: 'descansar' },
-  'calleros':       { letrero: 'OFICINA CALLEROS', x0: 1, y0: 27, x1: 12, y1: 36, lx: 56,  ly: 408, pose: 'teclear' },
-  'cerebro delta':  { letrero: 'CEREBRO DELTA',  x0: 17, y0: 27, x1: 30, y1: 36, lx: 316, ly: 408, pose: 'leer' },
-  'terrazas':       { letrero: 'OFICINA TERRAZAS', x0: 1, y0: 43, x1: 9, y1: 58, lx: 80, ly: 664, pose: 'teclear' },
-  'centro de pensado': { letrero: 'CENTRO DE PENSADO', x0: 22, y0: 43, x1: 27, y1: 50, lx: 394, ly: 664, pose: 'leer' },
-  'almacen':        { letrero: 'ALMACÉN',        x0: 28, y0: 44, x1: 30, y1: 50, lx: 472, ly: 659, pose: 'leer' },
-  'agentes':        { letrero: 'CUARTO DE AGENTES', x0: 1, y0: 92, x1: 9, y1: 99, lx: 80, ly: 1448, pose: 'descansar' },
-  'taller':         { letrero: 'TALLER',         x0: 11, y0: 92, x1: 20, y1: 99, lx: 256, ly: 1448, pose: 'parado' },
+  'escritorio':     { letrero: 'ESCRITORIO',     x0: 11, y0: 2,  x1: 20, y1: 8,  pose: 'teclear' },
+  'biblioteca':     { letrero: 'BIBLIOTECA',     x0: 1,  y0: 2,  x1: 9,  y1: 8,  pose: 'leer' },
+  'internet':       { letrero: 'INTERNET',       x0: 22, y0: 2,  x1: 30, y1: 8,  pose: 'teclear' },
+  'sala de juntas': { letrero: 'SALA DE JUNTAS', x0: 1,  y0: 15, x1: 14, y1: 20, pose: 'hablar' },
+  'descanso':       { letrero: 'DESCANSO',       x0: 16, y0: 15, x1: 30, y1: 20, pose: 'descansar' },
+  'calleros':       { letrero: 'OFICINA CALLEROS', x0: 1, y0: 27, x1: 12, y1: 36, pose: 'teclear' },
+  'cerebro delta':  { letrero: 'CEREBRO DELTA',  x0: 17, y0: 27, x1: 30, y1: 36, pose: 'leer' },
+  'terrazas':       { letrero: 'OFICINA TERRAZAS', x0: 1, y0: 43, x1: 9, y1: 58, pose: 'teclear' },
+  'centro de pensado': { letrero: 'CENTRO DE PENSADO', x0: 22, y0: 43, x1: 27, y1: 50, pose: 'leer' },
+  'almacen':        { letrero: 'ALMACÉN',        x0: 28, y0: 44, x1: 30, y1: 50, pose: 'leer' },
+  'agentes':        { letrero: 'CUARTO DE AGENTES', x0: 1, y0: 92, x1: 9, y1: 99, pose: 'descansar' },
+  'taller':         { letrero: 'TALLER',         x0: 11, y0: 92, x1: 20, y1: 99, pose: 'parado' },
   // El Estudio de Clipping (edición de video), en el segundo tramo del Ala Este
-  'centro de diseno': { letrero: 'CENTRO DE DISEÑO', x0: 69, y0: 75, x1: 76, y1: 86, lx: 1168, ly: 1156, oculto: true, pose: 'teclear' },   // el letrero arriba de la pantalla grande
-  'diseno aux 1':   { letrero: 'DISEÑO AUX 1',   x0: 69, y0: 65, x1: 76, y1: 72, lx: 1168, ly: 1016, oculto: true, pose: 'teclear' },
-  'diseno aux 2':   { letrero: 'DISEÑO AUX 2',   x0: 55, y0: 75, x1: 62, y1: 86, lx: 944,  ly: 1192, oculto: true, pose: 'teclear' },
-  'diseno aux 3':   { letrero: 'DISEÑO AUX 3',   x0: 69, y0: 92, x1: 76, y1: 99, lx: 1168, ly: 1448, pose: 'teclear' },
-  'lounge de diseno': { letrero: 'LOUNGE DE DISEÑO', x0: 55, y0: 65, x1: 62, y1: 72, lx: 944, ly: 1016, oculto: true, pose: 'descansar' },
-  'taller 2':       { letrero: 'TALLER 2',       x0: -8, y0: 92, x1: -1, y1: 99, lx: -64, ly: 1448, pose: 'parado' },   // ala oeste
-  'noticias':       { letrero: 'NOTICIAS',       x0: 22, y0: 55, x1: 30, y1: 58, lx: 416, ly: 823, pose: 'leer' },
+  'centro de diseno': { letrero: 'CENTRO DE DISEÑO', x0: 69, y0: 75, x1: 76, y1: 86, oculto: true, pose: 'teclear' },   // el letrero arriba de la pantalla grande
+  'diseno aux 1':   { letrero: 'DISEÑO AUX 1',   x0: 69, y0: 65, x1: 76, y1: 72, oculto: true, pose: 'teclear' },
+  'diseno aux 2':   { letrero: 'DISEÑO AUX 2',   x0: 55, y0: 75, x1: 62, y1: 86, oculto: true, pose: 'teclear' },
+  'diseno aux 3':   { letrero: 'DISEÑO AUX 3',   x0: 69, y0: 92, x1: 76, y1: 99, pose: 'teclear' },
+  'lounge de diseno': { letrero: 'LOUNGE DE DISEÑO', x0: 55, y0: 65, x1: 62, y1: 72, oculto: true, pose: 'descansar' },
+  'taller 2':       { letrero: 'TALLER 2',       x0: -8, y0: 92, x1: -1, y1: 99, pose: 'parado' },   // ala oeste
+  'noticias':       { letrero: 'NOTICIAS',       x0: 22, y0: 55, x1: 30, y1: 58, pose: 'leer' },
 };
 const L = (tx, ty, dir, extra = {}) => Object.assign({ tx, ty, ox: 0, oy: 0, dir, sentado: false, silla: null }, extra);
 const LUGARES = {
@@ -1035,20 +1035,18 @@ function construirEstaciones(){
 /* Después de armar los muebles (con medidas de antes), todo lo que usan los monitos pasa a medidas de ahora. */
 function mudar(){
   for (const lista of Object.values(LUGARES)) for (const l of lista){ const ty = FILA(l.ty); l.y += (ty - l.ty) * T; l.ty = ty; }
-  for (const A of Object.values(AREAS)){ A.y0 = FILA(A.y0); A.y1 = FILA(A.y1); A.ly = PY(A.ly); }
+  for (const A of Object.values(AREAS)){ A.y0 = FILA(A.y0); A.y1 = FILA(A.y1); }
   for (const e of ESCOTILLAS) e.y = FILA(e.y);
   for (const p of PUNTOS_PASEO) p[1] = FILA(p[1]);
   PUNTOS_PASEO.push([8, 13, 'abajo'], [22, 14, 'arriba'], [17, 14, 'abajo'], [5, 27, 'abajo'], [24, 28, 'arriba'], [18, 27, 'abajo']);   // en lo ancho nuevo de los pasillos
   for (const z of ZONAS) z.y = PY(z.y);
-  for (const x of EXTRAS) x.y = PY(x.y);
   PANTALLA.y = PY(PANTALLA.y);
   // y todo se recorre a su columna de ahora (el cuerpo de en medio empieza después del ala oeste)
   for (const lista of Object.values(LUGARES)) for (const l of lista){ l.tx += ALA; l.x += OX; }
-  for (const A of Object.values(AREAS)){ A.x0 += ALA; A.x1 += ALA; A.lx += OX; }
+  for (const A of Object.values(AREAS)){ A.x0 += ALA; A.x1 += ALA; }
   for (const e of ESCOTILLAS) e.x += ALA;
   for (const p of PUNTOS_PASEO) p[0] += ALA;
   for (const z of ZONAS) z.x += OX;
-  for (const x of EXTRAS) x.x += OX;
   PANTALLA.x += OX; ENTRADA.tx += ALA;
 }
 
@@ -4071,6 +4069,20 @@ for (const [area, A] of Object.entries(AREAS)){
   if (A.oculto) el.style.display = 'none';   // zonas del estudio abierto: sin letrero propio
   capa.appendChild(el); LETREROS[area] = el;
 }
+/* Cada letrero va en su tramo libre junto a su puerta (src/letreros.js); aquí se le pone el texto que cabe a esta escala. */
+let anchoLetra = 0;   // ancho de cada letra por pixel de tamaño, con su separación (depende de la letra que tenga el aparato)
+function acomodarLetreros(){
+  if (!anchoLetra){ const c = document.createElement('canvas').getContext('2d'); c.font = '700 100px ' + getComputedStyle(document.body).fontFamily; anchoLetra = c.measureText('MMMMMMMMMM').width / 1000 + 0.05; }
+  const poner = (el, id, texto) => {
+    if (!TRAMOS[id] || !texto) return;
+    const q = acomodarLetrero(TRAMOS[id], texto, escala, anchoLetra);
+    if (el.textContent !== q.texto) el.textContent = q.texto;
+    el.style.fontSize = q.letra.toFixed(2) + 'px'; el.style.width = q.ancho.toFixed(1) + 'px';
+    el.style.left = (OX * escala + q.izquierda).toFixed(1) + 'px'; el.style.top = (PY(TRAMOS[id].y) * escala).toFixed(1) + 'px';
+  };
+  for (const [area, A] of Object.entries(AREAS)) if (!A.oculto) poner(LETREROS[area], area, A.letrero);
+  for (const x of EXTRAS) poner(x.el, x.id, x.texto);
+}
 let firmaLetreros = '';
 function letrerosActivos(){
   const activos = new Set();
@@ -4109,8 +4121,7 @@ function ajustarEscala(){
   lienzo.style.width = cw + 'px'; lienzo.style.height = ch + 'px';
   mundo.style.width = cw + 'px'; mundo.style.height = ch + 'px';
   document.documentElement.style.setProperty('--s', escala.toFixed(3));
-  for (const [area, A] of Object.entries(AREAS)){ LETREROS[area].style.left = (A.lx * escala) + 'px'; LETREROS[area].style.top = (A.ly * escala) + 'px'; }
-  for (const x of EXTRAS){ x.el.style.left = (x.x * escala) + 'px'; x.el.style.top = (x.y * escala) + 'px'; }
+  acomodarLetreros();
   $('vacia').style.top = (PY(262) * escala) + 'px'; $('vacia').style.left = ((OX + NUCLEO * T / 2) * escala) + 'px';
   { const el = $('pantalla').style; el.left = (PANTALLA.x * escala) + 'px'; el.top = (PANTALLA.y * escala) + 'px'; el.width = (PANTALLA.w * escala) + 'px'; el.height = (PANTALLA.h * escala) + 'px'; }
   for (const a of agentes.values()){ a.medir = true; a.medirNombre = true; }
@@ -4718,33 +4729,30 @@ async function cargarCalleros(){
 }
 
 const EXTRAS = [];   // letreros que no son áreas de trabajo
-function letreroExtra(x, y, texto){ const el = document.createElement('div'); el.className = 'letrero'; el.textContent = texto; capa.appendChild(el); EXTRAS.push({ el, x, y }); return el; }
-const LETREROS_ESPACIO = { 'espacio-d': letreroExtra(80, 1016, ''), 'espacio-e': letreroExtra(256, 1016, ''), 'espacio-f': letreroExtra(416, 1016, ''),
-  'espacio-h': letreroExtra(416, 1448, ''),
-  // las alas: los cuartos libres (los de en medio están en obra; el de abajo adentro del oeste es el Taller 2)
-  'espacio-e1': letreroExtra(576, 1016, ''), 'espacio-e2': letreroExtra(800, 1016, ''), 'espacio-e5': letreroExtra(576, 1448, ''), 'espacio-e6': letreroExtra(800, 1448, ''),
-  'espacio-e11': letreroExtra(944, 1448, '') };
+function letreroExtra(id, texto){ const el = document.createElement('div'); el.className = 'letrero'; capa.appendChild(el); const x = { el, id, texto }; EXTRAS.push(x); return x; }
+const LETREROS_ESPACIO = Object.fromEntries(['espacio-d', 'espacio-e', 'espacio-f', 'espacio-h',
+  'espacio-e1', 'espacio-e2', 'espacio-e5', 'espacio-e6', 'espacio-e11'].map(id => [id, letreroExtra(id, '')]));   // los cuartos libres
 const NOMBRE_ESPACIO = { 'espacio-e1': 'ESTE 1', 'espacio-e2': 'ESTE 2', 'espacio-e5': 'ESTE 5', 'espacio-e6': 'ESTE 6',
   'espacio-e11': 'ESTE 11' };
-const LETRERO_SERV = letreroExtra(-288, 1016, 'SERVIDORES'), LETRERO_GPU = letreroExtra(-64, 1016, 'CÓMPUTO');
-letreroExtra(-288, 1192, 'OESTE 3 · FUENTE'); letreroExtra(-288, 1448, 'OESTE 5 · FUENTE');
+const LETRERO_SERV = letreroExtra('servidores', 'SERVIDORES'), LETRERO_GPU = letreroExtra('computo', 'CÓMPUTO');
+for (const [id, t] of [['oeste-3', 'OESTE 3 · FUENTE'], ['oeste-5', 'OESTE 5 · FUENTE'], ['oeste-4', 'OESTE 4 · EN OBRA'], ['este-3', 'ESTE 3 · EN OBRA'], ['este-4', 'ESTE 4 · EN OBRA'],
+  ['ala-oeste', 'ALA OESTE'], ['ala-este', 'ALA ESTE'], ['diseno', 'ÁREA DE DIBUJO Y DISEÑO'], ['periferico', 'PERIFÉRICO · TÚNEL CENTRAL'], ['ampliacion', 'AMPLIACIÓN (EN OBRA)']]) letreroExtra(id, t);
 function letrerosProcesos(){   // los letreros de Servidores y Cómputo dicen si están trabajando
   const p = procesos(), gpu = p.filter(x => x.gpu);
   const tg = gpu.length ? 'CÓMPUTO · ' + (gpu.length > 1 ? gpu.length + ' RENDERS' : 'RENDER DE ' + gpu[0].nombre.toUpperCase()) : 'CÓMPUTO · EN ESPERA';
   const ts = p.length ? 'SERVIDORES · TRABAJANDO' : 'SERVIDORES · EN ESPERA';
-  if (LETRERO_GPU.textContent !== tg){ LETRERO_GPU.textContent = tg; LETRERO_GPU.classList.toggle('activo', !!gpu.length); }
-  if (LETRERO_SERV.textContent !== ts){ LETRERO_SERV.textContent = ts; LETRERO_SERV.classList.toggle('activo', !!p.length); }
+  if (LETRERO_GPU.texto === tg && LETRERO_SERV.texto === ts) return;
+  LETRERO_GPU.texto = tg; LETRERO_GPU.el.classList.toggle('activo', !!gpu.length);
+  LETRERO_SERV.texto = ts; LETRERO_SERV.el.classList.toggle('activo', !!p.length);
+  acomodarLetreros();
 }
-for (const [x, t] of [[-64, 'OESTE 4 · EN OBRA'], [576, 'ESTE 3 · EN OBRA'], [800, 'ESTE 4 · EN OBRA']]) letreroExtra(x, 1192, t);
-letreroExtra(-176, 966, 'ALA OESTE'); letreroExtra(688, 966, 'ALA ESTE'); letreroExtra(1056, 966, 'ÁREA DE DIBUJO Y DISEÑO');
-letreroExtra(256, 642, 'PERIFÉRICO · TÚNEL CENTRAL');
-letreroExtra(120, 1192, 'AMPLIACIÓN (EN OBRA)');
 function letrerosEspacios(){
-  for (const [id, el] of Object.entries(LETREROS_ESPACIO)){
+  for (const [id, x] of Object.entries(LETREROS_ESPACIO)){
     const e = ESPACIOS[id];
-    el.textContent = e ? 'PRÓXIMAMENTE: ' + e.nombre.toUpperCase() : NOMBRE_ESPACIO[id] ? NOMBRE_ESPACIO[id] + ' · LIBRE' : 'ESPACIO LIBRE';
-    el.classList.toggle('activo', !!e);
+    x.texto = e ? 'PRÓXIMAMENTE: ' + e.nombre.toUpperCase() : NOMBRE_ESPACIO[id] ? NOMBRE_ESPACIO[id] + ' · LIBRE' : 'ESPACIO LIBRE';
+    x.el.classList.toggle('activo', !!e);
   }
+  acomodarLetreros();
 }
 letrerosEspacios();
 
