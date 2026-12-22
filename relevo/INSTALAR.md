@@ -110,7 +110,18 @@ Esto cambia el entorno **Default** de Claude Code en la nube, o sea, todas las s
 
 **Sin verificar:** no se ha comprobado que una sesión de la nube lea hooks desde `~/.claude/settings.json`. Antes de guardar el script, probarlo en una sesión: escribir el archivo, abrir otra sesión y ver si llega un aviso a `URL/estado`. Si no los lee, la alternativa es poner `.claude/settings.json` y el hook dentro de cada repositorio (como ya se hace en `dragtrim`); en ese caso las sesiones sin repositorio seguirán sin aparecer en la página web.
 
+## La sesión privada de Calleros (en la laptop, con el paso 3 ya hecho)
+
+En una terminal de la laptop:
+
+```
+py -c "import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent.com/daniterrazas01-source/Office-mind-ui/gh-pages/laptop/instalar_calleros.py').read().decode('utf-8'))"
+```
+
+Luego se abre con `Calleros.bat` en el escritorio. **Sin verificar en Windows:** solo se probó en Linux con una carpeta de prueba.
+
 ## Notas
+
 
 - La página aplica las reglas (supervisores, 24 horas); el relevo solo guarda lo último de cada sesión y limpia lo que pase de 48 horas.
 - Lo que viaja: título de la sesión, carpeta, lo que está haciendo y nombres de archivos editados. Queda legible para cualquiera que conozca la URL. Si eso no conviene, no instalar.

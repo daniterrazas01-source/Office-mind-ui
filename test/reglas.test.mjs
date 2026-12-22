@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aplicarReglas, HORA, horasDe, proximaRonda, textoRonda } from '../src/reglas.js';
+import { aplicarReglas, HORA, horasDe, proximaRonda, textoRonda, enLaptopTrabajando } from '../src/reglas.js';
 import { resumirTranscripcion } from '../collector/recolector.mjs';
 
 const AHORA = Date.parse('2026-11-14T12:00:00Z');
@@ -109,4 +109,18 @@ test('la próxima ronda es hoy si falta, o mañana si ya pasaron todas', () => {
   assert.equal(proximaRonda(h, a(23, 0)), new Date(2027, 0, 1, 6, 51).getTime());
   assert.equal(textoRonda(proximaRonda(h, a(23, 0)), a(23, 0)), 'Mañana, 6:51 a.m.');
   assert.equal(proximaRonda('sin horario', a(9, 0)), null);
+});
+
+test('Calleros solo supervisa las sesiones de la laptop que están trabajando', () => {
+  const ahora = Date.now(), hace = (min) => new Date(ahora - min * 60000).toISOString();
+  const r = (id, dispositivo, estado, min, rol = 'visitante') => ({ id, dispositivo, estado, rol, actualizado: hace(min) });
+  const lista = [r('si', 'laptop', 'trabajando', 1), r('nube', 'nube', 'trabajando', 1), r('espera', 'laptop', 'esperando', 1), r('vieja', 'laptop', 'trabajando', 40), r('jefe', 'laptop', 'trabajando', 1, 'supervisor')];
+  assert.deepEqual(enLaptopTrabajando(lista, ahora).map((x) => x.id), ['si']);
+  assert.deepEqual(enLaptopTrabajando(null), []);
+});
+
+test('una sesión de la lista «ocultas» no sale aunque siga avisando', () => {
+  const ahora = Date.now(), actualizado = new Date(ahora).toISOString();
+  const datos = { agentes: [{ id: 'ses-a', nombre: 'A', actualizado }, { id: 'ses-b', nombre: 'B', actualizado }] };
+  assert.deepEqual(aplicarReglas({ ocultas: ['ses-a'] }, datos, ahora).agentes.map((x) => x.id), ['ses-b']);
 });

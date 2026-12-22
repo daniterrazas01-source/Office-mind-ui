@@ -11,6 +11,9 @@ Necesita dos datos, por variable de entorno o en ~/.claude/oficina_relevo.json:
   OFICINA_RELEVO_URL    dirección del worker, p. ej. https://oficina-relevo.TU-CUENTA.workers.dev
   OFICINA_RELEVO_LLAVE  la llave de escritura (en la nube no hace falta: la pone el proxy)
 Opcional: OFICINA_EQUIPO (cómo se llama este aparato en el gafete) y OFICINA_DISPOSITIVO.
+
+Una carpeta puede tener su propio monito con .claude/oficina.json: { "id": "ses-calleros", "nombre": "Calleros",
+"privado": true }. Con "privado" solo viaja en qué cuarto anda: ni título, ni carpeta, ni archivos, ni qué hace.
 """
 import json
 import os
@@ -45,6 +48,27 @@ def config():
         "equipo": os.environ.get("OFICINA_EQUIPO") or c.get("equipo") or "",
         "dispositivo": os.environ.get("OFICINA_DISPOSITIVO") or c.get("dispositivo") or ("nube" if os.environ.get("CLAUDE_CODE_REMOTE_SDK_URL") else "laptop"),
     }
+
+
+def ficha_fija(d):
+    """La ficha .claude/oficina.json de la carpeta donde se abrió la sesión, si tiene."""
+    for base in (os.environ.get("CLAUDE_PROJECT_DIR"), d.get("cwd")):
+        ruta = os.path.join(str(base or ""), ".claude", "oficina.json")
+        if not base or not os.path.exists(ruta):
+            continue
+        try:
+            with open(ruta, encoding="utf-8-sig") as f:
+                x = json.load(f)
+            if x.get("id") and x.get("nombre"):
+                return {"id": str(x["id"]), "nombre": str(x["nombre"]), "privado": x.get("privado") is not False}
+        except Exception:
+            pass
+        return {"callar": True}  # hay ficha pero está mal escrita: mejor no avisar nada que publicar de más
+    return {}
+
+
+PRIVADO = {"biblioteca": "Leyendo", "internet": "Buscando en internet", "sala de juntas": "Coordinando a sus agentes",
+           "centro de pensado": "Planeando"}
 
 
 def corto(texto, palabras=10, letras=60):
@@ -98,10 +122,14 @@ def main():
     if os.environ.get("CLAUDE_CODE_SESSION_ATTENDED") == "0":
         return  # una tarea programada (Nitro, Pole, el mensajero…): ya sale en la oficina como su monito
     d = json.loads(sys.stdin.buffer.read().decode("utf-8-sig", "replace") or "{}")
+    fija = ficha_fija(d)
+    if fija.get("callar"):
+        return
     de_ayudante = bool(d.get("agent_id"))  # lo hace un ayudante (subagente): no sale como monito aparte, se anota en su sesión
     if os.path.exists(os.path.join(str(d.get("cwd") or ""), ".claude", "hooks", "oficina_terrazas.py")):
         return  # este proyecto ya avisa a la oficina con su propio hook (dragtrim): no se duplica
     ses = re.sub(r"[^A-Za-z0-9]", "", str(d.get("session_id") or "x"))[:12] or "x"
+    propio = fija.get("id") or "ses-" + ses
     guarda = os.path.join(tempfile.gettempdir(), "oficina_aviso_%s.json" % ses)
     try:
         with open(guarda, encoding="utf-8") as f:
@@ -111,7 +139,7 @@ def main():
 
     ev, tool, inp = d.get("hook_event_name"), d.get("tool_name") or "", d.get("tool_input") or {}
     if ev == "SessionEnd" and not de_ayudante:  # la sesión se cerró: su monito se va de la oficina
-        enviar(c, {"id": "ses-" + ses, "quitar": True})
+        enviar(c, {"id": propio, "quitar": True})
         return
     area, actividad, estado, urgente, archivo = "escritorio", "Trabajando", "trabajando", False, None
     if de_ayudante and ev != "PreToolUse":
@@ -139,6 +167,14 @@ def main():
     else:
         return
 
+    if fija.get("privado"):
+        archivo = None
+        if ev == "PreToolUse":
+            if tool == "Bash" and "supervisar.py" in str(inp.get("command") or ""):
+                area, actividad = "sala de juntas", "Supervisando las sesiones"
+            else:
+                actividad = PRIVADO.get(area, "Trabajando")
+
     if de_ayudante:      # se manda como dato de la sesión: ella sigue "coordinando" y la oficina pone a su agente a hacerlo
         g["ayudante"] = {"actividad": corto(actividad), "area": area, "visto": time.time()}
         area, actividad, archivo = g.get("area") or "sala de juntas", g.get("actividad") or "Coordinando a su ayudante", None
@@ -156,7 +192,11 @@ def main():
     if carpeta.lower() in ("user", "root", "home", "workspace", "tmp", ""):
         carpeta = ""  # una sesión sin repositorio en la nube: la carpeta no dice nada
     nombre = g["titulo"] or carpeta or g.get("primer") or ("Sesión " + ses[:4])
-    aviso = {"id": "ses-" + ses, "nombre": corto(nombre, 6, 18), "titulo": corto(nombre, 12, 60),
+    if fija:
+        nombre = fija["nombre"]
+    if fija.get("privado"):
+        carpeta = ""
+    aviso = {"id": propio, "nombre": corto(nombre, 6, 18), "titulo": corto(nombre, 12, 60),
              "proyecto": carpeta,
              "area": area, "actividad": corto(actividad), "estado": estado,
              "modo": "ultra" if g.get("ultra") and estado == "trabajando" else "normal",

@@ -55,7 +55,9 @@ export function idSupervisor(sup) {
 // todavía no vencen.
 export function aplicarReglas(config = {}, datos = {}, ahora = Date.now()) {
   const op = opciones(config);
-  const lista = (Array.isArray(datos.agentes) ? datos.agentes : []).filter((r) => r && typeof r === 'object');
+  const ocultas = new Set((config.ocultas ?? []).map(plano));   // sesiones borradas que podrían seguir avisando
+  const lista = (Array.isArray(datos.agentes) ? datos.agentes : [])
+    .filter((r) => r && typeof r === 'object' && !ocultas.has(plano(r.id)));
   const usados = new Set();
   const agentes = [];
 
@@ -122,4 +124,15 @@ export function textoRonda(cuando, ahora = Date.now()) {
   const d = new Date(cuando), h = d.getHours();
   const hora = `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`;
   return (d.getDate() === new Date(ahora).getDate() ? 'Hoy, ' : 'Mañana, ') + hora;
+}
+
+// Las sesiones de la laptop que están trabajando ahorita: son las que Calleros supervisa en la tele de la Sala de
+// Juntas. `aguanta`: cuánto se le cree a un "trabajando" sin aviso nuevo (un proceso largo no avisa mientras corre).
+export function enLaptopTrabajando(lista, ahora = Date.now(), aguanta = 25 * 60000) {
+  return (Array.isArray(lista) ? lista : []).filter((r) => r && r.rol === 'visitante' && esDeLaptop(r)
+    && plano(r.estado) === 'trabajando' && ahora - (fecha(r.actualizado) ?? 0) < aguanta);
+}
+
+export function esDeLaptop(r) {
+  return /laptop/.test(plano(`${r.dispositivo ?? ''} ${r.origen ?? ''} ${r.equipo ?? ''}`));
 }

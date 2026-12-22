@@ -90,3 +90,64 @@ test('con el secreto ESCRITURA puesto, /llave no hace nada', async () => {
   const env = entornoFalso('secreto');
   assert.equal((await pedir(env, '/llave', { method: 'POST', headers: { Authorization: 'Bearer una-llave-larga-de-prueba' } })).status, 409);
 });
+
+test('la sesión privada de Calleros no manda título, carpeta, archivos ni lo que hace', async () => {
+  const recibidos = [];
+  const servidor = http.createServer((req, res) => {
+    let cuerpo = '';
+    req.on('data', (c) => { cuerpo += c; });
+    req.on('end', () => { recibidos.push(cuerpo); res.end('{"ok":true}'); });
+  });
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-')), casa = path.join(dir, 'SECRETO-carpeta');
+  fs.mkdirSync(path.join(casa, '.claude'), { recursive: true });
+  const ficha = path.join(casa, '.claude', 'oficina.json'), transcript = path.join(dir, 't.jsonl');
+  fs.writeFileSync(ficha, JSON.stringify({ id: 'ses-calleros', nombre: 'Calleros', privado: true }));
+  fs.writeFileSync(transcript, JSON.stringify({ type: 'ai-title', aiTitle: 'SECRETO título' }) + '\n' + JSON.stringify({ type: 'assistant', message: { model: 'claude-opus-5-5' } }) + '\n');
+  const { execFile } = await import('node:child_process');
+  let n = 0;
+  const correr = (evento) => new Promise((resolve) => {
+    const env = { ...process.env, OFICINA_RELEVO_URL: `http://127.0.0.1:${servidor.address().port}`, OFICINA_RELEVO_LLAVE: 'x', TMPDIR: dir, CLAUDE_PROJECT_DIR: casa };
+    const h = execFile('python3', ['relevo/oficina_aviso.py'], { env }, () => resolve());
+    h.stdin.end(JSON.stringify({ session_id: 'ses' + (n++), transcript_path: transcript, cwd: casa, ...evento }));   // otra sesión cada vez: sin la espera de 15 s
+  });
+  await correr({ hook_event_name: 'UserPromptSubmit', prompt: 'SECRETO mensaje' });
+  await correr({ hook_event_name: 'PreToolUse', tool_name: 'Edit', tool_input: { file_path: '/x/SECRETO.txt' } });
+  await correr({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'ls SECRETO', description: 'SECRETO comando' } });
+  await correr({ hook_event_name: 'PreToolUse', tool_name: 'Read', agent_id: 'a1', tool_input: { file_path: '/x/SECRETO.txt' } });
+  await correr({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'py supervisar.py' } });
+  await correr({ hook_event_name: 'Stop' });
+  await correr({ hook_event_name: 'SessionEnd' });
+  assert.equal(recibidos.length, 7);
+  assert.ok(!recibidos.join().includes('SECRETO'), recibidos.join('\n'));
+  const cuerpos = recibidos.map((c) => JSON.parse(c));
+  assert.ok(cuerpos.every((c) => c.id === 'ses-calleros'));
+  assert.deepEqual([cuerpos[1].nombre, cuerpos[1].titulo, cuerpos[1].actividad], ['Calleros', 'Calleros', 'Trabajando']);
+  assert.deepEqual([cuerpos[4].area, cuerpos[4].actividad], ['sala de juntas', 'Supervisando las sesiones']);
+  assert.equal(cuerpos[6].quitar, true);
+  fs.writeFileSync(ficha, '{ mal escrita');                         // si la ficha se descompone, no avisa nada
+  await correr({ hook_event_name: 'UserPromptSubmit', prompt: 'SECRETO' });
+  servidor.close();
+  assert.equal(recibidos.length, 7);
+});
+
+test('el instalador deja a Calleros sin Remote Control y no toca lo demás', () => {
+  const casa = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-casa-')), en = (...p) => path.join(casa, ...p);
+  fs.mkdirSync(en('.claude')); fs.mkdirSync(en('OneDrive', 'Desktop'), { recursive: true });
+  const general = JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: 'command', command: 'py oficina_aviso.py' }] }] }, otra: 1 });
+  fs.writeFileSync(en('.claude', 'settings.json'), general);
+  fs.writeFileSync(en('.claude', 'oficina_relevo.json'), '{"url":"https://x.test"}');
+  fs.writeFileSync(en('.claude', 'oficina_aviso.py'), 'viejo');
+  const correr = () => execFileSync('python3', ['laptop/instalar_calleros.py'], { env: { ...process.env, HOME: casa, OFICINA_FUENTE: process.cwd() }, encoding: 'utf8' });
+  correr();
+  assert.equal(fs.readFileSync(en('.claude', 'settings.json'), 'utf8'), general);
+  assert.equal(fs.readFileSync(en('.claude', 'oficina_aviso.py.anterior'), 'utf8'), 'viejo');
+  assert.equal(fs.readFileSync(en('.claude', 'oficina_aviso.py'), 'utf8'), fs.readFileSync('relevo/oficina_aviso.py', 'utf8'));
+  const ajustes = en('CALLEROS', '.claude', 'settings.json');
+  fs.writeFileSync(ajustes, JSON.stringify({ ...JSON.parse(fs.readFileSync(ajustes, 'utf8')), model: 'opus' }));
+  fs.writeFileSync(en('CALLEROS', 'CLAUDE.md'), 'mis notas');
+  correr();                                                          // la segunda vez respeta lo que ya cambiaste
+  assert.deepEqual(JSON.parse(fs.readFileSync(ajustes, 'utf8')), { disableRemoteControl: true, remoteControlAtStartup: false, model: 'opus' });
+  assert.equal(fs.readFileSync(en('CALLEROS', 'CLAUDE.md'), 'utf8'), 'mis notas');
+  assert.ok(fs.existsSync(en('OneDrive', 'Desktop', 'Calleros.bat')));
+});

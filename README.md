@@ -60,7 +60,11 @@ Un encargo de verdad de su jefe le gana al baño de ambiente. El cuarto de en me
 
 ### Calleros: supervisor con su sesión de la laptop
 
-El supervisor **Calleros** es la sesión «Calleros» de Claude Code en su laptop (avisa por el relevo; en `config/oficina.json` se amarra por su id `ses-aca7aa7650e2`). Como supervisor no se va y vive en la **Oficina Calleros**. Ya no hay un monito «Ayudante» fijo: la sesión orquesta a sus propios agentes y cada uno sale en la oficina como «Agente · Ayudando a Calleros» mientras trabaja (ver abajo). Si se abre otra sesión para Calleros, hay que cambiar ese id.
+El supervisor **Calleros** tiene su propia sesión de Claude Code, que solo vive en la laptop (carpeta `CALLEROS`, id fijo `ses-calleros` en `config/oficina.json`). Esa carpeta apaga Remote Control (`disableRemoteControl` en su `.claude/settings.json`), para que no se abra desde el teléfono ni la tableta. Su `.claude/oficina.json` le da nombre e id fijos y la marca como privada: el aviso solo manda en qué cuarto anda y con qué modelo, nunca título, carpeta, archivos ni lo que hace. La prepara `laptop/instalar_calleros.py`.
+
+El monito vive en la **Oficina Calleros**, con o sin sesión abierta. Si hay sesiones de la laptop trabajando y él no está ocupado, se sienta en la Sala de Juntas frente a la tele, que muestra solo esas (`enLaptopTrabajando()`, `organizarEquipos()`, `enLaTele()`). Sus agentes salen como «Agente · Ayudando a Calleros».
+
+Una sesión borrada que siga saliendo se esconde poniendo su id en `ocultas` (`config/oficina.json`).
 
 ### Follow: seguir a un monito
 

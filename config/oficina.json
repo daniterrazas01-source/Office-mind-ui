@@ -1,13 +1,14 @@
 {
   "venceHoras": 24,
   "avisoHoras": 3,
+  "ocultas": ["ses-e418ae164c13"],
   "nube": {
     "relevo": "https://oficina-relevo.kalleros.workers.dev"
   },
   "supervisores": [
     {
       "nombre": "Calleros",
-      "id": "ses-aca7aa7650e2",
+      "id": "ses-calleros",
       "modelo": "opus",
       "dispositivo": "laptop",
       "equipo": "Calleros — Laptop"

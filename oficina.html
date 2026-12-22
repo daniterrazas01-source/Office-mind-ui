@@ -259,7 +259,7 @@ textarea.campo{min-height:70px;resize:vertical}
 
 <script>if (location.protocol === 'file:') document.getElementById('aviso').style.display = 'flex';</script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda } from './src/reglas.js';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando, esDeLaptop } from './src/reglas.js';
 import { estadoDemo } from './src/demo.js';
 import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js';
 import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
@@ -2797,8 +2797,8 @@ function enLaTele(){
   const todos = [...agentes.values()].filter(trabajandoAhora), out = [], puestos = new Set();
   const poner = (a, jefe) => { if (!puestos.has(a.id)){ puestos.add(a.id); out.push({ a, jefe, area: areaDeTele(a) }); } };
   for (const a of todos) if (a.ayudaId || a.encargo) poner(a, a.ayuda || a.encargo);
-  const jefe = todos.find(a => esJefe(a) && (a.areaDestino === 'sala de juntas' || VIGILA.test(sinAcentos(a.actividadCruda).toLowerCase())));
-  if (jefe) for (const a of todos) if (!esJefe(a) && !a.ayudaId && !a.encargo) poner(a, jefe.nombre);
+  const jefe = todos.find(a => esJefe(a) && (a.areaDestino === 'sala de juntas' || VIGILA.test(sinAcentos(a.actividadCruda).toLowerCase()))) || [...agentes.values()].find(a => a.vigila && a.fase !== 'saliendo');
+  if (jefe) for (const a of todos) if (!esJefe(a) && !a.ayudaId && !a.encargo && (jefe.casa !== 'calleros' || a.deLaptop)) poner(a, jefe.nombre);   // Calleros supervisa las de la laptop
   if (!out.length) for (const a of todos) if (a.areaDestino === 'sala de juntas') poner(a, '');         // quien está en la junta y no dice con quién
   return out;
 }
@@ -3509,6 +3509,7 @@ function asignarLugar(a, area){
   if (idx < 0 && principal(a) && !occ[0]) idx = 0;
   if (idx < 0 && a.quiereLavar){ const i = lista.findIndex((l, k) => l.lavadora != null && !occ[k]); if (i >= 0) idx = i; }   // a la lavadora que esté libre
   if (idx < 0 && a.quiereCama){ const i = lista.findIndex((l, k) => l.cama && !occ[k]); if (i >= 0) idx = i; }   // a dormir, si la cama está libre
+  if (idx < 0 && a.vigila && area === 'sala de juntas') idx = lista.findIndex((l, k) => l.dir === 'arriba' && !occ[k]);   // sentado de frente a la tele
   const puede = l => !l.tubo && l.lavadora == null && !l.cama && (!l.jefe || a.rol === 'supervisor');
   for (let i = reservarPrincipal ? 1 : 0; idx < 0 && i < lista.length; i++) if (!occ[i] && puede(lista[i])) idx = i;
   if (idx < 0 && !occ[0] && puede(lista[0])) idx = 0;
@@ -3775,7 +3776,7 @@ function procesar(datos){
     const modelo = String(r.modelo || '').toLowerCase();
     a.modelo = MODELOS[modelo] ? modelo : null;
     a.tableta = esTableta(r);
-    a.encargo = r.encargo || ''; a.casa = r.casa || '';
+    a.encargo = r.encargo || ''; a.casa = r.casa || ''; a.vigila = !!r.vigila; a.deLaptop = esDeLaptop(r);
     a.rol = r.rol; a.vence = r.vence || 0; a.seVaPronto = !!r.se_va_pronto; a.monito = r.monito || ''; a.enTarea = !!r.tarea; a.plan = r.plan || '';
     a.actividadCruda = String(r.actividad || '');
     a.sesionId = String(r.sesion_id || r.id || ''); a.tePide = r.te_pide || ''; a.loUltimo = r.lo_ultimo || '';
@@ -4478,9 +4479,8 @@ const EQUIPOS = [
     encargos: [['internet', 'busca qué hay de nuevo', 'Buscando lo que pidió el jefe'], ['biblioteca', 'revisa el reglamento', 'Revisando lo que pidió el jefe'],
                ['noticias', 'checa cómo se ve el noticiero', 'Revisando el noticiero para el jefe'], ['centro de pensado', 'ordena tus notas', 'Ordenando mis notas para el jefe']] },
   { casa: 'calleros', es: r => /calleros/i.test(sinAcentos(String(r.nombre || '') + ' ' + String(r.id || ''))),
-    solo: [['calleros', 'Revisando pendientes'], ['calleros', 'Firmando papeles'], ['cerebro delta', 'Consultando el Cerebro'], ['cerebro delta', 'Revisando las notas del Cerebro'],
-           ['sala de juntas', 'Preparando la junta'], ['biblioteca', 'Hojeando un libro'], ['escritorio', 'Viendo cómo va el trabajo'], ['internet', 'Leyendo las noticias'],
-           ['noticias', 'Viendo el noticiero'], ['descanso', 'Tomando un café']],
+    solo: [['calleros', 'Revisando pendientes'], ['calleros', 'Firmando papeles'], ['calleros', 'Acomodando sus papeles'], ['calleros', 'Viendo el calendario'], ['calleros', 'Tomando un café'],
+           ['cerebro delta', 'Consultando el Cerebro']],   // vive en su oficina; si la laptop trabaja, se va a la Sala de Juntas (organizarEquipos)
     noche: [['calleros', 'Acomodando la oficina'], ['cerebro delta', 'Acomodando notas del Cerebro'], ['biblioteca', 'Acomodando libros'], ['descanso', 'Descansando'], ['descanso', 'Descansando'], ['descanso', 'Descansando']],
     encargos: [['cerebro delta', 'busca esto en el Cerebro', 'Buscando en el Cerebro para el jefe'], ['biblioteca', 'tráeme ese libro', 'Buscando el libro que pidió el jefe'],
                ['internet', 'investiga esto', 'Investigando lo que pidió el jefe'], ['calleros', 'ordena estos papeles', 'Ordenando papeles para el jefe']] },
@@ -4526,6 +4526,7 @@ function organizarEquipos(lista, ahora){
     jefe.casa = eq.casa;
     const fresco = !jefe.ausente && ahora - (fecha(jefe.actualizado) || 0) < (EN_NUBE ? 420000 : SEGUNDOS_INACTIVO * 1000);
     if (fresco && String(jefe.estado || '').toLowerCase() === 'trabajando'){
+      jefe.vigila = eq.casa === 'calleros' && /supervisando/i.test(String(jefe.actividad || ''));   // su sesión está revisando a las demás
       const real = encargoReal(eq, jefe, ahora);
       if (real){
         PLANES.set(eq.casa, real);
@@ -4533,7 +4534,10 @@ function organizarEquipos(lista, ahora){
       }
       continue;
     }
-    const plan = planDeJefe(eq, ahora);
+    // Calleros: si hay sesiones de la laptop trabajando, las supervisa desde la Sala de Juntas, viendo la tele
+    const suyas = eq.casa === 'calleros' ? enLaptopTrabajando(lista, ahora, EN_NUBE ? undefined : SEGUNDOS_INACTIVO * 1000) : [];
+    const plan = suyas.length ? { area: 'sala de juntas', actividad: suyas.length === 1 ? 'Supervisando: ' + (suyas[0].nombre || 'una sesión') : `Supervisando ${suyas.length} sesiones` } : planDeJefe(eq, ahora);
+    jefe.vigila = suyas.length > 0;
     PLANES.set(eq.casa, plan);
     Object.assign(jefe, { area: plan.area, actividad: plan.actividad, plan: plan.actividad, estado: plan.noche && plan.area === 'descanso' ? 'esperando' : 'por su cuenta', fijo: true, suelto: true,
       ultima_actividad: jefe.ultima_actividad || jefe.actualizado, actualizado: new Date(ahora).toISOString() });
@@ -4607,7 +4611,7 @@ function refrescarFicha(){   // mientras está abierta, la cara de la ficha sigu
   const a = agentes.get(FICHA.id); if (!a) return;
   a.casaFicha = FICHA.casa; pintarRetrato(a, performance.now() / 1000);
   const e = estadoFicha(a), pon = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
-  pon('fcEstado', ESTADO_FICHA[e.clave] || 'En la oficina'); pon('fcDonde', e.donde); pon('fcDice', e.dice);
+  pon('fcEstado', a.vigila ? 'Supervisando' : ESTADO_FICHA[e.clave] || 'En la oficina'); pon('fcDonde', e.donde); pon('fcDice', e.dice);
   $('fcEstado').style.setProperty('--e', ESTADO_COLOR[e.clave] || '#8a8a8a');
   const sigue = SIGUIENDO === a.id ? '✕ Dejar de seguir' : '◎ Seguir';
   if ($('botonSeguir')) pon('botonSeguir', sigue);
@@ -4681,7 +4685,7 @@ function fichaAgente(a){
   if (a.tePide) html += `<div class="tarjeta" style="border-left-color:#ffd34d"><b>Te pide</b><div>${esc(a.tePide)}</div></div>`;
   if (a.loUltimo) html += `<div class="tarjeta" style="border-left-color:#79c0ff"><b>Lo último que hizo</b><div>${esc(a.loUltimo)}</div></div>`;
   html += filasFicha([
-    ['Sesión', jefe && a.sesionNombre !== a.nombre ? a.sesionNombre : ''], ['Proyecto', a.proyecto], ['Persona', a.persona],
+    ['Su sesión', jefe ? (a.ausente ? 'Cerrada' : 'Abierta') : ''], ['Sesión', jefe && a.sesionNombre !== a.nombre ? a.sesionNombre : ''], ['Proyecto', a.proyecto], ['Persona', a.persona],
     ['Dispositivo', jefe || a.ayuda ? a.dispositivo : ''], ['Trabaja con', conQueTrabaja(a) + (a.ultra ? ' · ULTRA' : '')], ['Último aviso', a.ts ? hace(a.ts / 1000) : ''],
     ['Otras sesiones', a.sesionesExtra ? a.sesionesExtra + ' más' : ''], ['Se va', !jefe && a.vence ? textoPlazo(a.vence - Date.now()) + ' si no hace nada' : '']]);
   let botones = '';
