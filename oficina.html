@@ -839,7 +839,7 @@ function cerebroGrande(t){
 
 /* ---------- Oficina Terrazas: mitad programador, mitad mecánico ----------
    Arriba: el estante (una carpeta por cada archivo de la sesión), el tablero de herramientas y el escritorio. En medio, el
-   motor conectado a la tableta. Abajo, el carro en el dinamómetro. De noche la alumbran nada más los sables (sables()). */
+   motor conectado a la tableta. Abajo, el carro en el dinamómetro. De noche, arriba la alumbran los sables (sables()) y abajo la luz blanca del taller. */
 const AZUL_T = '#4fa8ff', ROJO_T = '#ff4a4a', NOGAL = '#8a5f40';
 function trabajandoEn(area){ for (const a of agentes.values()) if (a.fase === 'trabajando' && a.lugar && a.lugar.area === area && a.estadoTxt === 'trabajando') return true; return false; }
 function estanteArchivos(){   // marco negro, repisas de nogal y una tira de luz azul abajo de cada una
@@ -934,30 +934,34 @@ function numerito(x, y, texto, c){
 function disco(cx, cy, r, c){ for (let yy = -r; yy <= r; yy++){ const m = Math.floor(Math.sqrt(r * r - yy * yy) + 0.4); R(cx - m, cy + yy, m * 2 + 1, 1, c); } }
 const CICLO_ARBOL = 7;   // segundos: pre-stage, stage, tres ámbar, verde
 function faseArbol(t){ const u = t % CICLO_ARBOL; return u < 1 ? 0 : u < 2 ? 1 : u < 2.4 ? 2 : u < 2.8 ? 3 : u < 3.2 ? 4 : 5; }
-/* El carro, de perfil. Se dibuja una sola vez, columna por columna; las llantas van aparte porque giran */
+/* El carro: un deportivo negro tipo Corvette, de perfil (trompa larga, cabina atrás y bajita, salpicaderas levantadas sobre
+   las llantas y cola de pato). Se dibuja una sola vez, columna por columna; las llantas van aparte porque giran */
 const CARRO = (() => {
-  const w = 90, h = 36, c = document.createElement('canvas'), q = c.getContext('2d'); c.width = w; c.height = h;
-  const p = (x, y, a, b, color) => { q.fillStyle = color; q.fillRect(x, y, a, b); };
-  const linea = [[0, 19], [3, 16], [19, 15], [32, 5], [37, 3], [51, 3], [55, 5], [65, 14], [84, 17], [88, 20], [89, 24]];
-  const techo = x => { let i = 0; while (i < linea.length - 2 && x > linea[i + 1][0]) i++; const [a, b] = linea[i], [m, n] = linea[i + 1]; return Math.round(b + (n - b) * (x - a) / (m - a)); };
-  const rojo = '#d23b3b', luz = '#f47c7c', sombra = '#8e2626', vidrio = '#17222f';
-  for (let x = 0; x < w; x++){ const y = techo(x); p(x, y - 1, 1, 31 - y, K); }                                       // contorno
+  const w = 92, h = 36, c = document.createElement('canvas'), q = c.getContext('2d'); c.width = w; c.height = h;
+  const p = (x, y, a, l, color) => { q.fillStyle = color; q.fillRect(x, y, a, l); };
+  const linea = [[0, 19], [1, 15], [6, 15], [12, 13], [21, 13], [25, 13], [35, 8], [42, 8], [53, 15], [58, 15], [66, 12], [75, 12], [82, 16], [88, 21], [91, 26]];
+  const techo = x => { let i = 0; while (i < linea.length - 2 && x > linea[i + 1][0]) i++; const [a, m] = linea[i], [n, o] = linea[i + 1]; return Math.round(m + (o - m) * (x - a) / (n - a)); };
+  const negro = '#181b23', hondo = '#0b0c10', brillo = '#aab6cc', medio = '#434c5f', vidrio = '#2c3d55';
+  for (let x = 0; x < w; x++) p(x, techo(x) - 1, 1, 31 - techo(x), K);                                                    // contorno
   for (let x = 1; x < w - 1; x++){
     const y = Math.max(techo(x - 1), techo(x), techo(x + 1));
-    p(x, y, 1, 28 - y, rojo); p(x, y, 1, 1, luz); if (y < 17) p(x, 17, 1, 1, '#e25656');
-    p(x, 20, 1, 2, '#fff3e6'); p(x, 25, 1, 2, sombra); p(x, 27, 1, 2, '#1c1e26');                                       // franja de carreras, sombra y estribo
-    if (x > 26 && x < 63 && x !== 44 && x !== 45 && y + 2 < 14) p(x, y + 2, 1, 14 - y - 2, vidrio);                      // ventanas
+    p(x, y, 1, 29 - y, negro); p(x, y, 1, 1, brillo); p(x, y + 1, 1, 1, medio); p(x, 26, 1, 3, hondo);
+    if (x > 33 && x < 53 && y + 2 < 16) p(x, y + 2, 1, 14 - y, vidrio);                                                    // la ventana
+    if (x > 25 && x < 33) p(x, y + 1, 1, 2, '#36495f');                                                                     // el medallón, muy acostado
   }
-  for (let i = 0; i < 7; i++){ p(39 - i, 6 + i, 2, 1, '#4f86b5'); p(53 - i, 6 + i, 2, 1, '#4f86b5'); }                   // reflejo de los vidrios
-  p(44, 14, 1, 13, sombra); p(62, 15, 1, 12, sombra); p(47, 17, 4, 1, sombra);                                          // puerta y manija
-  p(67, 9, 11, 7, K); p(68, 10, 9, 5, '#9aa3b5'); p(68, 10, 9, 1, '#dfe5ee'); p(75, 11, 2, 3, '#2a2e38');               // toma de aire
-  p(1, 9, 11, 2, K); p(2, 9, 9, 1, '#4d5566'); p(3, 11, 2, 5, K); p(9, 11, 2, 4, K);                                    // alerón
-  p(86, 20, 3, 3, '#ffe9a0'); p(1, 18, 2, 4, '#ff5b5b'); p(63, 24, 5, 1, '#d7dde8');                                    // faro, calavera y escape
-  p(5, 20, 25, 12, K); p(4, 24, 27, 8, K); p(64, 22, 17, 9, K);                                                           // los huecos de las llantas
+  p(43, 10, 1, 6, negro);                                                                                                   // poste
+  for (let i = 0; i < 5; i++){ p(41 - i, 10 + i, 2, 1, '#8fbfe6'); p(48 - i, 11 + i, 1, 1, '#8fbfe6'); }                 // reflejo de los vidrios
+  for (let x = 29; x < 64; x++) p(x, 19, 1, 1, medio);                                                                      // el pliegue que corre por la puerta
+  for (let x = 9; x < 29; x++) p(x, 15 + Math.round((x - 19) * (x - 19) / 40), 1, 1, medio); for (let x = 64; x < 84; x++) p(x, 14 + Math.round((x - 73) * (x - 73) / 30), 1, 1, medio);   // las dos salpicaderas
+  p(33, 17, 1, 10, hondo); p(54, 16, 1, 11, hondo); p(36, 21, 4, 1, medio);                                               // puerta y manija
+  for (let i = 0; i < 3; i++){ p(57 + i * 2, 21, 1, 4, brillo); p(58 + i * 2, 21, 1, 4, hondo); }                          // las branquias del costado
+  p(29, 27, 34, 2, '#8c95a3'); p(29, 27, 34, 1, '#dfe5ee');                                                                // escape lateral cromado
+  p(1, 17, 2, 2, '#ff4a4a'); p(1, 20, 2, 2, '#ff4a4a'); p(84, 20, 4, 2, '#dff1ff'); p(86, 25, 4, 1, medio); p(81, 29, 11, 1, medio);   // calaveras, faro y labio
+  for (const [cx, cy, rr] of [[19, 26, 9], [73, 27, 8]]) for (let y = -rr; y <= 4; y++){ const m = Math.floor(Math.sqrt(rr * rr - y * y) + 0.4); p(cx - m, cy + y, m * 2 + 1, 1, hondo); }   // los huecos de las llantas
   return c;
 })();
 function llantaCarro(cx, cy, r, rin, giro){
-  disco(cx, cy, r, K); disco(cx, cy, r - 1, '#26262c'); disco(cx, cy, rin, '#aeb6c4'); disco(cx, cy, rin - 1, '#4d5566');
+  disco(cx, cy, r + 0.3, K); disco(cx, cy, r - 0.7, '#26262c'); disco(cx, cy, rin, '#aeb6c4'); disco(cx, cy, rin - 1, '#4d5566');
   for (let i = 0; i < 5; i++){ const a = giro + i * Math.PI * 0.4; for (let d = 1; d < rin; d++) R(cx + Math.round(Math.cos(a) * d), cy + Math.round(Math.sin(a) * d), 1, 1, '#dfe5ee'); }
   R(cx, cy, 1, 1, ROJO_T);
 }
@@ -984,18 +988,17 @@ function tallerDragTree(){
   bloquear(2, 53, 7, 54);
   mueble(54 * T + 14, (t) => {
     const anda = trabajandoEn('terrazas'), fase = faseArbol(t), jala = anda && fase === 5;
-    const x0 = 33, tiembla = anda && fase >= 1 && Math.floor(t * 14) % 2 ? 1 : 0, y = 878;
-    g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x0 + 2, y - 1, 86, 3);
+    const x0 = 32, tiembla = anda && fase >= 1 && Math.floor(t * 14) % 2 ? 1 : 0, y = 878;
+    g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(x0 + 2, y - 2, 88, 4);
     if (anda && fase >= 2) for (let i = 0; i < 5; i++){               // humo de la llanta trasera
       const f = (t * 1.6 + i / 5) % 1; g.globalAlpha = 0.5 * (1 - f); R(Math.round(x0 + 8 - f * 16), Math.round(y - 6 - f * 14 - (i % 2) * 3), 4 + Math.round(f * 3), 4 + Math.round(f * 3), '#e8e8ee'); }
     g.globalAlpha = 1;
-    R(x0 - 9, y - 5, 12, 1, '#9aa3b5'); R(x0 - 10, y - 6, 2, 5, K);                                                             // barra para que no se levante
+    if (jala && Math.floor(t * 9) % 3 === 0){ R(x0 - 5, y - 8, 6, 3, '#ff8a3a'); R(x0 - 3, y - 7, 4, 1, '#fff2b0'); }          // flamita del escape
     g.drawImage(CARRO, x0, y - 34 - tiembla);
     const giro = jala ? t * 26 : anda && fase >= 2 ? t * 9 : 0.4;
-    llantaCarro(x0 + 17, y - 9, 9, 5, giro); llantaCarro(x0 + 72, y - 7, 7, 4, 0.4);
-    for (const dx of [9, 20]){ R(x0 + dx, y - 1, 7, 4, K); R(x0 + dx + 1, y, 5, 2, '#8c95a3'); R(x0 + dx + 1 + (jala ? Math.floor(t * 22) % 5 : 2), y, 1, 2, '#e4e9f0'); }   // rodillos
-    R(x0 + 88, y - 12, 1, 12, '#e6c229'); R(x0 + 87, y - 1, 3, 2, K);                                                            // la correa de enfrente
-    if (jala && Math.floor(t * 9) % 3 === 0){ R(x0 + 58, y - 11, 5, 3, '#ff8a3a'); R(x0 + 60, y - 10, 3, 1, '#fff2b0'); }        // flamita del escape
+    llantaCarro(x0 + 19, y - 8, 8, 5, giro); llantaCarro(x0 + 73, y - 7, 7, 4, 0.4);
+    for (const dx of [10, 22]){ R(x0 + dx, y - 1, 7, 4, K); R(x0 + dx + 1, y, 5, 2, '#8c95a3'); R(x0 + dx + 1 + (jala ? Math.floor(t * 22) % 5 : 2), y, 1, 2, '#e4e9f0'); }   // rodillos
+    for (let i = 0; i < 4; i++) R(x0 + 87 + i, y - 4 + i, 2, 1, '#e6c229'); R(x0 + 90, y, 3, 2, K);                              // la correa de enfrente
   });
   /* El árbol de luces: corre la secuencia cuando alguien trabaja; si no, se queda en pre-stage */
   bloquear(8, 54);
@@ -1024,7 +1027,7 @@ function tallerDragTree(){
     if (fase === 5 || !anda){ numerito(139, 805, rt, AZUL_T); numerito(139, 815, et, ROJO_T); }
     else if (Math.floor(t * 3) % 2){ R(141, 807, 8, 1, '#27415f'); R(141, 817, 10, 1, '#5f2a30'); }
   });
-  /* La gaveta de herramienta, el tanque de nitro y las llantas de repuesto */
+  /* La gaveta de herramienta, los dos tanques de nitro y el block V8 */
   bloquear(2, 58, 4, 58);
   mueble(58 * T + 14, () => {
     R(34, 918, 44, 23, K); R(35, 919, 42, 21, '#2b303c'); R(35, 919, 42, 2, NOGAL); R(35, 919, 42, 1, '#a97a55');
@@ -1033,10 +1036,29 @@ function tallerDragTree(){
     R(40, 914, 12, 5, K); R(41, 915, 10, 3, '#4d5566'); R(43, 912, 6, 2, K);                                                     // la caja de dados
     R(60, 916, 9, 2, '#cdd4de'); R(58, 915, 3, 4, '#aab3c4');                                                                       // una llave que se quedó afuera
   });
-  bloquear(7, 58, 8, 58);
-  mueble(58 * T + 14, () => {
-    R(117, 912, 9, 30, K); R(118, 913, 7, 28, '#2f7fd6'); R(118, 913, 2, 28, '#7dbcff'); R(118, 921, 7, 5, '#f3f3f3'); R(119, 923, 5, 1, '#2f7fd6'); R(119, 908, 5, 5, K); R(120, 909, 3, 3, '#cdd4de');   // nitro
-    for (let i = 0; i < 3; i++){ const yy = 941 - i * 7; R(128, yy - 7, 17, 8, K); R(129, yy - 6, 15, 6, '#26262c'); R(129, yy - 6, 15, 1, '#4a4a55'); R(132, yy - 4, 9, 2, '#3a3a42'); R(129, yy - 2, 15, 1, i === 1 ? '#8e2f35' : '#33343c'); }
+  bloquear(6, 58, 9, 58);
+  mueble(58 * T + 14, () => {                                        // un tanque blanco y uno azul, con sus válvulas, en su base
+    R(98, 939, 27, 3, K); R(99, 940, 25, 1, '#59617a');
+    for (const [x, c, claro, oscuro, faja] of [[99, '#eef2f6', '#ffffff', '#b9c2ce', '#2f7fd6'], [112, '#2f7fd6', '#7dbcff', '#1d5596', '#f3f5f8']]){
+      R(x + 2, 910, 8, 2, K); R(x + 1, 912, 10, 2, K); R(x, 914, 12, 26, K);
+      R(x + 3, 911, 6, 1, c); R(x + 2, 912, 8, 2, c); R(x + 1, 914, 10, 25, c); R(x + 2, 913, 2, 25, claro); R(x + 9, 914, 2, 25, oscuro);
+      R(x + 1, 921, 10, 8, faja); R(x + 9, 921, 2, 8, tono(faja, -30)); R(x + 3, 923, 6, 1, c); R(x + 3, 925, 6, 1, c); R(x + 3, 927, 4, 1, c);   // la etiqueta
+      R(x + 4, 906, 4, 5, K); R(x + 5, 907, 2, 4, '#c9a24a'); R(x + 2, 904, 8, 3, K); R(x + 3, 905, 6, 1, '#d23b3b'); R(x + 8, 907, 3, 2, '#c9a24a');   // válvula y perilla
+    }
+    R(98, 932, 27, 2, '#20242e'); R(110, 932, 3, 2, '#aab3c4');                                                                  // el cincho que los sujeta
+  });
+  mueble(58 * T + 14, () => {                                        // el block V8, pelón: dos hileras de cuatro cilindros y el valle en medio
+    const x = 127, y = 911, m = '#a9b2c0', claro = '#dde3ec', oscuro = '#717b8c';
+    R(x + 2, 937, 29, 3, K); R(x + 3, 938, 27, 1, '#b07a48'); R(x + 3, 940, 5, 2, K); R(x + 14, 940, 5, 2, K); R(x + 25, 940, 5, 2, K);   // tarima
+    const cilindro = (cx, cy) => { R(cx - 1, cy - 2, 4, 5, claro); R(cx - 2, cy - 1, 6, 3, claro); R(cx - 1, cy - 1, 4, 3, '#14161c'); R(cx, cy + 1, 2, 1, '#4a5160'); };
+    R(x + 2, y, 29, 9, K); R(x + 3, y + 1, 27, 7, m); R(x + 3, y + 1, 27, 1, claro);                                               // la hilera de atrás
+    for (let i = 0; i < 4; i++) cilindro(x + 5 + i * 7, y + 4);
+    R(x + 4, y + 8, 25, 4, K); R(x + 5, y + 8, 23, 3, '#3a414f'); for (let i = 0; i < 8; i++) R(x + 6 + i * 3, y + 9, 1, 1, '#8c95a3');   // el valle, con los botadores
+    R(x, y + 11, 33, 15, K); R(x + 1, y + 12, 31, 8, m); R(x + 1, y + 12, 31, 1, claro);                                          // la hilera de enfrente
+    for (let i = 0; i < 4; i++){ cilindro(x + 5 + i * 7, y + 16); R(x + 9 + i * 7, y + 13, 1, 1, oscuro); R(x + 9 + i * 7, y + 18, 1, 1, oscuro); }
+    R(x + 1, y + 20, 31, 5, oscuro); R(x + 1, y + 20, 31, 1, '#8f99a9');
+    for (let i = 0; i < 3; i++){ R(x + 5 + i * 9, y + 21, 4, 3, '#4d5566'); R(x + 6 + i * 9, y + 21, 2, 3, '#d9a441'); }           // los tapones de cobre
+    R(x + 1, y + 25, 31, 1, '#4d5566');
   });
 }
 
@@ -2458,7 +2480,7 @@ function construirMuebles(){
   caja(29, 66); caja(29, 67, true); caja(23, 71); escalera(23, 66);
   /* ===== Oficina Terrazas: arriba el escritorio de programar, abajo el taller de DragTree ===== */
   estanteArchivos(); tableroHerramientas(); escritorioTerrazas();
-  for (const [tx, ty] of [[1, 50], [5, 58], [9, 58], [1, 58]]) planta(tx, ty, '#39404e');   // arriba a la derecha no va ninguna: ahí está el sable rojo
+  for (const [tx, ty] of [[1, 52], [5, 58], [1, 58]]) planta(tx, ty, '#39404e');   // ninguna junto a los sables, para que no los tape
   tallerDragTree();
   centroDePensado();
   salaDeNoticias();
@@ -2757,8 +2779,8 @@ function adornosFijos(){
   R(16, 812, 144, 132, '#434a59');
   for (let i = 0; i < 150; i++) R(17 + (i * 37) % 142, 815 + (i * 53) % 128, 1 + i % 2, 1, i % 3 ? '#505868' : '#383e4b');
   R(16, 809, 144, 4, '#1c1f28'); R(16, 810, 72, 1, '#3d78b5'); R(88, 810, 72, 1, '#b23a3f');
-  R(20, 852, 108, 44, K); R(21, 853, 106, 42, '#4b5262'); R(21, 853, 106, 1, '#717a8e'); R(23, 856, 102, 36, '#404757');
-  for (let j = 0; j < 9; j++) for (let i = 0; i < 25; i++) R(25 + i * 4 + (j % 2) * 2, 858 + j * 4, 2, 1, '#4b5262');            // lámina antiderrapante
+  R(20, 852, 108, 44, K); R(21, 853, 106, 42, '#6f7a8f'); R(21, 853, 106, 1, '#98a3b8'); R(23, 856, 102, 36, '#5f697d');
+  for (let j = 0; j < 9; j++) for (let i = 0; i < 25; i++) R(25 + i * 4 + (j % 2) * 2, 858 + j * 4, 2, 1, '#707b91');            // lámina antiderrapante
   for (const [ex, ey] of [[21, 853], [123, 853], [21, 891], [123, 891]]) R(ex, ey, 4, 4, '#e6c229');
   R(38, 876, 26, 9, K); R(39, 877, 24, 7, '#12141a');                                                                                 // el hueco de los rodillos
   for (let i = 0; i < 20; i++) R(116 + (i > 14 ? 1 : 0), 852 - i, 1, 1, '#14161c');                                                 // el cable a la pantalla
@@ -3138,8 +3160,8 @@ function escenaDeArea(area, x, y, w, h, t, a){   // la escena se acomoda al tama
       R(x, y, w, h, '#1d1636'); const p = [...Array(7)].map((_, i) => [x + 4 + ((i * 37 + sem * 11) % (w - 8)), y + 2 + ((i * 23 + sem * 5) % Math.max(1, h - 4))]).sort((q, s) => q[0] - s[0]);
       for (let i = 1; i < p.length; i++){ const n = 12, on = Math.floor(t * 9) % (p.length * n); for (let j = 0; j < n; j++) R(p[i - 1][0] + (p[i][0] - p[i - 1][0]) * j / n, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * j / n, 1, 1, Math.abs(i * n + j - on) < 4 ? '#ffffff' : '#6b4fa8'); } p.forEach(([a0, b0], i) => disco(a0, b0, 1, i % 2 ? '#c79bff' : '#7fe7ff'));
     } else if (area === 'terrazas'){                                    // la pista: el árbol de luces y el carro que sale
-      R(x, y, w, h, '#2f3440'); R(x, y + h - 4, w, 4, '#1c1f28'); for (let i = 0; i < w; i += 6) R(x + ((i - t * 30) % w + w) % w, y + h - 2, 3, 1, '#ffd34d'); const f = faseArbol(t); R(x + 3, y + 1, 4, h - 5, K);
-      for (let i = 0; i < Math.min(5, Math.floor((h - 6) / 2)); i++) R(x + 4, y + 2 + i * 2, 2, 1, f === 5 && i === 4 ? '#5dff7a' : f - 1 === i ? '#ffb52e' : '#4a4030'); const u = t % CICLO_ARBOL, px = x + 10 + (u > 3.2 ? (u - 3.2) * (u - 3.2) * 22 : 0); R(px, y + h - 6, 16, 2, '#d24040'); R(px + 4, y + h - 8, 5, 2, '#d24040'); disco(px + 2, y + h - 4, 1, K); disco(px + 13, y + h - 4, 1, K);
+      R(x, y, w, h, '#667086'); R(x, y + h - 4, w, 4, '#1c1f28'); for (let i = 0; i < w; i += 6) R(x + ((i - t * 30) % w + w) % w, y + h - 2, 3, 1, '#ffd34d'); const f = faseArbol(t); R(x + 3, y + 1, 4, h - 5, K);
+      for (let i = 0; i < Math.min(5, Math.floor((h - 6) / 2)); i++) R(x + 4, y + 2 + i * 2, 2, 1, f === 5 && i === 4 ? '#5dff7a' : f - 1 === i ? '#ffb52e' : '#4a4030'); const u = t % CICLO_ARBOL, px = x + 10 + (u > 3.2 ? (u - 3.2) * (u - 3.2) * 22 : 0); R(px, y + h - 6, 16, 2, '#0f1117'); R(px + 4, y + h - 8, 5, 2, '#0f1117'); disco(px + 2, y + h - 4, 1, K); disco(px + 13, y + h - 4, 1, K);
     } else if (area === 'noticias'){                                    // el noticiero, con su cintillo
       R(x, y, w, h, '#1d2f6b'); disco(cx, y + Math.floor(h * 0.36), Math.max(2, Math.floor(h * 0.17)), '#f2c9a0'); R(cx - Math.floor(h * 0.3), y + Math.floor(h * 0.55), Math.floor(h * 0.6), h, '#2a2e38'); R(x, y + h - 4, w, 4, '#d24040'); for (let i = 0; i < 6; i++) R(x + w - ((t * 14 + i * 13) % (w + 13)), y + h - 3, 9, 1, '#ffffff');
     } else if (area === 'almacen'){                                     // cajas que se acomodan
@@ -5303,7 +5325,7 @@ function dibujar(t){
 /* ---------- La luz: los pasillos siempre iluminados y cada cuarto con su propia luz ----------
    Como en la vida real (reglas en src/luces.js): el cuarto vacío está a oscuras, parejo (sin haces de luz por las puertas) y
    con lo justo para distinguirlo, como junto al periférico en el Área de Dibujo;
-   cuando entra un monito se prende (con su titubeo) y se apaga cuando sale el último. La Oficina Terrazas de noche se alumbra nada más con sus sables (sables()). De día, los vacíos quedan en penumbra. Si los que quedan están dormidos, se quedan bajitas; y de noche, donde se descansa (Descanso, Cuarto
+   cuando entra un monito se prende (con su titubeo) y se apaga cuando sale el último. La Oficina Terrazas de noche se alumbra arriba con sus sables (sables()) y abajo con la luz del taller. De día, los vacíos quedan en penumbra. Si los que quedan están dormidos, se quedan bajitas; y de noche, donde se descansa (Descanso, Cuarto
    de Agentes y el lounge) nunca se prenden completas, haya quien haya. BB-8 no prende nada: trae su propia luz.
    · capaOscura: cómo se ve todo apagado (menos los pasillos), con la luz que entra por las ventanas y lo que
      brilla solo (pantallas, el cerebro, las lavadoras…). Se arma una vez.
@@ -5312,7 +5334,7 @@ function dibujar(t){
      cuya luz está cambiando. */
 const NOCHE_MURO = 0.74, NOCHE_CUARTO = 0.6, DE_DIA = 0.7;             // qué tan oscuro: muros y pasillos sin lámpara · cuartos apagados · de día, menos
 const SIN_ANIMAR = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TINTE = { i: '#cfe4ff', z: '#cfe4ff', w: '#e2ebff', x: '#dccbff', v: '#fff3dc', a: '#fff3dc' }, CALIDO = '#ffd79a';   // el color de la luz de cada tipo de cuarto
+const TINTE = { i: '#cfe4ff', z: '#cfe4ff', w: '#e2ebff', x: '#dccbff', v: '#fff3dc', a: '#fff3dc', t: '#ffe8c4' }, CALIDO = '#ffd79a';   // el color de la luz de cada tipo de cuarto
 const esPasillo = c => c === 'h' || c === 'D' || c === 'E' || c === 'u', { recintos: RECINTOS, de: RECINTO_DE } = recintosDe(MAPA, esPasillo, c => CAMINABLE.has(c) || c === 'u');
 const recintoEn = (tx, ty) => tx >= 0 && ty >= 0 && tx < COLS && ty < ROWS ? RECINTO_DE[ty * COLS + tx] : -1;
 /* El Área de Dibujo y Diseño es un solo espacio sin paredes: cada zona tiene sus luces, y la franja del periférico hace de
@@ -5388,14 +5410,15 @@ function aplique({ x, y, lado }, on){
   }
 }
 /* Los sables de luz de la Oficina Terrazas (azul a la izquierda, rojo a la derecha): de día solo se ve la empuñadura en la
-   pared; de noche son la única luz del cuarto y alumbran parejo, cada uno su lado. Se prenden como en la película: la hoja
+   pared; de noche son la única luz de la parte de arriba y alumbran parejo, cada uno su lado. De la tira del piso para abajo es
+   el taller, con su luz blanca cálida (`taller`), sin nada de azul ni rojo. Se prenden como en la película: la hoja
    sale de la empuñadura poco a poco y la luz del cuarto va subiendo con ella (`hoja`: 0 guardada, 1 toda afuera); al
    quedarse solo el cuarto, se guardan igual. El azul apunta hacia arriba y el rojo hacia abajo. */
 const COLOR_SABLE = { azul: ['#4fa8ff', '70,140,255', '#e6f2ff'], rojo: ['#ff4040', '255,54,48', '#ffeaea'] }, LARGO_SABLE = 62, SALE_SABLE = 1900, GUARDA_SABLE = 1100;   // ms
 let SABLES = [];
 function prepararSables(){
-  const y = Math.round((FILA(43) + 4.75) * T);
-  SABLES = [{ x: (ALA + 1) * T + 2, y, lado: 'izq', color: 'azul', arriba: true }, { x: (ALA + 10) * T - 2, y: y - 56, lado: 'der', color: 'rojo', arriba: false }];   // el rojo, más arriba: no queda sobre la estación del periférico
+  const y = PY(792);                                                    // la empuñadura del azul termina en la tira del piso; la del rojo empieza en la pared
+  SABLES = [{ x: (ALA + 1) * T + 2, y, lado: 'izq', color: 'azul', arriba: true }, { x: (ALA + 10) * T - 2, y: PY(695), lado: 'der', color: 'rojo', arriba: false }];
   for (const s of SABLES) muebleN(s.y - 20, () => {                   // la empuñadura, colgada en la pared
     const x = s.lado === 'izq' ? s.x - 1 : s.x - 3, h0 = s.arriba ? s.y + 2 : s.y - 16;
     R(x - 1, h0 - 1, 6, 16, K); R(x, h0, 4, 14, '#b8c0c8'); R(x, h0, 1, 14, '#e4e8ee');
@@ -5414,25 +5437,31 @@ function avanzarSables(l, dt){                                           // hay 
   l.hoja = SIN_ANIMAR ? +sale : Math.max(0, Math.min(1, l.hoja + (sale ? dt * 1000 / SALE_SABLE : -dt * 1000 / GUARDA_SABLE)));
   return l.hoja !== antes;
 }
-function luzDeSables(l){                                                 // lo que alumbra cada sable: su lado del cuarto, la tira del piso y una orilla del dinamómetro
-  const r = RECINTOS[recintoEn(Math.floor(SABLES[0].x / T), Math.floor(SABLES[0].y / T))];
+function luzDeSables(l){                                                 // lo que alumbra cada sable: su lado del cuarto, hasta la tira del piso; de ahí para abajo, la luz del taller
+  const r = RECINTOS[recintoEn(Math.floor(SABLES[0].x / T), Math.floor(SABLES[0].y / T))], corte = PY(810) - r.y;
+  const hasta = (q, abajo) => {                                          // deja nada más la parte de arriba (o la de abajo), con la orilla suavecita
+    const gr = q.createLinearGradient(0, corte - 5, 0, corte + 5); gr.addColorStop(0, `rgba(0,0,0,${abajo ? 0 : 1})`); gr.addColorStop(1, `rgba(0,0,0,${abajo ? 1 : 0})`);
+    q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'destination-in'; q.fillStyle = gr; q.fillRect(0, 0, r.w, r.h);
+  };
   for (const s of SABLES){
-    const [c, q] = lienzoAparte(r.w, r.h), izq = s.lado === 'izq', rgb = COLOR_SABLE[s.color][1];
-    q.translate(-r.x, -r.y); q.clip(r.camino); q.globalCompositeOperation = 'lighter';
-    const foco = (x, y, ancho, alto, a) => { q.save(); q.translate(x, y); q.scale(1, alto / ancho); const gr = q.createRadialGradient(0, 0, 0, 0, 0, ancho); gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(0.5, `rgba(${rgb},${a * 0.45})`); gr.addColorStop(1, `rgba(${rgb},0)`); q.fillStyle = gr; q.fillRect(-ancho, -ancho, ancho * 2, ancho * 2); q.restore(); };
-    foco(s.x, SABLES[0].y - 28, 104, 150, 0.9);                         // los dos a la misma altura y con la misma fuerza
-    foco(izq ? r.x : r.x + r.w, PY(880), 96, 84, izq ? 0.55 : 0.72);        // y su reflejo en el taller (el piso es azulado: al rojo se le sube para que se vean iguales)
-    l[s.color] = c;
+    const [c, q] = lienzoAparte(r.w, r.h), rgb = COLOR_SABLE[s.color][1], ancho = 104;
+    q.translate(-r.x, -r.y); q.save(); q.clip(r.camino); q.translate(s.x, s.y + (s.arriba ? -30 : 30)); q.scale(1, 1.44);   // los dos con la misma fuerza, cada uno desde su hoja
+    const gr = q.createRadialGradient(0, 0, 0, 0, 0, ancho); for (const [u, a] of [[0, 0.9], [0.5, 0.4], [1, 0]]) gr.addColorStop(u, `rgba(${rgb},${a})`);
+    q.fillStyle = gr; q.fillRect(-ancho, -ancho, ancho * 2, ancho * 2); q.restore(); hasta(q, false); l[s.color] = c;
   }
+  const [c, q] = lienzoAparte(r.w, r.h); q.drawImage(l.c, l.x - r.x, l.y - r.y); hasta(q, true); l.taller = c; l.corte = corte; l.rx = r.x; l.ry = r.y;
+  const [d, z] = lienzoAparte(r.w, r.h), gr = z.createRadialGradient(72, PY(868) - r.y, 10, 72, PY(868) - r.y, 120);       // el tono cálido: más fuerte sobre el carro
+  gr.addColorStop(0, 'rgba(255,205,122,1)'); gr.addColorStop(1, 'rgba(255,196,112,0.72)'); z.drawImage(c, 0, 0); z.globalCompositeOperation = 'source-in'; z.fillStyle = gr; z.fillRect(0, 0, r.w, r.h); l.calor = d;
 }
 function sables(t){   // las hojas y su luz, encima de la sombra
   const l = luzEn(SABLES[0].x + T, SABLES[0].y); if (!l || !l.hoja) return;
-  const v = vista, X = SABLES[0].x, Y = SABLES[0].y; if (X > v.x + v.w + 20 || X + 160 < v.x || Y - 130 > v.y + v.h || Y + 220 < v.y) return;
+  const v = vista, X = SABLES[0].x, Y = SABLES[0].y; if (X > v.x + v.w + 20 || X + 160 < v.x || Y - 150 > v.y + v.h || Y + 220 < v.y) return;
+  if (l.calor){ g.globalCompositeOperation = 'overlay'; g.globalAlpha = 0.5 * l.hoja * nivelNoche; g.drawImage(l.calor, l.rx, l.ry); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; }   // el taller, de luz blanca cálida ('overlay' entibia sin deslavar el negro)
   for (const s of SABLES){
     const [c, rgb, centro] = COLOR_SABLE[s.color], izq = s.lado === 'izq', x = izq ? s.x - 1 : s.x - 3, largo = Math.max(1, Math.round(LARGO_SABLE * l.hoja)), saliendo = l.hoja < 1;
     const y0 = s.arriba ? s.y + 2 - largo : s.y - 2, tiembla = SIN_ANIMAR ? 1 : saliendo ? 0.82 + 0.18 * Math.sin(t * 61 + x) : 0.95 + 0.05 * Math.sin(t * 23 + x);   // al salir la hoja vibra; ya afuera, apenas respira
     g.globalCompositeOperation = 'lighter';
-    if (l[s.color]){ g.globalAlpha = 0.42 * l.hoja * tiembla; g.drawImage(l[s.color], l.x, l.y); }
+    if (l[s.color]){ g.globalAlpha = 0.42 * l.hoja * tiembla; g.drawImage(l[s.color], l.rx, l.ry); }
     for (const [ancho, a] of [[22, 0.08], [14, 0.14], [9, 0.26]]){ g.globalAlpha = a * tiembla; g.fillStyle = `rgb(${rgb})`; g.fillRect(x + 2 - ancho / 2, y0 - (ancho - 4) / 2, ancho, largo + ancho - 4); }   // el halo, por capas
     g.globalCompositeOperation = 'source-over';
     g.globalAlpha = 0.75; R(x - 1, y0, 6, largo, c); g.globalAlpha = 1; R(x, y0, 4, largo, c); R(x + 1, y0 + 1, 2, Math.max(1, largo - 2), centro);
@@ -5530,11 +5559,11 @@ function pintarSombra(r){
   const s = sombra.x, n = nivelNoche;
   s.save(); s.clip(r.camino); s.clearRect(r.x, r.y, r.w, r.h);
   s.globalAlpha = n + (1 - n) * DE_DIA; s.drawImage(capaOscura, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
-  for (const l of r.luces) if (l.sables){                              // Terrazas: de día, su luz de siempre; de noche, nada más la de los sables
+  for (const l of r.luces) if (l.sables && l.taller){                              // Terrazas: de día, su luz de siempre; de noche, arriba la de los sables y abajo la del taller
     s.globalCompositeOperation = 'destination-out';
     if (n < 1) for (const a of [0.94, 1]){ s.globalAlpha = (l.nivel || 0) * (1 - n) * a; s.drawImage(l.c, l.x, l.y); }
-    if (l.hoja > 0){ s.globalAlpha = 0.14 * l.hoja * n; s.fillRect(r.x, r.y, r.w, r.h); s.globalAlpha = 0.6 * l.hoja * n; if (l.azul){ s.drawImage(l.azul, l.x, l.y); s.drawImage(l.rojo, l.x, l.y); } }
-    s.globalCompositeOperation = 'source-over';
+    if (l.hoja > 0){ s.globalAlpha = 0.14 * l.hoja * n; s.fillRect(r.x, r.y, r.w, l.corte); s.globalAlpha = 0.6 * l.hoja * n; s.drawImage(l.azul, r.x, r.y); s.drawImage(l.rojo, r.x, r.y); }
+    s.globalAlpha = 0.9 * l.hoja * n; s.drawImage(l.taller, r.x, r.y);     // la del taller también sube poco a poco, junto con los sables
   } else if (l.nivel > 0){
     s.globalCompositeOperation = 'destination-out'; s.globalAlpha = l.nivel * 0.94; s.drawImage(l.c, l.x, l.y);
     if (n < 1){ s.globalAlpha = l.nivel * (1 - n); s.drawImage(l.c, l.x, l.y); }   // de día, prendido queda como si no hubiera sombra
