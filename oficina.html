@@ -265,6 +265,7 @@ import { TRAMOS, acomodarLetrero } from './src/letreros.js';
 import { nombreDeSesion } from './src/nombres.js';
 import { RACKS, COLORES_RACK, repartirRacks, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js';
 import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, bocasDe, acomodarLamparas } from './src/luces.js';
 import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js';
 import { PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js';
 (() => {
@@ -1338,7 +1339,7 @@ const paraPantalla = x => {   // hasta 9 letras, sin cortar palabras si se puede
   const p = n.slice(0, 10).replace(/\s+\S*$/, '').replace(/\s+(de|del|la|el|los|las|y|con|para)$/i, ''); return p.length <= 9 && p.length > 2 ? p : n.slice(0, 9);
 };
 const corto4 = x => nombreDe(x).replace(/[^\p{L}\d]/gu, '').slice(0, 4);
-/* Las luces de cada aparato van aparte de su mueble: de noche se vuelven a pintar encima de la oscuridad, para que brillen */
+/* Las luces de cada aparato van aparte de su mueble: a oscuras se vuelven a pintar encima de la sombra, para que brillen */
 const SITIO_RACK = [[-350, 1078], [-329, 1078], [-270, 1078], [-249, 1078], [-346, 1130], [-325, 1130], [-304, 1130], [-283, 1130]];
 function lucesRack(i, t){
   const [x, yb] = SITIO_RACK[i], y = yb - 44, q = sala().racks[i] || [];
@@ -1684,21 +1685,23 @@ function plazasFuentes(){
   zonaLectura(-128, 1200, 128, 192, 'Fuente del Ala Oeste', () => mensaje('Fuente del Ala Oeste', 'Una fuente de cantera de tres pisos para descansar la vista. Los monitos a veces vienen a pasear por aquí.'));
   zonaLectura(-352, 1472, 128, 128, 'Fuente chica', () => mensaje('Fuente chica', 'Una fuente chica con su banca, para tomar aire entre tarea y tarea.'));
 }
-/* De noche: las lucecitas de los servidores y las fuentes iluminadas por dentro (encima de la capa de noche) */
+/* A oscuras: las lucecitas de los servidores y las fuentes iluminadas por dentro (encima de la sombra) */
 function brillosOeste(t){
-  if (nivelNoche <= 0) return;
+  if (!sombra) return;
   const ox = OX, oy = (N1 + N2) * T;
   for (const f of FUENTES){
-    g.globalAlpha = 0.35 * nivelNoche * (0.9 + 0.1 * Math.sin(t * 2)); elipse(ox + f.cx, oy + f.cy, f.rx - 3, f.ry - 3, '#3fb6ff');
+    const oscuro = sombraDe(luzEn(ox + f.cx, oy + f.cy)) * sombra.sube; if (oscuro < 0.03) continue;
+    g.globalAlpha = 0.4 * oscuro * (0.9 + 0.1 * Math.sin(t * 2)); elipse(ox + f.cx, oy + f.cy, f.rx - 3, f.ry - 3, '#3fb6ff');
   }
   // Servidores y Cómputo se alumbran solos: sus luces se pintan otra vez encima de la oscuridad (si se están viendo)
   if (vista.x > ox - 220 || vista.y > oy + 1400 || vista.y + vista.h < oy + 1030){ g.globalAlpha = 1; return; }
-  const halo = (x, y, rx, ry, c, a) => { g.globalAlpha = a * nivelNoche; elipse(ox + x, oy + y, rx, ry, c); };
+  const oscuro = sombraDe(luzEn(ox - 300, oy + 1200)) * sombra.sube; if (oscuro < 0.03){ g.globalAlpha = 1; return; }
+  const halo = (x, y, rx, ry, c, a) => { g.globalAlpha = a * oscuro; elipse(ox + x, oy + y, rx, ry, c); };
   const { racks, potencia: p } = sala(), bien = conSenal();
   racks.forEach((q, i) => { if (q.length){ const [x, yb] = SITIO_RACK[i]; halo(x + 10, yb - 20, 15, 29, q[0].cap >= MUCHO ? '#8a4fe0' : COLORES_RACK[i], q[0].cap >= MUCHO ? 0.16 : 0.07); } });
   halo(-304, 1143, 12, 12, bien ? '#5fe3ff' : '#ff5b5b', 0.2); halo(-304, 1158, 10, 3, bien ? '#8ff0ff' : '#ff8a8a', 0.5);
   if (p.nivel) halo(NUCLEO_Q, 1283, 12, 7, AZUL, 0.1 + p.nivel * 0.05);
-  g.globalAlpha = 0.92 * nivelNoche;
+  g.globalAlpha = 0.92 * Math.min(1, oscuro * 3);
   g.save(); g.translate(ox, oy);
   for (let i = 0; i < RACKS; i++) lucesRack(i, t);
   lucesGlobo(t); lucesPantalla(t); lucesNucleo(t); lucesMesa(t); lucesBaterias(); lucesModelos(t);
@@ -2553,6 +2556,7 @@ function pintarEstatica(){
     if (arriba === '=' || arriba === '#'){ g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(x * T, y * T, T, 3); }
     if (izq === '#'){ g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x * T, y * T, 3, T); }
   }
+  { const [c, limpia] = lienzoAparte(W, H, true); limpia.drawImage(estatica, 0, 0); paredLimpia = limpia; }   // la pared pelona, para saber dónde caben las lámparas
   enBandas(adornosFijos);      // los adornos de siempre, con medidas de antes
   enBandas(alfombrasClipping); // las zonas del Estudio de Clipping
   pintarAncho();               // el periférico, con medidas de ahora
@@ -4628,7 +4632,7 @@ function marcarLeido(id, reporte){ try { localStorage.setItem('oficina.leido.' +
 const RATO_MIN = 4;
 /* ---------- Horario de la oficina ----------
    Dentro del horario, los jefes mandan a sus agentes y cada quien hace lo suyo. Fuera de él, todos descansan, se
-   pasean o acomodan cosas, y la oficina se ve de noche, con sus lámparas prendidas. Lo que una sesión o una tarea
+   pasean o acomodan cosas, y la oficina se ve de noche, con los pasillos iluminados. Lo que una sesión o una tarea
    programada hace de verdad se muestra siempre, a la hora que sea. Va con la hora de este aparato. */
 let HORARIO = { abre: '06:00', cierra: '19:30' }, dbHorario = null, nochePrueba = 0;
 const aMinutos = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? (+m[1] % 24) * 60 + (+m[2] % 60) : null; };
@@ -5096,7 +5100,7 @@ ponerTamanoTexto(TEXTO);
 function panelHorario(aviso){
   const ya = abierta(Date.now());
   abrirPanel('HORARIO DE LA OFICINA', `<p>Ahorita está <b>${ya ? 'abierta' : 'cerrada'}</b>. Abre a las ${horaBonita(HORARIO.abre)} y cierra a las ${horaBonita(HORARIO.cierra)} (hora de este aparato).</p>
-    <p><b>Abierta:</b> los jefes mandan a sus agentes y cada quien hace lo suyo. <b>Cerrada:</b> descansan, se pasean o acomodan cosas, y la oficina se ve de noche con sus lámparas prendidas. Lo que una sesión o una tarea programada hace de verdad se ve siempre.</p>
+    <p><b>Abierta:</b> los jefes mandan a sus agentes y cada quien hace lo suyo. <b>Cerrada:</b> descansan, se pasean o acomodan cosas, y la oficina se ve de noche: los pasillos iluminados y los cuartos vacíos con la luz apagada. Lo que una sesión o una tarea programada hace de verdad se ve siempre.</p>
     <div class="fila"><span>Abre</span><span><input type="time" id="horAbre" value="${esc(HORARIO.abre)}" style="font:inherit;background:#1c1622;color:#e9dfcf;border:1px solid #4a3d5c;padding:4px 6px"></span></div>
     <div class="fila"><span>Cierra</span><span><input type="time" id="horCierra" value="${esc(HORARIO.cierra)}" style="font:inherit;background:#1c1622;color:#e9dfcf;border:1px solid #4a3d5c;padding:4px 6px"></span></div>
     <div class="botones"><button class="boton principal" id="horGuardar">Guardar horario</button><button class="boton" id="horNoche">Ver cómo se ve de noche</button></div>
@@ -5204,7 +5208,7 @@ function dibujar(t){
   for (const it of items){ if (!it.a) it.dibujar(t); else if (it.a.droide){ if (!it.a.bajo) dibujarDroide(it.a, t); } else if (!it.a.bajo && !(it.a.fase === 'trabajando' && it.a.lugar && it.a.lugar.lavadora != null)) dibujarAgente(it.a, t); }
   hilosAyuda(t);
   tallos();
-  noche();
+  sombras();
   sables(t);
   brillosOeste(t);
   if (zonaEncima){   // marco punteado sobre lo que se puede picar
@@ -5214,44 +5218,99 @@ function dibujar(t){
   }
   ctx.restore();
 }
-/* ---------- De noche: la oficina se oscurece y quedan prendidas las lámparas de pasillos y cuartos ---------- */
-let capaNoche = null, nivelNoche = 0;
-/* Lámparas de pared (apliques). Salen del mapa: en cada pared de frente que da a un cuarto o pasillo, una cada
-   ~5 casillas; y en las paredes de los lados de los cuartos y pasillos altos, una cada ~7. Cada una echa su luz
-   hacia adentro. [x de la luz, y de la luz, alcance, x del aplique, y del aplique, lado] en pixeles de ahora. */
-function lamparas(){
-  const L = [], piso = (x, y) => y >= 0 && y < ROWS && x >= 0 && x < COLS && CAMINABLE.has(MAPA[y][x]) && MAPA[y][x] !== 'D' && MAPA[y][x] !== 'E';
-  const repartir = (ini, n, paso, pon) => { const k = Math.max(1, Math.round(n / paso)); for (let i = 0; i < k; i++) pon(ini + (i + 0.5) * n / k); };
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; ){                       // paredes de frente
-    if (!(MAPA[y][x] === '=' && piso(x, y + 1))){ x++; continue; }
-    let n = 0; while (x + n < COLS && MAPA[y][x + n] === '=' && piso(x + n, y + 1)) n++;
-    const tapa = cx => [PANTALLA, { x: OX + PANTALLA_DISENO.x, y: PY(PANTALLA_DISENO.y), w: PANTALLA_DISENO.w, h: PANTALLA_DISENO.h }, { x: OX + TELE_SALA.x, y: 208 + N1 * T, w: TELE_SALA.w, h: TELE_SALA.h }, { x: OX + TELE_INTERNET.x, y: TELE_INTERNET.y, w: TELE_INTERNET.w, h: TELE_INTERNET.h }, { x: OX - 124, y: PY(1018), w: 40, h: 30 }].some(P => cx * T > P.x - 12 && cx * T < P.x + P.w + 12 && y * T > P.y - 40 && y * T < P.y + P.h);   // no encima de las pantallas (noticias, clipping)
-    repartir(x, n, 5, cx => { if (!tapa(cx)) L.push([cx * T, (y + 1) * T + 14, 54, cx * T, y * T + 5, 'frente']); });
+/* ---------- La luz: los pasillos siempre iluminados y cada cuarto con su propia luz ----------
+   Como en la vida real (reglas en src/luces.js): el cuarto está oscuro hasta que entra un monito, entonces se prende (con su
+   titubeo) y se apaga cuando sale el último. Si los que quedan están dormidos, se queda a media luz. De noche los cuartos
+   vacíos quedan muy oscuros; de día, en penumbra, porque algo de luz entra. BB-8 no prende nada: trae su propia luz.
+   · capaOscura: cómo se ve todo apagado (menos los pasillos), con la luz del pasillo que se mete por las puertas, la que
+     entra por las ventanas y lo que brilla solo (pantallas, el cerebro, las lavadoras…). Se arma una vez.
+   · cada luz tiene su dibujo de cuánto alumbra (focos de techo parejos + sus apliques).
+   · sombra: lo que se pinta encima de la oficina = la capa oscura menos las luces prendidas. Solo se rehace el cuarto
+     cuya luz está cambiando. */
+const NOCHE_MURO = 0.74, NOCHE_CUARTO = 0.85, DE_DIA = 0.5;            // qué tan oscuro: muros y pasillos sin lámpara · cuartos apagados · de día, la mitad
+const SIN_ANIMAR = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TINTE = { i: '#cfe4ff', z: '#cfe4ff', w: '#e2ebff', x: '#dccbff', v: '#fff3dc', a: '#fff3dc' }, CALIDO = '#ffd79a';   // el color de la luz de cada tipo de cuarto
+const esPasillo = c => c === 'h' || c === 'D' || c === 'E' || c === 'u', { recintos: RECINTOS, de: RECINTO_DE } = recintosDe(MAPA, esPasillo, c => CAMINABLE.has(c) || c === 'u');
+const recintoEn = (tx, ty) => tx >= 0 && ty >= 0 && tx < COLS && ty < ROWS ? RECINTO_DE[ty * COLS + tx] : -1;
+/* El Área de Dibujo y Diseño es un solo espacio sin paredes: cada zona tiene sus luces, y la franja del periférico hace de
+   pasillo (siempre prendida). [col, fila, col, fila] */
+const ESTUDIO = RECINTOS[recintoEn(75 + ALA, FILA(80))];
+const ZONAS_LUZ = [[55, 61, 63, 73], [55, 74, 63, 86], [68, 61, 76, 73], [68, 74, 76, 86]].map(([x0, y0, x1, y1]) => [x0 + ALA, FILA(y0), x1 + ALA, FILA(y1)]);
+for (const r of RECINTOS){
+  const casillas = r.piso.concat(r.pared), xs = casillas.map(c => c[0]), ys = casillas.map(c => c[1]);
+  r.camino = new Path2D(); for (const [x, y, w, h] of rectasDe(casillas)) r.camino.rect(x * T, y * T, w * T, h * T);   // piso y pared (y lo que sobresale por arriba: acomodarApliques)
+  r.suelo = new Path2D(); for (const [x, y, w, h] of rectasDe(r.piso)) r.suelo.rect(x * T, y * T, w * T, h * T);
+  r.x = Math.min(...xs) * T; r.y = Math.min(...ys) * T; r.w = (Math.max(...xs) + 1) * T - r.x; r.h = (Math.max(...ys) + 1) * T - r.y;
+  r.luces = r.id === 0 ? [] : (r === ESTUDIO ? ZONAS_LUZ : [[r.x / T, r.y / T, (r.x + r.w) / T - 1, (r.y + r.h) / T - 1]]).map(zona => ({ zona, despiertos: 0, dormidos: 0, color: TINTE[r.letra] || CALIDO }));
+}
+for (const r of RECINTOS) if (r.letra === 'D') r.luces[0].vecinas = [...new Set(r.piso.flatMap(([x, y]) => [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]).map(([x, y]) => recintoEn(x, y)).filter(i => i > 0 && i !== r.id))].map(i => RECINTOS[i].luces[0]);   // la puerta entre dos cuartos se ve prendida si alguno lo está
+function luzEn(x, y){                                                    // la luz del cuarto donde está ese punto (null en los pasillos)
+  const tx = Math.floor(x / T), ty = Math.floor(y / T), r = RECINTOS[recintoEn(tx, ty)];
+  return r && r.luces.find(l => tx >= l.zona[0] && ty >= l.zona[1] && tx <= l.zona[2] && ty <= l.zona[3]) || null;
+}
+
+/* Lámparas de pared (apliques). Se ponen solas: la página compara la pared pelona con la pared ya amueblada y las cuelga
+   nada más donde está libre (nunca sobre un librero, una ventana, un cuadro o una estación). En las paredes de frente, una
+   cada ~5 casillas; en los pasillos altos, también a los lados. */
+let LAMPARAS = [], paredLimpia = null;
+const lienzoAparte = (w, h, leer) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', leer ? { willReadFrequently: true } : undefined)]; };
+function acomodarApliques(){
+  const [, m] = lienzoAparte(W, H, true), antes = g;
+  m.drawImage(estatica, 0, 0); g = m;
+  try { enBandas(() => paredesAnimadas(0)); for (const q of [...MUEBLES].sort((a, b) => a.sortY - b.sortY)) q.dibujar(0); } finally { g = antes; }
+  const libreEn = (x, y, w, h) => {                                      // ¿la pared (o el piso) sigue pelona ahí?
+    const a = paredLimpia.getImageData(x, y, w, h).data, b = m.getImageData(x, y, w, h).data;
+    for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 8) return false;
+    return true;
+  };
+  // Los muebles y cuadros más altos que la pared (libreros, pizarrones, el calendario): esa parte se alumbra con su cuarto
+  for (const r of RECINTOS) for (const [x, y] of r.pared){
+    if (!MAPA[y - 1] || MAPA[y - 1][x] !== '#') continue;
+    const a = paredLimpia.getImageData(x * T, (y - 1) * T, T, T).data, b = m.getImageData(x * T, (y - 1) * T, T, T).data;
+    for (let i = 0; i < T; i++){
+      let alto = 0; for (let j = T - 1; j >= 0 && T - j - alto < 4; j--){ const k = (j * T + i) * 4; if (Math.abs(a[k] - b[k]) + Math.abs(a[k + 1] - b[k + 1]) + Math.abs(a[k + 2] - b[k + 2]) > 12) alto = T - j; }   // seguido, desde la pared hacia arriba
+      if (alto){ r.camino.rect(x * T + i, y * T - alto, 1, alto); const arriba = y * T - alto; if (arriba < r.y){ r.h += r.y - arriba; r.y = arriba; } }
+    }
+  }
+  const L = [], hay = (x, y) => { const c = MAPA[y] && MAPA[y][x]; return c !== 'D' && c !== 'E' && recintoEn(x, y) >= 0 && c !== '='; };
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; ){            // paredes de frente
+    if (!(MAPA[y][x] === '=' && hay(x, y + 1))){ x++; continue; }
+    let n = 0; while (x + n < COLS && MAPA[y][x + n] === '=' && hay(x + n, y + 1)) n++;
+    const Y = y * T + 5;
+    for (const X of acomodarLamparas(x * T, n * T, 5 * T, p => libreEn(p - 7, Y - 4, 14, 10))) L.push({ x: X, y: Y, lado: 'frente', r: recintoEn(x, y + 1), de: Math.max(0, x * T - X + 24), a: Math.min(48, (x + n) * T - X + 24) });   // de, a: hasta dónde llega su resplandor sin salirse de la pared
     x += n;
   }
-  for (const lado of [-1, 1]) for (let x = 1; x < COLS - 1; x++) for (let y = 0; y < ROWS; ){   // paredes de los lados
-    const muro = c => c === '#' || c === undefined;
-    if (!(piso(x, y) && muro(MAPA[y][x + lado]))){ y++; continue; }
-    let n = 0; while (y + n < ROWS && piso(x, y + n) && muro(MAPA[y + n][x + lado])) n++;
-    if ((n >= 9 && !(lado < 0 && MAPA[y][x] === 'z')) || (n >= 5 && MAPA[y][x] === 'n')) repartir(y + 1, n - 1, 7, cy => {   // la Sala de Noticias, que tiene la pared ocupada, las lleva a los lados; en Servidores y Cómputo la izquierda está llena de aparatos
-      const borde = lado < 0 ? x * T : (x + 1) * T;
-      L.push([borde - lado * 16, cy * T, 46, borde - lado * 2, cy * T, lado < 0 ? 'izq' : 'der']);
-    });
+  for (const lado of [-1, 1]) for (let x = 1; x < COLS - 1; x++) for (let y = 0; y < ROWS; ){   // los lados de los pasillos altos
+    const va = q => hay(x, q) && recintoEn(x, q) === 0 && MAPA[q][x + lado] === '#';
+    if (!va(y)){ y++; continue; }
+    let n = 0; while (y + n < ROWS && va(y + n)) n++;
+    const X = lado < 0 ? x * T + 2 : (x + 1) * T - 2;
+    if (n >= 7) for (const Y of acomodarLamparas(y * T, n * T, 7 * T, p => libreEn(lado < 0 ? X - 1 : X - 5, p - 7, 6, 14), 56)) L.push({ x: X, y: Y, lado: lado < 0 ? 'izq' : 'der', r: 0 });
     y += n;
   }
-  // Oficina Terrazas: las dos lámparas de arriba de los lados son sables de luz (azul a la izquierda, rojo a la derecha)
-  for (const l of L){
-    const tx = Math.floor(l[0] / T), ty = Math.floor(l[1] / T);
-    if (l[5] !== 'frente' && MAPA[ty] && MAPA[ty][tx] === 't' && ty < FILA(51)) l[6] = l[5] === 'izq' ? 'azul' : 'rojo';
-  }
+  for (const l of L) l.luz = l.r ? luzEn(l.x, l.lado === 'frente' ? l.y + T + 4 : l.y) : null;
+  for (const l of L) if (l.r && l.y < FILA(61) * T && RECINTOS[l.r] === ESTUDIO) l.luz = null;   // las del periférico, arriba del estudio, alumbran el paso: siempre prendidas
+  paredLimpia = null;
+  g = estatica.getContext('2d'); for (const l of L) aplique(l, false); g = antes;   // apagadas, ya son parte de la pared
   return L;
 }
-/* Los sables de luz de la Oficina Terrazas: de día solo se ve la empuñadura en la pared; de noche se prenden y
-   alumbran su lado del cuarto en lugar de las lámparas (el azul apunta hacia arriba y el rojo hacia abajo). */
-const COLOR_SABLE = { azul: ['#4fa8ff', 'rgba(80,165,255,'], rojo: ['#ff4040', 'rgba(255,64,64,'] };
+function aplique({ x, y, lado }, on){
+  if (lado === 'frente'){
+    if (!on){ R(x - 4, y - 3, 8, 7, K); R(x - 1, y + 4, 2, 2, '#8a6a3a'); }
+    R(x - 3, y - 2, 6, 5, on ? '#ffe9a0' : '#a89c86'); R(x - 2, y - 2, 4, 1, on ? '#fff8dc' : '#c4b9a2');
+  } else {
+    const izq = lado === 'izq';
+    if (!on) R(izq ? x - 1 : x - 4, y - 4, 5, 8, K);
+    R(izq ? x : x - 3, y - 3, 3, 6, on ? '#ffe9a0' : '#a89c86'); R(izq ? x + 1 : x - 2, y - 2, 1, 4, on ? '#fff8dc' : '#c4b9a2');
+  }
+}
+/* Los sables de luz de la Oficina Terrazas (azul a la izquierda, rojo a la derecha): de día solo se ve la empuñadura en la
+   pared; de noche se prenden junto con la luz del cuarto (el azul apunta hacia arriba y el rojo hacia abajo). */
+const COLOR_SABLE = { azul: ['#4fa8ff', '80,165,255'], rojo: ['#ff4040', '255,64,64'] };
 let SABLES = [];
 function prepararSables(){
-  SABLES = lamparas().filter(l => l[6]).map(l => ({ x: Math.round(l[3]), y: Math.round(l[4]) - (l[6] === 'rojo' ? 56 : 0), lado: l[5], color: l[6], arriba: l[6] === 'azul' }));   // el rojo, más arriba: no queda sobre la estación del periférico
+  const y = Math.round((FILA(43) + 4.75) * T);
+  SABLES = [{ x: (ALA + 1) * T + 2, y, lado: 'izq', color: 'azul', arriba: true }, { x: (ALA + 10) * T - 2, y: y - 56, lado: 'der', color: 'rojo', arriba: false }];   // el rojo, más arriba: no queda sobre la estación del periférico
   for (const s of SABLES) muebleN(s.y - 20, () => {                   // la empuñadura, colgada en la pared
     const x = s.lado === 'izq' ? s.x - 1 : s.x - 3, h0 = s.arriba ? s.y + 2 : s.y - 16;
     R(x - 1, h0 - 1, 6, 16, K); R(x, h0, 4, 14, '#b8c0c8'); R(x, h0, 1, 14, '#e4e8ee');
@@ -5260,125 +5319,171 @@ function prepararSables(){
     R(x + 3, h0 + 3, 1, 2, s.color === 'azul' ? '#5dff7a' : '#ff5b5b');             // el botón
   });
 }
-function sables(t){   // las hojas, encima de la noche: brillan
-  if (nivelNoche <= 0) return;
+function sables(t){   // las hojas, encima de la sombra: brillan y pintan de su color ese lado del cuarto
   for (const s of SABLES){
-    const [c, rgba] = COLOR_SABLE[s.color], x = s.lado === 'izq' ? s.x - 1 : s.x - 3, largo = 58;
-    const y0 = s.arriba ? s.y + 2 - largo : s.y - 2, brillo = nivelNoche * (0.9 + 0.1 * Math.sin(t * 37 + x));
-    g.globalAlpha = 0.18 * brillo; g.fillStyle = rgba + '1)'; g.fillRect(x - 5, y0 - 3, 14, largo + 6);
+    const luz = luzEn(s.x + (s.lado === 'izq' ? T : -T), s.y), on = nivelNoche * ((luz && luz.nivel) || 0);
+    if (on < 0.02) continue;
+    const [c, rgb] = COLOR_SABLE[s.color], x = s.lado === 'izq' ? s.x - 1 : s.x - 3, largo = Math.round(58 * Math.min(1, on * 1.2));   // la hoja sale al prenderse
+    const y0 = s.arriba ? s.y + 2 - largo : s.y - 2, brillo = on * (0.9 + 0.1 * Math.sin(t * 37 + x)), cy = y0 + largo / 2;
+    const gr = g.createRadialGradient(x + 2, cy, 0, x + 2, cy, 62); gr.addColorStop(0, `rgba(${rgb},0.4)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+    g.globalAlpha = brillo; g.fillStyle = gr; g.fillRect(s.lado === 'izq' ? x : x - 58, cy - 62, 62, 124);
+    g.globalAlpha = 0.18 * brillo; g.fillStyle = c; g.fillRect(x - 5, y0 - 3, 14, largo + 6);
     g.globalAlpha = 0.45 * brillo; R(x - 1, y0, 6, largo, c);
-    g.globalAlpha = brillo; R(x, y0 + (s.arriba ? 0 : 0), 4, largo, c); R(x + 1, y0 + 1, 2, largo - 2, '#ffffff');
+    g.globalAlpha = brillo; R(x, y0, 4, largo, c); R(x + 1, y0 + 1, 2, largo - 2, '#ffffff');
     R(x + 1, s.arriba ? y0 : y0 + largo - 1, 2, 1, c);                              // la punta redonda
     g.globalAlpha = 1;
   }
 }
-/* Hasta dónde llega la luz de una lámpara: las casillas que "ve" sin que un muro se atraviese en medio (se trazan
-   rayos de la lámpara a cada casilla). Las puertas dejan pasar la luz al cuarto de al lado. La cara de un muro (=)
-   mira hacia abajo: solo la alumbra una luz que está debajo de ella; lo de arriba de los muros (#) nunca se alumbra. */
-const OPACO = c => c === '#' || c === '=' || c === ' ' || c === undefined;
-function alcanceLuz(lx, ly, r){
-  const out = [], tx0 = Math.max(0, Math.floor((lx - r) / T)), tx1 = Math.min(COLS - 1, Math.floor((lx + r) / T));
-  const ty0 = Math.max(0, Math.floor((ly - r) / T)), ty1 = Math.min(ROWS - 1, Math.floor((ly + r) / T));
-  const ve = (tx, ty, ox, oy) => {
-    const n = Math.max(1, Math.ceil(Math.hypot(ox - lx, oy - ly) / 4));
-    for (let i = 1; i < n; i++){
-      const sx = Math.floor((lx + (ox - lx) * i / n) / T), sy = Math.floor((ly + (oy - ly) * i / n) / T);
-      if ((sx === tx && sy === ty) || (sx === Math.floor(lx / T) && sy === Math.floor(ly / T))) continue;
-      if (OPACO(MAPA[sy] && MAPA[sy][sx])) return false;
-    }
-    return true;
+
+/* Lo que brilla solo aunque el cuarto esté apagado: [x, y, radio, color, fuerza] con medidas de antes */
+const BRILLAN = [
+  [384, 497, 44, '#b98cff', 0.5],                                       // el cerebro del Cerebro Delta
+  [472, 238, 26, '#b06cff', 0.4], [408, 242, 22, '#8fd3ff', 0.25],      // el arcade y la máquina de Descanso
+  [112, 1468, 30, '#6fe8ff', 0.45], [144, 1468, 30, '#6fe8ff', 0.45],   // las lavadoras de memoria
+  [135, 816, 34, '#ffb15a', 0.4], [488, 76, 30, '#5dff9b', 0.22],       // el tablero de tiempos de Terrazas y los equipos de Internet
+  [229, 1448, 20, '#5dff7a', 0.3], [1215, 1176, 30, '#8fe3ff', 0.4], [912, 1274, 28, '#8fd3ff', 0.35],   // el monitor del Taller, el tanque y la tele chica del estudio
+];
+const VENTANAS = [[196, 17, 42, 12], [278, 217, 52, 15], [162, 418, 28, 11]];   // Escritorio, Descanso y Oficina Calleros
+let capaOscura = null, sombra = null, HALO = null, LINTERNA = null, nivelNoche = 0;
+function* armarLuces(){   // por partes, para no trabar la oficina al abrir
+  LAMPARAS = acomodarApliques(); yield;
+  const [osc, x] = lienzoAparte(W, H), [som, s] = lienzoAparte(W, H), [luz, m] = lienzoAparte(W, H), pasillos = RECINTOS[0];
+  const radial = (q, cx, cy, r, color, paradas) => {
+    const n = parseInt(color.slice(1), 16), c = `${n >> 16},${(n >> 8) & 255},${n & 255}`, gr = q.createRadialGradient(cx, cy, 0, cx, cy, r);
+    for (const [u, a] of paradas) gr.addColorStop(u, `rgba(${c},${a})`);
+    q.fillStyle = gr; q.fillRect(cx - r, cy - r, r * 2, r * 2);
   };
-  // El cuarto de la lámpara: hasta las puertas (en el umbral se alcanza a ver la luz, pero no pasa al otro cuarto)
-  const cuarto = new Set(), cola = [[Math.floor(lx / T), Math.floor(ly / T)]];
-  cuarto.add(cola[0][1] * COLS + cola[0][0]);
-  while (cola.length){
-    const [cx, cy] = cola.pop();
-    if (MAPA[cy][cx] === 'D' && cola.length + cuarto.size > 1) continue;
-    for (let d = 0; d < 4; d++){
-      const nx = cx + DX[d], ny = cy + DY[d], k = ny * COLS + nx;
-      if (nx < tx0 || nx > tx1 || ny < ty0 || ny > ty1 || cuarto.has(k) || OPACO(MAPA[ny] && MAPA[ny][nx])) continue;
-      cuarto.add(k); cola.push([nx, ny]);
-    }
-  }
-  for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++){
-    const c = MAPA[ty][tx];
-    if (c === '#' || c === undefined) continue;
-    const muro = c === '=';
-    if (muro ? !cuarto.has((ty + 1) * COLS + tx) : !cuarto.has(ty * COLS + tx)) continue;   // de otro cuarto
-    if (muro && ty * T + T > ly + 2) continue;                        // un muro de frente solo se alumbra desde abajo
-    if (Math.hypot(Math.max(Math.abs(tx * T + 8 - lx) - 8, 0), Math.max(Math.abs(ty * T + 8 - ly) - 8, 0)) > r) continue;
-    const yb = muro ? ty * T + T - 1 : ty * T + 8;                     // del muro se mira su orilla de abajo
-    if (ve(tx, ty, tx * T + 8, yb) || ve(tx, ty, tx * T + 2, muro ? yb : ty * T + 2) || ve(tx, ty, tx * T + 14, muro ? yb : ty * T + 14) ||
-        ve(tx, ty, tx * T + 2, muro ? yb : ty * T + 14) || ve(tx, ty, tx * T + 14, muro ? yb : ty * T + 2)) out.push([tx, ty]);
-  }
-  return out;
-}
-const LUZ_MAX = 0.66;   // de noche, junto a una lámpara se quita a lo más esto de la oscuridad
-function armarNoche(){
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d'), L = lamparas();
-  x.fillStyle = 'rgb(7,9,28)'; x.globalAlpha = 0.74; x.fillRect(0, 0, W, H);
-  const recorte = (casillas) => { x.beginPath(); for (const [tx, ty] of casillas) x.rect(tx * T, ty * T, T, T); x.clip(); };
-  const zonas = L.map(([lx, ly, r]) => alcanceLuz(lx, ly, r * 1.6 + 16)), rebote = L.map(([lx, ly, r]) => alcanceLuz(lx, ly, r * 3 + 16));   // con holgura: el abanico se apaga antes de la orilla
-  /* Cada aplique alumbra desde la pared hacia el cuarto: un abanico ancho pegado a la pared, que se abre y se apaga
-     poco a poco (no un círculo). Además la luz rebota y deja el cuarto en penumbra. Las luces se suman en un mapa de
-     luz que topa en 1, así dos lámparas juntas no hacen de día: lo más que se aclara la noche es LUZ_MAX. */
-  const luz = document.createElement('canvas'); luz.width = W; luz.height = H;
-  const m = luz.getContext('2d'); m.globalCompositeOperation = 'lighter';
-  const abanico = (lx, ly, r, lado, fuerza, alcance) => {
-    const frente = lado === 'frente', ox = frente ? lx : lado === 'izq' ? lx - 15 : lx + 15, oy = frente ? ly - 13 : ly;   // de donde sale: la pared
-    m.save(); m.translate(ox, oy); m.scale(frente ? 1.35 : 0.85, frente ? 0.85 : 1.35);
-    const R0 = r * alcance, gr = m.createRadialGradient(0, 0, 0, 0, 0, R0);
-    for (const [u, a] of fuerza) gr.addColorStop(u, `rgba(255,255,255,${a})`);
-    m.fillStyle = gr; m.fillRect(-R0, -R0, R0 * 2, R0 * 2); m.restore();
+  const abanico = (q, l, r, color, paradas) => {                         // la luz de un aplique: ancha pegada a la pared, se abre y se apaga poco a poco
+    const frente = l.lado === 'frente';
+    q.save(); q.translate(l.x, frente ? l.y + 8 : l.y); q.scale(frente ? 1.35 : 0.85, frente ? 0.85 : 1.35); radial(q, 0, 0, r, color, paradas); q.restore();
   };
-  const enZona = (casillas, pinta) => { m.save(); m.beginPath(); for (const [tx, ty] of casillas) m.rect(tx * T, ty * T, T, T); m.clip(); pinta(); m.restore(); };
-  L.forEach(([lx, ly, r, , , lado], i) => enZona(rebote[i], () => abanico(lx, ly, r, lado, [[0, 0.3], [0.5, 0.15], [1, 0]], 2.2)));
-  L.forEach(([lx, ly, r, , , lado], i) => enZona(zonas[i], () => abanico(lx, ly, r, lado, [[0, 1], [0.2, 0.8], [0.55, 0.35], [1, 0]], 1.05)));
-  x.globalCompositeOperation = 'destination-out'; x.globalAlpha = LUZ_MAX; x.drawImage(luz, 0, 0); x.globalAlpha = 1;
-  x.globalCompositeOperation = 'source-over';
-  L.forEach(([lx, ly, r, fx, fy, , sable], i) => {                    // el tono cálido del foco (o el color del sable), y el resplandor en la pared
-    x.save(); recorte(zonas[i]);
-    const tono = sable ? COLOR_SABLE[sable][1] : 'rgba(255,210,122,', fuerza = sable ? 0.32 : 0.2;
-    const gr = x.createRadialGradient(fx, fy, 0, fx, fy, r * (sable ? 1.3 : 1));
-    gr.addColorStop(0, tono + fuerza + ')'); gr.addColorStop(1, tono + '0)');
-    x.fillStyle = gr; x.fillRect(fx - r * 1.3, fy - r * 1.3, r * 2.6, r * 2.6);
-    const gp = x.createRadialGradient(fx, fy, 0, fx, fy, 12);
-    gp.addColorStop(0, tono + '0.45)'); gp.addColorStop(1, tono + '0)');
-    x.fillStyle = gp; x.fillRect(fx - 12, fy - 12, 24, 24);
+  // Los pasillos: luz pareja, y más junto a cada lámpara
+  m.globalCompositeOperation = 'lighter';
+  m.save(); m.clip(pasillos.camino); m.fillStyle = 'rgba(255,215,154,0.56)'; m.fill(pasillos.camino); m.restore();
+  if (ESTUDIO){                                                         // la franja del periférico en el estudio hace de pasillo
+    m.save(); m.clip(ESTUDIO.camino);
+    for (let y = FILA(63); y <= FILA(86); y += 4) radial(m, (ALA + 65.5) * T + 8, y * T, 5 * T, CALIDO, [[0, 0.42], [0.5, 0.2], [1, 0]]);
+    m.restore();
+  }
+  for (const l of LAMPARAS) if (!l.luz){ m.save(); m.clip(RECINTOS[l.r].camino); abanico(m, l, 62, CALIDO, [[0, 0.75], [0.3, 0.5], [0.65, 0.2], [1, 0]]); m.restore(); }
+  yield;
+  // Todo apagado
+  x.fillStyle = `rgba(7,9,28,${NOCHE_MURO})`; x.fillRect(0, 0, W, H);
+  for (const r of RECINTOS) if (r.id){ x.save(); x.clip(r.camino); x.clearRect(r.x, r.y, r.w, r.h); x.fillStyle = `rgba(7,9,28,${NOCHE_CUARTO})`; x.fillRect(r.x, r.y, r.w, r.h); x.restore(); }
+  x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.9; x.drawImage(luz, 0, 0);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 0.06; x.drawImage(luz, 0, 0); x.globalAlpha = 1;
+  yield;
+  // La luz del pasillo que se mete por las puertas, y la de la calle por las ventanas: un trapecio en el piso que se va apagando
+  const entra = (r, lado, x0, y0, x1, y1, largo, abre, fuerza, color) => {   // de (x0,y0) a (x1,y1) = el hueco por donde entra
+    const [dx, dy] = { abajo: [0, 1], arriba: [0, -1], der: [1, 0], izq: [-1, 0] }[lado], alLado = [Math.abs(dy) * abre, Math.abs(dx) * abre];
+    const forma = new Path2D(); forma.moveTo(x0, y0); forma.lineTo(x1, y1); forma.lineTo(x1 + dx * largo + alLado[0], y1 + dy * largo + alLado[1]); forma.lineTo(x0 + dx * largo - alLado[0], y0 + dy * largo - alLado[1]); forma.closePath();
+    const gr = c => { const q = x.createLinearGradient(x0, y0, x0 + dx * largo, y0 + dy * largo); q.addColorStop(0, `rgba(${c},1)`); q.addColorStop(1, `rgba(${c},0)`); return q; };
+    x.save(); x.clip(r.suelo);
+    x.globalCompositeOperation = 'destination-out'; x.globalAlpha = fuerza; x.fillStyle = gr('0,0,0'); x.fill(forma);
+    x.globalCompositeOperation = 'source-over'; x.globalAlpha = 0.12; x.fillStyle = gr(color); x.fill(forma);
     x.restore();
-  });
-  for (const [P, y] of [[TELE_SALA, TELE_SALA.y + N1 * T], [PANTALLA_DISENO, PY(PANTALLA_DISENO.y)], [TELE_INTERNET, TELE_INTERNET.y]]){   // las pantallas grandes siguen prendidas de noche y alumbran el piso
-    const X = OX + P.x, gr = x.createRadialGradient(X + P.w / 2, y + P.h, 0, X + P.w / 2, y + P.h, P.w * 0.62);
-    x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.85; x.fillStyle = '#000'; x.fillRect(X + 3, y + 3, P.w - 6, P.h - 6);
-    gr.addColorStop(0, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 1; x.fillStyle = gr; x.fillRect(X, y + P.h, P.w, P.w * 0.5);
-    x.globalCompositeOperation = 'source-over';
+  };
+  for (const r of RECINTOS) if (r.id) for (const [lado, k, a, b] of bocasDe(r, (tx, ty) => recintoEn(tx, ty) === 0 && esPasillo(MAPA[ty][tx]))){
+    const de0 = a * T + 2, a0 = (b + 1) * T - 2;
+    if (lado === 'abajo') entra(r, lado, de0, k * T, a0, k * T, 54, 14, 0.6, '255,215,154'); else if (lado === 'arriba') entra(r, lado, de0, (k + 1) * T, a0, (k + 1) * T, 54, 14, 0.6, '255,215,154');
+    else if (lado === 'der') entra(r, lado, k * T, de0, k * T, a0, 54, 14, 0.6, '255,215,154'); else entra(r, lado, (k + 1) * T, de0, (k + 1) * T, a0, 54, 14, 0.6, '255,215,154');
   }
-  for (const [lx, ly, r, fx, fy, lado, sable] of L){
-    if (sable) continue;                                               // los sables se dibujan aparte
-    x.globalAlpha = 1; const X = Math.round(fx), Y = Math.round(fy);
-    if (lado === 'frente'){                                                                          // aplique visto de frente
-      x.fillStyle = K; x.fillRect(X - 4, Y - 3, 8, 7); x.fillStyle = '#8a6a3a'; x.fillRect(X - 1, Y + 3, 2, 2);
-      x.fillStyle = '#ffe9a0'; x.fillRect(X - 3, Y - 2, 6, 4); x.fillStyle = '#fff8dc'; x.fillRect(X - 2, Y - 2, 4, 1);
-    } else {                                                                                         // aplique de lado, pegado a la pared
-      const d = lado === 'izq' ? 1 : -1;
-      x.fillStyle = K; x.fillRect(lado === 'izq' ? X - 1 : X - 4, Y - 4, 5, 8);
-      x.fillStyle = '#ffe9a0'; x.fillRect(lado === 'izq' ? X : X - 3, Y - 3, 3, 6); x.fillStyle = '#fff8dc'; x.fillRect(lado === 'izq' ? X + 1 + d - 1 : X - 2, Y - 2, 1, 4);
-    }
+  for (const [vx, vy, vw, vh] of VENTANAS){
+    const X = OX + vx, Y = PY(vy), r = RECINTOS[recintoEn(Math.floor((X + vw / 2) / T), Math.floor(Y / T) + 2)]; if (!r) continue;
+    x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.9; x.fillStyle = '#000'; x.fillRect(X, Y, vw, vh); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+    entra(r, 'abajo', X, Y + vh, X + vw, Y + vh, 74, 12, 0.34, '150,190,255');
   }
-  return c;
+  for (const [P, X, Y] of [[TELE_SALA, OX + TELE_SALA.x, TELE_SALA.y + N1 * T], [PANTALLA_DISENO, OX + PANTALLA_DISENO.x, PY(PANTALLA_DISENO.y)], [TELE_INTERNET, OX + TELE_INTERNET.x, TELE_INTERNET.y], [PANTALLA, PANTALLA.x, PANTALLA.y]]){   // las pantallas grandes siguen prendidas y alumbran el piso
+    x.globalCompositeOperation = 'destination-out'; x.globalAlpha = 0.88; x.fillStyle = '#000'; x.fillRect(X + 3, Y + 3, P.w - 6, P.h - 6);
+    x.globalAlpha = 1; radial(x, X + P.w / 2, Y + P.h, P.w * 0.62, '#000000', [[0, 0.42], [1, 0]]);
+    x.globalCompositeOperation = 'source-over'; radial(x, X + P.w / 2, Y + P.h, P.w * 0.62, '#7fb4ff', [[0, 0.09], [1, 0]]);
+  }
+  for (const [bx, by, r, color, f] of BRILLAN){
+    const X = OX + bx, Y = PY(by), rec = RECINTOS[recintoEn(Math.floor(X / T), Math.floor(Y / T))]; if (!rec) continue;
+    x.save(); x.clip(rec.camino);
+    x.globalCompositeOperation = 'destination-out'; radial(x, X, Y, r, '#000000', [[0, f * 1.3], [0.45, f * 0.8], [1, 0]]);
+    x.globalCompositeOperation = 'source-over'; radial(x, X, Y, r, color, [[0, f * 0.35], [1, 0]]); x.restore();
+  }
+  yield;
+  // La luz de cada cuarto: focos de techo repartidos parejo, más sus apliques
+  for (const r of RECINTOS) for (const l of r.luces){
+    const [c0, f0, c1, f1] = l.zona, abierta = r.luces.length > 1, orilla = abierta ? 72 : 0;
+    l.x = Math.max(r.x, c0 * T - orilla); l.y = abierta ? Math.max(r.y, f0 * T - orilla) : r.y;
+    const w = Math.min(r.x + r.w, (c1 + 1) * T + orilla) - l.x, h = Math.min(r.y + r.h, (f1 + 1) * T + orilla) - l.y, [c, q] = lienzoAparte(w, h);
+    q.translate(-l.x, -l.y); q.clip(r.camino); q.globalCompositeOperation = 'lighter';
+    if (!abierta){ q.globalAlpha = 0.6; q.fillStyle = l.color; q.fill(r.camino); q.globalAlpha = 1; }
+    const y0 = f0 * T + (abierta ? 0 : T), ancho = (c1 - c0 + 1) * T, alto = (f1 + 1) * T - y0, nx = Math.max(1, Math.round(ancho / 76)), ny = Math.max(1, Math.round(alto / 76));
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++)
+      radial(q, c0 * T + (i + 0.5) * ancho / nx, y0 + (j + 0.5) * alto / ny, abierta ? 104 : 84, l.color, abierta ? [[0, 0.85], [0.45, 0.6], [1, 0]] : [[0, 0.5], [0.4, 0.3], [1, 0]]);
+    for (const a of LAMPARAS) if (a.luz === l) abanico(q, a, 44, CALIDO, [[0, 0.5], [0.4, 0.25], [1, 0]]);
+    l.c = c; yield;
+  }
+  const [halo, h] = lienzoAparte(48, 48); radial(h, 24, 24, 24, '#ffd27a', [[0, 0.6], [0.35, 0.25], [1, 0]]); HALO = halo; LINTERNA = lienzoAparte(80, 80);
+  capaOscura = osc; sombra = som; sombra.x = s; sombra.sube = 0; sombra.base = -1;
 }
-function noche(){
-  const ahora = Date.now(), meta = !abierta(ahora) || ahora < nochePrueba ? 1 : 0;
-  nivelNoche += (meta - nivelNoche) * 0.04;                           // se prende y se apaga poco a poco
-  if (Math.abs(meta - nivelNoche) < 0.01) nivelNoche = meta;
-  if (nivelNoche <= 0) return;
-  if (!capaNoche){                                                    // se arma aparte, sin trabar la oficina al abrir
-    if (!noche.armando && !noche.falla){ noche.armando = true; setTimeout(() => { try { capaNoche = armarNoche(); } catch (e) { noche.falla = true; } noche.armando = false; }, 60); }   // si no se puede, la oficina sigue sin la capa de noche
-    return;
+function prepararLuces(){   // va armando de a poquito; mientras, la oficina se ve sin sombras. Si algo falla, se queda así
+  const pasos = armarLuces(), sigue = () => { try { const t = performance.now(); while (performance.now() - t < 10) if (pasos.next().done) return; setTimeout(sigue, 0); } catch (e) { console.warn('Sin luces:', e); } };
+  setTimeout(sigue, 60);
+}
+const sombraDe = l => (nivelNoche + (1 - nivelNoche) * DE_DIA) * (1 - 0.92 * (l ? l.nivel || 0 : 1));   // qué tan a oscuras está un cuarto ahorita: 0 claro, 1 lo más oscuro
+function pintarSombra(r){
+  const s = sombra.x, n = nivelNoche;
+  s.save(); s.clip(r.camino); s.clearRect(r.x, r.y, r.w, r.h);
+  s.globalAlpha = n + (1 - n) * DE_DIA; s.drawImage(capaOscura, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+  for (const l of r.luces) if (l.nivel > 0){
+    s.globalCompositeOperation = 'destination-out'; s.globalAlpha = l.nivel * 0.94; s.drawImage(l.c, l.x, l.y);
+    if (n < 1){ s.globalAlpha = l.nivel * (1 - n); s.drawImage(l.c, l.x, l.y); }   // de día, prendido queda como si no hubiera sombra
+    s.globalCompositeOperation = 'source-over'; s.globalAlpha = 0.06 * l.nivel * n; if (n > 0) s.drawImage(l.c, l.x, l.y);
   }
-  const v = vista, vx = Math.floor(v.x), vy = Math.floor(v.y), vw = Math.ceil(v.w) + 1, vh = Math.ceil(v.h) + 1;
-  ctx.globalAlpha = nivelNoche; ctx.drawImage(capaNoche, vx, vy, vw, vh, vx, vy, vw, vh); ctx.globalAlpha = 1;
+  s.restore();
+}
+function iluminar(ahora, dt){   // quién está en cada cuarto y cómo va su luz
+  const meta = !abierta(ahora) || ahora < nochePrueba ? 1 : 0;
+  nivelNoche += (meta - nivelNoche) * 0.04;                           // anochece y amanece poco a poco
+  if (Math.abs(meta - nivelNoche) < 0.01 || !sombra) nivelNoche = meta;
+  if (!sombra) return;
+  for (const r of RECINTOS) for (const l of r.luces) l.despiertos = l.dormidos = 0;
+  for (const a of agentes.values()){
+    if (a.droide || a.bajo || a.viaja) continue;                       // quien va por el periférico no prende los cuartos por donde pasa
+    const l = luzEn(a.x, a.y - 2); if (!l) continue;
+    const duerme = a.fase === 'trabajando' && !a.paseo && (a.zzz || a.lugar && (a.lugar.cama || a.lugar.lavadora != null));
+    if (duerme) l.dormidos++; else l.despiertos++;
+  }
+  const cambioNoche = sombra.base !== nivelNoche;
+  for (const r of RECINTOS){
+    let cambia = cambioNoche;
+    for (const l of r.luces){ const antes = l.nivel; let meta = metaDeLuz(l.despiertos, l.dormidos);
+      if (r.letra === 'z' && !meta && sala().trabajan.length) meta = TENUE;   // con los servidores trabajando, su cuarto queda a media luz
+      if (l.vecinas && !l.despiertos) l.meta = l.nivel = Math.max(0, ...l.vecinas.map(v => v.nivel || 0)); else avanzarLuz(l, meta, ahora, dt, SIN_ANIMAR); if (l.nivel !== antes) cambia = true; }
+    if (cambia && r.id) pintarSombra(r);
+  }
+  if (cambioNoche){                                                    // muros y pasillos: solo de noche
+    const s = sombra.x; s.save(); const fuera = new Path2D(); fuera.rect(0, 0, W, H); for (const r of RECINTOS) if (r.id) fuera.addPath(r.camino);
+    s.clip(fuera, 'evenodd'); s.clearRect(0, 0, W, H); s.globalAlpha = nivelNoche; s.drawImage(capaOscura, 0, 0); s.restore();
+    sombra.base = nivelNoche;
+  }
+  sombra.sube = Math.min(1, sombra.sube + dt * 2.5);                   // al abrir la oficina, las sombras entran suave
+}
+function sombras(){
+  if (!sombra) return;
+  const v = vista, vx = Math.max(0, Math.floor(v.x)), vy = Math.max(0, Math.floor(v.y)), vw = Math.min(W - vx, Math.ceil(v.w) + 1), vh = Math.min(H - vy, Math.ceil(v.h) + 1);
+  if (vw <= 0 || vh <= 0) return;
+  // BB-8 trae su propia luz: se le abre un hueco a la sombra donde anda, y luego se deja como estaba
+  const suLuz = rolo && !rolo.bajo && rolo.x > vx - 40 && rolo.x < vx + vw + 40 && rolo.y > vy - 40 && rolo.y < vy + vh + 50 ? luzEn(rolo.x, rolo.y - 2) : null, s = sombra.x;
+  const alumbra = suLuz && sombraDe(suLuz) > 0.1, bx = alumbra ? Math.round(rolo.x) - 40 : 0, by = alumbra ? Math.round(rolo.y) - 48 : 0;
+  if (alumbra){
+    const [c, q] = LINTERNA; q.globalCompositeOperation = 'copy'; q.drawImage(sombra, bx, by, 80, 80, 0, 0, 80, 80);
+    s.save(); s.clip(RECINTOS[recintoEn(Math.floor(rolo.x / T), Math.floor((rolo.y - 2) / T))].camino); s.globalCompositeOperation = 'destination-out'; s.globalAlpha = 1; s.drawImage(HALO, bx, by, 80, 80); s.drawImage(HALO, bx + 12, by + 12, 56, 56); s.restore();
+    g.globalAlpha = sombra.sube; g.drawImage(sombra, vx, vy, vw, vh, vx, vy, vw, vh);
+    s.clearRect(bx, by, 80, 80); s.drawImage(c, bx, by);
+  } else { g.globalAlpha = sombra.sube; g.drawImage(sombra, vx, vy, vw, vh, vx, vy, vw, vh); }
+  for (const l of LAMPARAS){                                           // los focos prendidos, con su resplandor en la pared
+    const on = (l.luz ? l.luz.nivel : 1) * sombra.sube; if (on <= 0 || l.x < vx - 24 || l.x > vx + vw + 24 || l.y < vy - 24 || l.y > vy + vh + 24) continue;
+    g.globalAlpha = on * (0.35 + 0.65 * nivelNoche); const de = l.lado === 'izq' ? 22 : l.de || 0, a = l.lado === 'der' ? 26 : l.a || 48, arriba = l.lado === 'frente' ? 19 : 0;   // el resplandor se queda en su pared, no se sube al muro
+    g.drawImage(HALO, de, arriba, a - de, 48 - arriba, l.x - 24 + de, l.y - 24 + arriba, a - de, 48 - arriba);
+    g.globalAlpha = on; aplique(l, true);
+  }
+  g.globalAlpha = 1;
 }
 let anterior = 0;
 function bucle(ms){
@@ -5391,6 +5496,7 @@ function bucle(ms){
   droide(dt);
   for (const a of [...agentes.values()]) moverAgente(a, dt);
   camara();
+  iluminar(Date.now(), dt);
   letrerosActivos();
   letrerosProcesos();
   ubicarVinetas();
@@ -5401,7 +5507,7 @@ function bucle(ms){
 
 /* ?depurar: deja ver por dentro desde la consola (para pruebas) */
 const DEPURAR = new URLSearchParams(location.search).has('depurar'), TIEMPOS = [];
-if (DEPURAR) window.oficinaDepurar = { droide: () => rolo, basuraAhora, SITIOS, panelDroide, armarNoche, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k] };
+if (DEPURAR) window.oficinaDepurar = { droide: () => rolo, basuraAhora, SITIOS, panelDroide, RECINTOS, luzEn, lamparas: () => LAMPARAS, sombraDe, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k] };
 
 /* ---------- Arranque ---------- */
 construirMuebles();
@@ -5412,6 +5518,7 @@ PUNTOS_PASEO = PUNTOS_PASEO.filter(p => caminable(p[0], p[1]));
 crearDroide();
 pintarEstatica();
 prepararSables();
+prepararLuces();
 ajustarEscala();
 escenario.scrollLeft = centroX();   // al abrir, el cuerpo de en medio al centro (las alas, a los lados)
 vigilarLados();

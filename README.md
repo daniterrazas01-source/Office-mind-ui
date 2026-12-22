@@ -78,7 +78,17 @@ Si una sesión o un monito está usando un agente (subagente), el agente sale co
 
 **Descanso** tiene dos sillones frente a frente, con la mesita en medio (el rojo de arriba y uno azul de espaldas abajo): ocho lugares para que los que descansan se sienten y no anden por cualquier lado.
 
-En la **Oficina Terrazas**, las dos lámparas de arriba de los lados son **sables de luz** (`prepararSables()`, `sables()`): el azul en la pared izquierda apuntando hacia arriba y el rojo en la derecha apuntando hacia abajo. De día solo se ve la empuñadura; de noche se prenden (la hoja brilla encima de la oscuridad, con un ligero parpadeo) y alumbran su lado del cuarto con su color, en lugar de esas lámparas.
+En la **Oficina Terrazas** hay dos **sables de luz** en las paredes de los lados (`prepararSables()`, `sables()`): el azul a la izquierda apuntando hacia arriba y el rojo a la derecha apuntando hacia abajo. De día solo se ve la empuñadura; de noche se prenden junto con la luz del cuarto.
+
+### La luz
+
+Como en la vida real (`src/luces.js`, sección "La luz" de `oficina.html`):
+
+- **Los pasillos siempre están iluminados.** Cada cuarto está oscuro hasta que entra un monito: se prende con un titubeo y se apaga 1.5 s después de que sale el último. De noche los vacíos quedan muy oscuros; de día, en penumbra (`DE_DIA`).
+- **Si todos los que están adentro duermen, queda a media luz** (`TENUE`). BB-8 no prende nada: trae su propia luz. Quien viaja por el periférico tampoco. Servidores y Cómputo queda a media luz mientras haya alguien trabajando.
+- **El Área de Dibujo y Diseño** es un solo espacio, así que cada zona tiene sus luces (`ZONAS_LUZ`) y la franja del periférico hace de pasillo.
+- **Las lámparas se acomodan solas** (`acomodarApliques`): al abrir, la página compara la pared pelona con la amueblada y las pone nada más donde está libre, nunca encima de un librero, una ventana, un cuadro o una estación. Si se mueve un mueble, no hay que tocar nada.
+- **A oscuras se ve** la luz del pasillo que entra por las puertas, la de la calle por las ventanas (`VENTANAS`), las pantallas y lo que brilla solo (`BRILLAN`: el cerebro, el arcade, las lavadoras…).
 
 ### Las alas: la oficina es una T invertida
 
