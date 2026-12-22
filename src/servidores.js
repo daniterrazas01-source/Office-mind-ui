@@ -2,27 +2,35 @@
 export const RACKS = 8;
 export const COLORES_RACK = ['#ff4d6d', '#ff9f43', '#ffe14d', '#5dff7a', '#3fe0d0', '#4fa3ff', '#a07bff', '#ff6be0'];
 
-// lista = [{ id, trabaja }] (los que están en la oficina) · antes = Map id -> rack de la vuelta pasada.
-// Cada quien conserva su rack; si no hay libres, el que trabaja le gana el lugar a uno que solo espera, y con más de
-// ocho trabajando se comparten (el de menos gente). Quien espera y ya no cupo se queda sin rack.
-export function repartirRacks(antes, lista, cuantos = RACKS) {
-  const quien = Array.from({ length: cuantos }, () => []), sale = new Map();
-  const poner = (x, n) => { quien[n].push(x); sale.set(x.id, n); };
-  const trabajan = lista.filter((x) => x.trabaja), esperan = lista.filter((x) => !x.trabaja);
-  const libre = () => quien.findIndex((q) => !q.length);
-  const conserva = (x) => { const n = antes.get(x.id); if (n !== undefined && n < cuantos && !quien[n].length) poner(x, n); };
-  trabajan.forEach(conserva);
-  const reservados = new Set(esperan.map((x) => antes.get(x.id)).filter((n) => n !== undefined));
-  for (const x of trabajan) if (!sale.has(x.id)) {
-    let n = quien.findIndex((q, i) => !q.length && !reservados.has(i));   // de preferencia uno que nadie esté apartando
-    if (n < 0) n = libre();
-    if (n < 0) n = quien.reduce((m, q, i) => (q.length < quien[m].length ? i : m), 0);
-    poner(x, n);
-  }
-  esperan.forEach(conserva);
-  for (const x of esperan) if (!sale.has(x.id)) { const n = libre(); if (n >= 0) poner(x, n); }
+// ids = los que están trabajando ahorita (nadie más prende rack) · antes = Map id -> el último rack que usó cada quien.
+// Cada quien regresa a su rack de siempre si está libre; con más de ocho trabajando se comparten (el de menos gente).
+export function repartirRacks(antes, ids, cuantos = RACKS) {
+  const cuantosHay = Array(cuantos).fill(0), sale = new Map();
+  const poner = (id, n) => { cuantosHay[n]++; sale.set(id, n); };
+  for (const id of ids) { const n = antes.get(id); if (n !== undefined && n < cuantos && !cuantosHay[n]) poner(id, n); }
+  for (const id of ids) if (!sale.has(id)) poner(id, cuantosHay.indexOf(Math.min(...cuantosHay)));
   return sale;
 }
+
+// Qué tipo de trabajo es, según lo que dice que hace: de ahí sale el color de la onda de la pantalla
+export const TIPOS = {
+  calma: ['En calma u otro trabajo', '#7fd0ff'], codigo: ['Programar y probar', '#5dff9b'], lectura: ['Leer y revisar', '#ffc857'],
+  internet: ['Buscar en internet', '#b39bff'], video: ['Video, render e imagen', '#ff8a4d'], equipo: ['Trabajar con ayudantes', '#ff8fc0'],
+};
+export function tipoDeTrabajo(texto) {
+  const t = String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/render|blender|ffmpeg|video|\bclips?\b|imagen|fotograf|miniatura|portada|animaci|dibuj|disen|\.(mp4|mov|png|jpe?g|webp|gif|blend)\b/.test(t)) return 'video';
+  if (/ayudante|\b(sub)?agente|deleg|coordin|workflow/.test(t)) return 'equipo';
+  if (/internet|\bweb\b|noticia|pagina|naveg|descarg|\burl\b|online|precios/.test(t)) return 'internet';
+  if (/edit|escrib|program|codigo|corrig|correg|arregl|prueba|probar|\btests?\b|compil|instal|public|guard|commit|\.(js|mjs|ts|py|html|css|json|m)\b/.test(t)) return 'codigo';
+  if (/ley|leer|revis|busca|analiz|explor|estudi|investig|\bver\b|mirando|pensa|plan/.test(t)) return 'lectura';
+  return 'calma';
+}
+
+// Qué tanto de su capacidad usa un monito, según su esfuerzo: bajo 20, medio 40, alto 60, extra alto 80, máximo o ultracode 100.
+// Desde MUCHO su rack se pone morado pixeleado, como el ultracode.
+export const MUCHO = 70;
+export function capacidadDe(esfuerzo, ultra) { return ultra ? 100 : Math.min(5, Math.max(1, esfuerzo || 2)) * 20; }   // sin dato, medio
 
 // La potencia: se suma el esfuerzo (1 a 5) de los que trabajan; cuatro en su máximo ya es el 100 %.
 export const TOPE_POTENCIA = 20;
