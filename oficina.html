@@ -3551,8 +3551,8 @@ function teleSala(t){
 const filaDeTele = (a, area, jefe) => `<div class="tarjeta" style="border-left-color:${(TELE_AREA[area] || [0, '#9fb3cf'])[1]}"><i class="tipo">${esc(String(NOMBRE_AREA[area] || area).toUpperCase())}</i><b>${esc(a.nombre)}${jefe ? ' · con ' + esc(jefe) : ''}</b><div>${esc(a.actividadCruda || a.textoPendiente || 'Trabajando')}</div></div>`;
 function panelTeleSala(){
   const lista = enLaTele(), piso = [...agentes.values()].filter(a => a.aCargo === 'ayudante' && trabajandoAhora(a));
-  abrirPanel('LA TELE DE LA SALA DE JUNTAS', lista.length ? `<p>Esto está haciendo cada quien ahorita:</p>` + lista.map(v => filaDeTele(v.a, v.area, v.jefe)).join('')
-      + (piso.length ? `<p>Y a ${piso.length === 1 ? 'esta la' : 'estas las'} anda viendo el Ayudante, en el piso:</p>` + piso.map(a => filaDeTele(a, areaDeTele(a), 'el Ayudante')).join('') : '')
+  abrirPanel('LA TELE DE LA SALA DE JUNTAS', lista.length + piso.length ? (lista.length ? `<p>Esto está haciendo cada quien ahorita:</p>` : '') + lista.map(v => filaDeTele(v.a, v.area, v.jefe)).join('')
+      + (piso.length ? `<p>${lista.length ? 'Y a' : 'A'} ${piso.length === 1 ? 'esta la' : 'estas las'} anda viendo el Ayudante, en el piso:</p>` + piso.map(a => filaDeTele(a, areaDeTele(a), 'el Ayudante')).join('') : '')
     : '<p>Ahorita ninguna sesión está usando agentes y nadie anda supervisando.</p><p class="meta">Cuando una sesión use agentes, o Calleros o DragTree se pongan a vigilar, aquí y en la tele sale qué hace cada uno y en qué área.</p>');
 }
 function panelPantallaDiseno(){
@@ -4298,7 +4298,7 @@ function salir(a){
 function llegar(a){
   if (a.fase === 'saliendo'){ a.el.remove(); a.elNombre.remove(); agentes.delete(a.id); return; }
   a.fase = 'trabajando'; a.dir = a.lugar ? a.lugar.dir : 'abajo'; a.ruta = [];
-  if (a.ronda){ a.enPiso = true; a.rondaHasta = performance.now() / 1000 + entre(9, 16) * Math.max(PRISA, 0.3); }
+  if (a.ronda){ a.enPiso = !a.informa; if (a.informa) darInforme(a); a.rondaHasta = performance.now() / 1000 + entre(9, 16) * Math.max(PRISA, 0.3); }
   if (a.paseo && a.areaDestino === 'descanso') a.paseo.hasta = performance.now() / 1000 + a.paseo.quieto;   // llegó a su punto de paseo
   ponerTexto(a, a.textoPendiente, true);
 }
@@ -4351,11 +4351,52 @@ function pasear(){
    que le tocan (a.ronda), la ve trabajar un rato, anota y sigue; entre vuelta y vuelta camina por el área. */
 const LE_DICE = [n => 'Checando a ' + n, n => '¿Cómo vas, ' + n + '?', n => 'Viendo trabajar a ' + n, n => 'Anotando el avance de ' + n];
 const EN_EL_PISO = ['Dando la vuelta por el piso', 'Todo en orden por aquí', 'Revisando que no falte nada'];
+/* De noche Calleros descansa en su oficina y el Ayudante cuida solo a todos los de diseño. Cada rato, y cuando alguien deja de
+   trabajar, va por el periférico a pasarle el informe: quién sigue, en qué anda y quién ya se fue a descansar (sale en la ficha). */
+const CADA_INFORME = 10 * 60000, ENTRE_INFORMES = 90000, LEE_INFORME = 20000;
+let INFORMES = [], ULTIMO_INFORME = 0;
+const EN_GUARDIA = new Map();                        // a quién ha cuidado esta noche desde el último informe: id -> nombre
+const yaDescansan = a => [...EN_GUARDIA.keys()].filter(id => !a.ronda.includes(id));
+const jefeDeNoche = () => [...agentes.values()].find(a => a.rol === 'supervisor' && a.casa === 'calleros' && a.fase === 'trabajando' && a.lugar);
+function tocaInforme(a){
+  if (!a.guardia || !a.enPiso) return false;
+  const van = Date.now() - ULTIMO_INFORME;
+  return ULTIMO_INFORME ? van > CADA_INFORME || van > ENTRE_INFORMES && yaDescansan(a).length > 0 : a.parada > a.ronda.length;   // el primero, después de darle una vuelta a todos
+}
+function irAInformar(a, jefe, libre){
+  const area = jefe.lugar.area, visitas = LUGARES.calleros[1], enfrente = { tx: visitas.tx + 1, ty: visitas.ty, dir: 'arriba' };   // de pie frente a su escritorio, entre las dos sillas
+  const p = jefe.lugar.jefe && libre(enfrente.tx, enfrente.ty) ? enfrente : puestoParaVer(jefe.lugar, caminable, libre);
+  if (!p) return false;
+  const inicio = casillaInicio(a);
+  liberar(a); EXTRA[area].set(a.id, { tx: p.tx, ty: p.ty });
+  a.lugar = { area, idx: -1, tx: p.tx, ty: p.ty, x: p.tx * T + 8, y: p.ty * T + 13, dir: p.dir, sentado: false, silla: null };
+  a.areaDestino = area; a.viendo = ''; a.informa = true; a.enPiso = false; a.textoPendiente = 'Informe, jefe';
+  a.ruta = construirRuta(a, inicio, a.lugar); a.fase = 'caminando'; ponerTexto(a, 'Voy a pasarle el informe al jefe', false);
+  return true;
+}
+function darInforme(a){
+  const siguen = a.ronda.map(id => agentes.get(id)).filter(x => x && trabajandoAhora(x)), idos = yaDescansan(a), ya = idos.map(id => EN_GUARDIA.get(id));
+  a.textoPendiente = 'Informe, jefe: ' + (ya.length ? (ya.length === 1 ? ya[0] + ' ya descansa' : ya.length + ' ya descansan') + (siguen.length ? ` y ${siguen.length === 1 ? 'sigue' : 'siguen'} ${siguen.length}` : '')
+    : siguen.length === 1 ? siguen[0].nombre + ' sigue trabajando' : siguen.length + ' trabajando, todo en orden');
+  INFORMES.unshift({ cuando: Date.now(), siguen: siguen.map(x => ({ nombre: x.nombre, hace: x.actividadCruda || x.textoPendiente || 'Trabajando', area: x.areaDestino })), ya }); INFORMES.length = Math.min(INFORMES.length, 6);
+  ULTIMO_INFORME = Date.now(); for (const id of idos) EN_GUARDIA.delete(id);
+  const jefe = jefeDeNoche();
+  if (jefe && jefe.estadoTxt !== 'trabajando'){ jefe.zzz = false; jefe.textoPendiente = jefe.plan = 'Gracias, síguele'; ponerTexto(jefe, jefe.textoPendiente, true); }   // se despierta tantito a leerlo
+}
+function htmlInformes(){
+  const hora = c => { const d = new Date(c); return horaBonita(d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0')); };
+  const uno = n => `<div class="tarjeta" style="border-left-color:#ffd23f"><b>Informe de las ${hora(n.cuando)}</b>` + n.siguen.map(s => `<div>${esc(s.nombre)} · ${esc(NOMBRE_AREA[s.area] || '')}: ${esc(s.hace)}</div>`).join('')
+    + (n.ya.length ? `<div><i>Ya ${n.ya.length === 1 ? 'descansa' : 'descansan'}:</i> ${esc(n.ya.join(', '))}</div>` : '') + '</div>';
+  return !INFORMES.length ? '' : uno(INFORMES[0]) + (INFORMES.length > 1 ? `<details class="fcNota"><summary><span>Informes anteriores</span></summary><div>${INFORMES.slice(1).map(uno).join('')}</div></details>` : '');
+}
 const enSuPuesto = a => !!a && a.fase === 'trabajando' && !!a.lugar && AREAS_DISENO.includes(a.lugar.area);
 function siguienteParada(a, deGolpe){
   const parados = new Set(); for (const o of agentes.values()) if (o !== a && o.lugar) parados.add(o.lugar.ty * COLS + o.lugar.tx);
-  for (const area of [...AREAS_DISENO, 'lounge de diseno']) for (const l of LUGARES[area]) parados.add(l.ty * COLS + l.tx);   // no le quita su lugar a nadie
+  for (const area of [...AREAS_DISENO, 'lounge de diseno', 'calleros']) for (const l of LUGARES[area]) parados.add(l.ty * COLS + l.tx);   // no le quita su lugar a nadie
   const libre = (x, y) => caminable(x, y) && MAPA[y][x] !== 'D' && !parados.has(y * COLS + x), vuelta = [...a.ronda, null];
+  const jefe = tocaInforme(a) && jefeDeNoche();
+  a.informa = false;
+  if (jefe && irAInformar(a, jefe, libre)) return;
   for (let i = 0; i < vuelta.length; i++){
     const id = vuelta[a.parada++ % vuelta.length], quien = id && agentes.get(id);
     let area, p, texto;
@@ -4584,9 +4625,9 @@ function procesar(datos){
     const estado = inactivo ? 'inactivo' : String(r.estado || 'trabajando').toLowerCase();
     a.elNombre.style.setProperty('--e', ESTADO_COLOR[estado] || ESTADO_COLOR.trabajando);
     a.estadoTxt = estado;
-    a.zzz = ((area === 'descanso' || area === 'lounge de diseno') && (inactivo || estado === 'esperando')) || a.callado || quiereCama;
+    a.zzz = ((area === 'descanso' || area === 'lounge de diseno') && (inactivo || estado === 'esperando')) || a.callado || quiereCama || !!r.duerme;
     a.ultra = a.ultraPedido && !inactivo;
-    if (r.ronda) a.ronda = r.ronda;
+    if (r.ronda){ a.ronda = r.ronda; a.guardia = !!r.guardia; }
     ponerNombre(a, nombreVisible);
     if (r.ronda){                                                       // el Ayudante de Calleros: camina por su cuenta (siguienteParada)
       a.ts = 0;
@@ -5336,14 +5377,15 @@ const EQUIPOS = [
 let DE_CALLEROS = [], LLAMO = 0, ULTIMA_RONDA = 0;   // las sesiones que ve él, cuándo llamó a su ayudante y cuándo le hizo falta por última vez
 const RONDA_EXTRA = 2 * 60000;                       // al bajar a cuatro o menos, el ayudante se queda este rato: una sesión que solo hizo una pausa no lo trae de ida y vuelta
 const llaveDe = r => String(r.id ?? r.nombre ?? '').trim().toLowerCase();
-function repartirDiseno(jefe, suyas, lista, ahora){   // hasta cuatro las ve Calleros; las demás, su ayudante
-  const { jefe: mias, ayudante } = repartirSupervision(suyas.map(llaveDe), DE_CALLEROS); DE_CALLEROS = mias;
+function repartirDiseno(jefe, suyas, lista, ahora){   // de día, hasta cuatro las ve Calleros y las demás su ayudante; de noche, todas el ayudante
+  const noche = !abierta(ahora), { jefe: mias, ayudante } = repartirSupervision(suyas.map(llaveDe), DE_CALLEROS, noche ? 0 : undefined); DE_CALLEROS = mias;
   for (const r of suyas) r.aCargo = ayudante.includes(llaveDe(r)) ? 'ayudante' : 'jefe';
   jefe.supervisa = suyas.filter(r => r.aCargo === 'jefe').map(r => r.nombre);
+  if (noche) for (const r of suyas) EN_GUARDIA.set(llaveDe(r), r.nombre); else { EN_GUARDIA.clear(); ULTIMO_INFORME = 0; }
   if (ayudante.length){ if (!LLAMO) LLAMO = primeraLectura ? 1 : ahora; ULTIMA_RONDA = ahora; }
-  else if (!suyas.length || ahora - ULTIMA_RONDA > RONDA_EXTRA) LLAMO = 0;
+  else if (!noche && !suyas.length || ahora - ULTIMA_RONDA > RONDA_EXTRA) LLAMO = 0;
   if (LLAMO) lista.push({ id: 'ayudante-de-calleros', nombre: 'Ayudante', rol: 'ayudante', ayuda: jefe.nombre, ayudaId: llaveDe(jefe), aspecto: 'casco', area: 'centro de diseno', suArea: true, fijo: true, suelto: true,
-    estado: 'por su cuenta', actividad: 'Viendo trabajar a los de diseño', ronda: ayudante, supervisa: suyas.filter(r => r.aCargo === 'ayudante').map(r => r.nombre), actualizado: new Date(ahora).toISOString() });
+    estado: 'por su cuenta', actividad: 'Viendo trabajar a los de diseño', ronda: ayudante, guardia: noche, supervisa: suyas.filter(r => r.aCargo === 'ayudante').map(r => r.nombre), actualizado: new Date(ahora).toISOString() });
   return ayudante.length;
 }
 const PLANES = new Map();   // casa del equipo -> lo que hace el jefe ahorita y, si hay, a quién manda
@@ -5398,10 +5440,13 @@ function organizarEquipos(lista, ahora){
       }
       continue;
     }
-    const plan = suyas.length ? { area: 'sala de juntas', actividad: conAyudante ? (ahora - LLAMO < 25000 ? '¡Ayudante! Échame la mano en diseño' : `Supervisando ${jefe.supervisa.length} y mi ayudante ${conAyudante}`) : suyas.length === 1 ? 'Supervisando: ' + (suyas[0].nombre || 'una sesión') : `Supervisando ${suyas.length} sesiones` } : planDeJefe(eq, ahora);
-    jefe.vigila = suyas.length > 0;
+    const noche = !abierta(ahora), recien = ahora - LLAMO < 25000, lee = ahora - ULTIMO_INFORME < LEE_INFORME;
+    const plan = eq.casa === 'calleros' && noche && LLAMO ? { area: 'calleros', noche: true, duerme: !recien && !lee, actividad: recien ? 'Ayudante, te encargo la noche' : lee ? 'Leyendo el informe' : 'Descansando' }   // de noche no supervisa: lo hace su ayudante
+      : suyas.length ? { area: 'sala de juntas', actividad: conAyudante ? (recien ? '¡Ayudante! Échame la mano en diseño' : `Supervisando ${jefe.supervisa.length} y mi ayudante ${conAyudante}`) : suyas.length === 1 ? 'Supervisando: ' + (suyas[0].nombre || 'una sesión') : `Supervisando ${suyas.length} sesiones` } : planDeJefe(eq, ahora);
+    jefe.vigila = suyas.length > 0 && !plan.noche;
+    jefe.duerme = plan.duerme || eq.casa === 'calleros' && !!plan.noche && plan.area === 'descanso';   // él descansa en su oficina
     PLANES.set(eq.casa, plan);
-    Object.assign(jefe, { area: plan.area, actividad: plan.actividad, plan: plan.actividad, estado: plan.noche && plan.area === 'descanso' ? 'esperando' : 'por su cuenta', fijo: true, suelto: true,
+    Object.assign(jefe, { area: plan.area, actividad: plan.actividad, plan: plan.actividad, estado: plan.duerme || plan.noche && plan.area === 'descanso' ? 'esperando' : 'por su cuenta', fijo: true, suelto: true,
       ultima_actividad: jefe.ultima_actividad || jefe.actualizado, actualizado: new Date(ahora).toISOString() });
   }
 }
@@ -5546,6 +5591,7 @@ function fichaAgente(a){
   let html = '<div style="height:14px"></div>';
   if (a.tePide) html += `<div class="tarjeta" style="border-left-color:#ffd34d"><b>Te pide</b><div>${esc(a.tePide)}</div></div>`;
   if (a.loUltimo) html += `<div class="tarjeta" style="border-left-color:#79c0ff"><b>Lo último que hizo</b><div>${esc(a.loUltimo)}</div></div>`;
+  if (a.ronda || jefe && a.casa === 'calleros') html += htmlInformes();   // lo que el Ayudante le ha pasado a Calleros esta noche
   html += filasFicha([
     ['Supervisa', a.supervisa.join(', ')], ['Su sesión', jefe ? (a.ausente ? 'Cerrada' : 'Abierta') : ''], ['Sesión', jefe && a.sesionNombre !== a.nombre ? a.sesionNombre : ''], ['Proyecto', a.proyecto], ['Persona', a.persona],
     ['Dispositivo', jefe || a.ayuda ? a.dispositivo : ''], ['Trabaja con', conQueTrabaja(a) + (a.ultra ? ' · ULTRA' : '')], ['Último aviso', a.ts ? hace(a.ts / 1000) : ''],

@@ -14,6 +14,12 @@ test('el jefe se queda con las que ya traía y, si se desocupa, toma la siguient
   assert.deepEqual(repartirSupervision(['e', 'f', 'a', 'c', 'd'], ['a', 'b', 'c', 'd']), { jefe: ['a', 'c', 'd', 'e'], ayudante: ['f'] });
 });
 
+test('de noche el jefe descansa: todas son del ayudante, y en la mañana vuelve a tomar hasta cuatro', () => {
+  const n = repartirSupervision(['a', 'b'], ['a', 'b'], 0);
+  assert.deepEqual(n, { jefe: [], ayudante: ['a', 'b'] });
+  assert.deepEqual(repartirSupervision(['a', 'b'], n.jefe), { jefe: ['a', 'b'], ayudante: [] });
+});
+
 test('el ayudante se para cerca, viendo a la persona, sin tapar ni cruzar paredes', () => {
   const abierto = () => true, de = { tx: 10, ty: 10 };
   const p = puestoParaVer(de, abierto, abierto);
