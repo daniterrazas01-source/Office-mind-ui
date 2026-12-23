@@ -261,8 +261,6 @@ def main():
     if fija.get("callar"):
         return
     de_ayudante = bool(d.get("agent_id"))  # lo hace un ayudante (subagente): no sale como monito aparte, se anota en su sesión
-    if os.path.exists(os.path.join(str(d.get("cwd") or ""), ".claude", "hooks", "oficina_terrazas.py")):
-        return  # este proyecto ya avisa a la oficina con su propio hook (dragtrim): no se duplica
     ses = re.sub(r"[^A-Za-z0-9]", "", str(d.get("session_id") or "x"))[:12] or "x"
     propio = fija.get("id") or "ses-" + ses
     guarda = os.path.join(tempfile.gettempdir(), "oficina_aviso_%s.json" % ses)

@@ -27,8 +27,9 @@ export function esDelSupervisor(sup, r) {
   if (sup.id && plano(r.id) === plano(sup.id)) return true;
   if (sup.proyecto && plano(r.proyecto) === plano(sup.proyecto)) return true;
   if (sup.titulo) {
-    const t = plano(sup.titulo);
-    if (plano(r.nombre).includes(t) || plano(r.titulo).includes(t)) return true;
+    const junto = (x) => plano(x).replace(/\s+/g, '');               // «Drag tree» y «DragTree» son lo mismo
+    const t = junto(sup.titulo);
+    if (junto(r.nombre).includes(t) || junto(r.titulo).includes(t)) return true;
   }
   return false;
 }

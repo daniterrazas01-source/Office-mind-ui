@@ -11,7 +11,7 @@ Cambios de esta versión: `POST /llave` (la primera llave se queda), `{"id", "qu
 | Claude Code en la nube (tableta, teléfono, web) | Sí, sola | Solo con el relevo |
 | Claude Code en la compu con Remote Control | Sí, sola | Solo con el relevo |
 | Claude Code en la compu sin Remote Control | Con el pase (botón «＋ Sesión») | Con el relevo (hook en la compu) |
-| Sesión del repositorio `dragtrim` (DragTree) | Sí, sola | Sí, con su propio hook (llega con unos minutos de retraso) |
+| Sesión del repositorio `dragtrim` (DragTree) | Sí, sola | Con el relevo, al momento (sale como DragTree, en la Oficina Terrazas) |
 | Laptop de Calleros con el programa de `C:\claude-office` | — | Sí |
 | Monitos con tarea programada (Nitro, Pole) | Sí | Sí, una vez al día con el mensajero |
 | Otras sesiones de Claude con herramienta de Artifacts | Con el pase | Con el pase, cuando el mensajero las copia |
@@ -126,5 +126,5 @@ Luego se abre con `Calleros.bat` en el escritorio. **Sin verificar en Windows:**
 - La página aplica las reglas (supervisores, 24 horas); el relevo solo guarda lo último de cada sesión y limpia lo que pase de 48 horas.
 - Lo que viaja: título de la sesión, carpeta, lo que está haciendo y nombres de archivos editados. Queda legible para cualquiera que conozca la URL. Si eso no conviene, no instalar.
 - Un aviso de "esperando" no reinicia el plazo de 24 horas.
-- El hook no avisa desde un proyecto que ya trae su propio hook de la oficina (`.claude/hooks/oficina_terrazas.py`, como `dragtrim`), para que esa sesión no salga dos veces.
+- El proyecto `dragtrim` trae además su propio aviso viejo (`.claude/hooks/oficina_terrazas.py`, un archivo en la rama `claude/oficina-estado`). Desde el 2 de diciembre de 2026 no llega, porque Claude no tiene acceso de GitHub a ese repositorio. Sus sesiones avisan al relevo como las demás; si algún día llegan por los dos lados, la página se queda con la del relevo (`src/dragtree.js`).
 - El relevo no cambia nada del Artifact, del pase, de los monitos ni del periférico: solo agrega sesiones a la página web. Si el relevo se cae, la página sigue mostrando lo demás.

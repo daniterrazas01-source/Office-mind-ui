@@ -274,5 +274,6 @@ El Artifact muestra solas las sesiones de Claude Code en la nube y las de Remote
 - `src/sesiones.js` traduce la lista de sesiones de Claude Code a monitos; el Artifact la pide cada 30 s con el conector «Claude Code Remote» de quien lo abre. Solo lee.
 - `collector/recolector.mjs` lee las sesiones de Claude Code de la computadora (`~/.claude/projects`) y arma `estado.json`: un monito por sesión, con su cuarto, lo que hace, su modelo y su última actividad.
 - El **túnel subterráneo** une la Oficina Terrazas con el Centro de Pensado: quien va de un cuarto al otro baja por la escotilla y sale por la otra. Por el **túnel central** viajan los envíos (ver arriba).
-- `para-dragtrim/` es el aviso de la tableta (hook de Claude Code). Ahora conserva las sesiones 24 h en vez de 30 min, para que la oficina decida cuándo se van.
+- `src/dragtree.js` pone en la Oficina Terrazas a las sesiones del repositorio `dragtrim` que avisan al relevo.
+- `para-dragtrim/` es el aviso viejo de la tableta (hook de Claude Code), por si el relevo no está. Ahora conserva las sesiones 24 h en vez de 30 min, para que la oficina decida cuándo se van.
 - Desde el teléfono (GitHub Pages) la página lee los mismos archivos públicos que antes; se pueden cambiar con `"nube": { "estado": "…", "terrazas": "…" }` en la configuración.

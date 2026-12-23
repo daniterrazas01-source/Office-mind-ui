@@ -17,6 +17,7 @@
     {
       "nombre": "DragTree",
       "titulo": "dragtree",
+      "proyecto": "dragtrim",
       "dispositivo": "tableta-android",
       "persona": "Alberto Terrazas"
     }
