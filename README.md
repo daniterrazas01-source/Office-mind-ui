@@ -76,6 +76,8 @@ Una sesión borrada que siga saliendo se esconde poniendo su id en `ocultas` (`c
 
 ### Follow: seguir a un monito
 
+**Su equipo, en organigrama.** Al tocar un monito, su ficha trae arriba a su jefe (si tiene), en medio a él y abajo a los que trabajan para él: los agentes que está usando, sus ayudantes y, si supervisa, sus sesiones con los suyos (`src/organigrama.js`, `jefeDe()`, `pintarEquipo()`). Cada tarjeta lleva su retrato vivo y lo que hace, y abre la ficha de ese monito. Se rearma solo conforme entran y salen.
+
 El botón **«◎ Follow»** (el primero de arriba) abre la lista de todos los que están en la oficina (sesiones, agentes, ayudantes y el droide); al elegir uno, la vista lo sigue sola por toda la oficina: sus caminatas, sus viajes por el periférico y sus cambios de cuarto (`seguir()`, `camara()`). También se puede desde la ficha de cualquier monito, agente o del droide («◎ Follow: seguir a …»). Mientras lo sigue: un aro verde bajo sus pies y arriba un aviso «◎ Siguiendo a … · el cuarto donde está», con «Ficha» y «✕ Dejar». Deja de seguirlo con «✕ Dejar», si mueves la vista con un dedo o la rueda, o si el monito se va; pellizcar para acercar sí se puede sin perderlo.
 
 ### Agentes que ayudan a una sesión o a un monito

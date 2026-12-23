@@ -201,6 +201,38 @@ textarea.campo{min-height:70px;resize:vertical}
 .fcDice{position:relative;background:#fff;color:#151015;font-weight:700;padding:9px 12px;margin:16px 4px 0;box-shadow:0 -3px 0 #120e17,0 3px 0 #120e17,-3px 0 0 #120e17,3px 0 0 #120e17;overflow-wrap:anywhere}
 .fcDice::before{content:"";position:absolute;left:44px;top:-8px;width:12px;height:8px;background:#fff;clip-path:polygon(0 100%,0 50%,33% 50%,33% 0,66% 0,66% 50%,100% 50%,100% 100%)}
 .fcDice:empty{display:none}
+/* Su equipo: un organigrama. Del monito baja un tronco y sus ayudantes cuelgan a los dos lados; los de cada ayudante, dentro de su tarjeta */
+.eq{--l:#6b5d7d;margin:18px 0 16px}
+.fc .eq h4{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin:0 0 10px}
+.fc .eq h4 small{color:var(--tenue);font-weight:400;font-size:12px}
+.eqNodo{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:6px 8px;background:#2a2234;color:var(--texto);border:0;border-top:3px solid var(--k,var(--l));font:inherit;font-size:13px;line-height:1.25;text-align:left;cursor:pointer}
+button.eqNodo:hover,.eqMas button:hover{background:#372c45}
+.eqNodo canvas{flex:none;width:40px;height:44px;image-rendering:pixelated}
+.eqNodo span,.eqMas span{flex:1;min-width:0}
+.eqNodo b,.eqMas b{display:block;overflow-wrap:anywhere}
+.eqNodo b::before,.eqMas b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;background:var(--e,#8a8a8a)}
+.eqNodo small,.eqMas small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:#d9cdbb;font-size:12px}
+.eqArriba,.eqYo{position:relative;width:62%;margin:0 auto}
+.eqArriba{margin-bottom:14px}
+.eqArriba::after{content:"";position:absolute;left:calc(50% - 1px);bottom:-14px;width:3px;height:14px;background:var(--l)}
+.eqYo .eqNodo{cursor:default;box-shadow:0 0 0 3px var(--c);border-top:0}
+.eqHijos{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:17px}
+.eqHijo{position:relative;min-width:0}
+.eqHijo::before,.eqHijo::after{content:"";position:absolute;background:var(--l)}
+.eqHijo:nth-child(odd)::before{right:-13px;top:-14px;bottom:0;width:3px}
+.eqHijo:nth-child(odd)::after{right:-11px;top:27px;width:11px;height:3px}
+.eqHijo:nth-child(even)::after{left:-11px;top:27px;width:11px;height:3px}
+.eqHijo:nth-child(odd):nth-last-child(2)::before{bottom:auto;height:44px}
+.eqHijo:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:62%}
+.eqHijo:nth-child(odd):last-child::before{left:calc(50% - 1px);right:auto;bottom:auto;height:14px}
+.eqHijo:nth-child(odd):last-child::after{display:none}
+.eqMas{list-style:none;margin:0;padding:0 6px 6px 12px;background:#2a2234}
+.eqMas li{position:relative;padding:4px 0 0 13px}
+.eqMas li::before,.eqMas li::after{content:"";position:absolute;left:0;background:var(--l)}
+.eqMas li::before{top:0;bottom:0;width:3px}
+.eqMas li:last-child::before{bottom:auto;height:25px}
+.eqMas li::after{top:24px;width:10px;height:3px}
+.eqMas button{display:flex;width:100%;min-height:44px;padding:5px 7px;background:#1f1927;color:var(--texto);border:0;font:inherit;font-size:12.5px;line-height:1.25;text-align:left;cursor:pointer}
 .fcTabs{display:flex;gap:4px;margin:16px 0 14px;border-bottom:3px solid var(--c)}
 .fcTabs button{flex:1;min-height:44px;background:#2a2234;color:#d9cdbb;border:0;font:inherit;font-weight:600;cursor:pointer}
 .fcTabs button[aria-selected=true]{background:var(--c);color:var(--ct)}
@@ -300,6 +332,7 @@ import { nombreDeSesion } from './src/nombres.js';
 import { RACKS, COLORES_RACK, repartirRacks, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js';
 import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
 import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js';
 import { repartirSupervision, puestoParaVer } from './src/supervision.js';
 import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js';
 import { PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js';
@@ -5564,8 +5597,8 @@ function htmlReporte(r){
    completo vive en el Almacén y sus notas en el Centro de Pensado; aquí solo hay un botón para ir. */
 const RETRATO = { w: 40, h: 44 };
 const PISO_RETRATO = { terrazas: '#3a4352', calleros: '#4a3426', descanso: '#3d3556' };
-function pintarRetrato(a, t){
-  const c = $('fcRetrato'); if (!c) return;
+function pintarRetrato(a, t, c = $('fcRetrato')){
+  if (!c) return;
   const antes = g, m = modeloDe(a);
   g = c.getContext('2d'); g.globalAlpha = 1;
   const piso = PISO_RETRATO[a.casaFicha] || '#33405a';
@@ -5581,10 +5614,41 @@ function estadoFicha(a){
   const dice = a.rol === 'programado' ? (a.enTarea || a.encargo ? a.textoPendiente || 'Trabajando' : a.plan || a.textoPendiente) : a.plan || (a.ausente ? 'Sin sesión abierta' : a.textoPendiente);
   return { clave: a.ultra ? 'trabajando' : a.estadoTxt, donde: dondeAnda(a), dice: String(dice || '') };
 }
+/* Su equipo: arriba su jefe (si tiene), en medio el monito y abajo los que trabajan para él: los agentes que está usando, sus
+   ayudantes y, si supervisa, sus sesiones. Se arma solo conforme entran y salen; cada tarjeta abre la ficha de ese monito. */
+const jefeDeCasa = casa => casa ? [...agentes.values()].find(x => x.rol === 'supervisor' && x.casa === casa && x.fase !== 'saliendo') : null;
+function jefeDe(a){
+  const p = a.ayudaId ? agentes.get(a.ayudaId) || agentes.get('monito-' + a.ayudaId)
+    : a.rol === 'programado' ? jefeDeCasa((monitoPorId(a.monito) || {}).casa)
+    : !a.aCargo || !trabajandoAhora(a) ? null : a.aCargo === 'ayudante' ? agentes.get('ayudante-de-calleros') : jefeDeCasa('calleros');
+  return p && p !== a && p.fase !== 'saliendo' ? p : null;
+}
+const diceEnFicha = a => estadoFicha(a).dice || dondeAnda(a);
+function htmlEquipo(a, arriba, arbol){
+  const n = cuantosAbajo(arbol), dato = id => agentes.get(id), color = x => x.tableta ? '#3ddc84' : ASPECTOS[x.aspecto].etiqueta;
+  const nodo = (x, yo) => `<${yo ? 'div' : 'button'} class="eqNodo" data-eq="${esc(x.id)}"${yo ? '' : ` aria-label="Ver la ficha de ${esc(x.nombre)}"`} style="--k:${color(x)}"><canvas width="${RETRATO.w}" height="${RETRATO.h}" aria-hidden="true"></canvas><span><b>${esc(x.nombre)}</b><small></small></span></${yo ? 'div' : 'button'}>`;
+  const mas = h => { const x = dato(h.id), k = cuantosAbajo(h); return `<li><button data-eq="${esc(x.id)}"><span><b>${esc(x.nombre)}${k ? ' · ' + cuantas(k, 'agente', 'agentes') : ''}</b><small></small></span></button></li>`; };
+  if (!n && !arriba) return a.rol === 'visitante' || a.rol === 'supervisor' ? '<h4>Su equipo</h4><p class="vacio" style="margin:0">Ahorita trabaja solo, sin subagentes.</p>' : '';
+  return `<h4>Su equipo<small>${n ? cuantas(n, 'monito', 'monitos') + ' a su cargo' : ''}</small></h4>` + (arriba ? `<div class="eqArriba">${nodo(arriba)}</div>` : '') + `<div class="eqYo">${nodo(a, true)}</div>`
+    + (n ? `<div class="eqHijos">${arbol.hijos.map(h => `<div class="eqHijo">${nodo(dato(h.id))}${h.hijos.length ? `<ul class="eqMas">${h.hijos.map(mas).join('')}</ul>` : ''}</div>`).join('')}</div>` : '');
+}
+function pintarEquipo(a, t){
+  const caja = $('fcEquipo'); if (!caja) return;
+  const gente = [...agentes.values()].filter(x => !x.droide && x.fase !== 'saliendo').map(x => ({ id: x.id, padre: (jefeDe(x) || {}).id || '' })).sort((p, q) => p.id < q.id ? -1 : 1);
+  const arriba = jefeDe(a), arbol = armarArbol(a.id, gente), firma = JSON.stringify([arriba && arriba.id, arbol, gente.length && [...agentes.values()].filter(x => gente.some(p => p.id === x.id)).map(x => x.nombre)]);
+  if (caja.firma !== firma){ caja.firma = firma; caja.innerHTML = htmlEquipo(a, arriba, arbol); }
+  for (const el of caja.querySelectorAll('[data-eq]')){
+    const x = agentes.get(el.dataset.eq); if (!x) continue;
+    const c = el.querySelector('canvas'), s = el.querySelector('small'), dice = diceEnFicha(x);
+    if (c) pintarRetrato(x, t, c);
+    if (s.textContent !== dice) s.textContent = dice;
+    el.style.setProperty('--e', ESTADO_COLOR[estadoFicha(x).clave] || '#8a8a8a');
+  }
+}
 function refrescarFicha(){   // mientras está abierta, la cara de la ficha sigue a la oficina
   if (!FICHA || !$('fcEstado')) return;
   const a = agentes.get(FICHA.id); if (!a) return;
-  a.casaFicha = FICHA.casa; pintarRetrato(a, performance.now() / 1000);
+  a.casaFicha = FICHA.casa; pintarRetrato(a, performance.now() / 1000); pintarEquipo(a, performance.now() / 1000);
   const e = estadoFicha(a), pon = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
   pon('fcEstado', a.ojos === 'espera' || a.ronda && a.areaDestino === 'lounge de diseno' ? 'De guardia' : a.vigila || a.ronda ? 'Supervisando' : a.ojos ? (vigiaPuesto() ? 'Viendo la tele' : 'Fuera de su lugar') : ESTADO_FICHA[e.clave] || 'En la oficina'); pon('fcDonde', e.donde); pon('fcDice', e.dice);
   $('fcEstado').style.setProperty('--e', ESTADO_COLOR[e.clave] || '#8a8a8a');
@@ -5602,6 +5666,7 @@ function pintarFicha(a, f, titulo, subtitulo, botones, html){
     <div class="fcDice" id="fcDice"></div>
     <div class="botones" style="margin:14px 0 0"><button class="boton principal" id="botonSeguir" style="min-height:40px"></button>${botones}</div>${html}</div>`);
   FICHA = f; ligarSeguir(a); refrescarFicha();
+  if ($('fcEquipo')) $('fcEquipo').addEventListener('click', e => { const b = e.target.closest('button[data-eq]'), x = b && agentes.get(b.dataset.eq); if (x) fichaAgente(x); });
 }
 const filasFicha = filas => filas.filter(x => x[1]).map(([k, v]) => `<div class="fila"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
 const conQueTrabaja = a => { const m = MODELOS[a.modelo]; return m ? m.nombre + (a.esfuerzo ? ' en ' + a.esfuerzo[0] + ' ' + '▮'.repeat(a.esfuerzo[1]) + '▯'.repeat(5 - a.esfuerzo[1]) : '') : ''; };
@@ -5617,6 +5682,7 @@ function htmlPerfil(a, m, resto){
     <div><small>Última ronda</small><b>${r && Date.parse(r.creado) ? esc(hace(Date.parse(r.creado) / 1000).replace(/^h/, 'H').replace(/^a/, 'A')) : 'Todavía ninguna'}</b></div></div>`;
   if (r) h += `<button class="item fcIr" data-pestana="noticias"><span>${esc(r.titulo || 'Su resumen')}<small>Lo más nuevo · ${cuantas((r.puntos || []).length, 'noticia', 'noticias')}</small></span></button>`;
   if (resto) h += `<p>${esc(resto)}</p>`;
+  h += '<div class="eq" id="fcEquipo"></div>';
   h += filasFicha([['Horario', m.horario || 'Cuando su jefe lo necesita'], ['Vive en', NOMBRE_AREA[m.casa] || 'Descanso'], ['Jefe', m.jefe], ['Trabaja con', conQueTrabaja(a)]]);
   if (notas) h += `<button class="item fcIr" id="fcMemoria" style="margin-top:12px"><span>Su memoria<small>${cuantas(notas, 'nota', 'notas')}${m.bano && m.bano.cuando ? ' · la limpió ' + esc(hace(Date.parse(m.bano.cuando) / 1000)) : ''}</small></span></button>`;
   return h;
@@ -5656,13 +5722,13 @@ function fichaAgente(a){
   if (a.rol === 'programado') return fichaMonito(a);
   const jefe = a.rol === 'supervisor';
   const sub = a.ayuda ? 'Ayudando a ' + a.ayuda : jefe ? '★ Supervisor' : 'Sesión de Claude' + (a.dispositivo ? ' · ' + a.dispositivo : '');
-  let html = '<div style="height:14px"></div>';
+  let html = '<div class="eq" id="fcEquipo"></div>';
   if (a.tePide) html += `<div class="tarjeta" style="border-left-color:#ffd34d"><b>Te pide</b><div>${esc(a.tePide)}</div></div>`;
   if (a.loUltimo) html += `<div class="tarjeta" style="border-left-color:#79c0ff"><b>Lo último que hizo</b><div>${esc(a.loUltimo)}</div></div>`;
   if (hayTele() && (a.ojos || jefe && a.casa === 'calleros')) html += htmlVigia();   // lo que se ve ahorita en la tele
   if (a.ronda || jefe && a.casa === 'calleros') html += htmlInformes();   // lo que el Ayudante le ha pasado a Calleros esta noche
   html += filasFicha([
-    ['Supervisa', a.supervisa.join(', ')], ['Su sesión', jefe ? (a.ausente ? 'Cerrada' : 'Abierta') : ''], ['Sesión', jefe && a.sesionNombre !== a.nombre ? a.sesionNombre : ''], ['Proyecto', a.proyecto], ['Persona', a.persona],
+    ['Su sesión', jefe ? (a.ausente ? 'Cerrada' : 'Abierta') : ''], ['Sesión', jefe && a.sesionNombre !== a.nombre ? a.sesionNombre : ''], ['Proyecto', a.proyecto], ['Persona', a.persona],
     ['Dispositivo', jefe || a.ayuda ? a.dispositivo : ''], ['Trabaja con', conQueTrabaja(a) + (a.ultra ? ' · ULTRA' : '')], ['Último aviso', a.ts ? hace(a.ts / 1000) : ''],
     ['Otras sesiones', a.sesionesExtra ? a.sesionesExtra + ' más' : ''], ['Se va', !jefe && a.vence ? textoPlazo(a.vence - Date.now()) + ' si no hace nada' : '']]);
   let botones = '';
