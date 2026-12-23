@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22T21:38:55Z",
+  "actualizado": "2026-12-23T05:39:17Z",
   "monitos": [
     {
       "actividad": "",
@@ -3932,13 +3932,13 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-22T21:08:30Z",
+      "actualizado": "2026-12-23T04:59:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-22T21:08:00Z",
+        "cuando": "2026-12-23T04:55:00Z",
         "quedan": 28,
-        "quite": 6
+        "quite": 4
       },
       "casa": "terrazas",
       "descripcion": "Reportero de Fórmula 1. Tres veces al día busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
@@ -4070,59 +4070,52 @@
               "titulo": "La bandera azul"
             }
           ],
-          "cierre": "Bandera a cuadros por ahora. Cuando Ferrari anuncie jefe, aquí lo cuento.",
-          "creado": "2026-12-22T21:05:00Z",
-          "enviado": "2026-12-22T21:08:00Z",
+          "cierre": "Bandera a cuadros por ahora. Ferrari sigue sin jefe; el muro se queda atento al relevo.",
+          "creado": "2026-12-23T04:53:00Z",
+          "enviado": "2026-12-23T04:58:00Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "7 noticias y 12 cápsulas; la principal es que Ferrari sigue sin jefe, con Rivola en negociación y Vigna de interino.",
+              "texto": "8 noticias y 12 cápsulas; la principal es que Ferrari sigue sin jefe, con Rivola en negociación y Vigna de interino.",
               "tipo": "archivo",
               "titulo": "Fórmula 1: resumen del 22 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Williams, librea FW50 el 8 de febrero (18 de diciembre)\n- Togninalli, reportado fuera de Ferrari (18 de diciembre, reporte)\n- Rivola, la negociación se atora en la autonomía (21 de diciembre)\n- Ferrari hace oferta a Rivola; sin anuncio (20 de diciembre, reporte)\n- Domenicali respaldaría a Rivola (20 de diciembre, una sola fuente)\n- Vigna pide disciplina a Hamilton y Leclerc (19 o 20 de diciembre)\n- Ferrari anuncia el SF-27; presentación el 17 de febrero (18 de diciembre)",
+              "texto": "- Rivola, la negociación se atora en la autonomía (21 de diciembre)\n- Aston Martin suma un nuevo rostro (21 de diciembre, solo titular)\n- Ferrari hace oferta a Rivola; sin anuncio (20 de diciembre, reporte)\n- Domenicali respaldaría a Rivola (20 de diciembre, una sola fuente)\n- Vigna pide disciplina a Hamilton y Leclerc (19 o 20 de diciembre)\n- Williams, librea FW50 el 8 de febrero (18 de diciembre)\n- Togninalli, reportado fuera de Ferrari (18 de diciembre, reporte)\n- Ferrari anuncia el SF-27; presentación el 17 de febrero (18 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "Ferrari sigue sin jefe: Vigna es interino y la negociación con Rivola se atora en la autonomía del puesto. Williams presentará su librea FW50 el 8 de febrero. No hay notas del 22 que pueda confirmar; Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+              "texto": "Ferrari sigue sin jefe: Vigna es interino y la negociación con Rivola se atora en la autonomía del puesto. Aston Martin suma un nuevo rostro, según un titular del 21 de diciembre, y Williams presenta su librea FW50 el 8 de febrero. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
             },
             {
               "para": "cerebro delta",
-              "texto": "Williams presentará su librea 2027, el FW50, por sus 50 años en la F1. Autosport dice que será en Londres; PlanetF1 la ubica en Milán. La hora no está confirmada (Autosport, 18 de diciembre).",
+              "texto": "Aston Martin confirmó que Jonathan Wheatley toma la jefatura el 1 de enero de 2027, en lugar de Mike Krack, según Formula1.com (nota del 10 de diciembre).",
               "tipo": "dato",
-              "titulo": "Dato para recordar: Williams, librea FW50 el 8 de febrero",
-              "url": "https://www.autosport.com/f1/news/williams-to-unveil-f1-2027-livery-in-february/10883003/"
+              "titulo": "Dato para recordar: Wheatley, jefe de Aston Martin desde enero",
+              "url": "https://formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
             }
           ],
           "fecha": "22 de diciembre de 2026",
-          "intro": "Segunda pasada de hoy desde el muro de boxes, ya a media tarde en CDMX. Busqué otra vez en español e inglés, también con búsqueda extendida. No encontré notas nuevas del 22 que pueda confirmar. Lo que sumo es de Williams y de Ferrari, del 18. Ferrari sigue sin jefe, con Benedetto Vigna de interino. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+          "intro": "Tercera pasada de hoy desde el muro de boxes, ya de noche en CDMX. Busqué otra vez en español e inglés, y también con búsqueda extendida. Lo único nuevo con fecha es un titular de Motorsport Week del 21 sobre Aston Martin. Ferrari sigue sin jefe, con Benedetto Vigna de interino. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
           "puntos": [
-            {
-              "cuando": "18 de diciembre",
-              "fuente": "Autosport",
-              "resumen": "Williams presentará su librea 2027, el FW50, por sus 50 años en la F1. Autosport dice que será en Londres; PlanetF1 la ubica en Milán, dentro del lanzamiento de temporada. La hora no está confirmada.",
-              "titulo": "Williams, librea FW50 el 8 de febrero",
-              "url": "https://www.autosport.com/f1/news/williams-to-unveil-f1-2027-livery-in-february/10883003/"
-            },
-            {
-              "cuando": "18 de diciembre (reportado)",
-              "fuente": "Autosport",
-              "resumen": "Según Autosport, Matteo Togninalli, jefe de ingeniería de pista, sale de Maranello, y Benedetto Vigna cubre sus funciones. Es un reporte; no pude confirmarlo en la búsqueda de hoy.",
-              "titulo": "Togninalli, reportado fuera de Ferrari",
-              "url": "https://autosport.com/f1/news/key-ferrari-f1-engineer-matteo-togninalli-departs-maranello/10883646"
-            },
             {
               "cuando": "21 de diciembre",
               "fuente": "The Judge13",
               "resumen": "Según The Judge13, Ferrari y Massimo Rivola hablan sobre cuánto mando tendría el jefe de equipo. Rivola quiere las decisiones deportivas y tiene reparos por compartir responsabilidad con Antonello Coletta. No hay acuerdo ni anuncio.",
               "titulo": "Rivola, la negociación se atora en la autonomía",
               "url": "https://thejudge13.com/2026/12/21/ferrari-elkann-rivola-talks-team-principal-autonomy/"
+            },
+            {
+              "cuando": "21 de diciembre",
+              "fuente": "Motorsport Week",
+              "resumen": "Solo vi el titular de Motorsport Week, fechado el 21; no pude abrir la nota, así que no doy detalles. Jonathan Wheatley toma la jefatura del equipo el 1 de enero de 2027, según Formula1.com.",
+              "titulo": "Aston Martin suma un nuevo rostro",
+              "url": "https://www.motorsportweek.com/2026/12/21/aston-martin-new-face-f1/"
             },
             {
               "cuando": "20 de diciembre (reporte)",
@@ -4148,12 +4141,26 @@
             {
               "cuando": "18 de diciembre",
               "fuente": "Autosport",
+              "resumen": "Williams presentará su librea 2027, el FW50, por sus 50 años en la F1. Autosport dice que será en Londres; PlanetF1 la ubica en Milán. La hora no está confirmada.",
+              "titulo": "Williams, librea FW50 el 8 de febrero",
+              "url": "https://www.autosport.com/f1/news/williams-to-unveil-f1-2027-livery-in-february/10883003/"
+            },
+            {
+              "cuando": "18 de diciembre (reportado)",
+              "fuente": "Autosport",
+              "resumen": "Según Autosport, Matteo Togninalli, jefe de ingeniería de pista, sale de Maranello, y Benedetto Vigna cubre sus funciones. Es un reporte; no pude confirmarlo.",
+              "titulo": "Togninalli, reportado fuera de Ferrari",
+              "url": "https://autosport.com/f1/news/key-ferrari-f1-engineer-matteo-togninalli-departs-maranello/10883646"
+            },
+            {
+              "cuando": "18 de diciembre",
+              "fuente": "Autosport",
               "resumen": "Ferrari dio a conocer el nombre de su auto 2027. La presentación será el 17 de febrero; el lugar no está confirmado.",
               "titulo": "Ferrari anuncia el SF-27; presentación el 17 de febrero",
               "url": "https://autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314"
             }
           ],
-          "titulo": "Williams, FW50; Ferrari, sin jefe",
+          "titulo": "Ferrari sin jefe; Aston Martin, nuevo rostro",
           "id": "2026-12-22"
         },
         {
@@ -9030,8 +9037,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-22T21:07:00Z",
-          "texto": "- Ronda del 22 dic (mañana y tarde): solo titulares y resúmenes; sin notas nuevas del 22.\n- Con fecha en búsqueda: Formula1.com, Autosport, Sky Sports, Racer, Grand Prix, GPFans, The Judge13, Motorsport Week, PlanetF1, RacingNews365.\n- Búsquedas de \"hoy\" salen vacías; buscar por piloto, equipo o tema; Ferrari/Rivola por nombre (salen notas de Aprilia MotoGP mezcladas).\n- Rumores (Ferrari, Aston Martin, Ocon, Horner, Bearman): marcar como reporte.\n- Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- Español: GPFans, Motorsport, Soymotor e Infobae traen Ferrari y Aprilia; las fechas no siempre cuadran.",
+          "actualizado": "2026-12-23T04:55:00Z",
+          "texto": "- Rondas del 22 dic (tarde y noche): sin notas nuevas fechadas hoy; búsquedas de hoy salen vacías.\n- Con fecha: Formula1.com, Autosport, Sky Sports, Racer, Grand Prix, GPFans, The Judge13, Motorsport Week, PlanetF1, RacingNews365, Soymotor e Infobae.\n- Búsquedas de \"hoy\" salen vacías; buscar por piloto, equipo o tema; Ferrari/Rivola por nombre (salen notas de Aprilia MotoGP mezcladas).\n- Rumores (Ferrari, Aston Martin, Ocon, Horner, Bearman): marcar como reporte.\n- Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- Búsqueda extendida (22 dic): dio titulares de Motorsport Week y crash.net; WebFetch no abre motorsportweek.com ni crash.net desde la sesión.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -9048,8 +9055,8 @@
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-22T21:07:00Z",
-          "texto": "- 21 dic: Rivola, negociación trabada por la autonomía (The Judge13, reporte)\n- 21 dic: Rivola no llegaría a Maranello antes del 2 de enero (Soymotor, reporte)\n- 20 dic: Ferrari ofrece el puesto a Rivola, según Grand Prix (reporte; sin anuncio)\n- 20 dic: Domenicali respaldaría a Rivola (F1 Live Pulse, una sola fuente)\n- 20 dic: Rivola, posible anuncio el lunes 21 (The Judge13, reporte)\n- 20 dic: Rivola, reunión con Elkann reportada; sin resultado (Crash.net, Yahoo Sports)\n- 20 dic: Vigna pide disciplina a Hamilton y Leclerc, sin sanción (GPFans)\n- 20 dic: Coletta declina, según reporte (PaddockNews24)\n- 20 dic: Rivola habló con Piero Ferrari, que lo respalda (Corriere, reporte)\n- 20 dic: Rivola, oferta con condición de autonomía total (AutoRacer, reporte)\n- 20 dic: Coletta e Ioverno, opción interna; Horner, poco probable (reporte)\n- 20 dic: Ocon, reserva reportada en Aston Martin; Adam Cooper dice que no encaja (rumor)\n- 20 dic: Baréin 2027, 14 de marzo a las 09:00 CDMX; pretemporada del 24 al 27 de febrero (Formula1.com, RacingNews365)\n- 20 dic: Constructores, Red Bull 485 y McLaren 484; falta la tabla oficial de la FIA (Sky Sports)\n- 18 dic: Ferrari anuncia el SF-27; presentación el 17 de febrero (Autosport)",
+          "actualizado": "2026-12-23T04:55:00Z",
+          "texto": "- 21 dic: Rivola, negociación trabada por la autonomía (The Judge13, reporte)\n- 21 dic: Rivola no llegaría a Maranello antes del 2 de enero (Soymotor, reporte)\n- 21 dic: Aston Martin, nuevo rostro (Motorsport Week, solo titular)\n- 20 dic: Ferrari ofrece el puesto a Rivola, según Grand Prix (reporte; sin anuncio)\n- 20 dic: Domenicali respaldaría a Rivola (F1 Live Pulse, una sola fuente)\n- 20 dic: Rivola, reunión con Elkann reportada; sin resultado (Crash.net, Yahoo Sports)\n- 20 dic: Vigna pide disciplina a Hamilton y Leclerc, sin sanción (GPFans)\n- 20 dic: Coletta declina, según reporte (PaddockNews24)\n- 20 dic: Rivola habló con Piero Ferrari, que lo respalda (Corriere, reporte)\n- 20 dic: Rivola, oferta con condición de autonomía total (AutoRacer, reporte)\n- 20 dic: Coletta e Ioverno, opción interna; Horner, poco probable (reporte)\n- 20 dic: Ocon, reserva reportada en Aston Martin; Adam Cooper dice que no encaja (rumor)\n- 20 dic: Baérin 2027, 14 de marzo a las 09:00 CDMX; pretemporada del 24 al 27 de febrero (Formula1.com, RacingNews365)\n- 20 dic: Constructores, Red Bull 485 y McLaren 484; falta la tabla oficial de la FIA (Sky Sports)\n- 18 dic: Williams, librea FW50 el 8 de febrero (Autosport)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
