@@ -12,7 +12,7 @@ Cambios de esta versión: `POST /llave` (la primera llave se queda), `{"id", "qu
 | Claude Code en la compu con Remote Control | Sí, sola | Solo con el relevo |
 | Claude Code en la compu sin Remote Control | Con el pase (botón «＋ Sesión») | Con el relevo (hook en la compu) |
 | Sesión de la nube del repositorio `dragtrim` | Sí, sola | Con el relevo, al momento (como visitante) |
-| DragTree (carpeta `DRAGTREE` de la computadora de Terrazas) | — | Con el relevo, al momento (en la Oficina Terrazas) |
+| DragTree (su sesión en la computadora de Terrazas) | — | Con el relevo, al momento (en la Oficina Terrazas) |
 | Laptop de Calleros con el programa de `C:\claude-office` | — | Sí |
 | Monitos con tarea programada (Nitro, Pole) | Sí | Sí, una vez al día con el mensajero |
 | Otras sesiones de Claude con herramienta de Artifacts | Con el pase | Con el pase, cuando el mensajero las copia |
@@ -123,11 +123,13 @@ Luego se abre con `Calleros.bat` en el escritorio. **Sin verificar en Windows:**
 
 ## La sesión de DragTree (en la computadora de Terrazas, con el paso 3 ya hecho)
 
+Desde la sesión que va a ser DragTree (no desde una terminal aparte):
+
 ```
-py -c "import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent.com/daniterrazas01-source/Office-mind-ui/gh-pages/laptop/instalar_dragtree.py').read().decode('utf-8'))"
+py "%USERPROFILE%\.claude\oficina_aviso.py" --monito DragTree
 ```
 
-Luego se abre una sesión nueva en la carpeta `DRAGTREE`. **Sin verificar en Windows:** solo se probó en Linux con una carpeta de prueba.
+Contesta «Listo: esta sesión ya es DragTree en la oficina» o un renglón con «OJO». **Sin verificar en Windows.**
 
 ## Notas
 

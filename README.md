@@ -60,7 +60,7 @@ Un encargo de verdad de su jefe le gana al baño de ambiente. El cuarto de en me
 
 ### DragTree: supervisor con su sesión de la computadora de Terrazas
 
-El supervisor **DragTree** está ligado a una sola sesión: la que se abre en la carpeta `DRAGTREE` de la computadora de Terrazas (id fijo `ses-dragtree`). No es privada: se ve lo que hace y sus agentes. La prepara `laptop/instalar_dragtree.py`, que también revisa la llave. Las sesiones de la nube del repositorio `dragtrim` ya no lo mueven: salen como visitantes.
+El supervisor **DragTree** está ligado a una sola sesión de la computadora de Terrazas. No usa carpeta propia: la sesión toma el puesto con `oficina_aviso.py --monito DragTree` (`privado` al final para no decir qué hace) y desde ahí avisa con el id fijo `ses-dragtree`. Solo una sesión lo tiene; si otra lo pide, se lo queda. Lo conserva al reabrirla o al limpiarla con `/clear`. Sigue siendo el jefe de Nitro y Pole. Las sesiones de la nube del repositorio `dragtrim` ya no lo mueven: salen como visitantes.
 
 ### Calleros: supervisor con su sesión de la laptop
 

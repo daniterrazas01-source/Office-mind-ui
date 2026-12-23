@@ -17,6 +17,9 @@ El monito lleva como nombre el título de la conversación o, donde no está (la
 
 Una carpeta puede tener su propio monito con .claude/oficina.json: { "id": "ses-calleros", "nombre": "Calleros",
 "privado": true }. Con "privado" solo viaja en qué cuarto anda: ni título, ni carpeta, ni archivos, ni qué hace.
+
+Sin carpeta propia, una sesión toma el puesto de un supervisor (solo una a la vez; la última que lo pide se lo queda):
+  python3 ~/.claude/oficina_aviso.py --monito DragTree        (agrega "privado" al final para no decir qué hace)
 """
 import glob
 import json
@@ -25,6 +28,7 @@ import re
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 
 CADA = 15  # segundos mínimos entre avisos (salvo al terminar)
@@ -69,6 +73,68 @@ def ficha_fija(d):
             pass
         return {"callar": True}  # hay ficha pero está mal escrita: mejor no avisar nada que publicar de más
     return {}
+
+
+MONITOS = {"dragtree": {"id": "ses-dragtree", "nombre": "DragTree"}}  # los puestos que puede tomar una sesión
+
+
+def clave(sesion):
+    return re.sub(r"[^A-Za-z0-9]", "", str(sesion or ""))[:12]
+
+
+def archivo_puesto():
+    return os.path.expanduser("~/.claude/oficina_monito.json")
+
+
+def leer_puesto():
+    try:
+        with open(archivo_puesto(), encoding="utf-8") as f:
+            x = json.load(f)
+        return x if x.get("sesion") and x.get("id") and x.get("nombre") else {}
+    except Exception:
+        return {}
+
+
+def guardar_puesto(x):
+    with open(archivo_puesto(), "w", encoding="utf-8") as f:
+        json.dump(x, f, ensure_ascii=False)
+
+
+def puesto(d):
+    """El puesto de supervisor de esta sesión, si lo tomó. Si limpia su conversación (/clear) cambia de número: se lo lleva."""
+    x, ses, ev = leer_puesto(), clave(d.get("session_id")), d.get("hook_event_name")
+    if not x or not ses:
+        return {}
+    if x["sesion"] == ses:
+        if ev == "SessionEnd" and d.get("reason") == "clear":
+            guardar_puesto(dict(x, limpio=time.time(), carpeta=d.get("cwd")))
+    elif ev == "SessionStart" and d.get("source") == "clear" and time.time() - (x.get("limpio") or 0) < 60 and x.get("carpeta") == d.get("cwd"):
+        guardar_puesto({"sesion": ses, "id": x["id"], "nombre": x["nombre"], "privado": x.get("privado") is True})
+    else:
+        return {}
+    return {"id": x["id"], "nombre": x["nombre"], "privado": x.get("privado") is True, "puesto": True}
+
+
+def tomar_puesto(nombre, privado):
+    """Lo corre la propia sesión. Dice en palabras claras si quedó o qué falta."""
+    m, ses, c = MONITOS.get(re.sub(r"\W", "", nombre).lower()), clave(os.environ.get("CLAUDE_CODE_SESSION_ID")), config()
+    if not m:
+        return "OJO: no existe el puesto «%s»." % nombre
+    if not ses:
+        return "OJO: no pude saber cuál es esta sesión (falta CLAUDE_CODE_SESSION_ID). Hay que correrlo desde la sesión misma."
+    guardar_puesto(dict(m, sesion=ses, privado=privado))
+    if not c["url"]:
+        return "OJO: el puesto quedó apartado, pero falta la dirección de la oficina en oficina_relevo.json."
+    try:
+        enviar(c, {"id": "ses-" + ses, "quitar": True})  # se va su monito de visitante
+        aviso = {"id": m["id"], "nombre": m["nombre"], "titulo": m["nombre"], "area": "escritorio", "actividad": "Trabajando" if privado else "Tomando mi puesto",
+                 "estado": "trabajando", "modo": "normal", "dispositivo": c["dispositivo"], "origen": c["dispositivo"], "equipo": c["equipo"]}
+        enviar(c, aviso)
+    except urllib.error.HTTPError as e:
+        return "OJO: la oficina no aceptó la llave." if e.code in (401, 403) else "OJO: la oficina contestó con el error %d." % e.code
+    except Exception:
+        return "OJO: no hubo conexión con la oficina. El puesto quedó apartado; se verá en el siguiente aviso."
+    return "Listo: esta sesión ya es %s en la oficina." % m["nombre"]
 
 
 PRIVADO = {"biblioteca": "Leyendo", "internet": "Buscando en internet", "sala de juntas": "Coordinando a sus agentes",
@@ -260,6 +326,7 @@ def main():
     fija = ficha_fija(d)
     if fija.get("callar"):
         return
+    fija = fija or puesto(d)
     de_ayudante = bool(d.get("agent_id"))  # lo hace un ayudante (subagente): no sale como monito aparte, se anota en su sesión
     ses = re.sub(r"[^A-Za-z0-9]", "", str(d.get("session_id") or "x"))[:12] or "x"
     propio = fija.get("id") or "ses-" + ses
@@ -271,6 +338,9 @@ def main():
         g = {"enviado": 0}
 
     ev, tool, inp = d.get("hook_event_name"), d.get("tool_name") or "", d.get("tool_input") or {}
+    if fija.get("puesto") and not g.get("mudado"):  # por si un aviso de antes de tomar el puesto llegó tarde: que no salga dos veces
+        enviar(c, {"id": "ses-" + ses, "quitar": True})
+        g["mudado"] = True
     if ev == "SessionEnd" and not de_ayudante:  # la sesión se cerró: su monito se va de la oficina
         quitar_agentes(c, propio, ses, None, todos=True)
         enviar(c, {"id": propio, "quitar": True})
@@ -387,6 +457,13 @@ if __name__ == "__main__":
             with open(archivo_tema(os.environ.get("CLAUDE_CODE_SESSION_ID")), "w", encoding="utf-8") as f:
                 f.write(sys.argv[2])
             print("Tema guardado.")
+        elif len(sys.argv) > 2 and sys.argv[1] == "--monito":
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8")
+            try:
+                print(tomar_puesto(sys.argv[2], "privado" in sys.argv[3:]))
+            except Exception as e:
+                print("OJO: no se pudo guardar el puesto (%s)." % type(e).__name__)
         else:
             main()
     except Exception:

@@ -1,5 +1,5 @@
-// DragTree, el supervisor de la Oficina Terrazas, tiene su propia sesión en la computadora de Terrazas (carpeta DRAGTREE,
-// id fijo `ses-dragtree`, la prepara laptop/instalar_dragtree.py). Aquí se le pone lo que lo hace de Terrazas, para que
+// DragTree, el supervisor de la Oficina Terrazas, tiene su propia sesión en la computadora de Terrazas (toma
+// el puesto con `oficina_aviso.py --monito DragTree` y avisa con el id fijo `ses-dragtree`). Aquí se le pone lo que lo hace de Terrazas, para que
 // viva en su cuarto. En la página, "de Terrazas" se marca con el dispositivo `tableta-android`, que fue el primero que hubo.
 // Las sesiones de la nube del repositorio `dragtrim` son visitantes normales; si una llega por el relevo y por su archivito
 // viejo de GitHub, se queda la del relevo. Función pura, con pruebas en test/.

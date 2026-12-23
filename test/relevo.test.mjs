@@ -221,21 +221,31 @@ test('el instalador deja a Calleros sin Remote Control y no toca lo demás', () 
   assert.ok(fs.existsSync(en('OneDrive', 'Desktop', 'Calleros.bat')));
 });
 
-test('el instalador de DragTree crea su ficha, dice si falta la llave y no toca lo demás', () => {
-  const casa = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-casa-')), en = (...p) => path.join(casa, ...p);
-  fs.mkdirSync(en('.claude'));
-  const general = JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: 'command', command: 'py oficina_aviso.py' }] }] } });
-  const relevo = '{"url":"https://x.test","llave":"PEGA-AQUI-TU-LLAVE"}';
-  fs.writeFileSync(en('.claude', 'settings.json'), general);
-  fs.writeFileSync(en('.claude', 'oficina_relevo.json'), relevo);
-  const correr = () => execFileSync('python3', ['laptop/instalar_dragtree.py'], { env: { ...process.env, HOME: casa, OFICINA_FUENTE: process.cwd() }, encoding: 'utf8' });
-  const salida = correr();
-  assert.match(salida, /FALTA LA LLAVE/);
-  assert.doesNotMatch(salida, /hooks/);
-  assert.deepEqual(JSON.parse(fs.readFileSync(en('DRAGTREE', '.claude', 'oficina.json'), 'utf8')), { id: 'ses-dragtree', nombre: 'DragTree', privado: false });
-  assert.equal(fs.readFileSync(en('.claude', 'settings.json'), 'utf8'), general);
-  assert.equal(fs.readFileSync(en('.claude', 'oficina_relevo.json'), 'utf8'), relevo);
-  fs.writeFileSync(en('DRAGTREE', 'CLAUDE.md'), 'mis reglas');
-  correr();
-  assert.equal(fs.readFileSync(en('DRAGTREE', 'CLAUDE.md'), 'utf8'), 'mis reglas');
+test('una sesión toma el puesto de DragTree sin carpeta, solo una a la vez, y lo conserva con /clear', async (prueba) => {
+  const recibidos = [];
+  const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); if (req.headers.authorization !== 'Bearer buena') res.statusCode = 401; res.end('{}'); }); });
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  prueba.after(() => servidor.close());
+  const casa = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-casa-')); fs.mkdirSync(path.join(casa, '.claude'));
+  const { execFile } = await import('node:child_process');
+  const correr = (args, sesion, evento, llave = 'buena') => new Promise((resolve) => {
+    const env = { ...process.env, HOME: casa, TMPDIR: casa, OFICINA_RELEVO_URL: `http://127.0.0.1:${servidor.address().port}`, OFICINA_RELEVO_LLAVE: llave, OFICINA_DISPOSITIVO: 'laptop', OFICINA_EQUIPO: 'Laptop 2', CLAUDE_CODE_SESSION_ID: sesion };
+    delete env.CLAUDE_PROJECT_DIR;
+    execFile('python3', ['relevo/oficina_aviso.py', ...args], { env }, (e, salida) => resolve(salida)).stdin.end(evento ? JSON.stringify({ session_id: sesion, cwd: '/x/claude menoria', ...evento }) : '');
+  });
+  const hook = async (sesion, evento) => { const n = recibidos.length; await correr([], sesion, evento); return recibidos.slice(n).map((r) => [r.id, r.quitar ? 'quitar' : r.actividad]); };
+  const lee = { hook_event_name: 'PreToolUse', tool_name: 'Read', tool_input: { file_path: '/x/reglas.md' } };
+  assert.match(await correr(['--monito', 'Drag Tree'], 'aaa-1', null, 'mala'), /OJO: la oficina no aceptó la llave/);
+  assert.match(await correr(['--monito', 'Otro'], 'aaa-1'), /OJO: no existe/);
+  assert.match(await correr(['--monito', 'Drag Tree'], 'aaa-1'), /^Listo: esta sesión ya es DragTree/);
+  assert.deepEqual(await hook('aaa-1', lee), [['ses-aaa1', 'quitar'], ['ses-dragtree', 'Leyendo reglas.md']]);
+  assert.deepEqual(await hook('bbb-2', lee), [['ses-bbb2', 'Leyendo reglas.md']], 'otra sesión de la misma carpeta es visitante');
+  await hook('aaa-1', { hook_event_name: 'SessionEnd', reason: 'clear' });
+  assert.equal((await hook('ccc-3', { hook_event_name: 'SessionStart', source: 'clear' })).at(-1)[0], 'ses-dragtree', 'al limpiar se lleva el puesto');
+  assert.deepEqual(await hook('aaa-1', { hook_event_name: 'Stop' }), [['ses-aaa1', 'Esperando instrucciones']]);
+  assert.match(await correr(['--monito', 'DragTree', 'privado'], 'bbb-2'), /^Listo/);
+  assert.equal((await hook('ccc-3', { hook_event_name: 'Stop' }))[0][0], 'ses-ccc3', 'el puesto pasó a la última que lo pidió');
+  await hook('bbb-2', { hook_event_name: 'Stop' });
+  await hook('bbb-2', { hook_event_name: 'UserPromptSubmit', prompt: 'SECRETO' });
+  assert.ok(!JSON.stringify(recibidos.slice(-2)).includes('SECRETO') && recibidos.at(-1).proyecto === '');
 });
