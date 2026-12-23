@@ -3828,17 +3828,17 @@ function calendarioCalleros(t){
 }
 
 /* ---------- El monito: cada modelo es una etapa de evolución ----------
-   Entre más fuerte el modelo, más mamado: Haiku (flaquito) -> Sonnet (marcado) -> Opus (fuerte, con cejas y capa) -> Fable (mamadísimo) */
+   Entre más fuerte el modelo, más mamado: Haiku (flaquito) -> Sonnet (marcado) -> Opus (un poco más alto, con cejas y capa) -> Fable (mamadísimo) */
 const K_OJO = '#1b110c';
 const SONNET_FILAS = [[3,10],[2,11],[2,11],[2,11],[1,12],[1,12],[1,12],[1,12],[2,11],[2,11],[3,10]];
-const OPUS_FILAS = [[4,11],[3,12],[2,13],[2,13],[2,13],[1,14],[0,15],[0,15],[1,14],[2,13],[2,13],[2,13],[3,12]];
+const OPUS_FILAS = [[3,10],[2,11],[2,11],[2,11],[1,12],[1,12],[1,12],[1,12],[2,11],[2,11],[2,11],[3,10]];
 const FABLE_FILAS = [[4,13],[3,14],[2,15],[2,15],[2,15],[1,16],[0,17],[0,17],[1,16],[2,15],[3,14],[3,14],[3,14],[4,13]];
 const MODELOS = {
   haiku:  { nombre: 'Haiku',  w: 12, h: 7,  brazo: 1, pierna: 3, color: '#e8987a', luz: '#f8c0a4', sombra: '#c47554', etiqueta: '#8be35a', fondo: '#3f8f22', mejillas: true,
             fila: r => (r === 0 || r === 6) ? [2, 9] : [1, 10] },
   sonnet: { nombre: 'Sonnet', w: 14, h: 11, brazo: 2, pierna: 3, color: '#d97757', luz: '#f0a07e', sombra: '#b4573a', etiqueta: '#35d9cf', fondo: '#0b8a8c', musculos: 1,
             fila: r => SONNET_FILAS[r] },
-  opus:   { nombre: 'Opus',   w: 16, h: 13, brazo: 3, pierna: 3, color: '#d4704f', luz: '#ef9b79', sombra: '#a94e32', etiqueta: '#c08bff', fondo: '#7a3fd1', cejas: 1, musculos: 2, capa: '#5b2a86',
+  opus:   { nombre: 'Opus',   w: 14, h: 12, brazo: 2, pierna: 3, color: '#d4704f', luz: '#ef9b79', sombra: '#a94e32', etiqueta: '#c08bff', fondo: '#7a3fd1', cejas: 1, musculos: 1, capa: '#5b2a86',
             fila: r => OPUS_FILAS[r] },
   fable:  { nombre: 'Fable',  w: 18, h: 14, brazo: 3, pierna: 4, color: '#cf6a47', luz: '#f39c75', sombra: '#983f25', etiqueta: '#ffd34d', fondo: '#b07c00', cejas: 2, musculos: 3, cinturon: '#e6b422',
             fila: r => FABLE_FILAS[r] },
@@ -3876,16 +3876,12 @@ function pintarCuerpo(m, dir){
       tinta(oc, 2, K); tinta(oc + atras, 1, K); if (m.cejas > 1) tinta(oc + 2 * atras, 1, K);
     }
   }
-  if (m.musculos === 1 || m.musculos === 2){   // Sonnet: pecho marcado · Opus: pecho ancho y cuadritos
-    const f = m.musculos === 2, p = f ? 7 : 6, an = f ? 5 : 4, fin = f ? 11 : 9;
+  if (m.musculos === 1){   // Sonnet y Opus: pecho marcado
     if (dir === 'abajo'){
-      for (let col = mid - an; col < mid + an; col++) if (col !== mid - 1 && col !== mid) tinta(col, p, m.sombra);
-      for (let r = p; r < fin; r++) tinta(mid - 1, r, m.sombra);
-      if (f){ tinta(mid, p - 1, m.sombra); tinta(mid - 1, p - 1, m.sombra); tinta(mid - 4, p - 1, m.luz); tinta(mid + 2, p - 1, m.luz); for (let col = mid - 3; col <= mid + 1; col++) tinta(col, p + 2, m.sombra); }
-    } else if (dir === 'arriba'){
-      for (let r = p - 1; r < fin; r++) tinta(mid - 1, r, m.sombra);
-      if (f){ tinta(mid - 4, p, m.sombra); tinta(mid + 3, p, m.sombra); }
-    } else for (let col = 3; col <= (f ? 8 : 6); col++) tinta(dir === 'izq' ? col : m.w - 1 - col, p, m.sombra);
+      for (let col = mid - 4; col < mid + 4; col++) if (col !== mid - 1 && col !== mid) tinta(col, 6, m.sombra);
+      for (let r = 6; r < 9; r++) tinta(mid - 1, r, m.sombra);
+    } else if (dir === 'arriba') for (let r = 5; r < 9; r++) tinta(mid - 1, r, m.sombra);
+    else for (let col = 3; col <= 6; col++) tinta(dir === 'izq' ? col : m.w - 1 - col, 6, m.sombra);
   }
   if (m.musculos === 3){   // pecho, cuadritos y espalda
     if (dir === 'abajo'){
@@ -4040,8 +4036,9 @@ function zetas(x, by, t, s){
 /* ---------- El esfuerzo se nota en el monito: le crece el pelo y se transforma ----------
    1 bajo: ojos a medio abrir y un mechón caído · 2 medio y alto: copete corto (los tres, del color de su modelo)
    La transformación empieza en extra alto · 4 extra alto: rojo, como Súper Saiyajin Dios · 5 máximo: azul, como Súper Saiyajin Blue
+   El pelo es corto en todos: lo que los hace ver más fuertes es el aura de su color (flama roja, azul o morada), no el tamaño.
    6 ultracode: melena morada peinada hacia atrás, con el aura pixeleada de los servidores. La cinta de guerrero sigue siendo del color de su modelo.
-   El pelo se queda siempre, para saber su nivel; lo de alrededor (resplandor, flama, rayos, unos y ceros) solo mientras trabaja: al parar se le va apagando. */
+   El pelo se queda siempre, para saber su nivel; lo de alrededor (flama, rayos, unos y ceros) solo mientras trabaja: al parar se le va apagando. */
 const nivelDe = a => { const e = a.ultra ? 6 : (a.esfuerzo && a.esfuerzo[1]) || 2; return e === 3 ? 2 : e; };   // alto se ve igual que medio
 function auraDe(a, t){                                         // 1 = trabajando, 0 = en reposo; prende en medio segundo y se apaga en dos y medio
   const va = a.estadoTxt === 'trabajando' ? 1 : 0;
@@ -4053,11 +4050,11 @@ const FORMAS = { 4: { c: '#f2304b', luz: '#ffa09a', osc: '#9a1030', ojo: '#d0102
                  5: { c: '#2ba6ff', luz: '#c2f3ff', osc: '#0f5fc7', ojo: '#8feaff' }, 6: { c: '#9a5cff', luz: '#e2ccff', osc: '#5b2ba8', ojo: '#f4e8ff' } };
 const formaDe = (m, n) => FORMAS[n] || { c: m.etiqueta, luz: tono(m.etiqueta, 45), osc: tono(m.etiqueta, -55) };
 // Mechones [corrimiento, alto] para un cuerpo de 14 de ancho; en los demás se estiran a lo ancho
-const PELO = { 1: [], 2: [[-3, 3], [0, 4], [3, 3]], 4: [[-6, 5], [-3, 7], [0, 9], [3, 7], [6, 5]],
-               5: [[-7, 8], [-4, 11], [-1, 14], [2, 12], [5, 10], [7, 7]] };
-const ALTO_PELO = [3, 6, 6, 6, 11, 16, 15];                    // cuánto sube el pelo sobre la cabeza en cada nivel: de ahí para arriba va la burbuja
+const PELO = { 1: [], 2: [[-3, 3], [0, 4], [3, 3]], 4: [[-5, 3], [-2, 5], [1, 5], [4, 3]],
+               5: [[-5, 4], [-3, 6], [0, 7], [3, 6], [5, 4]] };
+const ALTO_PELO = [3, 6, 6, 6, 7, 9, 9];                       // cuánto sube el pelo sobre la cabeza en cada nivel: de ahí para arriba va la burbuja
 // La melena del ultracode: mechones largos y lisos, todos peinados para el mismo lado [nace x, alto · curva x, alto · punta x, alto · grueso], de atrás para adelante
-const MELENA = [[1, 0, 5, 2, 10, 2, 4], [-1, 0, 2, 5, 10, 6, 5], [-4, 0, -6, 8, 7, 10, 6]];
+const MELENA = [[0, 0, 4, 2, 8, 1, 3], [-4, 0, -5, 5, 7, 5, 5]];
 const TONOS_MELENA = ['#3d1a7d', '#6a35c8', '#9a5cff', '#c4a0ff', '#f1e6ff'];
 const PELOS = new Map();
 function lienzoMelena(m, lado, cuadro){                        // cuadro 1–6: el brillo que le recorre el pelo; 0: sin brillo
@@ -4098,9 +4095,9 @@ function lienzoPelo(m, n, cuadro){
   for (const [x, y, z] of px){ q.fillStyle = z; q.fillRect(cx + x, y0 + y, 1, 1); }
   PELOS.set(k, l); return l;
 }
-function flama(x, by, y, m, t, s, c, f){                        // la del máximo
-  const half = Math.round(m.w / 2 + 7), alto = ((y - by) + 17) * (0.3 + 0.7 * f), late = (0.9 + 0.1 * Math.sin(t * 18)) * Math.min(1, f * 1.6);
-  for (const [an, al, co, alfa] of [[1, 1, tono(c, -50), 0.6], [0.72, 0.8, c, 0.6], [0.42, 0.6, '#ffffff', 0.4]]){
+function flama(x, by, y, m, t, s, c, f, sube){                  // la del extra alto (roja) y la del máximo (azul); sube: cuánto pasa de la cabeza
+  const half = Math.round(m.w / 2 + 7), alto = ((y - by) + sube) * (0.3 + 0.7 * f), late = (0.9 + 0.1 * Math.sin(t * 18)) * Math.min(1, f * 1.6);
+  for (const [an, al, co, alfa] of [[1, 1, tono(c, -25), 0.7], [0.72, 0.8, c, 0.75], [0.42, 0.6, '#ffffff', 0.4]]){
     const hw = Math.round(half * an);
     for (let dx = -hw; dx < hw; dx++){
       const u = (dx + 0.5) / hw, i = Math.floor((dx + hw) / 2), lengua = i % 2 ? 0.06 : 0.24 * Math.sin(((t * 2.2 + i * 0.37 + s) % 1) * Math.PI);
@@ -4140,10 +4137,7 @@ function rayitos(x, by, m, t, s, cuantos, c){                  // electricidad a
 function esfuerzoDetras(a, x, by, y, m, n, t, f){
   if (f < 0.02) return;
   if (n === 6) flamaDigital(x, by, y, m, t, a.semilla, f);
-  else if (n === 5) flama(x, by, y, m, t, a.semilla, FORMAS[5].c, f);
-  else if (n >= 4){                                                                                 // el resplandor a sus pies
-    const k = n - 2, c = FORMAS[n].c; g.globalAlpha = (0.24 + 0.08 * k + 0.1 * Math.sin(t * (2 + k))) * f; R(x - 7 - k, y - 1, 14 + k * 2, 3, c); R(x - 5 - k, y + 2, 10 + k * 2, 1, c); g.globalAlpha = 1;
-  }
+  else if (n >= 4) flama(x, by, y, m, t, a.semilla, FORMAS[n].c, f, n === 5 ? 17 : 12);
 }
 function esfuerzoDelante(a, x, sx, by, m, n, dir, t, parpadea, f){   // ojos, pelo, cinta y lo que traiga puesto
   const tipo = (ASPECTOS[a.aspecto] || {}).tipo, gorra = tipo === 'gorra' && n < 5, F = formaDe(m, n);   // con la melena del máximo la gorra ya no le cabe
