@@ -62,7 +62,7 @@ Un encargo de verdad de su jefe le gana al baño de ambiente. El cuarto de en me
 
 El supervisor **Calleros** tiene su propia sesión de Claude Code, que solo vive en la laptop (carpeta `CALLEROS`, id fijo `ses-calleros` en `config/oficina.json`). Esa carpeta apaga Remote Control (`disableRemoteControl` en su `.claude/settings.json`), para que no se abra desde el teléfono ni la tableta. Su `.claude/oficina.json` le da nombre e id fijos y la marca como privada: el aviso solo manda en qué cuarto anda y con qué modelo, nunca título, carpeta, archivos ni lo que hace. La prepara `laptop/instalar_calleros.py`.
 
-El monito vive en la **Oficina Calleros**, con o sin sesión abierta. Si hay sesiones de la laptop trabajando y él no está ocupado, se sienta en la Sala de Juntas frente a la tele, que muestra solo esas (`enLaptopTrabajando()`, `organizarEquipos()`, `enLaTele()`). Sus agentes salen como «Agente · Ayudando a Calleros».
+El monito vive en la **Oficina Calleros**, con o sin sesión abierta. **Supervisa a todas las sesiones que trabajan en el Área de Dibujo y Diseño** (video, diseño, Higgsfield, renderizado y 3D), sin importar si están en una laptop, en la tableta o en la nube: si hay alguna y él no está ocupado, se sienta en la Sala de Juntas frente a la tele, que muestra solo esas (`trabajaEnDiseno()`, `enLaptopTrabajando()`, `organizarEquipos()`, `enLaTele()`). Las de la laptop que hacen otra cosa ya no le tocan. Sus agentes salen como «Agente · Ayudando a Calleros».
 
 Una sesión borrada que siga saliendo se esconde poniendo su id en `ocultas` (`config/oficina.json`).
 
@@ -173,7 +173,7 @@ Todo monito dice en el renglón de abajo de su gafete con qué trabaja, por ejem
 | Jefe (supervisor) | Su territorio | Su agente |
 |---|---|---|
 | **DragTree** (sesión de la tableta, en la nube) | Oficina Terrazas y Centro de Pensado | **Nitro** (y Pole) |
-| **Calleros** (sesión de la computadora de Calleros) | Oficina Calleros y Cerebro Delta; se pasea por toda la oficina | El agente que vive en la Oficina Calleros (`monitos/ayudante-calleros`, nombre provisional) |
+| **Calleros** (sesión de la computadora de Calleros) | Oficina Calleros y Cerebro Delta; supervisa el Área de Dibujo y Diseño | El agente que vive en la Oficina Calleros (`monitos/ayudante-calleros`, nombre provisional) |
 
 Un monito es del equipo del jefe de su `casa`. Los equipos están en `EQUIPOS`, en `oficina.html`. Pasan dos cosas distintas:
 

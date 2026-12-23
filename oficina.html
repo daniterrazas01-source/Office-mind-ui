@@ -291,7 +291,7 @@ textarea.campo{min-height:70px;resize:vertical}
 
 <script>if (location.protocol === 'file:') document.getElementById('aviso').style.display = 'flex';</script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando, esDeLaptop } from './src/reglas.js';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js';
 import { estadoDemo } from './src/demo.js';
 import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js';
 import { TRAMOS, acomodarLetrero } from './src/letreros.js';
@@ -3461,7 +3461,7 @@ function enLaTele(){
   const poner = (a, jefe) => { if (!puestos.has(a.id)){ puestos.add(a.id); out.push({ a, jefe, area: areaDeTele(a) }); } };
   for (const a of todos) if (a.ayudaId || a.encargo) poner(a, a.ayuda || a.encargo);
   const jefe = todos.find(a => esJefe(a) && (a.areaDestino === 'sala de juntas' || VIGILA.test(sinAcentos(a.actividadCruda).toLowerCase()))) || [...agentes.values()].find(a => a.vigila && a.fase !== 'saliendo');
-  if (jefe) for (const a of todos) if (!esJefe(a) && !a.ayudaId && !a.encargo && (jefe.casa !== 'calleros' || a.deLaptop)) poner(a, jefe.nombre);   // Calleros supervisa las de la laptop
+  if (jefe) for (const a of todos) if (!esJefe(a) && !a.ayudaId && !a.encargo && (jefe.casa !== 'calleros' || AREAS_DISENO.includes(a.areaDestino))) poner(a, jefe.nombre);   // Calleros supervisa las de Dibujo y Diseño, de cualquier equipo
   if (!out.length) for (const a of todos) if (a.areaDestino === 'sala de juntas') poner(a, '');         // quien está en la junta y no dice con quién
   return out;
 }
@@ -4359,6 +4359,13 @@ function fecha(s){ if (!s) return null; const v = Date.parse(s); return isNaN(v)
    sesión o del monito. Trabaja en sus zonas y descansa o espera en el lounge, no en Descanso ni en el Cuarto de Agentes. */
 const ES_CLIPPING = /\bclip|edicion|editar video|video|\bgta\b|fondos? (de pantalla|animad)|wallpaper|fotograf|\bfotos?\b|dibuj|disen|ilustra|animaci|render|blender|reel|shorts|tiktok|miniatura|thumbnail|\blogos?\b|youtube|plantilla|portada|\bposter|\bcartel|higgsfield|\b3d\b|\bstl\b|\bcad\b/i;
 const esDeClipping = r => ES_CLIPPING.test(sinAcentos([r.nombre, r.titulo, r.sesion_nombre, r.proyecto, r.casa, r.seccion].filter(Boolean).join(' ')));
+/* ¿Le toca un lugar en el Área de Dibujo y Diseño? Las mismas condiciones con que procesar() lo sienta ahí. Sirve para saber
+   a quién supervisa Calleros, sin importar si trabaja en una laptop, en la tableta o en la nube. */
+function trabajaEnDiseno(r){
+  const pide = normalizarArea(r.area) || 'escritorio', hace = textoBreve(r.actividad);
+  if (esTableta(r) && pide === 'terrazas') return false;               // está en la Oficina Terrazas
+  return esDeClipping(r) || AREAS_DISENO.includes(pide) || (pide === 'escritorio' && /^(3d|imprime)$/.test(queTipo(hace))) || /higgsfield/i.test(hace);
+}
 const EN_ESTUDIO = { descanso: 'lounge de diseno', agentes: 'lounge de diseno' };   // lo demás, según lo que hace: estacionDeDiseno()
 /* Agentes (subagentes) en la oficina: si una sesión o un monito está usando un agente, el agente sale como su propio
    monito («Agente», con «Ayudando a …» en el gafete y un hilo que lo une a quien ayuda) y hace lo que el agente hace.
@@ -4481,7 +4488,7 @@ function procesar(datos){
     const modelo = String(r.modelo || '').toLowerCase();
     a.modelo = MODELOS[modelo] ? modelo : null;
     a.tableta = esTableta(r);
-    a.encargo = r.encargo || ''; a.casa = r.casa || ''; a.vigila = !!r.vigila; a.deLaptop = esDeLaptop(r);
+    a.encargo = r.encargo || ''; a.casa = r.casa || ''; a.vigila = !!r.vigila;
     a.rol = r.rol; a.vence = r.vence || 0; a.seVaPronto = !!r.se_va_pronto; a.monito = r.monito || ''; a.enTarea = !!r.tarea; a.plan = r.plan || '';
     a.actividadCruda = String(r.actividad || '');
     a.sesionId = String(r.sesion_id || r.id || ''); a.tePide = r.te_pide || ''; a.loUltimo = r.lo_ultimo || '';
@@ -5271,7 +5278,7 @@ const EQUIPOS = [
                ['noticias', 'checa cómo se ve el noticiero', 'Revisando el noticiero para el jefe'], ['centro de pensado', 'ordena tus notas', 'Ordenando mis notas para el jefe']] },
   { casa: 'calleros', es: r => /calleros/i.test(sinAcentos(String(r.nombre || '') + ' ' + String(r.id || ''))),
     solo: [['calleros', 'Revisando pendientes'], ['calleros', 'Firmando papeles'], ['calleros', 'Acomodando sus papeles'], ['calleros', 'Viendo el calendario'], ['calleros', 'Tomando un café'],
-           ['cerebro delta', 'Consultando el Cerebro']],   // vive en su oficina; si la laptop trabaja, se va a la Sala de Juntas (organizarEquipos)
+           ['cerebro delta', 'Consultando el Cerebro']],   // vive en su oficina; si alguien trabaja en Dibujo y Diseño, se va a la Sala de Juntas (organizarEquipos)
     noche: [['calleros', 'Acomodando la oficina'], ['cerebro delta', 'Acomodando notas del Cerebro'], ['biblioteca', 'Acomodando libros'], ['descanso', 'Descansando'], ['descanso', 'Descansando'], ['descanso', 'Descansando']],
     encargos: [['cerebro delta', 'busca esto en el Cerebro', 'Buscando en el Cerebro para el jefe'], ['biblioteca', 'tráeme ese libro', 'Buscando el libro que pidió el jefe'],
                ['internet', 'investiga esto', 'Investigando lo que pidió el jefe'], ['calleros', 'ordena estos papeles', 'Ordenando papeles para el jefe']] },
@@ -5325,8 +5332,8 @@ function organizarEquipos(lista, ahora){
       }
       continue;
     }
-    // Calleros: si hay sesiones de la laptop trabajando, las supervisa desde la Sala de Juntas, viendo la tele
-    const suyas = eq.casa === 'calleros' ? enLaptopTrabajando(lista, ahora, EN_NUBE ? undefined : SEGUNDOS_INACTIVO * 1000) : [];
+    // Calleros: si hay sesiones trabajando en Dibujo y Diseño (de cualquier laptop o de la nube), las supervisa desde la Sala de Juntas, viendo la tele
+    const suyas = eq.casa === 'calleros' ? enLaptopTrabajando(lista, ahora, EN_NUBE ? undefined : SEGUNDOS_INACTIVO * 1000, trabajaEnDiseno) : [];
     const plan = suyas.length ? { area: 'sala de juntas', actividad: suyas.length === 1 ? 'Supervisando: ' + (suyas[0].nombre || 'una sesión') : `Supervisando ${suyas.length} sesiones` } : planDeJefe(eq, ahora);
     jefe.vigila = suyas.length > 0;
     PLANES.set(eq.casa, plan);

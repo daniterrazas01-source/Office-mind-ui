@@ -111,7 +111,7 @@ test('la próxima ronda es hoy si falta, o mañana si ya pasaron todas', () => {
   assert.equal(proximaRonda('sin horario', a(9, 0)), null);
 });
 
-test('Calleros solo supervisa las sesiones de la laptop que están trabajando', () => {
+test('a un supervisor solo le tocan las sesiones suyas que están trabajando', () => {
   const ahora = Date.now(), hace = (min) => new Date(ahora - min * 60000).toISOString();
   const r = (id, dispositivo, estado, min, rol = 'visitante') => ({ id, dispositivo, estado, rol, actualizado: hace(min) });
   const lista = [r('si', 'laptop', 'trabajando', 1), r('nube', 'nube', 'trabajando', 1), r('espera', 'laptop', 'esperando', 1), r('vieja', 'laptop', 'trabajando', 40), r('jefe', 'laptop', 'trabajando', 1, 'supervisor')];
@@ -119,6 +119,10 @@ test('Calleros solo supervisa las sesiones de la laptop que están trabajando', 
   const fondo = (min) => ({ ...r('video', 'laptop', 'trabajando', min), modo: 'segundo plano' });   // dejó un video procesándose: ya no avisa hasta que acaba
   assert.deepEqual([90, 200].map((m) => enLaptopTrabajando([fondo(m)], ahora).length), [1, 0]);
   assert.deepEqual(enLaptopTrabajando(null), []);
+  // con `leToca` manda el área y no el equipo: así supervisa Calleros a los de Dibujo y Diseño
+  const deDiseno = (x) => x.area === 'diseno';
+  const mixta = [['a', 'laptop', 'diseno'], ['b', 'nube', 'diseno'], ['c', 'laptop', 'escritorio']].map(([id, d, area]) => ({ ...r(id, d, 'trabajando', 1), area }));
+  assert.deepEqual(enLaptopTrabajando([...mixta, { ...r('d', 'nube', 'esperando', 1), area: 'diseno' }], ahora, undefined, deDiseno).map((x) => x.id), ['a', 'b']);
 });
 
 test('una sesión de la lista «ocultas» no sale aunque siga avisando', () => {

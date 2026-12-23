@@ -126,11 +126,12 @@ export function textoRonda(cuando, ahora = Date.now()) {
   return (d.getDate() === new Date(ahora).getDate() ? 'Hoy, ' : 'Mañana, ') + hora;
 }
 
-// Las sesiones de la laptop que están trabajando ahorita: son las que Calleros supervisa en la tele de la Sala de
-// Juntas. `aguanta`: cuánto se le cree a un "trabajando" sin aviso nuevo (un proceso largo no avisa mientras corre).
+// Las sesiones que están trabajando ahorita y le tocan a un supervisor (las que Calleros ve en la tele de la Sala de
+// Juntas). `leToca` dice cuáles son suyas: la oficina le pasa las del Área de Dibujo y Diseño; si no se da, las de la laptop.
+// `aguanta`: cuánto se le cree a un "trabajando" sin aviso nuevo (un proceso largo no avisa mientras corre).
 // Si dejó algo en segundo plano (modo "segundo plano"), no avisa hasta que acaba: se le cree hasta 3 horas.
-export function enLaptopTrabajando(lista, ahora = Date.now(), aguanta = 25 * 60000) {
-  return (Array.isArray(lista) ? lista : []).filter((r) => r && r.rol === 'visitante' && esDeLaptop(r)
+export function enLaptopTrabajando(lista, ahora = Date.now(), aguanta = 25 * 60000, leToca = esDeLaptop) {
+  return (Array.isArray(lista) ? lista : []).filter((r) => r && r.rol === 'visitante' && leToca(r)
     && plano(r.estado) === 'trabajando' && ahora - (fecha(r.actualizado) ?? 0) < (/segundo plano/.test(plano(r.modo)) ? Math.max(aguanta, 3 * 3600000) : aguanta));
 }
 
