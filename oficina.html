@@ -98,6 +98,13 @@ body[data-vista="lista"] #lista{display:flex}
 .nombre{position:absolute;left:0;top:0;transform:translateX(-50%);white-space:nowrap;color:#fff;
   font-size:max(9px,calc(var(--s)*3.6px));line-height:1.25;padding:0 calc(var(--s)*1.5px);
   background:rgba(18,12,18,.8);border-left:calc(var(--s)*1.5px) solid var(--c,#d97757);z-index:2}
+/* El color dice el modelo (--m): morado Opus, verde azul Sonnet, verde Haiku, dorado Fable */
+.nombre[data-gaf]{border-left:0;padding:0 calc(var(--s)*2.2px);font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.65);box-shadow:0 0 0 calc(var(--s)*.5px) #151015}
+.nombre[data-gaf="A"]{background:linear-gradient(115deg,var(--m) 0 calc(50% - .5px),rgba(18,12,18,.88) calc(50% + .5px))}
+.nombre[data-gaf="B"]{--h:calc(var(--n)*100% + (var(--n) - .5)*16px);background:linear-gradient(115deg,var(--m) 0 calc(var(--h) - .5px),rgba(18,12,18,.88) calc(var(--h) + .5px))}
+.nombre[data-gaf="C"]{padding-left:calc(var(--s)*5px);padding-bottom:calc(var(--s)*1.4px);background:linear-gradient(115deg,var(--ml) 0 calc(var(--s)*3px),transparent calc(var(--s)*3px + .5px)),
+  linear-gradient(90deg,rgba(18,12,18,.9) 0 1.5%,transparent 0) 0 100%/20% calc(var(--s)*1.4px) repeat-x,linear-gradient(90deg,var(--ml) calc(var(--n)*100%),#453b4c 0) 0 100%/100% calc(var(--s)*1.4px) no-repeat,rgba(18,12,18,.88)}
+.nombre.ultra6[data-gaf]{box-shadow:0 0 0 calc(var(--s)*.5px) #38b4ff,0 0 calc(var(--s)*3px) #38b4ff}
 .nombre .pips{letter-spacing:calc(var(--s)*-.3px);opacity:.95}
 .nombre i{font-style:normal;font-weight:700;margin-left:calc(var(--s)*1.5px)}
 .nombre .jefe{color:#ffd34d;margin-right:calc(var(--s)*1px)}
@@ -3824,13 +3831,13 @@ function calendarioCalleros(t){
 const K_OJO = '#1b110c';
 const FABLE_FILAS = [[4,13],[3,14],[2,15],[2,15],[2,15],[1,16],[0,17],[0,17],[1,16],[2,15],[3,14],[3,14],[3,14],[4,13]];
 const MODELOS = {
-  haiku:  { nombre: 'Haiku',  w: 12, h: 7,  brazo: 1, pierna: 3, color: '#e8987a', luz: '#f8c0a4', sombra: '#c47554', etiqueta: '#7ed99a', mejillas: true,
+  haiku:  { nombre: 'Haiku',  w: 12, h: 7,  brazo: 1, pierna: 3, color: '#e8987a', luz: '#f8c0a4', sombra: '#c47554', etiqueta: '#8be35a', fondo: '#3f8f22', mejillas: true,
             fila: r => (r === 0 || r === 6) ? [2, 9] : [1, 10] },
-  sonnet: { nombre: 'Sonnet', w: 14, h: 10, brazo: 1, pierna: 3, color: '#d97757', luz: '#f0a07e', sombra: '#b4573a', etiqueta: '#79c0ff',
+  sonnet: { nombre: 'Sonnet', w: 14, h: 10, brazo: 1, pierna: 3, color: '#d97757', luz: '#f0a07e', sombra: '#b4573a', etiqueta: '#35d9cf', fondo: '#0b8a8c',
             fila: r => (r === 0 || r === 9) ? [2, 11] : [1, 12] },
-  opus:   { nombre: 'Opus',   w: 14, h: 12, brazo: 2, pierna: 3, color: '#d4704f', luz: '#ef9b79', sombra: '#a94e32', etiqueta: '#c79bff', cejas: 1, capa: '#5b2a86',
+  opus:   { nombre: 'Opus',   w: 14, h: 12, brazo: 2, pierna: 3, color: '#d4704f', luz: '#ef9b79', sombra: '#a94e32', etiqueta: '#c08bff', fondo: '#7a3fd1', cejas: 1, capa: '#5b2a86',
             fila: r => (r === 0 || r === 11) ? [2, 11] : [1, 12] },
-  fable:  { nombre: 'Fable',  w: 18, h: 14, brazo: 3, pierna: 4, color: '#cf6a47', luz: '#f39c75', sombra: '#983f25', etiqueta: '#ffd34d', cejas: 2, musculos: true, cinturon: '#e6b422',
+  fable:  { nombre: 'Fable',  w: 18, h: 14, brazo: 3, pierna: 4, color: '#cf6a47', luz: '#f39c75', sombra: '#983f25', etiqueta: '#ffd34d', fondo: '#b07c00', cejas: 2, musculos: true, cinturon: '#e6b422',
             fila: r => FABLE_FILAS[r] },
 };
 function modeloDe(a){ return MODELOS[a.modelo] || MODELOS.sonnet; }
@@ -4070,6 +4077,105 @@ function zetas(x, by, t, s){
     g.globalAlpha = 1;
   }
 }
+/* ---------- El esfuerzo se nota en el monito ----------
+   nivelDe: 1 bajo, 2 medio, 3 alto, 4 extra alto, 5 máximo, 6 ultracode. El color es siempre el de su modelo; el ultracode, azul fuego. */
+const SKIN = new URLSearchParams(location.search).get('skin') || 'pelo', GAF = new URLSearchParams(location.search).get('gaf') || 'A';
+const nivelDe = a => a.ultra ? 6 : a.zzz ? 2 : (a.esfuerzo && a.esfuerzo[1]) || 2;
+const llevaGorro = a => { const x = ASPECTOS[a.aspecto]; return !!x && (x.tipo === 'gorra' || x.tipo === 'moño'); };
+// Mechones [corrimiento, alto] para un cuerpo de 14 de ancho; en los demás se estiran a lo ancho
+const PELO = { 1: [], 2: [[-3, 3], [0, 4], [3, 3]], 3: [[-5, 4], [-2, 6], [1, 7], [4, 5]], 4: [[-6, 5], [-3, 7], [0, 9], [3, 7], [6, 5]], 5: [[-7, 8], [-4, 11], [-1, 14], [2, 12], [5, 10], [7, 7]] };
+const PELOS = new Map();
+function lienzoPelo(m, n, brillo){
+  const k = m.nombre + n + brillo; if (PELOS.has(k)) return PELOS.get(k);
+  const ancho = 34, alto = 24, cx = 17, y0 = 20, c = document.createElement('canvas'); c.width = ancho; c.height = alto;
+  const q = c.getContext('2d'), col = m.etiqueta, luz = tono(col, 45), osc = tono(col, -55), estira = (m.w - 2) / 12, px = [];
+  if (n === 1) for (const [x, y] of [[0, 0], [0, -1], [1, -2], [2, -2], [3, -1], [3, 0]]) px.push([x, y, y === -2 ? luz : col]);        // un solo mechón caído
+  for (const [dx, h] of PELO[n]) for (let r = 0; r < h; r++){
+    const w = Math.max(1, Math.round((n >= 4 ? 4 : 3) * (1 - r / h))), x0 = Math.round(dx * estira + (n >= 4 ? dx * 0.05 * r : 0)) - Math.floor(w / 2);
+    for (let i = 0; i < w; i++) px.push([x0 + i, -r, r >= h - 2 && brillo ? '#ffffff' : i === 0 ? luz : i === w - 1 && w > 2 ? osc : col]);
+  }
+  if (n >= 3){ const hw = Math.floor((m.w - 4) / 2); for (let i = -hw; i < hw; i++) px.push([i, 0, col], [i, 1, i % 3 ? col : osc]); }   // de dónde nace
+  q.fillStyle = K; for (const [x, y] of px) q.fillRect(cx + x - 1, y0 + y - 1, 3, 3);
+  for (const [x, y, z] of px){ q.fillStyle = z; q.fillRect(cx + x, y0 + y, 1, 1); }
+  PELOS.set(k, c); return c;
+}
+function auraDeModelo(x, by, y, m, t, s, fuerza){              // la flama del máximo: más baja que la del ultracode y del color de su modelo
+  const half = Math.round(m.w / 2 + 7), alto = (y - by) + 17, col = m.etiqueta;
+  for (const [an, al, co, alfa] of [[1, 1, tono(col, -60), 0.6], [0.72, 0.8, col, 0.6], [0.42, 0.6, '#ffffff', 0.35]]){
+    const hw = Math.round(half * an);
+    for (let dx = -hw; dx < hw; dx++){
+      const u = (dx + 0.5) / hw, i = Math.floor((dx + hw) / 2), lengua = i % 2 ? 0.06 : 0.24 * Math.sin(((t * 2.2 + i * 0.37 + s) % 1) * Math.PI);
+      g.globalAlpha = alfa * fuerza; R(x + dx, y + 1 - Math.round(alto * al * Math.max(0.12, 1 - Math.pow(Math.abs(u), 1.35) * 0.95 + lengua)), 1, Math.round(alto * al * Math.max(0.12, 1 - Math.pow(Math.abs(u), 1.35) * 0.95 + lengua)), co);
+    }
+  }
+  g.globalAlpha = 1;
+}
+function rayitos(x, by, y, m, t, s, cuantos){                  // electricidad alrededor del cuerpo
+  for (let i = 0; i < cuantos; i++){
+    const f = Math.floor(t * 7 + i * 3 + s * 10); if (f % 3 === 0) continue;
+    const lado = (i + f) % 2 ? 1 : -1, px = Math.round(x + lado * (m.w / 2 + 3 + f % 2)), py = Math.round(by + ((f * 5 + i * 7) % (m.h + 2)) - 2);
+    R(px, py, 1, 2, '#ffffff'); R(px + lado, py + 2, 1, 2, m.etiqueta); R(px, py + 4, 1, 1, '#ffffff');
+  }
+}
+function ojosBrillan(sx, by, dir, m, c){ for (const o of ojosDe(m, dir)) R(sx + o, by + 3, 1, 2, c); }
+function pisoEncendido(x, y, m, n, t){                         // el resplandor a sus pies, desde alto
+  const k = n - 2, p = 0.5 + 0.5 * Math.sin(t * (2 + k));
+  g.globalAlpha = 0.18 + 0.08 * k + 0.1 * p; R(x - 7 - k, y - 1, 14 + k * 2, 3, m.etiqueta); R(x - 5 - k, y + 2, 10 + k * 2, 1, m.etiqueta); g.globalAlpha = 1;
+}
+/* Propuesta 1, «Le crece el pelo»: bajo = ojos a medio abrir y un mechón caído · medio = copete · alto = pelo parado y cinta de guerrero ·
+   extra alto = melena de picos y electricidad · máximo = melena enorme, ojos encendidos y flama de su color */
+function peloDetras(a, x, by, y, m, n, t){ if (n === 5) auraDeModelo(x, by, y, m, t, a.semilla, 0.9 + 0.1 * Math.sin(t * 18)); else if (n >= 3) pisoEncendido(x, y, m, n, t); }
+function peloDelante(a, x, sx, by, y, m, n, dir, t, parpadea){
+  const gorro = llevaGorro(a), col = m.etiqueta;
+  if (n === 1 && !parpadea) for (const o of ojosDe(m, dir)) R(sx + o, by + 3, 1, 1, tono(m.sombra, -10));
+  if (n === 5 && !parpadea) ojosBrillan(sx, by, dir, m, '#ffffff');
+  if (!gorro) g.drawImage(lienzoPelo(m, n, n >= 4 && Math.floor(t * 6) % 2 ? 1 : 0), x - 17, by - 21);
+  if (n >= 3){                                                                                      // la cinta, con sus dos puntas al viento
+    const r = gorro ? 2 : 1, [p, q] = m.fila(r), v = Math.floor(t * 4) % 2, atras = dir === 'der' ? -1 : 1, bx = atras > 0 ? sx + q : sx + p;
+    if (!gorro){ R(sx + p, by + r, q - p + 1, 2, K); R(sx + p + 1, by + r, q - p - 1, 1, col); }
+    R(bx + (atras > 0 ? 0 : -4), by + r + v - 1, 5, 3, K); R(bx + (atras > 0 ? 1 : -3), by + r + v, 3, 1, col); R(bx + (atras > 0 ? 1 : -1), by + r + 2, 2, 3, K); R(bx + (atras > 0 ? 1 : -1), by + r + 2, 1, 2, tono(col, -40));
+  }
+  if (n >= 4) rayitos(x, by, y, m, t, a.semilla, n === 5 ? 4 : 2);
+}
+/* Propuesta 2, «Armadura»: bajo = gorro de dormir · medio = núcleo prendido en el pecho · alto = visor · extra alto = hombreras y placa ·
+   máximo = armadura completa con antenas y propulsores */
+const ACERO = '#aeb9cf', ACERO2 = '#6f7c97', ACERO3 = '#e6edf8';
+function armaduraDetras(a, x, by, y, m, n, t){
+  if (n >= 3) pisoEncendido(x, y, m, n, t);
+  if (n < 5) return;
+  for (const l of [-1, 1]){                                                                         // propulsores
+    const px = x + l * (m.w / 2 + 2) - 2, f = 5 + Math.floor(t * 12 + l) % 3; R(px - 1, by - 2, 6, 8, K); R(px, by - 1, 4, 6, ACERO2); R(px, by - 1, 1, 6, ACERO); R(px, by + 3, 4, 1, m.etiqueta);
+    g.globalAlpha = 0.9; R(px, by + 6, 4, f, m.etiqueta); R(px + 1, by + 6, 2, f - 2, '#ffffff'); g.globalAlpha = 0.5; R(px + 1, by + 6 + f, 2, 3, m.etiqueta); g.globalAlpha = 1;
+  }
+}
+function armaduraDelante(a, x, sx, by, y, m, n, dir, t, parpadea){
+  const gorro = llevaGorro(a), col = m.etiqueta, late = 0.5 + 0.5 * Math.sin(t * (1.5 + n)), der = m.fila(3)[1], izq = m.fila(3)[0];
+  if (n === 1){
+    if (!parpadea) for (const o of ojosDe(m, dir)) R(sx + o, by + 3, 1, 1, tono(m.sombra, -10));
+    if (!gorro){ const h = m.w / 2 - 2; R(x - h - 1, by - 2, h * 2 + 2, 4, K); R(x - h, by - 1, h * 2, 2, '#f3efe2'); R(x - h + 1, by - 4, h * 2 - 2, 3, K); R(x - h + 2, by - 3, h * 2 - 4, 2, m.fondo); R(x - 1, by - 6, h + 3, 3, K); R(x, by - 5, h + 1, 2, m.fondo); R(x + h, by - 5, 4, 5, K); R(x + h + 1, by - 4, 2, 2, col); R(x + h, by - 1, 4, 4, K); R(x + h + 1, by, 2, 2, '#ffffff'); }
+    return;
+  }
+  const chico = m.h < 9, cy = by + (n < 3 ? Math.max(5, Math.round(m.h * 0.6)) : m.h < 11 ? 7 : 8);     // el núcleo
+  if (dir === 'abajo' && !(chico && n >= 3)){
+    if (n >= 4){ R(x - 5, cy - 1, 10, 4, K); R(x - 4, cy - 1, 8, 3, ACERO); R(x - 4, cy + 1, 8, 1, ACERO2); }
+    R(x - 2, cy - 1, 4, chico ? 3 : 4, K); R(x - 1, cy, 2, chico ? 1 : 2, n > 2 && late > 0.5 ? '#ffffff' : col);
+  }
+  else if (dir === 'arriba' && n >= 3){ R(x - 3, cy - 2, 6, 5, K); R(x - 2, cy - 1, 4, 3, ACERO2); R(x - 1, cy, 2, 1, col); }
+  if (n >= 4) for (const l of [-1, 1]){                                                              // hombreras
+    if (dir !== 'abajo' && dir !== 'arriba' && l > 0) continue;
+    const hy = by + Math.round(m.h * 0.5) - 3, hx = dir === 'izq' || dir === 'der' ? x - 3 : l < 0 ? sx + izq - m.brazo - 2 : sx + der + 0; R(hx - 1, hy - 1, 7, 5, K); R(hx, hy, 5, 3, ACERO); R(hx, hy, 5, 1, ACERO3); R(hx, hy + 2, 5, 1, col);
+  }
+  if (n === 5 || (n === 4 && !gorro)){                                                               // casco: media placa en extra alto, completo en máximo
+    const [p, q] = m.fila(1); R(sx + p, by - 2, q - p + 1, 5, K); R(sx + p + 1, by - 1, q - p - 1, 3, ACERO); R(sx + p + 1, by - 1, q - p - 1, 1, ACERO3); R(x - 1, by - 2, 2, 4, col);
+    if (n === 5){ R(x - 2, by - 5, 4, 4, K); R(x - 1, by - 4, 2, 3, col); for (const l of [-1, 1]) for (let k = 0; k < 5; k++){ R(x + l * (2 + k) - 1, by - 4 - k, 3, 3, K); } for (const l of [-1, 1]) for (let k = 0; k < 5; k++) R(x + l * (2 + k), by - 3 - k, 1, 1, k > 3 ? '#ffffff' : col); R(sx + p - 1, by + 2, 3, 4, K); R(sx + p, by + 2, 1, 3, ACERO2); R(sx + q - 1, by + 2, 3, 4, K); R(sx + q, by + 2, 1, 3, ACERO2); }
+  }
+  if (n >= 3 && dir !== 'arriba'){                                                                   // visor, con un destello que lo recorre
+    const de = dir === 'der' ? x - 1 : sx + izq, a2 = dir === 'izq' ? x + 1 : sx + der + 1, w = a2 - de; R(de, by + 2, w, 4, K); R(de + 1, by + 3, w - 2, 2, col); R(de + 1, by + 4, w - 2, 1, tono(col, -45));
+    const d = Math.floor(t * 9 + a.semilla * 9) % (w + 14); if (d < w - 3) R(de + 1 + d, by + 3, 2, 2, '#ffffff');
+  }
+  if (n >= 4) rayitos(x, by, y, m, t, a.semilla, n === 5 ? 3 : 1);
+}
+const VISTE = SKIN === 'armadura' ? { detras: armaduraDetras, delante: armaduraDelante } : { detras: peloDetras, delante: peloDelante };
 function dibujarAgente(a, t){
   const x = Math.round(a.x), y = Math.round(a.y);
   const enLugar = a.fase === 'trabajando' && !!a.lugar;
@@ -4078,17 +4184,13 @@ function dibujarAgente(a, t){
   const paso = camina ? Math.floor(a.recorrido / 4) % 4 : 0;
   const pose = enLugar ? (a.lugar.tubo ? 'teclear' : a.lugar.idx >= 0 ? AREAS[a.lugar.area].pose : 'parado') : null;
   const m = modeloDe(a), dir = a.dir, bx = x - 7, sx = x - m.w / 2;
+  const nivel = nivelDe(a);
   let by = y - (sentado ? m.h : m.h + 2);
   if (camina && paso % 2 === 1) by -= 1;
   if (a.fase === 'aviso' && a.tAviso > AVISO * 0.45) by -= 2;
   if (pose === 'hablar' && Math.floor(t * 2.2 + a.semilla * 5) % 2 === 0) by -= 1;
   if (a.ultra) aura(x, by, y, m, t, a.semilla);
-  else if (a.esfuerzo && a.esfuerzo[1] >= 3 && !a.zzz){                // esfuerzo alto o más: un resplandor a sus pies, más fuerte entre más alto
-    const n = a.esfuerzo[1] - 2, pulso = 0.5 + 0.5 * Math.sin(t * (2 + n));
-    g.globalAlpha = 0.16 + 0.08 * n + 0.1 * pulso; R(x - 7 - n, y - 1, 14 + n * 2, 3, m.etiqueta); R(x - 5 - n, y + 2, 10 + n * 2, 1, m.etiqueta);
-    for (let i = 0; i < n; i++){ const u = (t * 0.9 + i / n) % 1; g.globalAlpha = 0.8 * (1 - u); R(x - 6 + ((i * 5 + Math.floor(t)) % 12), Math.round(y - 3 - u * (m.h + 6)), 1, 2, m.etiqueta); }
-    g.globalAlpha = 1;
-  }
+  else VISTE.detras(a, x, by, y, m, nivel, t);
   if (!sentado){ g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(x - m.w / 2 + 2, y - 1, m.w - 3, 2); piernas(x, y, dir, paso, m); }
   if (m.capa) capaOpus(m, sx, by, dir, false);
   g.drawImage(CUERPOS[MODELOS[a.modelo] ? a.modelo : 'sonnet'][dir], sx, by);
@@ -4097,8 +4199,10 @@ function dibujarAgente(a, t){
   const parpadea = ((t + a.semilla * 9) % 4.1) < 0.14;
   if (parpadea) cerrarOjos(sx, by, dir, m);
   else if (a.ultra) for (const c of ojosDe(m, dir)) R(sx + c, by + 3, 1, 2, '#7fe7ff');
-  const asp = ASPECTOS[a.aspecto];
-  if (!(a.ultra && asp && (asp.tipo === 'gorra' || asp.tipo === 'moño'))) accesorio(a.aspecto, bx, by, dir, parpadea);
+  const quita = llevaGorro(a) && nivel >= 5 || SKIN === 'armadura' && nivel >= 3 && a.aspecto === 'lentes';   // la melena, el casco o el visor van en su lugar
+  if (SKIN === 'pelo' && nivel === 4 && llevaGorro(a)) g.drawImage(lienzoPelo(m, 4, Math.floor(t * 6) % 2), x - 17, by - 23);   // el pelo se le sale de la gorra
+  if (!quita) accesorio(a.aspecto, bx, by, dir, parpadea);
+  if (!a.ultra) VISTE.delante(quita ? Object.assign({}, a, { aspecto: 'normal' }) : a, x, sx, by, y, m, nivel, dir, t, parpadea);
   if (a.ronda) tablilla(x, by, dir, t);
   if (a.ultra) peloAzul(x, by, t);
   if (pose === 'leer' && dir !== 'arriba') libro(x, by, dir, t, a.semilla);
@@ -4186,18 +4290,17 @@ function ponerNombre(a, nombre){
   if (a.gafete === clave) return;
   a.gafete = clave; a.nombre = nombre; a.elNombre.textContent = ''; a.medirNombre = true;
   { const s = document.createElement('span'); s.className = 'nom'; s.textContent = nombre; const n = document.createElement('em'); n.className = 'num'; n.textContent = NUMEROS.get(a.id) || ''; a.elNombre.append(n, s); }
+  { const m = MODELOS[a.modelo], n = a.ultra ? 6 : (a.esfuerzo && a.esfuerzo[1]) || 0; a.elNombre.dataset.gaf = GAF; a.elNombre.classList.toggle('ultra6', n === 6); a.elNombre.style.setProperty('--m', m ? m.fondo : '#6b6272'); a.elNombre.style.setProperty('--ml', m ? m.etiqueta : '#a59bb0'); a.elNombre.style.setProperty('--n', Math.min(5, n) / 5); }
   a.elNombre.classList.toggle('pronto', !!plazo);
   if (a.rol === 'supervisor'){ const j = document.createElement('span'); j.className = 'jefe'; j.textContent = '★'; a.elNombre.prepend(j); }
   if (a.rol === 'programado'){ const j = document.createElement('span'); j.className = 'reloj'; j.textContent = '◆'; a.elNombre.prepend(j); }
   const m = MODELOS[a.modelo];
   if (corto){ a.elNombre.classList.remove('conque'); a.elNombre.appendChild(document.createElement('b')); a.elNombre.style.setProperty('--c', a.tableta ? '#3ddc84' : ASPECTOS[a.aspecto].etiqueta); return; }
-  if (m){ const i = document.createElement('i'); i.textContent = m.nombre; i.style.color = m.etiqueta; a.elNombre.appendChild(i); }
-  if (a.ultra){ const u = document.createElement('span'); u.className = 'ultra'; u.textContent = 'ULTRA'; a.elNombre.appendChild(u); }
   a.elNombre.appendChild(document.createElement('b'));
   // Renglón de abajo: con qué trabaja ("Opus en alto" y sus rayitas) si se sabe; si no, en qué aparato está
-  const conQue = m && a.esfuerzo ? m.nombre + ' en ' + a.esfuerzo[0] : a.tableta && m ? 'Modelo ' + m.nombre : '';
+  const conQue = '';
   a.elNombre.classList.toggle('conque', !!conQue && !a.ayuda);   // el modelo ya va en el renglón de abajo: arriba no se repite
-  const abajo = a.ayuda ? 'Ayudando a ' + a.ayuda : [conQue, !conQue && a.rol !== 'programado' ? a.dispositivo : '', plazo].filter(Boolean).join(' · ');   // a los agentes no se les pone su horario: está en su ficha
+  const abajo = a.ayuda ? 'Ayudando a ' + a.ayuda : [conQue, '', plazo].filter(Boolean).join(' · ');   // a los agentes no se les pone su horario: está en su ficha
   if (abajo){
     const s = document.createElement('small'); s.textContent = abajo;
     if (conQue && a.esfuerzo){ const p = document.createElement('span'); p.className = 'pips'; p.style.color = m.etiqueta; p.textContent = ' ' + '▮'.repeat(a.esfuerzo[1]) + '▯'.repeat(5 - a.esfuerzo[1]); s.appendChild(p); }
@@ -4892,7 +4995,7 @@ const alFrente = () => SIGUIENDO || (FICHA && FICHA.id) || null;
 function cabezaDe(a){
   const sentado = a.fase === 'trabajando' && a.lugar && a.lugar.sentado, mm = modeloDe(a);
   const enLavadora = a.fase === 'trabajando' && a.lugar && a.lugar.lavadora != null;   // adentro de la lavadora: el globo va arriba del tanque
-  return a.droide ? Math.round(a.y) - 29 : enLavadora ? Math.round(a.y) - 58 : Math.round(a.y) - (sentado ? mm.h : mm.h + 2) - (a.ultra ? 10 : 3);
+  return a.droide ? Math.round(a.y) - 29 : enLavadora ? Math.round(a.y) - 58 : Math.round(a.y) - (sentado ? mm.h : mm.h + 2) - [3, 6, 5, 7, 12, 16, 10][nivelDe(a)];
 }
 function colocarBurbuja(a, b){
   const colaX = Math.max(1, Math.min(a.bw - 8, Math.round(a.x - b.izq - 3.5)));
