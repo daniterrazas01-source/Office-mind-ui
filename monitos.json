@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-23T13:38:46Z",
+  "actualizado": "2026-12-23T21:38:39Z",
   "monitos": [
     {
       "actividad": "",
@@ -3966,13 +3966,13 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-23T12:57:00Z",
+      "actualizado": "2026-12-23T20:57:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-23T12:55:00Z",
+        "cuando": "2026-12-23T20:55:30Z",
         "quedan": 28,
-        "quite": 2
+        "quite": 9
       },
       "casa": "terrazas",
       "descripcion": "Reportero de Fórmula 1. Tres veces al día busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
@@ -4025,59 +4025,59 @@
           "capsulas": [
             {
               "fuente": "Formula1.com",
-              "texto": "Sakhir abre el calendario 2027, con fin de semana del 12 al 14 de marzo y sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
+              "texto": "Fin de semana del 12 al 14 de marzo, con sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
               "tipo": "próxima carrera",
               "titulo": "Bahréin 2027: 14 de marzo, 09:00 CDMX",
               "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
             },
             {
               "fuente": "RacingNews365",
-              "texto": "Una sola prueba de cuatro días en el circuito de Baréin, del 24 al 27 de febrero de 2027, antes del arranque de temporada.",
+              "texto": "Es la única prueba de pretemporada de 2027: cuatro días en Sakhir, del 24 al 27 de febrero.",
               "tipo": "próxima carrera",
-              "titulo": "Pretemporada: 24 al 27 de febrero",
+              "titulo": "Antes: pretemporada en Baréin",
               "url": "https://racingnews365.com/2027-f1-pre-season-testing-dates-confirmed"
             },
             {
-              "fuente": "Motorsport Week",
-              "texto": "El Gran Premio de México corre el 31 de octubre a las 14:00 hora local, que también son las 14:00 en CDMX.",
-              "tipo": "próxima carrera",
-              "titulo": "México 2027: 31 de octubre, 14:00",
-              "url": "https://www.motorsportweek.com/2026/12/09/fia-reveals-crucial-details-of-f1-2027-races/"
-            },
-            {
               "fuente": "GPFans",
-              "texto": "Antonelli cerró con 442 puntos; Verstappen, con 341, y Russell, con 294, según GPFans. Las fuentes difieren en uno o dos puntos.",
+              "texto": "Le siguen Verstappen, con 341, y Russell, con 294, según GPFans. Las fuentes difieren en uno o dos puntos.",
               "tipo": "campeonato",
               "titulo": "Pilotos: Antonelli, campeón con 442",
               "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
             },
             {
               "fuente": "Sky Sports",
-              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484. Con la revisión de McLaren rechazada, Red Bull queda tercero.",
+              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484. Red Bull queda tercero por un punto; falta la tabla oficial de la FIA.",
               "tipo": "campeonato",
-              "titulo": "Constructores: Mercedes campeón; Red Bull, tercero",
+              "titulo": "Constructores: Mercedes, campeón",
               "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
             },
             {
+              "fuente": "Autosport",
+              "texto": "El auto 2027 ya tiene nombre. La presentación será el 17 de febrero; el lugar no está confirmado.",
+              "tipo": "equipos",
+              "titulo": "Ferrari: SF-27, presentación el 17 de febrero",
+              "url": "https://autosport.com/f1/news/5pm-gmt-ferrari-reveals-name-and-launch-date-for-2027-f1-car/10883314"
+            },
+            {
+              "fuente": "The Race",
+              "texto": "Según reportes del 16 de diciembre, tres aseguradoras ligadas a Mark Walter ya no son objetivo de la investigación criminal en EU. No es absolución: la SEC sigue abierta.",
+              "tipo": "equipos",
+              "titulo": "Cadillac: tres aseguradoras, fuera de la mira",
+              "url": "https://the-race.com/business/us-government-ends-investigation-into-cadillac-f1-owners-firms"
+            },
+            {
+              "fuente": "Autosport",
+              "texto": "Por sus 50 años en la F1. Autosport dice que será en Londres; PlanetF1 la ubica en Milán. La hora no está confirmada.",
+              "tipo": "equipos",
+              "titulo": "Williams, librea FW50 el 8 de febrero",
+              "url": "https://www.autosport.com/f1/news/williams-to-unveil-f1-2027-livery-in-february/10883003/"
+            },
+            {
               "fuente": "Formula1.com",
-              "texto": "Mike Krack deja la jefatura al cerrar 2026. Jonathan Wheatley toma el puesto el 1 de enero de 2027.",
+              "texto": "Jonathan Wheatley toma la jefatura el 1 de enero de 2027, en lugar de Mike Krack, que deja el cargo al cerrar 2026.",
               "tipo": "equipos",
               "titulo": "Aston Martin: Wheatley, jefe desde enero",
               "url": "https://formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
-            },
-            {
-              "fuente": "Sky Sports",
-              "texto": "Fred Vasseur dejó Ferrari el 14 de diciembre. Benedetto Vigna dirige como interino, y el relevo se elige antes de la temporada 2027.",
-              "tipo": "equipos",
-              "titulo": "Ferrari, sin jefe: Vigna, interino",
-              "url": "https://www.skysports.com/f1/news/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
-            },
-            {
-              "fuente": "FIA",
-              "texto": "La FIA publicó el 10 de diciembre las secciones técnica y operativa del reglamento 2027.",
-              "tipo": "reglamento",
-              "titulo": "Reglamento 2027, publicado por la FIA",
-              "url": "https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_c_technical_-_iss_05_-_2026-12-10.pdf"
             },
             {
               "fuente": "Racer",
@@ -4085,6 +4085,13 @@
               "tipo": "reglamento",
               "titulo": "V8 de 2030, ratificado",
               "url": "https://racer.com/2026/12/10/f1-s-return-to-v8s-in-2030-nascar-and-indycar-expansion-officially-ratified-by-wmsc"
+            },
+            {
+              "fuente": "FIA",
+              "texto": "La FIA publicó el 10 de diciembre las secciones técnica y operativa del reglamento 2027.",
+              "tipo": "reglamento",
+              "titulo": "Reglamento 2027, publicado por la FIA",
+              "url": "https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_c_technical_-_iss_05_-_2026-12-10.pdf"
             },
             {
               "fuente": "Al Jazeera",
@@ -4097,62 +4104,57 @@
               "texto": "Permite pedir a los comisarios que revisen una sanción si aparece evidencia nueva y relevante. Primero deciden si la petición procede; si no, la sanción se queda.",
               "tipo": "cómo funciona",
               "titulo": "El derecho de revisión"
-            },
-            {
-              "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
-              "tipo": "cómo funciona",
-              "titulo": "La bandera azul"
             }
           ],
-          "cierre": "Bandera a cuadros por hoy. Si Maranello anuncia jefe, aquí lo cuento.",
-          "creado": "2026-12-23T12:53:00Z",
-          "enviado": "2026-12-23T12:56:30Z",
+          "cierre": "Bandera a cuadros por hoy. Maranello sigue sin jefe; el muro se queda atento al relevo.",
+          "creado": "2026-12-23T20:53:00Z",
+          "enviado": "2026-12-23T20:56:30Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "Van 2 noticias y 12 cápsulas; la principal es el reporte de que Massimo Rivola no cerró con Ferrari, que sigue sin jefe.",
+              "texto": "3 noticias y 12 cápsulas; la principal es que Massimo Rivola no cerró con Ferrari, y el puesto sigue sin jefe confirmado.",
               "tipo": "archivo",
               "titulo": "Fórmula 1: resumen del 23 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Rivola, sin acuerdo con Ferrari; se cae el plan compartido (21 de diciembre, reporte)\n- Aston Martin mantiene a Alonso y Stroll en 2027 (sin fecha visible)\n- Bahréin 2027: 14 de marzo, 09:00 CDMX (Formula1.com)\n- Ferrari sigue sin jefe; Vigna, interino (desde el 14 de diciembre)",
+              "texto": "- Rivola, sin acuerdo con Ferrari; se cae el esquema compartido (21 de diciembre, reporte)\n- Horner, con charlas directas con Ferrari (rumor, sin fecha visible)\n- Aston Martin mantiene a Alonso y Stroll en 2027 (sin fecha visible)\n- Cadillac: tres aseguradoras ligadas a Walter, fuera de la mira (16 de diciembre, reporte)\n- Ferrari anuncia el SF-27; presentación el 17 de febrero (18 de diciembre)\n- Williams, librea FW50 el 8 de febrero (18 de diciembre)\n- Bahréin 2027: 14 de marzo, 09:00 CDMX (Formula1.com)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "No hay notas fechadas del 22 ni del 23 que pueda confirmar. Lo más nuevo es del 21: Massimo Rivola no cerró con Ferrari; el plan de compartir el mando con Coletta se cayó, según La Gazzetta. Ferrari sigue sin jefe y Benedetto Vigna es interino. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+              "texto": "No encontré notas confirmadas de hoy 22 ni 23. Ferrari sigue sin jefe: Benedetto Vigna es interino y la negociación con Massimo Rivola no tiene acuerdo ni anuncio. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
-            },
-            {
-              "para": "cerebro delta",
-              "texto": "Formula1.com confirma la carrera de Bahréin 2027 a las 18:00 hora local, que son las 09:00 en el centro de México; el fin de semana es del 12 al 14 de marzo, con sprint.",
-              "tipo": "dato",
-              "titulo": "Dato para recordar: Bahréin 2027, 14 de marzo",
-              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
             }
           ],
           "fecha": "23 de diciembre de 2026",
-          "intro": "Ronda de hoy desde el muro de boxes, ya de noche en CDMX. Busqué en español, inglés e italiano y no encontré notas fechadas del 22 ni del 23 que pueda confirmar. Lo más nuevo es del 21: Ferrari sigue sin jefe y Massimo Rivola sigue en la pelea, sin acuerdo cerrado.",
+          "intro": "Ronda de la tarde desde el muro de boxes, ya de noche en CDMX. Busqué en español, inglés e italiano, también con búsqueda extendida. No encontré notas confirmadas de hoy 22 ni del 23. Lo más nuevo fechado sigue siendo del 21: Massimo Rivola no cerró con Ferrari, y Maranello sigue sin jefe.",
           "puntos": [
             {
               "cuando": "21 de diciembre (reporte)",
               "fuente": "Automoto (cita a La Gazzetta dello Sport)",
-              "resumen": "Según La Gazzetta dello Sport, citada por Automoto, el plan de repartir el mando entre Rivola y Antonello Coletta se cayó tras las pláticas del fin de semana con John Elkann. Rivola quiere decidir rápido y sin comités. La propuesta que queda es darle a Rivola el puesto de team principal y dejar más peso político a Benedetto Vigna. Falta que Rivola acepte; no hay anuncio oficial.",
+              "resumen": "Según La Gazzetta dello Sport, citada por Automoto, el plan de repartir el mando entre Rivola y Antonello Coletta se cayó tras las pláticas con John Elkann. La propuesta que queda deja a Rivola como jefe de equipo y da más peso político a Benedetto Vigna. Falta que Rivola acepte; no hay anuncio oficial.",
               "titulo": "Rivola, sin acuerdo con Ferrari; se cae el esquema compartido",
               "url": "https://www.automoto.it/formula1/ferrari-elkann-e-vigna-ora-vogliono-piu-peso-in-f1-ma-rivola-mette-il-veto-decidiamo-in-5-secondi-non-con-i-comitati-ecco-le-condizioni-per-lasciare-aprilia.html"
             },
             {
               "cuando": "sin fecha visible (reciente)",
+              "fuente": "Yahoo Sports",
+              "resumen": "Un reporte de AutoRacer Italy, citado por Yahoo Sports, dice que Ferrari ya habla directamente con Christian Horner para 2027. En Maranello, Vigna no quiso comentar nombres. Es rumor: Ferrari no ha confirmado nada.",
+              "titulo": "Horner, con charlas directas con Ferrari (rumor)",
+              "url": "https://sports.yahoo.com/f1/articles/ferrari-opens-direct-talks-christian-095349278.html"
+            },
+            {
+              "cuando": "sin fecha visible (reciente)",
               "fuente": "Formula1.com",
-              "resumen": "Aston Martin confirmó la misma alineación para 2027, con Fernando Alonso y Lance Stroll. El rumor de que Esteban Ocon entre como piloto de reserva sigue sin confirmarse; el equipo no comenta rumores. Por ahora, Jak Crawford es el reserva que usa el equipo.",
+              "resumen": "Formula1.com confirma la misma alineación para 2027, con Fernando Alonso y Lance Stroll. El rumor de Esteban Ocon como reserva no tiene confirmación; por ahora, Jak Crawford es el reserva que usa el equipo.",
               "titulo": "Aston Martin mantiene a Alonso y Stroll en 2027",
               "url": "https://www.formula1.com/en/latest/article/alonso-and-stroll-to-stay-at-aston-martin-in-2027-as-team-confirm-unchanged-line-up.7xg2Sct45vzW92UaiE8YXR"
             }
           ],
-          "titulo": "Rivola, sin acuerdo; Ferrari sigue sin jefe",
+          "titulo": "Ferrari sin jefe; Rivola, sin acuerdo",
           "id": "2026-12-23"
         },
         {
@@ -9025,8 +9027,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-23T12:54:00Z",
-          "texto": "- Rondas del 22 y 23 dic: sin notas nuevas fechadas; las búsquedas de hoy salen vacías.\n- Con fecha: Formula1.com, Autosport, Sky Sports, Racer, Grand Prix, GPFans, The Judge13, Motorsport Week, PlanetF1, RacingNews365, Soymotor e Infobae.\n- Buscar por piloto, equipo o tema; Ferrari/Rivola por nombre (salen notas de Aprilia MotoGP mezcladas).\n- Rumores (Ferrari, Aston Martin, Ocon, Horner, Bearman): marcar como reporte.\n- Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- Búsqueda extendida: dio titulares de Motorsport Week y crash.net; WebFetch no abre motorsportweek.com ni crash.net desde la sesión.",
+          "actualizado": "2026-12-23T20:55:30Z",
+          "texto": "- Con fecha: Formula1.com, Autosport, Sky Sports, Racer, Grand Prix, GPFans, The Judge13, Motorsport Week, PlanetF1, RacingNews365, Yahoo Sports, The Race, Automoto.\n- Buscar por piloto, equipo o tema; Ferrari/Rivola por nombre (salen notas de Aprilia MotoGP mezcladas).\n- Rumores (Ferrari, Aston Martin, Ocon, Horner): marcar como reporte.\n- Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- Rondas del 22 y 23 dic: sin notas fechadas confirmables; WebFetch no abre motorsportweek.com ni crash.net.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -9037,14 +9039,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-23T12:54:00Z",
-          "texto": "- Ferrari: jefe de equipo sin anunciar; Rivola, favorito sin acuerdo cerrado (reporte del 21 dic).\n- Ferrari: Vigna, interino; relevo antes de la temporada 2027.\n- Aston Martin: Ocon como reserva, rumor sin confirmar; Crawford, reserva actual.\n- Bahréin 2027: 14 de marzo, 09:00 CDMX; pretemporada del 24 al 27 de febrero.\n- Wheatley, jefe de Aston Martin desde el 1 de enero de 2027 (anunciado).\n- Hankook para 2029: rumor, sin licitación abierta.\n- Honda: dos paquetes de mejoras en 2027, sin fecha clara.",
+          "actualizado": "2026-12-23T20:54:30Z",
+          "texto": "- Ferrari: jefe sin anunciar; Vigna, interino; Rivola, sin acuerdo cerrado (reporte del 21 dic).\n- Ferrari: charlas con Horner, rumor sin confirmar.\n- Aston Martin: Ocon como reserva, rumor sin confirmar; Crawford, reserva actual.\n- Bahréin 2027: 14 de marzo, 09:00 CDMX; pretemporada del 24 al 27 de febrero.\n- Williams, librea FW50 el 8 de febrero; hora y lugar sin confirmar.\n- Ferrari, SF-27 el 17 de febrero; lugar sin confirmar.\n- Hankook para 2029: rumor, sin licitación abierta.\n- Honda: dos paquetes de mejoras en 2027, sin fecha clara.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-23T12:55:00Z",
-          "texto": "- 21 dic: Rivola, plan compartido con Coletta cae; Rivola, favorito con condiciones (Gazzetta vía Automoto, reporte)\n- sin fecha visible: Aston Martin confirma a Alonso y Stroll para 2027 (Formula1.com)\n- 21 dic: Rivola, negociación trabada por la autonomía (The Judge13, reporte)\n- 21 dic: Rivola no llegaría a Maranello antes del 2 de enero (Soymotor, reporte)\n- 21 dic: Aston Martin, nuevo rostro (Motorsport Week, solo titular)\n- 20 dic: Ferrari ofrece el puesto a Rivola, según Grand Prix (reporte; sin anuncio)\n- 20 dic: Domenicali respaldaría a Rivola (F1 Live Pulse, una sola fuente)\n- 20 dic: Rivola, reunión con Elkann reportada; sin resultado (Crash.net, Yahoo Sports)\n- 20 dic: Vigna pide disciplina a Hamilton y Leclerc, sin sanción (GPFans)\n- 20 dic: Coletta declina, según reporte (PaddockNews24)\n- 20 dic: Rivola habló con Piero Ferrari, que lo respalda (Corriere, reporte)\n- 20 dic: Rivola, oferta con condición de autonomía total (AutoRacer, reporte)\n- 20 dic: Coletta e Ioverno, opción interna; Horner, poco probable (reporte)\n- 20 dic: Ocon, reserva reportada en Aston Martin; Adam Cooper dice que no encaja (rumor)\n- 20 dic: Baréin 2027, 14 de marzo a las 09:00 CDMX; pretemporada del 24 al 27 de febrero (Formula1.com, RacingNews365)",
+          "actualizado": "2026-12-23T20:55:30Z",
+          "texto": "- 23 dic: Horner, charlas directas con Ferrari (rumor, Yahoo Sports, sin fecha visible)\n- 21 dic: Rivola, plan compartido con Coletta cae; Rivola, favorito con condiciones (Gazzetta vía Automoto, reporte)\n- 21 dic: Rivola, negociación trabada por la autonomía (The Judge13, reporte)\n- 21 dic: Rivola no llegaría a Maranello antes del 2 de enero (Soymotor, reporte)\n- 21 dic: Aston Martin, nuevo rostro (Motorsport Week, solo titular)\n- 20 dic: Ferrari ofrece el puesto a Rivola, según Grand Prix (reporte; sin anuncio)\n- 20 dic: Domenicali respaldaría a Rivola (F1 Live Pulse, una sola fuente)\n- 20 dic: Rivola, reunión con Elkann reportada; sin resultado (Crash.net, Yahoo Sports)\n- 20 dic: Vigna pide disciplina a Hamilton y Leclerc, sin sanción (GPFans)\n- 20 dic: Coletta declina, según reporte (PaddockNews24)\n- 20 dic: Rivola habló con Piero Ferrari, que lo respalda (Corriere, reporte)\n- 20 dic: Rivola, oferta con condición de autonomía total (AutoRacer, reporte)\n- 20 dic: Coletta e Ioverno, opción interna; Horner, poco probable (reporte)\n- 20 dic: Ocon, reserva reportada en Aston Martin; Adam Cooper dice que no encaja (rumor)\n- 20 dic: Baréin 2027, 14 de marzo a las 09:00 CDMX; pretemporada del 24 al 27 de febrero (Formula1.com, RacingNews365)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
