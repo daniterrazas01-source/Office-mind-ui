@@ -38,7 +38,6 @@ header{position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:
   scroll-behavior:smooth;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #zoomTip{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--lista-h,0px));z-index:6;
   background:rgba(23,19,29,.86);color:var(--tenue);font:12px/1.3 -apple-system,system-ui,"Segoe UI",sans-serif;padding:6px 9px;pointer-events:none}
-.nombre .ultra{font-style:normal;font-weight:800;color:#0b1d4d;background:#7fe7ff;padding:0 calc(var(--s)*1px);margin-left:calc(var(--s)*1.5px);letter-spacing:.06em}
 .nombre small{display:block;font-size:.82em;color:#cfe9c9;letter-spacing:.02em}
 .origen{display:inline-block;font:700 11px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;padding:1px 7px;margin-right:6px;letter-spacing:.04em}
 .origen.tableta{background:#3ddc84;color:#0d2a1a}
@@ -66,7 +65,7 @@ header{position:fixed;top:0;left:0;right:0;height:46px;display:flex;align-items:
 .nombre.solo .nom{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .nombre.solo b{flex:none}
 .nombre.lote .nom{flex:1}
-.nombre.solo i,.nombre.solo small,.nombre.solo .ultra,body:not([data-vista="completa"]) .nombre.conque i{display:none}
+.nombre.solo small,body:not([data-vista="completa"]) .nombre .conque{display:none}
 .nombre.frente{z-index:4}.vineta.frente{z-index:5}
 body:is([data-vista="nombres"],[data-vista="lista"],[data-vista="limpia"]) .vineta:not(.frente),body[data-vista="limpia"] .nombre:not(.frente){display:none!important}
 body[data-vista="lista"] .nombre:not(.frente)>*{display:none}
@@ -98,15 +97,11 @@ body[data-vista="lista"] #lista{display:flex}
 .nombre{position:absolute;left:0;top:0;transform:translateX(-50%);white-space:nowrap;color:#fff;
   font-size:max(9px,calc(var(--s)*3.6px));line-height:1.25;padding:0 calc(var(--s)*1.5px);
   background:rgba(18,12,18,.8);border-left:calc(var(--s)*1.5px) solid var(--c,#d97757);z-index:2}
-/* El color dice el modelo (--m): morado Opus, verde azul Sonnet, verde Haiku, dorado Fable */
-.nombre[data-gaf]{border-left:0;padding:0 calc(var(--s)*2.2px);font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.65);box-shadow:0 0 0 calc(var(--s)*.5px) #151015}
-.nombre[data-gaf="A"]{background:linear-gradient(115deg,var(--m) 0 calc(50% - .5px),rgba(18,12,18,.88) calc(50% + .5px))}
-.nombre[data-gaf="B"]{--h:calc(var(--n)*100% + (var(--n) - .5)*16px);background:linear-gradient(115deg,var(--m) 0 calc(var(--h) - .5px),rgba(18,12,18,.88) calc(var(--h) + .5px))}
-.nombre[data-gaf="C"]{padding-left:calc(var(--s)*5px);padding-bottom:calc(var(--s)*1.4px);background:linear-gradient(115deg,var(--ml) 0 calc(var(--s)*3px),transparent calc(var(--s)*3px + .5px)),
-  linear-gradient(90deg,rgba(18,12,18,.9) 0 1.5%,transparent 0) 0 100%/20% calc(var(--s)*1.4px) repeat-x,linear-gradient(90deg,var(--ml) calc(var(--n)*100%),#453b4c 0) 0 100%/100% calc(var(--s)*1.4px) no-repeat,rgba(18,12,18,.88)}
-.nombre.ultra6[data-gaf]{box-shadow:0 0 0 calc(var(--s)*.5px) #38b4ff,0 0 calc(var(--s)*3px) #38b4ff}
+/* Media diagonal del color de su modelo (--c): morado Opus, verde azul Sonnet, verde Haiku, dorado Fable */
+.nombre.gaf{border-left:0;padding:0 calc(var(--s)*2.2px);font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.65);box-shadow:0 0 0 calc(var(--s)*.5px) #151015;
+  background:linear-gradient(115deg,var(--c) 0 calc(50% - .5px),rgba(18,12,18,.88) calc(50% + .5px))}
+.nombre.gaf.ultra{box-shadow:0 0 0 calc(var(--s)*.5px) #b98aff,0 0 calc(var(--s)*3px) #9a5cff}
 .nombre .pips{letter-spacing:calc(var(--s)*-.3px);opacity:.95}
-.nombre i{font-style:normal;font-weight:700;margin-left:calc(var(--s)*1.5px)}
 .nombre .jefe{color:#ffd34d;margin-right:calc(var(--s)*1px)}
 .nombre .reloj{color:#7fe7ff;margin-right:calc(var(--s)*1px)}
 .pantalla{position:absolute;overflow:hidden;color:#d7f3ff;pointer-events:none;z-index:1;display:flex;flex-direction:column;gap:calc(var(--s)*.5px);
@@ -3827,17 +3822,19 @@ function calendarioCalleros(t){
 }
 
 /* ---------- El monito: cada modelo es una etapa de evolución ----------
-   Haiku (chiquito) -> Sonnet (normal) -> Opus (más alto, cejas y capa) -> Fable (mamadísimo) */
+   Entre más fuerte el modelo, más mamado: Haiku (flaquito) -> Sonnet (marcado) -> Opus (fuerte, con cejas y capa) -> Fable (mamadísimo) */
 const K_OJO = '#1b110c';
+const SONNET_FILAS = [[3,10],[2,11],[2,11],[2,11],[1,12],[1,12],[1,12],[1,12],[2,11],[2,11],[3,10]];
+const OPUS_FILAS = [[4,11],[3,12],[2,13],[2,13],[2,13],[1,14],[0,15],[0,15],[1,14],[2,13],[2,13],[2,13],[3,12]];
 const FABLE_FILAS = [[4,13],[3,14],[2,15],[2,15],[2,15],[1,16],[0,17],[0,17],[1,16],[2,15],[3,14],[3,14],[3,14],[4,13]];
 const MODELOS = {
   haiku:  { nombre: 'Haiku',  w: 12, h: 7,  brazo: 1, pierna: 3, color: '#e8987a', luz: '#f8c0a4', sombra: '#c47554', etiqueta: '#8be35a', fondo: '#3f8f22', mejillas: true,
             fila: r => (r === 0 || r === 6) ? [2, 9] : [1, 10] },
-  sonnet: { nombre: 'Sonnet', w: 14, h: 10, brazo: 1, pierna: 3, color: '#d97757', luz: '#f0a07e', sombra: '#b4573a', etiqueta: '#35d9cf', fondo: '#0b8a8c',
-            fila: r => (r === 0 || r === 9) ? [2, 11] : [1, 12] },
-  opus:   { nombre: 'Opus',   w: 14, h: 12, brazo: 2, pierna: 3, color: '#d4704f', luz: '#ef9b79', sombra: '#a94e32', etiqueta: '#c08bff', fondo: '#7a3fd1', cejas: 1, capa: '#5b2a86',
-            fila: r => (r === 0 || r === 11) ? [2, 11] : [1, 12] },
-  fable:  { nombre: 'Fable',  w: 18, h: 14, brazo: 3, pierna: 4, color: '#cf6a47', luz: '#f39c75', sombra: '#983f25', etiqueta: '#ffd34d', fondo: '#b07c00', cejas: 2, musculos: true, cinturon: '#e6b422',
+  sonnet: { nombre: 'Sonnet', w: 14, h: 11, brazo: 2, pierna: 3, color: '#d97757', luz: '#f0a07e', sombra: '#b4573a', etiqueta: '#35d9cf', fondo: '#0b8a8c', musculos: 1,
+            fila: r => SONNET_FILAS[r] },
+  opus:   { nombre: 'Opus',   w: 16, h: 13, brazo: 3, pierna: 3, color: '#d4704f', luz: '#ef9b79', sombra: '#a94e32', etiqueta: '#c08bff', fondo: '#7a3fd1', cejas: 1, musculos: 2, capa: '#5b2a86',
+            fila: r => OPUS_FILAS[r] },
+  fable:  { nombre: 'Fable',  w: 18, h: 14, brazo: 3, pierna: 4, color: '#cf6a47', luz: '#f39c75', sombra: '#983f25', etiqueta: '#ffd34d', fondo: '#b07c00', cejas: 2, musculos: 3, cinturon: '#e6b422',
             fila: r => FABLE_FILAS[r] },
 };
 function modeloDe(a){ return MODELOS[a.modelo] || MODELOS.sonnet; }
@@ -3873,7 +3870,18 @@ function pintarCuerpo(m, dir){
       tinta(oc, 2, K); tinta(oc + atras, 1, K); if (m.cejas > 1) tinta(oc + 2 * atras, 1, K);
     }
   }
-  if (m.musculos){   // pecho, cuadritos y espalda
+  if (m.musculos === 1 || m.musculos === 2){   // Sonnet: pecho marcado · Opus: pecho ancho y cuadritos
+    const f = m.musculos === 2, p = f ? 7 : 6, an = f ? 5 : 4, fin = f ? 11 : 9;
+    if (dir === 'abajo'){
+      for (let col = mid - an; col < mid + an; col++) if (col !== mid - 1 && col !== mid) tinta(col, p, m.sombra);
+      for (let r = p; r < fin; r++) tinta(mid - 1, r, m.sombra);
+      if (f){ tinta(mid, p - 1, m.sombra); tinta(mid - 1, p - 1, m.sombra); tinta(mid - 4, p - 1, m.luz); tinta(mid + 2, p - 1, m.luz); for (let col = mid - 3; col <= mid + 1; col++) tinta(col, p + 2, m.sombra); }
+    } else if (dir === 'arriba'){
+      for (let r = p - 1; r < fin; r++) tinta(mid - 1, r, m.sombra);
+      if (f){ tinta(mid - 4, p, m.sombra); tinta(mid + 3, p, m.sombra); }
+    } else for (let col = 3; col <= (f ? 8 : 6); col++) tinta(dir === 'izq' ? col : m.w - 1 - col, p, m.sombra);
+  }
+  if (m.musculos === 3){   // pecho, cuadritos y espalda
     if (dir === 'abajo'){
       for (let col = mid - 6; col <= mid + 5; col++) if (col !== mid - 1 && col !== mid) tinta(col, 7, m.sombra);
       tinta(mid - 1, 6, m.sombra); tinta(mid, 6, m.sombra);
@@ -3967,60 +3975,6 @@ function capaOpus(m, sx, by, dir, delante){
     R(cx, by + 3, 4, m.h, K); R(cx + 1, by + 4, 2, m.h - 2, c);
   }
 }
-/* Modo Ki azul (Ultra Code): aura de fuego, pelo de picos, ojos brillantes, chispas y rayos */
-/* Aura de flama azul: 3 capas (azul fuerte, celeste, centro casi blanco), lenguas que suben y titilan */
-const CAPAS_AURA = [
-  { ancho: 1.0,  altura: 1.0,  color: '#1d5cff', alfa: 0.55 },
-  { ancho: 0.76, altura: 0.84, color: '#38b4ff', alfa: 0.6 },
-  { ancho: 0.48, altura: 0.66, color: '#d2f5ff', alfa: 0.6 },
-];
-function medidasAura(y, by, m){ return { half: Math.round(m.w / 2 + 6), base: y + 1, alto: (y - by) + 18 }; }
-function aura(x, by, y, m, t, s){
-  const { half, base, alto } = medidasAura(y, by, m);
-  const brillo = 0.85 + 0.15 * Math.sin(t * 22 + s * 5);
-  g.globalAlpha = 0.4 * brillo; R(x - half - 2, base - 2, (half + 2) * 2, 3, '#4fc3ff');      // resplandor en el piso
-  CAPAS_AURA.forEach((c, n) => {
-    const hw = Math.max(2, Math.round(half * c.ancho));
-    for (let dx = -hw; dx < hw; dx++){
-      const u = (dx + 0.5) / hw;
-      const forma = 1 - Math.pow(Math.abs(u), 1.6) * 0.7;                                // cuerpo sólido, más alto al centro
-      const ondula = Math.sin(dx * 0.45 + t * 7 + n) * 0.05;                              // titileo suave
-      const i = Math.floor((dx + hw) / 2);                                                // lenguas de 2 px de ancho
-      const fase = (t * 2.6 + i * 0.37 + s + n * 0.21) % 1;
-      const lengua = (i % 2 === 0) ? Math.sin(fase * Math.PI) * 0.28 : Math.sin(fase * Math.PI) * 0.08;  // suben con fuerza
-      const h = Math.max(2, Math.round(alto * c.altura * (forma + ondula + lengua)));
-      g.globalAlpha = c.alfa * brillo; R(x + dx, base - h, 1, h, c.color);
-      if (n === 0){ g.globalAlpha = 0.9 * brillo; R(x + dx, base - h, 1, 1, '#9fe9ff'); }  // borde brillante
-    }
-  });
-  g.globalAlpha = 1;
-}
-function peloAzul(x, by, t){
-  const c1 = '#1f6fff', c2 = '#6cc6ff', c3 = '#e2f6ff';
-  const brillo = Math.floor(t * 10) % 2;
-  const picos = [[-6, 4], [-3, 6], [0, 8], [3, 6], [5, 4]];
-  const ancho = (k, alto) => Math.max(1, Math.round(3 * (1 - k / alto)));
-  for (const [dx, alto] of picos) for (let k = 0; k < alto; k++){ const w = ancho(k, alto); R(x + dx - Math.floor(w / 2) - 1, by - k - 1, w + 2, 1, K); }
-  R(x - 8, by - 2, 16, 5, K);
-  for (const [dx, alto] of picos) for (let k = 0; k < alto - 1; k++){ const w = ancho(k, alto); R(x + dx - Math.floor(w / 2), by - k - 1, w, 1, (k >= alto - 3 && brillo) ? c3 : c1); }
-  R(x - 7, by - 1, 14, 3, c1); R(x - 6, by - 1, 4, 1, c2); R(x + 1, by - 1, 3, 1, c2);
-}
-function chispas(x, by, y, m, t, s){
-  for (let i = 0; i < 6; i++){
-    const f = (t * 1.4 + i / 6 + s) % 1;
-    const px = Math.round(x + (i % 2 ? 1 : -1) * (m.w / 2 + 2 + (i % 3)));
-    g.globalAlpha = 1 - f; R(px, Math.round(y - f * (y - by + 14)), 1, 2, '#e6f7ff');
-  }
-  // pedacitos de flama que se desprenden hacia arriba
-  const { half, base, alto } = medidasAura(y, by, m);
-  for (let i = 0; i < 5; i++){
-    const f = (t * 1.2 + i / 5 + s) % 1;
-    const px = Math.round(x + Math.sin(i * 2.3 + s * 5) * half * 0.7);
-    const py = Math.round(base - alto * 0.85 - f * 12);
-    g.globalAlpha = 0.85 * (1 - f); R(px, py, 2, 3, '#38b4ff'); R(px, py, 1, 1, '#e2f6ff');
-  }
-  g.globalAlpha = 1;
-}
 function accesorio(nombre, bx, by, dir, parpadea){
   const a = ASPECTOS[nombre];
   if (!a || !a.tipo) return;
@@ -4077,105 +4031,94 @@ function zetas(x, by, t, s){
     g.globalAlpha = 1;
   }
 }
-/* ---------- El esfuerzo se nota en el monito ----------
-   nivelDe: 1 bajo, 2 medio, 3 alto, 4 extra alto, 5 máximo, 6 ultracode. El color es siempre el de su modelo; el ultracode, azul fuego. */
-const SKIN = new URLSearchParams(location.search).get('skin') || 'pelo', GAF = new URLSearchParams(location.search).get('gaf') || 'A';
+/* ---------- El esfuerzo se nota en el monito: le crece el pelo y se transforma ----------
+   1 bajo: ojos a medio abrir y un mechón caído · 2 medio: copete corto (los dos, del color de su modelo)
+   3 alto: amarillo, como Súper Saiyajin · 4 extra alto: rojo, como Súper Saiyajin Dios · 5 máximo: azul, como Súper Saiyajin Blue
+   6 ultracode: el morado pixeleado de los servidores. La cinta de guerrero sigue siendo del color de su modelo. Dormido, se le baja. */
 const nivelDe = a => a.ultra ? 6 : a.zzz ? 2 : (a.esfuerzo && a.esfuerzo[1]) || 2;
-const llevaGorro = a => { const x = ASPECTOS[a.aspecto]; return !!x && (x.tipo === 'gorra' || x.tipo === 'moño'); };
+const FORMAS = { 3: { c: '#ffd52e', luz: '#fff7a6', osc: '#d68a00', ojo: '#0d9488' }, 4: { c: '#f2304b', luz: '#ffa09a', osc: '#9a1030', ojo: '#d0102f' },
+                 5: { c: '#2ba6ff', luz: '#c2f3ff', osc: '#0f5fc7', ojo: '#8feaff' }, 6: { c: '#9a5cff', luz: '#e2ccff', osc: '#5b2ba8', ojo: '#f4e8ff' } };
+const formaDe = (m, n) => FORMAS[n] || { c: m.etiqueta, luz: tono(m.etiqueta, 45), osc: tono(m.etiqueta, -55) };
 // Mechones [corrimiento, alto] para un cuerpo de 14 de ancho; en los demás se estiran a lo ancho
-const PELO = { 1: [], 2: [[-3, 3], [0, 4], [3, 3]], 3: [[-5, 4], [-2, 6], [1, 7], [4, 5]], 4: [[-6, 5], [-3, 7], [0, 9], [3, 7], [6, 5]], 5: [[-7, 8], [-4, 11], [-1, 14], [2, 12], [5, 10], [7, 7]] };
+const PELO = { 1: [], 2: [[-3, 3], [0, 4], [3, 3]], 3: [[-5, 4], [-2, 6], [1, 7], [4, 5]], 4: [[-6, 5], [-3, 7], [0, 9], [3, 7], [6, 5]],
+               5: [[-7, 8], [-4, 11], [-1, 14], [2, 12], [5, 10], [7, 7]], 6: [[-7, 9], [-5, 13], [-1, 17], [2, 15], [5, 12], [7, 9]] };
+const ALTO_PELO = [3, 6, 6, 9, 11, 16, 19];                    // cuánto sube el pelo sobre la cabeza en cada nivel: de ahí para arriba va la burbuja
 const PELOS = new Map();
-function lienzoPelo(m, n, brillo){
-  const k = m.nombre + n + brillo; if (PELOS.has(k)) return PELOS.get(k);
-  const ancho = 34, alto = 24, cx = 17, y0 = 20, c = document.createElement('canvas'); c.width = ancho; c.height = alto;
-  const q = c.getContext('2d'), col = m.etiqueta, luz = tono(col, 45), osc = tono(col, -55), estira = (m.w - 2) / 12, px = [];
-  if (n === 1) for (const [x, y] of [[0, 0], [0, -1], [1, -2], [2, -2], [3, -1], [3, 0]]) px.push([x, y, y === -2 ? luz : col]);        // un solo mechón caído
+function lienzoPelo(m, n, cuadro){
+  const k = m.nombre + n + cuadro; if (PELOS.has(k)) return PELOS.get(k);
+  const cx = 18, y0 = 20, l = document.createElement('canvas'); l.width = 36; l.height = 24;
+  const q = l.getContext('2d'), { c, luz, osc } = formaDe(m, n), estira = (m.w - 2) / 12, px = [];
+  if (n === 1) for (const [x, y] of [[0, 0], [0, -1], [1, -2], [2, -2], [3, -1], [3, 0]]) px.push([x, y, y === -2 ? luz : c]);        // un solo mechón caído
   for (const [dx, h] of PELO[n]) for (let r = 0; r < h; r++){
     const w = Math.max(1, Math.round((n >= 4 ? 4 : 3) * (1 - r / h))), x0 = Math.round(dx * estira + (n >= 4 ? dx * 0.05 * r : 0)) - Math.floor(w / 2);
-    for (let i = 0; i < w; i++) px.push([x0 + i, -r, r >= h - 2 && brillo ? '#ffffff' : i === 0 ? luz : i === w - 1 && w > 2 ? osc : col]);
+    for (let i = 0; i < w; i++) px.push([x0 + i, -r, n > 3 && r >= h - 2 && cuadro % 2 ? '#ffffff' : i === 0 ? luz : i === w - 1 && w > 2 ? osc : c]);
   }
-  if (n >= 3){ const hw = Math.floor((m.w - 4) / 2); for (let i = -hw; i < hw; i++) px.push([i, 0, col], [i, 1, i % 3 ? col : osc]); }   // de dónde nace
+  if (n >= 3){ const hw = Math.floor((m.w - 4) / 2); for (let i = -hw; i < hw; i++) px.push([i, 0, c], [i, 1, i % 3 ? c : osc]); }   // de dónde nace
   q.fillStyle = K; for (const [x, y] of px) q.fillRect(cx + x - 1, y0 + y - 1, 3, 3);
-  for (const [x, y, z] of px){ q.fillStyle = z; q.fillRect(cx + x, y0 + y, 1, 1); }
-  PELOS.set(k, c); return c;
+  for (const [x, y, z] of px){ q.fillStyle = n === 6 && z !== '#ffffff' ? pixelMorado((x + 20) >> 1, (20 - y) >> 1, cuadro * 0.4) : z; q.fillRect(cx + x, y0 + y, 1, 1); }
+  PELOS.set(k, l); return l;
 }
-function auraDeModelo(x, by, y, m, t, s, fuerza){              // la flama del máximo: más baja que la del ultracode y del color de su modelo
-  const half = Math.round(m.w / 2 + 7), alto = (y - by) + 17, col = m.etiqueta;
-  for (const [an, al, co, alfa] of [[1, 1, tono(col, -60), 0.6], [0.72, 0.8, col, 0.6], [0.42, 0.6, '#ffffff', 0.35]]){
+function flama(x, by, y, m, t, s, c){                          // la del máximo
+  const half = Math.round(m.w / 2 + 7), alto = (y - by) + 17, late = 0.9 + 0.1 * Math.sin(t * 18);
+  for (const [an, al, co, alfa] of [[1, 1, tono(c, -50), 0.6], [0.72, 0.8, c, 0.6], [0.42, 0.6, '#ffffff', 0.4]]){
     const hw = Math.round(half * an);
     for (let dx = -hw; dx < hw; dx++){
       const u = (dx + 0.5) / hw, i = Math.floor((dx + hw) / 2), lengua = i % 2 ? 0.06 : 0.24 * Math.sin(((t * 2.2 + i * 0.37 + s) % 1) * Math.PI);
-      g.globalAlpha = alfa * fuerza; R(x + dx, y + 1 - Math.round(alto * al * Math.max(0.12, 1 - Math.pow(Math.abs(u), 1.35) * 0.95 + lengua)), 1, Math.round(alto * al * Math.max(0.12, 1 - Math.pow(Math.abs(u), 1.35) * 0.95 + lengua)), co);
+      const h = Math.round(alto * al * Math.max(0.12, 1 - Math.pow(Math.abs(u), 1.35) * 0.95 + lengua));
+      g.globalAlpha = alfa * late; R(x + dx, y + 1 - h, 1, h, co);
     }
   }
   g.globalAlpha = 1;
 }
-function rayitos(x, by, y, m, t, s, cuantos){                  // electricidad alrededor del cuerpo
+function flamaDigital(x, by, y, m, t, s){                      // la del ultracode: hecha de cuadritos morados que titilan, con circuitos en el piso
+  const n = Math.round(m.w / 4 + 3.5), alto = (y - by) + 23;
+  g.globalAlpha = 0.45 + 0.2 * Math.sin(t * 5); R(x - n * 2 - 3, y - 1, n * 4 + 6, 3, '#7a3fe0'); g.globalAlpha = 1;
+  for (const l of [-1, 1]) for (const [d, v] of [[4, -1], [7, 2]]){ const a = x + l * n * 2, b = a + l * d; R(Math.min(a, b), y + v, d, 1, '#b98aff'); R(b - (l < 0 ? 1 : 0), y + v - 1, 2, 3, Math.floor(t * 4 + d + l) % 2 ? '#ffffff' : '#b98aff'); }
+  for (let i = -n; i < n; i++){
+    const u = (i + 0.5) / n, lengua = 0.2 * Math.sin(((Math.floor(t * 9) / 9 * 1.8 + (i + n) * 0.37 + s) % 1) * Math.PI) * ((i + n) % 2 ? 0.4 : 1);
+    const h = Math.max(1, Math.round(alto * Math.max(0.12, 1 - Math.pow(Math.abs(u), 1.5) * 0.85 + lengua) / 2));
+    for (let j = 0; j < h; j++){ if (j > h - 4 && (i * 5 + j * 3 + Math.floor(t * 6)) % 3 === 0) continue; g.globalAlpha = j > h - 3 ? 0.6 : 0.8; R(x + i * 2, y - 1 - j * 2, 2, 2, pixelMorado(i, j, t)); }
+  }
+  g.globalAlpha = 1;
+}
+function bits(x, by, y, m, t, s){                              // unos y ceros que se le desprenden
+  for (let i = 0; i < 6; i++){
+    const f = (t * 0.55 + i / 6 + s) % 1, px = Math.round(x + (i % 2 ? 1 : -1) * (m.w / 2 + 4 + (i * 5) % 4)), py = Math.round(y - 4 - f * (y - by + 20));
+    g.globalAlpha = Math.min(1, 1.6 * (1 - f));
+    if ((i + Math.floor(t * 0.55 + i / 6 + s)) % 2){ R(px, py, 1, 5, '#f4e8ff'); R(px - 1, py + 1, 1, 1, '#f4e8ff'); }
+    else { R(px - 1, py, 3, 5, '#d7b8ff'); R(px, py + 1, 1, 3, '#3b1a6e'); }
+  }
+  g.globalAlpha = 1;
+}
+function rayitos(x, by, m, t, s, cuantos, c){                  // electricidad alrededor del cuerpo
   for (let i = 0; i < cuantos; i++){
     const f = Math.floor(t * 7 + i * 3 + s * 10); if (f % 3 === 0) continue;
     const lado = (i + f) % 2 ? 1 : -1, px = Math.round(x + lado * (m.w / 2 + 3 + f % 2)), py = Math.round(by + ((f * 5 + i * 7) % (m.h + 2)) - 2);
-    R(px, py, 1, 2, '#ffffff'); R(px + lado, py + 2, 1, 2, m.etiqueta); R(px, py + 4, 1, 1, '#ffffff');
+    R(px, py, 1, 2, '#ffffff'); R(px + lado, py + 2, 1, 2, c); R(px, py + 4, 1, 1, '#ffffff');
   }
 }
-function ojosBrillan(sx, by, dir, m, c){ for (const o of ojosDe(m, dir)) R(sx + o, by + 3, 1, 2, c); }
-function pisoEncendido(x, y, m, n, t){                         // el resplandor a sus pies, desde alto
-  const k = n - 2, p = 0.5 + 0.5 * Math.sin(t * (2 + k));
-  g.globalAlpha = 0.18 + 0.08 * k + 0.1 * p; R(x - 7 - k, y - 1, 14 + k * 2, 3, m.etiqueta); R(x - 5 - k, y + 2, 10 + k * 2, 1, m.etiqueta); g.globalAlpha = 1;
+function esfuerzoDetras(a, x, by, y, m, n, t){
+  if (n === 6) flamaDigital(x, by, y, m, t, a.semilla);
+  else if (n === 5) flama(x, by, y, m, t, a.semilla, FORMAS[5].c);
+  else if (n >= 3){                                                                                 // el resplandor a sus pies
+    const k = n - 2, c = FORMAS[n].c; g.globalAlpha = 0.24 + 0.08 * k + 0.1 * Math.sin(t * (2 + k)); R(x - 7 - k, y - 1, 14 + k * 2, 3, c); R(x - 5 - k, y + 2, 10 + k * 2, 1, c); g.globalAlpha = 1;
+  }
 }
-/* Propuesta 1, «Le crece el pelo»: bajo = ojos a medio abrir y un mechón caído · medio = copete · alto = pelo parado y cinta de guerrero ·
-   extra alto = melena de picos y electricidad · máximo = melena enorme, ojos encendidos y flama de su color */
-function peloDetras(a, x, by, y, m, n, t){ if (n === 5) auraDeModelo(x, by, y, m, t, a.semilla, 0.9 + 0.1 * Math.sin(t * 18)); else if (n >= 3) pisoEncendido(x, y, m, n, t); }
-function peloDelante(a, x, sx, by, y, m, n, dir, t, parpadea){
-  const gorro = llevaGorro(a), col = m.etiqueta;
-  if (n === 1 && !parpadea) for (const o of ojosDe(m, dir)) R(sx + o, by + 3, 1, 1, tono(m.sombra, -10));
-  if (n === 5 && !parpadea) ojosBrillan(sx, by, dir, m, '#ffffff');
-  if (!gorro) g.drawImage(lienzoPelo(m, n, n >= 4 && Math.floor(t * 6) % 2 ? 1 : 0), x - 17, by - 21);
+function esfuerzoDelante(a, x, sx, by, m, n, dir, t, parpadea){   // ojos, pelo, cinta y lo que traiga puesto
+  const tipo = (ASPECTOS[a.aspecto] || {}).tipo, gorra = tipo === 'gorra' && n < 5, F = formaDe(m, n);   // con la melena del máximo la gorra ya no le cabe
+  if (!parpadea) for (const o of ojosDe(m, dir)){ if (n === 1) R(sx + o, by + 3, 1, 1, tono(m.sombra, -10)); else if (F.ojo) R(sx + o, by + 3, 1, 2, F.ojo); }
+  if (!gorra || n >= 3) g.drawImage(lienzoPelo(m, n, n === 6 ? Math.floor(t * 5 + a.semilla * 4) % 6 : n >= 4 ? Math.floor(t * 6) % 2 : 0), x - 18, by - (gorra ? 23 : 21));   // con gorra, el pelo se le sale por arriba
   if (n >= 3){                                                                                      // la cinta, con sus dos puntas al viento
-    const r = gorro ? 2 : 1, [p, q] = m.fila(r), v = Math.floor(t * 4) % 2, atras = dir === 'der' ? -1 : 1, bx = atras > 0 ? sx + q : sx + p;
-    if (!gorro){ R(sx + p, by + r, q - p + 1, 2, K); R(sx + p + 1, by + r, q - p - 1, 1, col); }
-    R(bx + (atras > 0 ? 0 : -4), by + r + v - 1, 5, 3, K); R(bx + (atras > 0 ? 1 : -3), by + r + v, 3, 1, col); R(bx + (atras > 0 ? 1 : -1), by + r + 2, 2, 3, K); R(bx + (atras > 0 ? 1 : -1), by + r + 2, 1, 2, tono(col, -40));
+    const r = gorra ? 2 : 1, [p, q] = m.fila(r), v = Math.floor(t * 4) % 2, der = dir !== 'der', bx = der ? sx + q : sx + p, ci = m.etiqueta;
+    if (!gorra){ R(sx + p, by + r, q - p + 1, 2, K); R(sx + p + 1, by + r, q - p - 1, 1, ci); }
+    R(bx + (der ? 0 : -4), by + r + v - 1, 5, 3, K); R(bx + (der ? 1 : -3), by + r + v, 3, 1, ci); R(bx + (der ? 1 : -1), by + r + 2, 2, 3, K); R(bx + (der ? 1 : -1), by + r + 2, 1, 2, tono(ci, -40));
   }
-  if (n >= 4) rayitos(x, by, y, m, t, a.semilla, n === 5 ? 4 : 2);
+  if (tipo && (tipo !== 'gorra' || gorra)) accesorio(a.aspecto, x - 7, by, dir, parpadea);
+  if (gorra && n < 3) for (const l of n === 2 ? [-1, 1] : [1]){                                     // con gorra, los mechones salen a los lados
+    const px = l > 0 ? sx + m.fila(2)[1] + 1 : sx + m.fila(2)[0] - 3, al = n === 2 ? 3 : 2; R(px - 1, by + 1, 5, al + 2, K); R(px, by + 2, 3, 1, F.c); R(px + (l > 0 ? 1 : 0), by + 2, 2, al, F.c); R(px + (l > 0 ? 2 : 0), by + 1 + al, 1, 1, F.luz);
+  }
+  if (n === 6) bits(x, by, by + m.h, m, t, a.semilla); else if (n >= 4) rayitos(x, by, m, t, a.semilla, n === 5 ? 4 : 2, F.c);
 }
-/* Propuesta 2, «Armadura»: bajo = gorro de dormir · medio = núcleo prendido en el pecho · alto = visor · extra alto = hombreras y placa ·
-   máximo = armadura completa con antenas y propulsores */
-const ACERO = '#aeb9cf', ACERO2 = '#6f7c97', ACERO3 = '#e6edf8';
-function armaduraDetras(a, x, by, y, m, n, t){
-  if (n >= 3) pisoEncendido(x, y, m, n, t);
-  if (n < 5) return;
-  for (const l of [-1, 1]){                                                                         // propulsores
-    const px = x + l * (m.w / 2 + 2) - 2, f = 5 + Math.floor(t * 12 + l) % 3; R(px - 1, by - 2, 6, 8, K); R(px, by - 1, 4, 6, ACERO2); R(px, by - 1, 1, 6, ACERO); R(px, by + 3, 4, 1, m.etiqueta);
-    g.globalAlpha = 0.9; R(px, by + 6, 4, f, m.etiqueta); R(px + 1, by + 6, 2, f - 2, '#ffffff'); g.globalAlpha = 0.5; R(px + 1, by + 6 + f, 2, 3, m.etiqueta); g.globalAlpha = 1;
-  }
-}
-function armaduraDelante(a, x, sx, by, y, m, n, dir, t, parpadea){
-  const gorro = llevaGorro(a), col = m.etiqueta, late = 0.5 + 0.5 * Math.sin(t * (1.5 + n)), der = m.fila(3)[1], izq = m.fila(3)[0];
-  if (n === 1){
-    if (!parpadea) for (const o of ojosDe(m, dir)) R(sx + o, by + 3, 1, 1, tono(m.sombra, -10));
-    if (!gorro){ const h = m.w / 2 - 2; R(x - h - 1, by - 2, h * 2 + 2, 4, K); R(x - h, by - 1, h * 2, 2, '#f3efe2'); R(x - h + 1, by - 4, h * 2 - 2, 3, K); R(x - h + 2, by - 3, h * 2 - 4, 2, m.fondo); R(x - 1, by - 6, h + 3, 3, K); R(x, by - 5, h + 1, 2, m.fondo); R(x + h, by - 5, 4, 5, K); R(x + h + 1, by - 4, 2, 2, col); R(x + h, by - 1, 4, 4, K); R(x + h + 1, by, 2, 2, '#ffffff'); }
-    return;
-  }
-  const chico = m.h < 9, cy = by + (n < 3 ? Math.max(5, Math.round(m.h * 0.6)) : m.h < 11 ? 7 : 8);     // el núcleo
-  if (dir === 'abajo' && !(chico && n >= 3)){
-    if (n >= 4){ R(x - 5, cy - 1, 10, 4, K); R(x - 4, cy - 1, 8, 3, ACERO); R(x - 4, cy + 1, 8, 1, ACERO2); }
-    R(x - 2, cy - 1, 4, chico ? 3 : 4, K); R(x - 1, cy, 2, chico ? 1 : 2, n > 2 && late > 0.5 ? '#ffffff' : col);
-  }
-  else if (dir === 'arriba' && n >= 3){ R(x - 3, cy - 2, 6, 5, K); R(x - 2, cy - 1, 4, 3, ACERO2); R(x - 1, cy, 2, 1, col); }
-  if (n >= 4) for (const l of [-1, 1]){                                                              // hombreras
-    if (dir !== 'abajo' && dir !== 'arriba' && l > 0) continue;
-    const hy = by + Math.round(m.h * 0.5) - 3, hx = dir === 'izq' || dir === 'der' ? x - 3 : l < 0 ? sx + izq - m.brazo - 2 : sx + der + 0; R(hx - 1, hy - 1, 7, 5, K); R(hx, hy, 5, 3, ACERO); R(hx, hy, 5, 1, ACERO3); R(hx, hy + 2, 5, 1, col);
-  }
-  if (n === 5 || (n === 4 && !gorro)){                                                               // casco: media placa en extra alto, completo en máximo
-    const [p, q] = m.fila(1); R(sx + p, by - 2, q - p + 1, 5, K); R(sx + p + 1, by - 1, q - p - 1, 3, ACERO); R(sx + p + 1, by - 1, q - p - 1, 1, ACERO3); R(x - 1, by - 2, 2, 4, col);
-    if (n === 5){ R(x - 2, by - 5, 4, 4, K); R(x - 1, by - 4, 2, 3, col); for (const l of [-1, 1]) for (let k = 0; k < 5; k++){ R(x + l * (2 + k) - 1, by - 4 - k, 3, 3, K); } for (const l of [-1, 1]) for (let k = 0; k < 5; k++) R(x + l * (2 + k), by - 3 - k, 1, 1, k > 3 ? '#ffffff' : col); R(sx + p - 1, by + 2, 3, 4, K); R(sx + p, by + 2, 1, 3, ACERO2); R(sx + q - 1, by + 2, 3, 4, K); R(sx + q, by + 2, 1, 3, ACERO2); }
-  }
-  if (n >= 3 && dir !== 'arriba'){                                                                   // visor, con un destello que lo recorre
-    const de = dir === 'der' ? x - 1 : sx + izq, a2 = dir === 'izq' ? x + 1 : sx + der + 1, w = a2 - de; R(de, by + 2, w, 4, K); R(de + 1, by + 3, w - 2, 2, col); R(de + 1, by + 4, w - 2, 1, tono(col, -45));
-    const d = Math.floor(t * 9 + a.semilla * 9) % (w + 14); if (d < w - 3) R(de + 1 + d, by + 3, 2, 2, '#ffffff');
-  }
-  if (n >= 4) rayitos(x, by, y, m, t, a.semilla, n === 5 ? 3 : 1);
-}
-const VISTE = SKIN === 'armadura' ? { detras: armaduraDetras, delante: armaduraDelante } : { detras: peloDetras, delante: peloDelante };
 function dibujarAgente(a, t){
   const x = Math.round(a.x), y = Math.round(a.y);
   const enLugar = a.fase === 'trabajando' && !!a.lugar;
@@ -4183,14 +4126,13 @@ function dibujarAgente(a, t){
   const camina = a.fase === 'caminando' || a.fase === 'saliendo';
   const paso = camina ? Math.floor(a.recorrido / 4) % 4 : 0;
   const pose = enLugar ? (a.lugar.tubo ? 'teclear' : a.lugar.idx >= 0 ? AREAS[a.lugar.area].pose : 'parado') : null;
-  const m = modeloDe(a), dir = a.dir, bx = x - 7, sx = x - m.w / 2;
+  const m = modeloDe(a), dir = a.dir, sx = x - m.w / 2;
   const nivel = nivelDe(a);
   let by = y - (sentado ? m.h : m.h + 2);
   if (camina && paso % 2 === 1) by -= 1;
   if (a.fase === 'aviso' && a.tAviso > AVISO * 0.45) by -= 2;
   if (pose === 'hablar' && Math.floor(t * 2.2 + a.semilla * 5) % 2 === 0) by -= 1;
-  if (a.ultra) aura(x, by, y, m, t, a.semilla);
-  else VISTE.detras(a, x, by, y, m, nivel, t);
+  esfuerzoDetras(a, x, by, y, m, nivel, t);
   if (!sentado){ g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(x - m.w / 2 + 2, y - 1, m.w - 3, 2); piernas(x, y, dir, paso, m); }
   if (m.capa) capaOpus(m, sx, by, dir, false);
   g.drawImage(CUERPOS[MODELOS[a.modelo] ? a.modelo : 'sonnet'][dir], sx, by);
@@ -4198,17 +4140,11 @@ function dibujarAgente(a, t){
   brazos(a, m, sx, by, dir, pose, paso, t, camina);
   const parpadea = ((t + a.semilla * 9) % 4.1) < 0.14;
   if (parpadea) cerrarOjos(sx, by, dir, m);
-  else if (a.ultra) for (const c of ojosDe(m, dir)) R(sx + c, by + 3, 1, 2, '#7fe7ff');
-  const quita = llevaGorro(a) && nivel >= 5 || SKIN === 'armadura' && nivel >= 3 && a.aspecto === 'lentes';   // la melena, el casco o el visor van en su lugar
-  if (SKIN === 'pelo' && nivel === 4 && llevaGorro(a)) g.drawImage(lienzoPelo(m, 4, Math.floor(t * 6) % 2), x - 17, by - 23);   // el pelo se le sale de la gorra
-  if (!quita) accesorio(a.aspecto, bx, by, dir, parpadea);
-  if (!a.ultra) VISTE.delante(quita ? Object.assign({}, a, { aspecto: 'normal' }) : a, x, sx, by, y, m, nivel, dir, t, parpadea);
+  esfuerzoDelante(a, x, sx, by, m, nivel, dir, t, parpadea);
   if (a.ronda) tablilla(x, by, dir, t);
-  if (a.ultra) peloAzul(x, by, t);
   if (pose === 'leer' && dir !== 'arriba') libro(x, by, dir, t, a.semilla);
   if (pose === 'descansar' && sentado && dir === 'abajo' && !a.zzz) taza(x, by, t);
-  if (a.ultra) chispas(x, by, y, m, t, a.semilla);
-  if (a.fase === 'aviso') admiracion(x, by - (a.ultra ? 7 : 0));
+  if (a.fase === 'aviso') admiracion(x, by - ALTO_PELO[nivel] + 3);
   if (a.zzz && enLugar && !a.paseo) zetas(x, by, t, a.semilla);
   if (a.limpioHasta && t < a.limpioHasta){                           // recién bañado: brillitos y burbujas de jabón
     const queda = (a.limpioHasta - t) / 12;
@@ -4290,23 +4226,18 @@ function ponerNombre(a, nombre){
   if (a.gafete === clave) return;
   a.gafete = clave; a.nombre = nombre; a.elNombre.textContent = ''; a.medirNombre = true;
   { const s = document.createElement('span'); s.className = 'nom'; s.textContent = nombre; const n = document.createElement('em'); n.className = 'num'; n.textContent = NUMEROS.get(a.id) || ''; a.elNombre.append(n, s); }
-  { const m = MODELOS[a.modelo], n = a.ultra ? 6 : (a.esfuerzo && a.esfuerzo[1]) || 0; a.elNombre.dataset.gaf = GAF; a.elNombre.classList.toggle('ultra6', n === 6); a.elNombre.style.setProperty('--m', m ? m.fondo : '#6b6272'); a.elNombre.style.setProperty('--ml', m ? m.etiqueta : '#a59bb0'); a.elNombre.style.setProperty('--n', Math.min(5, n) / 5); }
+  const m = MODELOS[a.modelo];                                           // el color dice el modelo; el esfuerzo se ve en el monito (los dos, con letras, en su ficha)
+  a.elNombre.classList.add('gaf'); a.elNombre.classList.toggle('ultra', !!a.ultra); a.elNombre.style.setProperty('--c', m ? m.fondo : '#6b6272');
   a.elNombre.classList.toggle('pronto', !!plazo);
   if (a.rol === 'supervisor'){ const j = document.createElement('span'); j.className = 'jefe'; j.textContent = '★'; a.elNombre.prepend(j); }
   if (a.rol === 'programado'){ const j = document.createElement('span'); j.className = 'reloj'; j.textContent = '◆'; a.elNombre.prepend(j); }
-  const m = MODELOS[a.modelo];
-  if (corto){ a.elNombre.classList.remove('conque'); a.elNombre.appendChild(document.createElement('b')); a.elNombre.style.setProperty('--c', a.tableta ? '#3ddc84' : ASPECTOS[a.aspecto].etiqueta); return; }
   a.elNombre.appendChild(document.createElement('b'));
-  // Renglón de abajo: con qué trabaja ("Opus en alto" y sus rayitas) si se sabe; si no, en qué aparato está
-  const conQue = '';
-  a.elNombre.classList.toggle('conque', !!conQue && !a.ayuda);   // el modelo ya va en el renglón de abajo: arriba no se repite
-  const abajo = a.ayuda ? 'Ayudando a ' + a.ayuda : [conQue, '', plazo].filter(Boolean).join(' · ');   // a los agentes no se les pone su horario: está en su ficha
-  if (abajo){
-    const s = document.createElement('small'); s.textContent = abajo;
-    if (conQue && a.esfuerzo){ const p = document.createElement('span'); p.className = 'pips'; p.style.color = m.etiqueta; p.textContent = ' ' + '▮'.repeat(a.esfuerzo[1]) + '▯'.repeat(5 - a.esfuerzo[1]); s.appendChild(p); }
-    a.elNombre.appendChild(s);
+  if (corto) return;
+  const renglon = (texto, clase) => { const s = document.createElement('small'); s.textContent = texto; if (clase) s.className = clase; a.elNombre.appendChild(s); return s; };
+  if (a.ayuda) renglon('Ayudando a ' + a.ayuda); else if (plazo) renglon(plazo);
+  if (m && a.esfuerzo){                                                  // «Opus en alto ▮▮▮▯▯»: solo en la vista «Todo completo»
+    const p = document.createElement('span'); p.className = 'pips'; p.style.color = m.etiqueta; p.textContent = ' ' + '▮'.repeat(a.esfuerzo[1]) + '▯'.repeat(5 - a.esfuerzo[1]); renglon(m.nombre + ' en ' + a.esfuerzo[0], 'conque').appendChild(p);
   }
-  a.elNombre.style.setProperty('--c', a.tableta ? '#3ddc84' : ASPECTOS[a.aspecto].etiqueta);
 }
 function ponerTexto(a, texto, pop){
   if (!texto){ a.modo = 'oculta'; return; }
@@ -4982,10 +4913,10 @@ async function leerEstado(){
    · auto: como las etiquetas de un mapa, nunca se enciman (reglas en src/gafetes.js) · lista: cada monito trae su número y a
      un lado sale quién es y qué hace · nombres: puros nombres · completa: todo, aunque se encime · limpia: sin textos.
    Al que se sigue (o al que tiene su ficha abierta) siempre se le ve todo, al frente. */
-const VISTAS = [['auto', 'Automática', 'Se acomodan solos para no encimarse: si hay muchos juntos salen los puros nombres y hablan por turnos. Si te acercas, salen más datos.'],
+const VISTAS = [['auto', 'Automática', 'Se acomodan solos para no encimarse: si hay muchos juntos hablan por turnos. El color del gafete dice el modelo (morado Opus, verde azul Sonnet, verde Haiku, dorado Fable) y el pelo, su esfuerzo.'],
                 ['lista', 'Lista a un lado', 'Cada monito trae su número y a un lado sale quién es, qué hace y con qué modelo. Tocas uno y la vista va con él.'],
                 ['nombres', 'Solo nombres', 'Sin burbujas: nada más el nombre de cada quien, acomodado.'],
-                ['completa', 'Todo completo', 'Todos los gafetes y todas las burbujas a la vez. Con muchos juntos se enciman.'],
+                ['completa', 'Todo completo', 'Todos los gafetes, con su modelo y esfuerzo escritos, y todas las burbujas a la vez. Con muchos juntos se enciman.'],
                 ['limpia', 'Oficina limpia', 'Sin gafetes ni burbujas: solo la oficina. Tocas un monito y ves quién es.']];
 let VISTA = 'auto';
 const TURNO_S = 6;                                                       // cada cuánto le toca hablar a otro en un cuarto lleno
@@ -4995,7 +4926,7 @@ const alFrente = () => SIGUIENDO || (FICHA && FICHA.id) || null;
 function cabezaDe(a){
   const sentado = a.fase === 'trabajando' && a.lugar && a.lugar.sentado, mm = modeloDe(a);
   const enLavadora = a.fase === 'trabajando' && a.lugar && a.lugar.lavadora != null;   // adentro de la lavadora: el globo va arriba del tanque
-  return a.droide ? Math.round(a.y) - 29 : enLavadora ? Math.round(a.y) - 58 : Math.round(a.y) - (sentado ? mm.h : mm.h + 2) - [3, 6, 5, 7, 12, 16, 10][nivelDe(a)];
+  return a.droide ? Math.round(a.y) - 29 : enLavadora ? Math.round(a.y) - 58 : Math.round(a.y) - (sentado ? mm.h : mm.h + 2) - ALTO_PELO[nivelDe(a)];
 }
 function colocarBurbuja(a, b){
   const colaX = Math.max(1, Math.min(a.bw - 8, Math.round(a.x - b.izq - 3.5)));

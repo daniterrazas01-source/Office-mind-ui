@@ -178,9 +178,22 @@ Con muchos monitos en un cuarto, los gafetes y las burbujas se encimaban. Ahora 
 
 Al que se sigue, o al que tiene su ficha abierta, siempre se le ve todo y al frente. El tamaño de las burbujas está en el mismo panel.
 
-### Modelo y esfuerzo en el gafete
+### Modelo y esfuerzo: el gafete y el monito
 
-Todo monito dice en el renglón de abajo de su gafete con qué trabaja, por ejemplo «Opus en alto ▮▮▮▯▯», y con esfuerzo alto o más trae un resplandor a sus pies. Vale para cualquiera que mande los campos `modelo` y `esfuerzo` (`low`, `medium`, `high`, `xhigh`, `max`): las sesiones con aviso (tableta, relevo, laptop con `collector/`), las del pase, las del Artifact cuando Claude da el dato, y los monitos programados, que lo escriben en su ficha. Si falta el esfuerzo, el gafete deja lo de antes (el aparato). A los agentes (Nitro, Pole…) no se les pone su horario en el gafete, para que quede chico: está en su ficha.
+**El color del gafete dice el modelo** (media diagonal, `MODELOS[…].fondo`): morado Opus, verde azul Sonnet, verde Haiku, dorado Fable y gris si no se sabe. El cuerpo también: entre más fuerte el modelo, más mamado (Haiku flaquito, Sonnet marcado, Opus fuerte y con capa, Fable mamadísimo).
+
+**El pelo dice el esfuerzo** (`nivelDe`, `PELO`, `FORMAS`):
+
+| Esfuerzo | Cómo se ve |
+|---|---|
+| bajo | ojos a medio abrir y un mechón caído, del color de su modelo |
+| medio | copete corto, del color de su modelo |
+| alto | pelo parado **amarillo** y cinta de guerrero |
+| extra alto | melena **roja** con electricidad |
+| máximo | melena **azul** enorme con flama |
+| ultracode | **morado pixeleado**, como el de los servidores: flama de cuadritos, unos y ceros, circuitos en el piso |
+
+La cinta siempre es del color de su modelo. Con gorra, el pelo se le sale (en máximo y ultracode ya no le cabe); dormido, se le baja. Vale para cualquiera que mande los campos `modelo` y `esfuerzo` (`low`, `medium`, `high`, `xhigh`, `max`); sin esfuerzo sale como medio. Con letras («Opus en alto ▮▮▮▯▯») está en su ficha, en la vista «Lista a un lado» y en la de «Todo completo».
 
 ### Equipos: quién manda a quién
 
