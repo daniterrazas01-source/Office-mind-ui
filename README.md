@@ -184,16 +184,15 @@ Al que se sigue, o al que tiene su ficha abierta, siempre se le ve todo y al fre
 
 Hay **tres tipos de gafete** y cada quien escoge el suyo en el botón «Vista» (se guarda en su aparato, `localStorage` `oficina.gafete`): **A** mitad en diagonal (el de inicio), **B** diagonal que se llena con el esfuerzo y **C** esquina y barrita de 5 partes con el esfuerzo (`GAFETES`, `ponerGafete`).
 
-**El pelo dice el esfuerzo** (`nivelDe`, `PELO`, `FORMAS`):
+**El pelo dice el esfuerzo** (`nivelDe`, `PELO`, `FORMAS`, `MELENA`); la transformación empieza en extra alto:
 
 | Esfuerzo | Cómo se ve |
 |---|---|
 | bajo | ojos a medio abrir y un mechón caído, del color de su modelo |
-| medio | copete corto, del color de su modelo |
-| alto | pelo parado **amarillo** y cinta de guerrero |
-| extra alto | melena **roja** con electricidad |
+| medio y alto | copete corto, del color de su modelo (alto se ve igual que medio; en su ficha sí dice cuál es) |
+| extra alto | melena **roja** con electricidad y cinta de guerrero |
 | máximo | melena **azul** enorme con flama |
-| ultracode | **morado pixeleado**, como el de los servidores: flama de cuadritos, unos y ceros, circuitos en el piso |
+| ultracode | melena **morada**, lisa y peinada hacia atrás, con un brillo que la recorre; el aura es el morado pixeleado de los servidores: flama de cuadritos, unos y ceros, circuitos en el piso |
 
 La cinta siempre es del color de su modelo. Con gorra, el pelo se le sale (en máximo y ultracode ya no le cabe). **El pelo se queda siempre** para saber su nivel; **lo de alrededor** (resplandor, flama, rayos, unos y ceros) **solo sale mientras trabaja** y al parar se apaga en dos segundos y medio (`auraDe`). Vale para cualquiera que mande los campos `modelo` y `esfuerzo` (`low`, `medium`, `high`, `xhigh`, `max`); sin esfuerzo sale como medio. Con letras («Opus en alto ▮▮▮▯▯») está en su ficha, en la vista «Lista a un lado» y en la de «Todo completo».
 
