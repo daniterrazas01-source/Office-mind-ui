@@ -100,6 +100,12 @@ body[data-vista="lista"] #lista{display:flex}
 /* Media diagonal del color de su modelo (--c): morado Opus, verde azul Sonnet, verde Haiku, dorado Fable */
 .nombre.gaf{border-left:0;padding:0 calc(var(--s)*2.2px);font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.65);box-shadow:0 0 0 calc(var(--s)*.5px) #151015;
   background:linear-gradient(115deg,var(--c) 0 calc(50% - .5px),rgba(18,12,18,.88) calc(50% + .5px))}
+/* Los otros dos tipos de gafete (cada quien escoge el suyo en «Vista»). --n: su esfuerzo de 0 a 1; --ml: el color claro de su modelo */
+body[data-gafete="B"] .gaf:where(:not(.muestra)),.muestra.gaf[data-g="B"]{--h:calc(var(--n,.5)*100% + (var(--n,.5) - .5)*16px);background:linear-gradient(115deg,var(--c) 0 calc(var(--h) - .5px),rgba(18,12,18,.88) calc(var(--h) + .5px))}
+body[data-gafete="C"] .gaf:where(:not(.muestra)),.muestra.gaf[data-g="C"]{padding-left:calc(var(--s)*5px);padding-bottom:calc(var(--s)*1.4px);background:linear-gradient(115deg,var(--ml) 0 calc(var(--s)*3px),transparent calc(var(--s)*3px + .5px)),
+  linear-gradient(90deg,rgba(18,12,18,.9) 0 1.5%,transparent 0) 0 100%/20% calc(var(--s)*1.4px) repeat-x,linear-gradient(90deg,var(--ml) calc(var(--n,0)*100%),#453b4c 0) 0 100%/100% calc(var(--s)*1.4px) no-repeat,rgba(18,12,18,.88)}
+.muestras{display:flex;flex-wrap:wrap;gap:8px;padding:8px 2px 4px;--s:3.4}
+.muestras .muestra{position:static;transform:none}
 .nombre.gaf.ultra.trabaja{box-shadow:0 0 0 calc(var(--s)*.5px) #b98aff,0 0 calc(var(--s)*3px) #9a5cff}
 .nombre .pips{letter-spacing:calc(var(--s)*-.3px);opacity:.95}
 .nombre .jefe{color:#ffd34d;margin-right:calc(var(--s)*1px)}
@@ -4237,6 +4243,8 @@ function ponerNombre(a, nombre){
   { const s = document.createElement('span'); s.className = 'nom'; s.textContent = nombre; const n = document.createElement('em'); n.className = 'num'; n.textContent = NUMEROS.get(a.id) || ''; a.elNombre.append(n, s); }
   const m = MODELOS[a.modelo];                                           // el color dice el modelo; el esfuerzo se ve en el monito (los dos, con letras, en su ficha)
   a.elNombre.classList.add('gaf'); a.elNombre.classList.toggle('ultra', !!a.ultra); a.elNombre.style.setProperty('--c', m ? m.fondo : '#6b6272');
+  a.elNombre.style.setProperty('--ml', m ? m.etiqueta : '#a59bb0');        // para los gafetes que también marcan el esfuerzo
+  if (a.ultra || a.esfuerzo) a.elNombre.style.setProperty('--n', a.ultra ? 1 : a.esfuerzo[1] / 5); else a.elNombre.style.removeProperty('--n');
   a.elNombre.classList.toggle('pronto', !!plazo);
   if (a.rol === 'supervisor'){ const j = document.createElement('span'); j.className = 'jefe'; j.textContent = '★'; a.elNombre.prepend(j); }
   if (a.rol === 'programado'){ const j = document.createElement('span'); j.className = 'reloj'; j.textContent = '◆'; a.elNombre.prepend(j); }
@@ -4928,6 +4936,10 @@ const VISTAS = [['auto', 'Automática', 'Se acomodan solos para no encimarse: si
                 ['completa', 'Todo completo', 'Todos los gafetes, con su modelo y esfuerzo escritos, y todas las burbujas a la vez. Con muchos juntos se enciman.'],
                 ['limpia', 'Oficina limpia', 'Sin gafetes ni burbujas: solo la oficina. Tocas un monito y ves quién es.']];
 let VISTA = 'auto';
+const GAFETES = [['A', 'Mitad en diagonal', 'Media diagonal del color de su modelo. Todos iguales, sin importar el esfuerzo.'],
+                 ['B', 'Diagonal que se llena', 'El color avanza con el esfuerzo: poquito en bajo, completo en máximo.'],
+                 ['C', 'Esquina y barrita', 'Solo la esquina de color y abajo una barra de 5 partes con el esfuerzo.']];
+let GAFETE = 'A';                                                         // cada quien escoge el suyo; se guarda en su aparato
 const TURNO_S = 6;                                                       // cada cuánto le toca hablar a otro en un cuarto lleno
 const pon = (el, que, v) => { const p = el._puesto || (el._puesto = {}); if (p[que] !== v){ p[que] = v; el.style[que] = v; } };   // solo toca la página si cambió
 const clase = (el, que, si) => { const p = el._clases || (el._clases = {}); if (p[que] !== si){ p[que] = si; el.classList.toggle(que, si); } };
@@ -4970,7 +4982,7 @@ function ubicarAcomodados(){
     const area = a => (a.lugar && a.lugar.area) || a.areaDestino || '', letraPx = Math.max(9, escala * 3.6);
     const g = quietos.map(a => ({ id: a.id, area: area(a), x: a.x, y: a.y, w: modeloDe(a).w + 2, cabeza: cabezaDe(a), completo: { w: a.nw, h: a.nh }, nombre: { w: a.sw, h: a.sh } }));
     const letreros = Object.values(LETREROS).concat(EXTRAS.map(x => x.el)).filter(el => el && el.offsetWidth).map(el => ({ x0: el.offsetLeft / escala, x1: (el.offsetLeft + el.offsetWidth) / escala, y0: (el.offsetTop - el.offsetHeight / 2) / escala, y1: (el.offsetTop + el.offsetHeight / 2) / escala }));
-    const gafetes = acomodarGafetes(g, { letra: letraPx * 0.6 / escala, borde: 4.5 + Math.max(4, 2 * escala) / escala + 1.5, soloNombres: VISTA === 'nombres', fijos: letreros });
+    const gafetes = acomodarGafetes(g, { letra: letraPx * 0.6 / escala, borde: (GAFETE === 'C' ? 7.3 : 4.5) + Math.max(4, 2 * escala) / escala + 1.5, soloNombres: VISTA === 'nombres', fijos: letreros });
     const cajas = [...gafetes.values()].map(q => ({ x0: q.x - q.w / 2, x1: q.x + q.w / 2, y0: q.y, y1: q.y + q.h })).concat(g.map(cuerpoDe), letreros);
     const b = sinBurbujas ? { puestas: new Map(), faltan: 0 } : acomodarBurbujas(quietos.filter(habla).map(a => ({ id: a.id, area: area(a), texto: a.elTexto.textContent, x: a.x, cabeza: cabezaDe(a), w: a.bw, h: a.bh })),
       { ocupado: cajas, turno: Math.floor(t / TURNO_S), primero: frente, ancho: W });
@@ -5940,6 +5952,7 @@ let TEXTO = 'mediana';
 try {
   const v = localStorage.getItem('oficina.texto'), q = localStorage.getItem('oficina.vista');
   if (TEXTOS.some(x => x[0] === v)) TEXTO = v;
+  if (GAFETES.some(x => x[0] === localStorage.getItem('oficina.gafete'))) GAFETE = localStorage.getItem('oficina.gafete');
   if (VISTAS.some(x => x[0] === q)) VISTA = q; else if (v === 'nada') VISTA = 'nombres';   // quien tenía «Sin texto» se queda con puros nombres
 } catch (e) {}
 function ponerTamanoTexto(cual){
@@ -5958,11 +5971,21 @@ function ponerVista(cual, guardar){
   }
   pintarLista(); medirLista();
 }
+function ponerGafete(cual, guardar){
+  GAFETE = cual; document.body.dataset.gafete = cual;
+  if (guardar) try { localStorage.setItem('oficina.gafete', cual); } catch (e) {}
+  ponerVista(VISTA, false);                                              // cambia el tamaño: se vuelven a medir y acomodar
+}
+const muestrasGafete = k => '<span class="muestras" aria-hidden="true">' + [['haiku', 1], ['sonnet', 2], ['opus', 3], ['opus', 5]].map(([m, n]) =>
+  `<span class="nombre gaf frente muestra" data-g="${k}" style="--c:${MODELOS[m].fondo};--ml:${MODELOS[m].etiqueta};--n:${n / 5}"><span class="nom">${MODELOS[m].nombre}</span><b></b></span>`).join('') + '</span>';
 function panelTexto(){
   abrirPanel('VISTA DE LOS MONITOS', '<p>Elige cómo ver quién es quién y qué hace. Se guarda en este aparato.</p>' +
     VISTAS.map(([k, nombre, que]) => `<button class="item" data-vista="${k}" aria-pressed="${k === VISTA}"${k === VISTA ? ' style="box-shadow:inset 4px 0 0 var(--naranja)"' : ''}>${k === VISTA ? '✓ ' : ''}${nombre}<small>${que}</small></button>`).join('') +
+    '<h4 style="margin:16px 0 8px">Tipo de gafete</h4><p class="meta" style="margin:0 0 8px">El color dice el modelo: morado Opus, verde azul Sonnet, verde Haiku y dorado Fable. Las muestras van en bajo, medio, alto y máximo.</p>' +
+    GAFETES.map(([k, nombre, que]) => `<button class="item" data-gafete="${k}" aria-pressed="${k === GAFETE}"${k === GAFETE ? ' style="box-shadow:inset 4px 0 0 var(--naranja)"' : ''}>${k === GAFETE ? '✓ ' : ''}${nombre}<small>${que}</small>${muestrasGafete(k)}</button>`).join('') +
     '<h4 style="margin:16px 0 8px">Tamaño de las burbujas</h4><div class="botones">' + TEXTOS.map(([k, nombre]) => `<button class="boton${k === TEXTO ? ' principal' : ''}" data-texto="${k}">${nombre}</button>`).join('') + '</div>');
   cuerpo.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => { ponerVista(b.dataset.vista, true); if (innerWidth <= 760) cerrarPanel(); else panelTexto(); }));
+  cuerpo.querySelectorAll('[data-gafete]').forEach(b => b.addEventListener('click', () => { const y = cuerpo.scrollTop; ponerGafete(b.dataset.gafete, true); panelTexto(); cuerpo.scrollTop = y; cuerpo.querySelector(`[data-gafete="${GAFETE}"]`).focus({ preventScroll: true }); }));
   cuerpo.querySelectorAll('[data-texto]').forEach(b => b.addEventListener('click', () => { ponerTamanoTexto(b.dataset.texto); panelTexto(); }));
 }
 /* La lista a un lado: por cuartos, con el mismo número que trae cada monito. Tocar un renglón = seguirlo (y otra vez, soltarlo) */
@@ -5992,7 +6015,7 @@ $('listaCab').addEventListener('click', () => { listaCerrada = !listaCerrada; pi
 $('listaCuerpo').addEventListener('click', e => { const b = e.target.closest('[data-renglon]'); if (!b) return; if (SIGUIENDO === b.dataset.renglon) dejarDeSeguir(); else seguir(b.dataset.renglon); pintarLista(); });
 $('irTexto').addEventListener('click', ev => { ev.preventDefault(); panelTexto(); });
 ponerTamanoTexto(TEXTO);
-ponerVista(VISTA, false);
+ponerGafete(GAFETE, false);
 
 /* ---------- Panel del horario ---------- */
 function panelHorario(aviso){

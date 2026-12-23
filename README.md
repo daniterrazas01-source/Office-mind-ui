@@ -182,6 +182,8 @@ Al que se sigue, o al que tiene su ficha abierta, siempre se le ve todo y al fre
 
 **El color del gafete dice el modelo** (media diagonal, `MODELOS[…].fondo`): morado Opus, verde azul Sonnet, verde Haiku, dorado Fable y gris si no se sabe. El cuerpo también: entre más fuerte el modelo, más mamado (Haiku flaquito, Sonnet marcado, Opus fuerte y con capa, Fable mamadísimo).
 
+Hay **tres tipos de gafete** y cada quien escoge el suyo en el botón «Vista» (se guarda en su aparato, `localStorage` `oficina.gafete`): **A** mitad en diagonal (el de inicio), **B** diagonal que se llena con el esfuerzo y **C** esquina y barrita de 5 partes con el esfuerzo (`GAFETES`, `ponerGafete`).
+
 **El pelo dice el esfuerzo** (`nivelDe`, `PELO`, `FORMAS`):
 
 | Esfuerzo | Cómo se ve |
