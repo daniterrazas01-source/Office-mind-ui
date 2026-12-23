@@ -193,7 +193,7 @@ Al que se sigue, o al que tiene su ficha abierta, siempre se le ve todo y al fre
 | máximo | melena **azul** enorme con flama |
 | ultracode | **morado pixeleado**, como el de los servidores: flama de cuadritos, unos y ceros, circuitos en el piso |
 
-La cinta siempre es del color de su modelo. Con gorra, el pelo se le sale (en máximo y ultracode ya no le cabe); dormido, se le baja. Vale para cualquiera que mande los campos `modelo` y `esfuerzo` (`low`, `medium`, `high`, `xhigh`, `max`); sin esfuerzo sale como medio. Con letras («Opus en alto ▮▮▮▯▯») está en su ficha, en la vista «Lista a un lado» y en la de «Todo completo».
+La cinta siempre es del color de su modelo. Con gorra, el pelo se le sale (en máximo y ultracode ya no le cabe). **El pelo se queda siempre** para saber su nivel; **lo de alrededor** (resplandor, flama, rayos, unos y ceros) **solo sale mientras trabaja** y al parar se apaga en dos segundos y medio (`auraDe`). Vale para cualquiera que mande los campos `modelo` y `esfuerzo` (`low`, `medium`, `high`, `xhigh`, `max`); sin esfuerzo sale como medio. Con letras («Opus en alto ▮▮▮▯▯») está en su ficha, en la vista «Lista a un lado» y en la de «Todo completo».
 
 ### Equipos: quién manda a quién
 

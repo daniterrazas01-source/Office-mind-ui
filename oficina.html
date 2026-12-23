@@ -100,7 +100,7 @@ body[data-vista="lista"] #lista{display:flex}
 /* Media diagonal del color de su modelo (--c): morado Opus, verde azul Sonnet, verde Haiku, dorado Fable */
 .nombre.gaf{border-left:0;padding:0 calc(var(--s)*2.2px);font-weight:700;text-shadow:0 1px 1px rgba(0,0,0,.65);box-shadow:0 0 0 calc(var(--s)*.5px) #151015;
   background:linear-gradient(115deg,var(--c) 0 calc(50% - .5px),rgba(18,12,18,.88) calc(50% + .5px))}
-.nombre.gaf.ultra{box-shadow:0 0 0 calc(var(--s)*.5px) #b98aff,0 0 calc(var(--s)*3px) #9a5cff}
+.nombre.gaf.ultra.trabaja{box-shadow:0 0 0 calc(var(--s)*.5px) #b98aff,0 0 calc(var(--s)*3px) #9a5cff}
 .nombre .pips{letter-spacing:calc(var(--s)*-.3px);opacity:.95}
 .nombre .jefe{color:#ffd34d;margin-right:calc(var(--s)*1px)}
 .nombre .reloj{color:#7fe7ff;margin-right:calc(var(--s)*1px)}
@@ -4034,8 +4034,15 @@ function zetas(x, by, t, s){
 /* ---------- El esfuerzo se nota en el monito: le crece el pelo y se transforma ----------
    1 bajo: ojos a medio abrir y un mechón caído · 2 medio: copete corto (los dos, del color de su modelo)
    3 alto: amarillo, como Súper Saiyajin · 4 extra alto: rojo, como Súper Saiyajin Dios · 5 máximo: azul, como Súper Saiyajin Blue
-   6 ultracode: el morado pixeleado de los servidores. La cinta de guerrero sigue siendo del color de su modelo. Dormido, se le baja. */
-const nivelDe = a => a.ultra ? 6 : a.zzz ? 2 : (a.esfuerzo && a.esfuerzo[1]) || 2;
+   6 ultracode: el morado pixeleado de los servidores. La cinta de guerrero sigue siendo del color de su modelo.
+   El pelo se queda siempre, para saber su nivel; lo de alrededor (resplandor, flama, rayos, unos y ceros) solo mientras trabaja: al parar se le va apagando. */
+const nivelDe = a => a.ultra ? 6 : (a.esfuerzo && a.esfuerzo[1]) || 2;
+function auraDe(a, t){                                         // 1 = trabajando, 0 = en reposo; prende en medio segundo y se apaga en dos y medio
+  const va = a.estadoTxt === 'trabajando' ? 1 : 0;
+  if (a.aura === undefined) a.aura = va;
+  const dt = Math.max(0, Math.min(0.1, t - (a.auraT === undefined ? t : a.auraT))); a.auraT = t;
+  return a.aura = va ? Math.min(1, a.aura + dt / 0.5) : Math.max(0, a.aura - dt / 2.5);
+}
 const FORMAS = { 3: { c: '#ffd52e', luz: '#fff7a6', osc: '#d68a00', ojo: '#0d9488' }, 4: { c: '#f2304b', luz: '#ffa09a', osc: '#9a1030', ojo: '#d0102f' },
                  5: { c: '#2ba6ff', luz: '#c2f3ff', osc: '#0f5fc7', ojo: '#8feaff' }, 6: { c: '#9a5cff', luz: '#e2ccff', osc: '#5b2ba8', ojo: '#f4e8ff' } };
 const formaDe = (m, n) => FORMAS[n] || { c: m.etiqueta, luz: tono(m.etiqueta, 45), osc: tono(m.etiqueta, -55) };
@@ -4058,8 +4065,8 @@ function lienzoPelo(m, n, cuadro){
   for (const [x, y, z] of px){ q.fillStyle = n === 6 && z !== '#ffffff' ? pixelMorado((x + 20) >> 1, (20 - y) >> 1, cuadro * 0.4) : z; q.fillRect(cx + x, y0 + y, 1, 1); }
   PELOS.set(k, l); return l;
 }
-function flama(x, by, y, m, t, s, c){                          // la del máximo
-  const half = Math.round(m.w / 2 + 7), alto = (y - by) + 17, late = 0.9 + 0.1 * Math.sin(t * 18);
+function flama(x, by, y, m, t, s, c, f){                        // la del máximo
+  const half = Math.round(m.w / 2 + 7), alto = ((y - by) + 17) * (0.3 + 0.7 * f), late = (0.9 + 0.1 * Math.sin(t * 18)) * Math.min(1, f * 1.6);
   for (const [an, al, co, alfa] of [[1, 1, tono(c, -50), 0.6], [0.72, 0.8, c, 0.6], [0.42, 0.6, '#ffffff', 0.4]]){
     const hw = Math.round(half * an);
     for (let dx = -hw; dx < hw; dx++){
@@ -4070,14 +4077,14 @@ function flama(x, by, y, m, t, s, c){                          // la del máximo
   }
   g.globalAlpha = 1;
 }
-function flamaDigital(x, by, y, m, t, s){                      // la del ultracode: hecha de cuadritos morados que titilan, con circuitos en el piso
-  const n = Math.round(m.w / 4 + 3.5), alto = (y - by) + 23;
-  g.globalAlpha = 0.45 + 0.2 * Math.sin(t * 5); R(x - n * 2 - 3, y - 1, n * 4 + 6, 3, '#7a3fe0'); g.globalAlpha = 1;
+function flamaDigital(x, by, y, m, t, s, f){                   // la del ultracode: hecha de cuadritos morados que titilan, con circuitos en el piso
+  const n = Math.round(m.w / 4 + 3.5), alto = ((y - by) + 23) * (0.3 + 0.7 * f), ve = Math.min(1, f * 1.6);
+  g.globalAlpha = (0.45 + 0.2 * Math.sin(t * 5)) * ve; R(x - n * 2 - 3, y - 1, n * 4 + 6, 3, '#7a3fe0'); g.globalAlpha = ve;
   for (const l of [-1, 1]) for (const [d, v] of [[4, -1], [7, 2]]){ const a = x + l * n * 2, b = a + l * d; R(Math.min(a, b), y + v, d, 1, '#b98aff'); R(b - (l < 0 ? 1 : 0), y + v - 1, 2, 3, Math.floor(t * 4 + d + l) % 2 ? '#ffffff' : '#b98aff'); }
   for (let i = -n; i < n; i++){
     const u = (i + 0.5) / n, lengua = 0.2 * Math.sin(((Math.floor(t * 9) / 9 * 1.8 + (i + n) * 0.37 + s) % 1) * Math.PI) * ((i + n) % 2 ? 0.4 : 1);
     const h = Math.max(1, Math.round(alto * Math.max(0.12, 1 - Math.pow(Math.abs(u), 1.5) * 0.85 + lengua) / 2));
-    for (let j = 0; j < h; j++){ if (j > h - 4 && (i * 5 + j * 3 + Math.floor(t * 6)) % 3 === 0) continue; g.globalAlpha = j > h - 3 ? 0.6 : 0.8; R(x + i * 2, y - 1 - j * 2, 2, 2, pixelMorado(i, j, t)); }
+    for (let j = 0; j < h; j++){ if (j > h - 4 && (i * 5 + j * 3 + Math.floor(t * 6)) % 3 === 0) continue; g.globalAlpha = (j > h - 3 ? 0.6 : 0.8) * ve; R(x + i * 2, y - 1 - j * 2, 2, 2, pixelMorado(i, j, t)); }
   }
   g.globalAlpha = 1;
 }
@@ -4097,17 +4104,18 @@ function rayitos(x, by, m, t, s, cuantos, c){                  // electricidad a
     R(px, py, 1, 2, '#ffffff'); R(px + lado, py + 2, 1, 2, c); R(px, py + 4, 1, 1, '#ffffff');
   }
 }
-function esfuerzoDetras(a, x, by, y, m, n, t){
-  if (n === 6) flamaDigital(x, by, y, m, t, a.semilla);
-  else if (n === 5) flama(x, by, y, m, t, a.semilla, FORMAS[5].c);
+function esfuerzoDetras(a, x, by, y, m, n, t, f){
+  if (f < 0.02) return;
+  if (n === 6) flamaDigital(x, by, y, m, t, a.semilla, f);
+  else if (n === 5) flama(x, by, y, m, t, a.semilla, FORMAS[5].c, f);
   else if (n >= 3){                                                                                 // el resplandor a sus pies
-    const k = n - 2, c = FORMAS[n].c; g.globalAlpha = 0.24 + 0.08 * k + 0.1 * Math.sin(t * (2 + k)); R(x - 7 - k, y - 1, 14 + k * 2, 3, c); R(x - 5 - k, y + 2, 10 + k * 2, 1, c); g.globalAlpha = 1;
+    const k = n - 2, c = FORMAS[n].c; g.globalAlpha = (0.24 + 0.08 * k + 0.1 * Math.sin(t * (2 + k))) * f; R(x - 7 - k, y - 1, 14 + k * 2, 3, c); R(x - 5 - k, y + 2, 10 + k * 2, 1, c); g.globalAlpha = 1;
   }
 }
-function esfuerzoDelante(a, x, sx, by, m, n, dir, t, parpadea){   // ojos, pelo, cinta y lo que traiga puesto
+function esfuerzoDelante(a, x, sx, by, m, n, dir, t, parpadea, f){   // ojos, pelo, cinta y lo que traiga puesto
   const tipo = (ASPECTOS[a.aspecto] || {}).tipo, gorra = tipo === 'gorra' && n < 5, F = formaDe(m, n);   // con la melena del máximo la gorra ya no le cabe
   if (!parpadea) for (const o of ojosDe(m, dir)){ if (n === 1) R(sx + o, by + 3, 1, 1, tono(m.sombra, -10)); else if (F.ojo) R(sx + o, by + 3, 1, 2, F.ojo); }
-  if (!gorra || n >= 3) g.drawImage(lienzoPelo(m, n, n === 6 ? Math.floor(t * 5 + a.semilla * 4) % 6 : n >= 4 ? Math.floor(t * 6) % 2 : 0), x - 18, by - (gorra ? 23 : 21));   // con gorra, el pelo se le sale por arriba
+  if (!gorra || n >= 3) g.drawImage(lienzoPelo(m, n, f < 0.5 ? 0 : n === 6 ? Math.floor(t * 5 + a.semilla * 4) % 6 : n >= 4 ? Math.floor(t * 6) % 2 : 0), x - 18, by - (gorra ? 23 : 21));   // con gorra, el pelo se le sale por arriba
   if (n >= 3){                                                                                      // la cinta, con sus dos puntas al viento
     const r = gorra ? 2 : 1, [p, q] = m.fila(r), v = Math.floor(t * 4) % 2, der = dir !== 'der', bx = der ? sx + q : sx + p, ci = m.etiqueta;
     if (!gorra){ R(sx + p, by + r, q - p + 1, 2, K); R(sx + p + 1, by + r, q - p - 1, 1, ci); }
@@ -4117,6 +4125,7 @@ function esfuerzoDelante(a, x, sx, by, m, n, dir, t, parpadea){   // ojos, pelo,
   if (gorra && n < 3) for (const l of n === 2 ? [-1, 1] : [1]){                                     // con gorra, los mechones salen a los lados
     const px = l > 0 ? sx + m.fila(2)[1] + 1 : sx + m.fila(2)[0] - 3, al = n === 2 ? 3 : 2; R(px - 1, by + 1, 5, al + 2, K); R(px, by + 2, 3, 1, F.c); R(px + (l > 0 ? 1 : 0), by + 2, 2, al, F.c); R(px + (l > 0 ? 2 : 0), by + 1 + al, 1, 1, F.luz);
   }
+  if (f < 0.5) return;
   if (n === 6) bits(x, by, by + m.h, m, t, a.semilla); else if (n >= 4) rayitos(x, by, m, t, a.semilla, n === 5 ? 4 : 2, F.c);
 }
 function dibujarAgente(a, t){
@@ -4127,25 +4136,25 @@ function dibujarAgente(a, t){
   const paso = camina ? Math.floor(a.recorrido / 4) % 4 : 0;
   const pose = enLugar ? (a.lugar.tubo ? 'teclear' : a.lugar.idx >= 0 ? AREAS[a.lugar.area].pose : 'parado') : null;
   const m = modeloDe(a), dir = a.dir, sx = x - m.w / 2;
-  const nivel = nivelDe(a);
+  const nivel = nivelDe(a), f = auraDe(a, t);
   let by = y - (sentado ? m.h : m.h + 2);
   if (camina && paso % 2 === 1) by -= 1;
   if (a.fase === 'aviso' && a.tAviso > AVISO * 0.45) by -= 2;
   if (pose === 'hablar' && Math.floor(t * 2.2 + a.semilla * 5) % 2 === 0) by -= 1;
-  esfuerzoDetras(a, x, by, y, m, nivel, t);
+  esfuerzoDetras(a, x, by, y, m, nivel, t, f);
   if (!sentado){ g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(x - m.w / 2 + 2, y - 1, m.w - 3, 2); piernas(x, y, dir, paso, m); }
   if (m.capa) capaOpus(m, sx, by, dir, false);
   g.drawImage(CUERPOS[MODELOS[a.modelo] ? a.modelo : 'sonnet'][dir], sx, by);
   if (m.capa) capaOpus(m, sx, by, dir, true);
   brazos(a, m, sx, by, dir, pose, paso, t, camina);
-  const parpadea = ((t + a.semilla * 9) % 4.1) < 0.14;
+  const parpadea = ((t + a.semilla * 9) % 4.1) < 0.14 || (a.zzz && enLugar && !a.paseo);   // dormido, con los ojos cerrados
   if (parpadea) cerrarOjos(sx, by, dir, m);
-  esfuerzoDelante(a, x, sx, by, m, nivel, dir, t, parpadea);
+  esfuerzoDelante(a, x, sx, by, m, nivel, dir, t, parpadea, f);
   if (a.ronda) tablilla(x, by, dir, t);
   if (pose === 'leer' && dir !== 'arriba') libro(x, by, dir, t, a.semilla);
   if (pose === 'descansar' && sentado && dir === 'abajo' && !a.zzz) taza(x, by, t);
   if (a.fase === 'aviso') admiracion(x, by - ALTO_PELO[nivel] + 3);
-  if (a.zzz && enLugar && !a.paseo) zetas(x, by, t, a.semilla);
+  if (a.zzz && enLugar && !a.paseo) zetas(x, by - Math.max(0, ALTO_PELO[nivel] - 6), t, a.semilla);
   if (a.limpioHasta && t < a.limpioHasta){                           // recién bañado: brillitos y burbujas de jabón
     const queda = (a.limpioHasta - t) / 12;
     for (let i = 0; i < 6; i++){
@@ -4221,7 +4230,7 @@ function ponerNombre(a, nombre){
   const plazo = a.seVaPronto && a.vence ? 'se va ' + textoPlazo(a.vence - Date.now()) : '';
   // Con la oficina cerrada, quien no está trabajando de verdad lleva el gafete corto: solo su nombre (sin modelo ni renglón
   // de abajo), para que no se amontonen cuando todos descansan juntos.
-  const corto = !abierta(Date.now()) && a.estadoTxt !== 'trabajando' && !a.ultra && !a.ronda && !a.ojos;
+  const corto = !abierta(Date.now()) && a.estadoTxt !== 'trabajando' && !a.ronda && !a.ojos;
   const clave = (corto ? 'corto|' : '') + (a.ayuda || '') + '|' + nombre + '|' + (a.modelo || '') + '|' + !!a.ultra + '|' + (a.dispositivo || '') + '|' + (a.rol || '') + '|' + plazo + '|' + (a.esfuerzo ? a.esfuerzo[0] : '');
   if (a.gafete === clave) return;
   a.gafete = clave; a.nombre = nombre; a.elNombre.textContent = ''; a.medirNombre = true;
@@ -4728,9 +4737,9 @@ function procesar(datos){
     a.quiereTubo = quiereTubo && !inactivo && !!ESTACIONES[area];
     const estado = inactivo ? 'inactivo' : String(r.estado || 'trabajando').toLowerCase();
     a.elNombre.style.setProperty('--e', ESTADO_COLOR[estado] || ESTADO_COLOR.trabajando);
-    a.estadoTxt = estado;
+    a.estadoTxt = estado; a.elNombre.classList.toggle('trabaja', estado === 'trabajando');
     a.zzz = ((area === 'descanso' || area === 'lounge de diseno') && (inactivo || estado === 'esperando')) || a.callado || quiereCama || !!r.duerme;
-    a.ultra = a.ultraPedido && !inactivo;
+    a.ultra = a.ultraPedido;
     if (r.ronda){ a.ronda = r.ronda; a.guardia = !!r.guardia; }
     ponerNombre(a, nombreVisible);
     if (r.ronda){                                                       // el Ayudante de Calleros: camina por su cuenta (siguienteParada)
@@ -5641,14 +5650,14 @@ function pintarRetrato(a, t, c = $('fcRetrato')){
   R(0, 0, RETRATO.w, RETRATO.h, tono(piso, -14)); R(0, 32, RETRATO.w, 12, piso); R(0, 32, RETRATO.w, 1, tono(piso, 22));
   try {
     dibujarAgente(Object.assign({}, a, { x: 20, y: 38, dir: 'abajo', fase: 'trabajando', lugar: null, limpioHasta: 0 }), t);
-    if (a.zzz) zetas(20, 38 - m.h - 2, t, a.semilla);
+    if (a.zzz) zetas(20, 38 - m.h - 2 - Math.max(0, ALTO_PELO[nivelDe(a)] - 6), t, a.semilla);
   } finally { g = antes; }
 }
 const dondeAnda = a => a.bajo ? 'Por el periférico' : NOMBRE_AREA[(a.lugar && a.lugar.area) || a.areaDestino] || '';
 const ESTADO_FICHA = { 'por su cuenta': 'Rato libre', trabajando: 'Trabajando', esperando: 'En espera', terminado: 'Terminó', error: 'Con error', inactivo: 'Inactivo' };
 function estadoFicha(a){
   const dice = a.rol === 'programado' ? (a.enTarea || a.encargo ? a.textoPendiente || 'Trabajando' : a.plan || a.textoPendiente) : a.plan || (a.ausente ? 'Sin sesión abierta' : a.textoPendiente);
-  return { clave: a.ultra ? 'trabajando' : a.estadoTxt, donde: dondeAnda(a), dice: String(dice || '') };
+  return { clave: a.estadoTxt, donde: dondeAnda(a), dice: String(dice || '') };
 }
 /* Su equipo: arriba su jefe (si tiene), en medio el monito y abajo los que trabajan para él: los agentes que está usando, sus
    ayudantes y, si supervisa, sus sesiones. Se arma solo conforme entran y salen; cada tarjeta abre la ficha de ese monito. */
