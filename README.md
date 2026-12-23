@@ -58,6 +58,10 @@ Debajo de la Ampliación hay un pasillo más (el 5) y tres cuartos. El de la izq
 
 Un encargo de verdad de su jefe le gana al baño de ambiente. El cuarto de en medio es el Taller (abajo) y el de la derecha sigue libre.
 
+### DragTree: supervisor con su sesión de la computadora de Terrazas
+
+El supervisor **DragTree** está ligado a una sola sesión: la que se abre en la carpeta `DRAGTREE` de la computadora de Terrazas (id fijo `ses-dragtree`). No es privada: se ve lo que hace y sus agentes. La prepara `laptop/instalar_dragtree.py`, que también revisa la llave. Las sesiones de la nube del repositorio `dragtrim` ya no lo mueven: salen como visitantes.
+
 ### Calleros: supervisor con su sesión de la laptop
 
 El supervisor **Calleros** tiene su propia sesión de Claude Code, que solo vive en la laptop (carpeta `CALLEROS`, id fijo `ses-calleros` en `config/oficina.json`). Esa carpeta apaga Remote Control (`disableRemoteControl` en su `.claude/settings.json`), para que no se abra desde el teléfono ni la tableta. Su `.claude/oficina.json` le da nombre e id fijos y la marca como privada: el aviso solo manda en qué cuarto anda y con qué modelo, nunca título, carpeta, archivos ni lo que hace. La prepara `laptop/instalar_calleros.py`.
@@ -182,7 +186,7 @@ Todo monito dice en el renglón de abajo de su gafete con qué trabaja, por ejem
 
 | Jefe (supervisor) | Su territorio | Su agente |
 |---|---|---|
-| **DragTree** (sesión de la tableta, en la nube) | Oficina Terrazas y Centro de Pensado | **Nitro** (y Pole) |
+| **DragTree** (su sesión de la computadora de Terrazas) | Oficina Terrazas y Centro de Pensado | **Nitro** (y Pole) |
 | **Calleros** (sesión de la computadora de Calleros) | Oficina Calleros y Cerebro Delta; supervisa el Área de Dibujo y Diseño | El agente que vive en la Oficina Calleros (`monitos/ayudante-calleros`, nombre provisional) |
 
 Un monito es del equipo del jefe de su `casa`. Los equipos están en `EQUIPOS`, en `oficina.html`. Pasan dos cosas distintas:
@@ -274,6 +278,6 @@ El Artifact muestra solas las sesiones de Claude Code en la nube y las de Remote
 - `src/sesiones.js` traduce la lista de sesiones de Claude Code a monitos; el Artifact la pide cada 30 s con el conector «Claude Code Remote» de quien lo abre. Solo lee.
 - `collector/recolector.mjs` lee las sesiones de Claude Code de la computadora (`~/.claude/projects`) y arma `estado.json`: un monito por sesión, con su cuarto, lo que hace, su modelo y su última actividad.
 - El **túnel subterráneo** une la Oficina Terrazas con el Centro de Pensado: quien va de un cuarto al otro baja por la escotilla y sale por la otra. Por el **túnel central** viajan los envíos (ver arriba).
-- `src/dragtree.js` pone en la Oficina Terrazas a las sesiones del repositorio `dragtrim` que avisan al relevo.
+- `src/dragtree.js` pone en la Oficina Terrazas a DragTree, la sesión de la computadora de Terrazas.
 - `para-dragtrim/` es el aviso viejo de la tableta (hook de Claude Code), por si el relevo no está. Ahora conserva las sesiones 24 h en vez de 30 min, para que la oficina decida cuándo se van.
 - Desde el teléfono (GitHub Pages) la página lee los mismos archivos públicos que antes; se pueden cambiar con `"nube": { "estado": "…", "terrazas": "…" }` en la configuración.

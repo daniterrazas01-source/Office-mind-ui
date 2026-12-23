@@ -826,7 +826,7 @@ function zonaLectura(x, y, w, h, titulo, accion){ ZONAS.push({ x, y, w, h, titul
 
 /* ---------- Datos reales que la página le pide al servidor ---------- */
 let CEREBRO = null, CALLEROS = null, ESPACIOS = {}, ARCHIVOS = [];
-const archivosTableta = () => ARCHIVOS.filter(f => /tableta|android/i.test(String(f.origen || f.dispositivo || '')));
+const archivosTableta = () => ARCHIVOS.filter(f => f.sesion === 'ses-dragtree' || /tableta|android/i.test(String(f.origen || f.dispositivo || '')));
 const COLORES_CARPETA = ['#e2b84a', '#d97757', '#4fa3ff', '#7ed99a', '#c79bff', '#ff8fb3', '#9fb3cf'];
 
 /* ---------- Cosas de la mudanza ---------- */
@@ -4859,7 +4859,7 @@ async function leerEstado(){
       if (relevo && Array.isArray(relevo.agentes)){                   // el relevo trae las sesiones de todos lados (ver relevo/INSTALAR.md)
         const ya = new Set(datos.agentes.map(a => String(a.id)));
         datos.agentes = datos.agentes.concat(relevo.agentes.filter(a => a && !ya.has(String(a.id))).map(a => Object.assign({}, a, { relevo: true })));
-        datos.agentes = deLaTableta(datos.agentes);                   // las del proyecto de DragTree viven en la Oficina Terrazas
+        datos.agentes = deLaTableta(datos.agentes);                   // DragTree, el de la computadora de Terrazas, vive en su oficina
         if (Array.isArray(relevo.archivos_recientes)) datos.archivos_recientes = datos.archivos_recientes.concat(relevo.archivos_recientes);
       }
     } else {
@@ -5128,10 +5128,10 @@ function fechaCorta(s){
   return new Date(v).toLocaleString('es-MX', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
 }
 function listaArchivos(lista){
-  if (!lista.length) return '<p class="vacio">Todavía no hay archivos reportados desde la tableta.</p>';
+  if (!lista.length) return '<p class="vacio">Todavía no hay archivos reportados desde Terrazas.</p>';
   return lista.slice().sort((p, q) => (Date.parse(q.fecha) || 0) - (Date.parse(p.fecha) || 0)).slice(0, 30).map(f => {
     const borrado = /elimin/i.test(String(f.estado || ''));
-    return `<div class="item"><span class="origen ${borrado ? 'borrado' : 'tableta'}">${borrado ? 'ELIMINADO EN TABLETA' : 'TABLETA ANDROID'}</span>${esc(f.nombre)}
+    return `<div class="item"><span class="origen ${borrado ? 'borrado' : 'tableta'}">${borrado ? 'ELIMINADO EN TERRAZAS' : 'TERRAZAS'}</span>${esc(f.nombre)}
       <small>${esc(fechaCorta(f.fecha))}${f.tipo ? ' · ' + esc(f.tipo) : ''}</small></div>`;
   }).join('');
 }
@@ -5735,20 +5735,19 @@ function fichaAgente(a){
     ['Otras sesiones', a.sesionesExtra ? a.sesionesExtra + ' más' : ''], ['Se va', !jefe && a.vence ? textoPlazo(a.vence - Date.now()) + ' si no hace nada' : '']]);
   let botones = '';
   if (EN_CLAUDE && !DEMO && a.sesionId) botones = `<button class="boton" id="botonSupervisor" style="min-height:40px">${PINES.some(p => p.id === a.sesionId) ? 'Quitar de supervisores' : '★ Hacer supervisor'}</button>`;
-  if (a.tableta) html += '<details class="fcNota" style="margin-top:14px"><summary><span>Archivos recientes de la tableta</span></summary><div>' + listaArchivos(archivosTableta()) + '</div></details>';
+  if (a.tableta) html += '<details class="fcNota" style="margin-top:14px"><summary><span>Archivos recientes de Terrazas</span></summary><div>' + listaArchivos(archivosTableta()) + '</div></details>';
   pintarFicha(a, { id: a.id, casa: a.tableta ? 'terrazas' : '' }, jefe ? 'FICHA DE SUPERVISOR' : a.ayuda ? 'FICHA DE AYUDANTE' : 'FICHA DE SESIÓN', sub, botones, html);
   const b = $('botonSupervisor'); if (b) b.addEventListener('click', () => cambiarSupervisor(a));
 }
 
-/* Oficina Terrazas: lo que sale de la tableta Android de Alberto Terrazas (solo lectura) */
+/* Oficina Terrazas: lo que sale de la sesión de DragTree, en la computadora de Terrazas (solo lectura) */
 function panelTerrazas(){
   const ts = [...agentes.values()].filter(a => a.tableta && a.fase !== 'saliendo');
-  let html = `<p><span class="origen tableta">TABLETA ANDROID</span>Alberto Terrazas</p>`;
+  let html = `<p><span class="origen tableta">COMPUTADORA DE TERRAZAS</span>Alberto Terrazas</p>`;
   html += ts.length ? ts.map(t => `<div class="tarjeta" style="border-left-color:#3ddc84"><b>${esc(t.nombre)}${t.ultra ? ' · ULTRA' : ''}</b>
                <div>${esc(t.textoPendiente || '—')}</div><div><i>${esc(t.estadoTxt || '—')}</i></div></div>`).join('')
-            : '<p class="vacio">La tableta no ha reportado nada todavía.</p>';
+            : '<p class="vacio">DragTree no ha reportado nada todavía.</p>';
   html += '<h4 style="margin:16px 0 8px">Archivos recientes</h4>' + listaArchivos(archivosTableta());
-  html += '<p class="meta" style="margin-top:12px">Todo esto se respalda cada noche en la carpeta terrazas de la laptop de Calleros.</p>';
   abrirPanel('OFICINA TERRAZAS', html);
 }
 

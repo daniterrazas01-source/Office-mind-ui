@@ -220,3 +220,22 @@ test('el instalador deja a Calleros sin Remote Control y no toca lo demás', () 
   assert.equal(fs.readFileSync(en('CALLEROS', 'CLAUDE.md'), 'utf8'), 'mis notas');
   assert.ok(fs.existsSync(en('OneDrive', 'Desktop', 'Calleros.bat')));
 });
+
+test('el instalador de DragTree crea su ficha, dice si falta la llave y no toca lo demás', () => {
+  const casa = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-casa-')), en = (...p) => path.join(casa, ...p);
+  fs.mkdirSync(en('.claude'));
+  const general = JSON.stringify({ hooks: { Stop: [{ hooks: [{ type: 'command', command: 'py oficina_aviso.py' }] }] } });
+  const relevo = '{"url":"https://x.test","llave":"PEGA-AQUI-TU-LLAVE"}';
+  fs.writeFileSync(en('.claude', 'settings.json'), general);
+  fs.writeFileSync(en('.claude', 'oficina_relevo.json'), relevo);
+  const correr = () => execFileSync('python3', ['laptop/instalar_dragtree.py'], { env: { ...process.env, HOME: casa, OFICINA_FUENTE: process.cwd() }, encoding: 'utf8' });
+  const salida = correr();
+  assert.match(salida, /FALTA LA LLAVE/);
+  assert.doesNotMatch(salida, /hooks/);
+  assert.deepEqual(JSON.parse(fs.readFileSync(en('DRAGTREE', '.claude', 'oficina.json'), 'utf8')), { id: 'ses-dragtree', nombre: 'DragTree', privado: false });
+  assert.equal(fs.readFileSync(en('.claude', 'settings.json'), 'utf8'), general);
+  assert.equal(fs.readFileSync(en('.claude', 'oficina_relevo.json'), 'utf8'), relevo);
+  fs.writeFileSync(en('DRAGTREE', 'CLAUDE.md'), 'mis reglas');
+  correr();
+  assert.equal(fs.readFileSync(en('DRAGTREE', 'CLAUDE.md'), 'utf8'), 'mis reglas');
+});

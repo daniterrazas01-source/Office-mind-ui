@@ -16,9 +16,9 @@
     },
     {
       "nombre": "DragTree",
-      "titulo": "dragtree",
-      "proyecto": "dragtrim",
+      "id": "ses-dragtree",
       "dispositivo": "tableta-android",
+      "equipo": "Terrazas — Laptop",
       "persona": "Alberto Terrazas"
     }
   ]

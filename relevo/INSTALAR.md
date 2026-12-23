@@ -11,7 +11,8 @@ Cambios de esta versión: `POST /llave` (la primera llave se queda), `{"id", "qu
 | Claude Code en la nube (tableta, teléfono, web) | Sí, sola | Solo con el relevo |
 | Claude Code en la compu con Remote Control | Sí, sola | Solo con el relevo |
 | Claude Code en la compu sin Remote Control | Con el pase (botón «＋ Sesión») | Con el relevo (hook en la compu) |
-| Sesión del repositorio `dragtrim` (DragTree) | Sí, sola | Con el relevo, al momento (sale como DragTree, en la Oficina Terrazas) |
+| Sesión de la nube del repositorio `dragtrim` | Sí, sola | Con el relevo, al momento (como visitante) |
+| DragTree (carpeta `DRAGTREE` de la computadora de Terrazas) | — | Con el relevo, al momento (en la Oficina Terrazas) |
 | Laptop de Calleros con el programa de `C:\claude-office` | — | Sí |
 | Monitos con tarea programada (Nitro, Pole) | Sí | Sí, una vez al día con el mensajero |
 | Otras sesiones de Claude con herramienta de Artifacts | Con el pase | Con el pase, cuando el mensajero las copia |
@@ -119,6 +120,14 @@ py -c "import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent
 ```
 
 Luego se abre con `Calleros.bat` en el escritorio. **Sin verificar en Windows:** solo se probó en Linux con una carpeta de prueba.
+
+## La sesión de DragTree (en la computadora de Terrazas, con el paso 3 ya hecho)
+
+```
+py -c "import urllib.request as u; exec(u.urlopen('https://raw.githubusercontent.com/daniterrazas01-source/Office-mind-ui/gh-pages/laptop/instalar_dragtree.py').read().decode('utf-8'))"
+```
+
+Luego se abre una sesión nueva en la carpeta `DRAGTREE`. **Sin verificar en Windows:** solo se probó en Linux con una carpeta de prueba.
 
 ## Notas
 
