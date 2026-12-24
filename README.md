@@ -200,8 +200,12 @@ La cinta siempre es del color de su modelo. Con gorra, el pelo se le sale (en m�
 
 | Jefe (supervisor) | Su territorio | Su agente |
 |---|---|---|
-| **DragTree** (su sesión de la computadora de Terrazas) | Oficina Terrazas y Centro de Pensado | **Nitro** (y Pole) |
+| **DragTree** (su sesión de la computadora de Terrazas) | Oficina Terrazas y Centro de Pensado; supervisa todo lo de arrancones | **Nitro** (y Pole) |
 | **Calleros** (sesión de la computadora de Calleros) | Oficina Calleros y Cerebro Delta; supervisa el Área de Dibujo y Diseño | El agente que vive en la Oficina Calleros (`monitos/ayudante-calleros`, nombre provisional) |
+
+**DragTree está al pendiente de arrancones** (`src/arrancones.js`, `cuidarArrancones`): le tocan las sesiones que en su nombre, título o carpeta digan Drag Tree, dragtrim, arrancones o Rooster, trabajen donde trabajen, con los agentes que usen; si además son de diseño, las trae él y no Calleros. No sale de su oficina ni se les pone encima: los ve en su segunda pantalla (un renglón por sesión y por agente), cada cuatro minutos le echa un ojo a una y dice en qué va, y se entera cuando alguien empieza o termina. De noche, igual. Si su propia sesión está trabajando, hace lo suyo y la pantalla sigue prendida.
+
+**Un agente sale desde que lo piden.** Su aviso llega hasta que usa su primera herramienta; mientras, entra un «Agente» que está «Recibiendo el encargo» (hasta 90 segundos) y luego toma su nombre (`PIDIO`, `heredarAgente`).
 
 Un monito es del equipo del jefe de su `casa`. Los equipos están en `EQUIPOS`, en `oficina.html`. Pasan dos cosas distintas:
 
@@ -219,7 +223,7 @@ Para agregar otro, desde cualquier sesión de Claude Code en la nube:
 
 ### Las tres teles grandes
 
-- **Sala de Juntas** (`teleSala`): un cuadro por agente con una escena del área que usa. Salen los agentes que ayudan a una sesión y, cuando Calleros o DragTree dicen que andan vigilando, supervisando o coordinando, todas las sesiones que trabajan (de 4 en 4). Sin nadie, la hora y cuántos trabajan.
+- **Sala de Juntas** (`teleSala`): un cuadro por agente con una escena del área que usa. Salen los agentes que ayudan a una sesión y, cuando Calleros o DragTree dicen que andan vigilando, supervisando o coordinando, las sesiones que le tocan a cada uno (de 4 en 4). Sin nadie, la hora y cuántos trabajan.
 - **Área de Dibujo y Diseño** (`pantallaDiseno`): se ve cómo editan un video, una foto, un dibujo o un render, según lo que dice la actividad.
 - **Internet** (`pantallaGrande`): una pestaña por sesión con lo que busca; cambia si descarga, lee una página, compara precios o busca música o video. Sin nadie, lo último que se buscó desde que se abrió la página.
 
