@@ -74,7 +74,7 @@ El monito vive en la **Oficina Calleros**, con o sin sesión abierta. **Supervis
 
 **El Vigía** (audífonos azules) también trabaja de noche: son los ojos de Calleros en la tele. Si hay alguien de diseño trabajando, prende la tele de la Sala de Juntas y se sienta a supervisar desde ahí («Supervisando 3 sesiones», «Revisando que todo vaya bien», `SUPERVISA`); lo mismo sale en una **pantallita en el escritorio de Calleros** (`pantallitaVigia()`), que se asoma unos segundos cada 4 minutos y cuando el Vigía le avisa que alguien empezó o dejó de trabajar (`ponerVigia()`, `seAsoma()`). Cada 12 minutos sale un minuto por un café: mientras, la pantallita se queda sin señal. Tampoco abre sesiones ni gasta uso.
 
-**Los dos hacen el turno completo**: entran al cerrar la oficina y se van cuando abre. Si nadie de diseño está trabajando no desaparecen: el Ayudante espera en su banco de la barra con un café y el Vigía en Descanso, hasta que alguien empiece. Sus agentes salen como «Agente · Ayudando a Calleros».
+**Los dos hacen el turno completo**: entran al cerrar la oficina y se van cuando abre. Si nadie de diseño está trabajando (pasados dos minutos y entregado el último informe) se van a descansar al **Cuarto de Agentes**, como los demás agentes: duermen, platican o se sientan un rato (`descansoLibre()`, `yaPuedenDescansar()`). En cuanto alguien empieza, Calleros los llama («¡Ayudante, Vigía! A trabajar»), contestan y se van a su lugar por el periférico. Sus agentes salen como «Agente · Ayudando a Calleros».
 
 Una sesión borrada que siga saliendo se esconde poniendo su id en `ocultas` (`config/oficina.json`).
 

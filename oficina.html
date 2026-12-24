@@ -3575,7 +3575,7 @@ function escenaDeArea(area, x, y, w, h, t, a){   // la escena se acomoda al tama
   });
 }
 const elVigia = () => { const a = agentes.get(ID_VIGIA); return a && a.fase !== 'saliendo' ? a : null; };
-const hayTele = () => { const a = elVigia(); return !!a && a.ojos !== 'espera'; };       // en 'espera' no hay nadie trabajando: descansa y la tele queda apagada
+const hayTele = () => { const a = elVigia(); return !!a && a.ojos !== 'espera'; };       // en 'espera' no hay nadie trabajando: los dos descansan y la tele queda apagada
 const vigiaPuesto = () => { const a = elVigia(); return !!a && a.fase === 'trabajando' && a.areaDestino === 'sala de juntas'; };
 function pantallitaVigia(t){   // en el escritorio de Calleros: lo mismo que ve el Vigía en la tele. Si anda fuera de su lugar, se queda sin señal
   const x = 63, y = 471, X = x + 1, Y = y + 1;
@@ -4269,7 +4269,7 @@ function ponerNombre(a, nombre){
   const plazo = a.seVaPronto && a.vence ? 'se va ' + textoPlazo(a.vence - Date.now()) : '';
   // Con la oficina cerrada, quien no está trabajando de verdad lleva el gafete corto: solo su nombre (sin modelo ni renglón
   // de abajo), para que no se amontonen cuando todos descansan juntos.
-  const corto = !abierta(Date.now()) && a.estadoTxt !== 'trabajando' && !a.ronda && !a.ojos;
+  const corto = !abierta(Date.now()) && a.estadoTxt !== 'trabajando' && !a.ronda && !a.ojos && !a.descansa;
   const clave = (corto ? 'corto|' : '') + (a.ayuda || '') + '|' + nombre + '|' + (a.modelo || '') + '|' + !!a.ultra + '|' + (a.dispositivo || '') + '|' + (a.rol || '') + '|' + plazo + '|' + (a.esfuerzo ? a.esfuerzo[0] : '');
   if (a.gafete === clave) return;
   a.gafete = clave; a.nombre = nombre; a.elNombre.textContent = ''; a.medirNombre = true;
@@ -4387,7 +4387,7 @@ function casillaInicio(a){
 function construirRuta(a, inicio, lugar){
   const pts = [], c0 = { x: inicio.x * T + 8, y: inicio.y * T + 13 };
   if (Math.hypot(c0.x - a.x, c0.y - a.y) > 0.5) pts.push(c0);
-  const celdas = buscarCamino(inicio, { x: lugar.tx, y: lugar.ty }, a.ronda ? !a.enPiso : (a.rol === 'supervisor' || a.rol === 'programado') && (abierta(Date.now()) || a.estadoTxt === 'trabajando'));   // los que nunca se van usan el periférico; de noche solo quien trabaja de verdad
+  const celdas = buscarCamino(inicio, { x: lugar.tx, y: lugar.ty }, a.ronda ? !a.enPiso : a.ojos === 'tele' || (a.rol === 'supervisor' || a.rol === 'programado') && (abierta(Date.now()) || a.estadoTxt === 'trabajando'));   // los que nunca se van usan el periférico; de noche solo quien trabaja de verdad
   for (let i = 1; i < celdas.length; i++){
     const p = celdas[i - 1], c = celdas[i], n = celdas[i + 1];
     const salto = Math.abs(c.x - p.x) + Math.abs(c.y - p.y) > 1;       // de una escotilla a la otra: ese tramo va por abajo
@@ -4535,7 +4535,7 @@ function htmlInformes(){
   return !INFORMES.length ? '' : uno(INFORMES[0]) + (INFORMES.length > 1 ? `<details class="fcNota"><summary><span>Informes anteriores</span></summary><div>${INFORMES.slice(1).map(uno).join('')}</div></details>` : '');
 }
 const enSuPuesto = a => !!a && a.fase === 'trabajando' && !!a.lugar && AREAS_DISENO.includes(a.lugar.area);
-const EN_GUARDIA_DICE = ['De guardia, por si alguien trabaja', 'Descansando tantito', 'Todo tranquilo por diseño'];
+const EN_GUARDIA_DICE = ['De guardia, por si alguien trabaja', 'Todo tranquilo por diseño'];
 function mirarA(a){                                  // voltea hacia donde está quien va viendo; si no, de frente al piso
   const q = a.viendo && agentes.get(a.viendo), dx = q ? q.x - a.x : 0;
   if (q && a.lugar.silla === 'barra' && Math.abs(dx) > Math.abs(q.y - a.y) * 0.6) a.dir = dx > 0 ? 'der' : 'izq';
@@ -4679,7 +4679,7 @@ function ayudantesDe(lista, ahora, sueltos = []){
 /* El hilo entre un agente y quien lo usa (si están cerca): se ve a quién está ayudando */
 function hilosAyuda(t){
   for (const a of agentes.values()){
-    if (!a.ayudaId || a.bajo || a.fase === 'saliendo' || a.ojos && !vigiaPuesto()) continue;   // el Vigía solo se une a Calleros mientras ve la tele
+    if (!a.ayudaId || a.bajo || a.fase === 'saliendo' || a.descansa || a.ojos && !vigiaPuesto()) continue;   // el Vigía solo se une a Calleros mientras ve la tele
     const p = agentes.get(a.ayudaId);
     if (!p || p.bajo || p.fase === 'saliendo') continue;
     const x0 = a.x, y0 = a.y - 10, x1 = p.x, y1 = p.y - 10, d = Math.hypot(x1 - x0, y1 - y0);
@@ -4773,17 +4773,20 @@ function procesar(datos){
     a.estadoTxt = estado; a.elNombre.classList.toggle('trabaja', estado === 'trabajando');
     a.zzz = ((area === 'descanso' || area === 'lounge de diseno') && (inactivo || estado === 'esperando')) || a.callado || quiereCama || !!r.duerme;
     a.ultra = a.ultraPedido;
-    if (r.ronda){ a.ronda = r.ronda; a.guardia = !!r.guardia; }
+    const vuelve = !!r.ronda && !a.ronda;                               // estaba descansando y lo llamaron
+    a.ronda = r.ronda || null; a.guardia = !!r.guardia; a.descansa = !!r.descansa;
+    if (!a.ronda) a.enPiso = a.informa = a.espera = false;
     ponerNombre(a, nombreVisible);
     if (r.ronda){                                                       // el Ayudante de Calleros: se mueve por su cuenta (siguienteParada)
       a.ts = 0;
       if (nuevo && !primeraLectura){ a.x = (ENTRADA.tx + 1) * T + 8; a.y = ENTRADA.ty * T + 13; a.fase = 'caminando'; }   // lo mandaron llamar: entra por la puerta
-      if (nuevo || a.fase === 'saliendo'){ a.parada = 0; siguienteParada(a, nuevo && primeraLectura); }
+      if (nuevo || vuelve || a.fase === 'saliendo'){ a.parada = 0; siguienteParada(a, nuevo && primeraLectura); }
     }
     else if (nuevo){ if (primeraLectura) colocar(a, area, texto); else entrar(a, area, texto); }
     else if (a.fase === 'saliendo') irA(a, area, texto);
     else if (area !== a.areaDestino || cambiaTubo) irA(a, area, texto);
     else if (texto !== a.textoPendiente){ a.textoPendiente = texto; if (a.fase === 'trabajando') ponerTexto(a, texto, true); }
+    if (r.grita && (a.fase === 'caminando' || a.fase === 'aviso') && !a.informa && a.elTexto.textContent !== r.grita) ponerTexto(a, r.grita, true);   // lo dice en el camino
     if (a.ojos && vigiaPuesto()) a.prendio = true;                      // al abrir la página ya está sentado viéndola
   }
   for (const a of agentes.values()) if (!vistos.has(a.id) && a.fase !== 'saliendo' && !a.droide) salir(a);   // el droide no viene en los datos: vive aquí
@@ -5528,7 +5531,7 @@ const EQUIPOS = [
                ['internet', 'investiga esto', 'Investigando lo que pidió el jefe'], ['calleros', 'ordena estos papeles', 'Ordenando papeles para el jefe']] },
 ];
 /* El Vigía: los ojos de Calleros en la tele de la Sala de Juntas. Entra con el Ayudante al cerrar la oficina y los dos se quedan hasta que abre. Si
-   hay alguien de diseño trabajando, prende la tele y se sienta a verla; si no, espera en Descanso (y el Ayudante en su banco de la barra).
+   hay alguien de diseño trabajando, prende la tele y se sienta a verla; si no, los dos descansan en el Cuarto de Agentes hasta que Calleros los llama.
    Calleros la ve por él desde su oficina, en la pantallita del escritorio. Si alguien empieza o deja de
    trabajar le avisa por los audífonos y el jefe se asoma. De vez en cuando sale por un café y regresa. */
 const ID_VIGIA = 'vigia-de-calleros', CADA_CAFE = 12 * 60000, DURA_CAFE = 60000, CADA_VISTAZO = 4 * 60000, DURA_VISTAZO = 20000;
@@ -5538,9 +5541,9 @@ const EN_TELE = new Map();                           // a quiénes estaba viendo
 const seAsoma = ahora => vigiaPuesto() && (ahora - AVISO_TELE.cuando < DURA_VISTAZO || (ahora - VIGIA_DESDE) % CADA_VISTAZO > CADA_VISTAZO - DURA_VISTAZO);
 function ponerVigia(jefe, suyas, lista, ahora){
   const base = { id: ID_VIGIA, nombre: 'Vigía', rol: 'ayudante', ayuda: jefe.nombre, ayudaId: llaveDe(jefe), aspecto: 'vigia', suArea: true, fijo: true, suelto: true, estado: 'por su cuenta', actualizado: new Date(ahora).toISOString() };
-  if (!LLAMO){                                                          // nadie trabaja en diseño: no se va, espera en Descanso
+  if (!LLAMO){                                                          // nadie trabaja en diseño: se va a descansar al Cuarto de Agentes
     VIGIA_DESDE = 0;
-    lista.push(Object.assign(base, { area: 'descanso', ojos: 'espera', actividad: ['De guardia, por si alguien trabaja', 'Listo para supervisar', 'Esperando a los de diseño'][Math.floor(ahora / 30000) % 3] })); return;
+    lista.push(Object.assign(base, { area: 'agentes', ojos: 'espera', descansa: true, actividad: descansoLibre('vigia', ahora), grita: 'A descansar un rato' })); return;
   }
   if (!VIGIA_DESDE){ VIGIA_DESDE = ahora; EN_TELE.clear(); for (const r of suyas) EN_TELE.set(llaveDe(r), r.nombre); }
   const cuantos = suyas.length, cafe = (ahora - VIGIA_DESDE) % CADA_CAFE > CADA_CAFE - DURA_CAFE;
@@ -5552,11 +5555,17 @@ function ponerVigia(jefe, suyas, lista, ahora){
   }
   const turno = Math.floor(ahora / 15000), r = cuantos ? suyas[Math.floor(turno / 2) % cuantos] : null, visto = r && agentes.get(llaveDe(r));
   const texto = ahora - AVISO_TELE.cuando < DURA_VISTAZO ? AVISO_TELE.texto : cafe ? 'Un cafecito y sigo supervisando' : !r ? 'Revisando que todo quede en orden' : seAsoma(ahora) ? `Mire, jefe: ${cuantos} trabajando` : turno % 2 || !visto ? SUPERVISA[(turno >> 1) % SUPERVISA.length](cuantos) : `Supervisando a ${r.nombre} en ${NOMBRE_AREA[areaDeTele(visto)] || 'diseño'}`;
-  lista.push(Object.assign(base, { area: cafe ? 'descanso' : 'sala de juntas', ojos: cafe ? 'cafe' : 'tele', actividad: texto }));
+  lista.push(Object.assign(base, { area: cafe ? 'descanso' : 'sala de juntas', ojos: cafe ? 'cafe' : 'tele', actividad: texto, grita: recienLlamados(ahora) ? '¡A la orden, jefe!' : '' }));
 }
 let DE_CALLEROS = [], LLAMO = 0, ULTIMA_RONDA = 0;   // las sesiones que ve él, cuándo llamó a su ayudante y cuándo le hizo falta por última vez
 let TURNO = 0;                                       // a qué hora empezó la noche que se está cuidando (0 = es de día)
 function inicioDelTurno(ahora){ const d = new Date(ahora), c = aMinutos(HORARIO.cierra); d.setHours(Math.floor(c / 60), c % 60, 0, 0); if (d.getTime() > ahora) d.setDate(d.getDate() - 1); return d.getTime(); }
+/* De noche, sin nadie trabajando en diseño, el Ayudante y el Vigía son agentes como los demás: se van al Cuarto de Agentes y cada
+   quien hace lo que se le antoja (cambia cada 20 minutos). En cuanto alguien se pone a trabajar, Calleros los llama y se van a su lugar. */
+const EN_DESCANSO = ['Durmiendo', 'Descansando en el cuarto', 'Echando la platicada', 'En mi descanso'];
+const descansoLibre = (quien, ahora) => EN_DESCANSO[Math.floor(azar(Math.floor(hashTexto(quien) * 1e9) + Math.floor(ahora / (20 * 60000)) * 7919)() * EN_DESCANSO.length)];
+const LLAMADA = 25000, recienLlamados = ahora => ahora - LLAMO < LLAMADA;
+const yaPuedenDescansar = ahora => !LLAMO && ahora - ULTIMO_INFORME > 12000 && (!EN_GUARDIA.size || ahora - ULTIMA_RONDA > 3 * RONDA_EXTRA);   // el Ayudante primero entrega el último informe
 const RONDA_EXTRA = 2 * 60000;                       // al bajar a cuatro o menos, el ayudante se queda este rato: una sesión que solo hizo una pausa no lo trae de ida y vuelta
 const llaveDe = r => String(r.id ?? r.nombre ?? '').trim().toLowerCase();
 function repartirDiseno(jefe, suyas, lista, ahora){   // de día, hasta cuatro las ve Calleros y las demás su ayudante; de noche, todas el ayudante
@@ -5568,8 +5577,10 @@ function repartirDiseno(jefe, suyas, lista, ahora){   // de día, hasta cuatro l
   if (noche) for (const r of suyas) EN_GUARDIA.set(llaveDe(r), r.nombre);
   if (ayudante.length){ if (!LLAMO) LLAMO = primeraLectura ? 1 : ahora; ULTIMA_RONDA = ahora; }
   else if (!noche && !suyas.length || ahora - ULTIMA_RONDA > RONDA_EXTRA) LLAMO = 0;
-  if (LLAMO || noche) lista.push({ id: 'ayudante-de-calleros', nombre: 'Ayudante', rol: 'ayudante', ayuda: jefe.nombre, ayudaId: llaveDe(jefe), aspecto: 'casco', area: 'lounge de diseno', suArea: true, fijo: true, suelto: true,
-    estado: 'por su cuenta', actividad: 'Supervisando a los de diseño', ronda: ayudante, guardia: noche, supervisa: suyas.filter(r => r.aCargo === 'ayudante').map(r => r.nombre), actualizado: new Date(ahora).toISOString() });
+  const descansa = noche && yaPuedenDescansar(ahora);
+  if (LLAMO || noche) lista.push(Object.assign({ id: 'ayudante-de-calleros', nombre: 'Ayudante', rol: 'ayudante', ayuda: jefe.nombre, ayudaId: llaveDe(jefe), aspecto: 'casco', area: 'lounge de diseno', suArea: true, fijo: true, suelto: true,
+    estado: 'por su cuenta', actividad: 'Supervisando a los de diseño', ronda: ayudante, guardia: noche, supervisa: suyas.filter(r => r.aCargo === 'ayudante').map(r => r.nombre), actualizado: new Date(ahora).toISOString(), grita: noche && recienLlamados(ahora) ? '¡Voy, jefe!' : '' },
+    descansa ? { area: 'agentes', actividad: descansoLibre('ayudante', ahora), ronda: null, descansa: true, grita: 'A descansar un rato' } : {}));
   if (noche) ponerVigia(jefe, suyas, lista, ahora); else VIGIA_DESDE = 0;
   return ayudante.length;
 }
@@ -5625,9 +5636,10 @@ function organizarEquipos(lista, ahora){
       }
       continue;
     }
-    const noche = !abierta(ahora), recien = ahora - LLAMO < 25000, lee = ahora - ULTIMO_INFORME < LEE_INFORME, mira = seAsoma(ahora);
-    const plan = eq.casa === 'calleros' && noche && LLAMO ? { area: 'calleros', noche: true, duerme: !recien && !lee && !mira, actividad: recien ? 'Equipo, échenles un ojo' : lee ? 'Leyendo el informe' : mira ? 'Checando lo que supervisa el Vigía' : 'Descansando' }   // de noche no supervisa: lo hacen su Ayudante y su Vigía
+    const noche = !abierta(ahora), recien = recienLlamados(ahora), lee = ahora - ULTIMO_INFORME < LEE_INFORME, mira = seAsoma(ahora);
+    const plan = eq.casa === 'calleros' && noche && LLAMO ? { area: 'calleros', noche: true, duerme: !recien && !lee && !mira, actividad: recien ? '¡Ayudante, Vigía! A trabajar' : lee ? 'Leyendo el informe' : mira ? 'Checando lo que supervisa el Vigía' : 'Descansando' }   // de noche no supervisa: lo hacen su Ayudante y su Vigía
       : suyas.length ? { area: 'sala de juntas', actividad: conAyudante ? (recien ? '¡Ayudante! Échame la mano en diseño' : `Supervisando ${jefe.supervisa.length} y mi ayudante ${conAyudante}`) : suyas.length === 1 ? 'Supervisando: ' + (suyas[0].nombre || 'una sesión') : `Supervisando ${suyas.length} sesiones` } : planDeJefe(eq, ahora);
+    if (plan.noche && recien) jefe.grita = plan.actividad;                // aunque lo agarren caminando, los llama
     jefe.vigila = suyas.length > 0 && !plan.noche;
     jefe.duerme = plan.duerme || eq.casa === 'calleros' && !!plan.noche && plan.area === 'descanso';   // él descansa en su oficina
     PLANES.set(eq.casa, plan);
@@ -5734,7 +5746,7 @@ function refrescarFicha(){   // mientras está abierta, la cara de la ficha sigu
   const a = agentes.get(FICHA.id); if (!a) return;
   a.casaFicha = FICHA.casa; pintarRetrato(a, performance.now() / 1000); pintarEquipo(a, performance.now() / 1000);
   const e = estadoFicha(a), pon = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
-  pon('fcEstado', a.ojos === 'espera' || a.ronda && !a.ronda.length ? 'De guardia' : a.vigila || a.ronda ? 'Supervisando' : a.ojos ? (vigiaPuesto() ? 'Supervisando' : 'Fuera de su lugar') : ESTADO_FICHA[e.clave] || 'En la oficina'); pon('fcDonde', e.donde); pon('fcDice', e.dice);
+  pon('fcEstado', a.descansa ? 'Descansando' : a.ronda && !a.ronda.length ? 'De guardia' : a.vigila || a.ronda ? 'Supervisando' : a.ojos ? (vigiaPuesto() ? 'Supervisando' : 'Fuera de su lugar') : ESTADO_FICHA[e.clave] || 'En la oficina'); pon('fcDonde', e.donde); pon('fcDice', e.dice);
   $('fcEstado').style.setProperty('--e', ESTADO_COLOR[e.clave] || '#8a8a8a');
   const sigue = SIGUIENDO === a.id ? '✕ Dejar de seguir' : '◎ Seguir';
   if ($('botonSeguir')) pon('botonSeguir', sigue);
@@ -5810,7 +5822,7 @@ function fichaAgente(a){
   if (a.tePide) html += `<div class="tarjeta" style="border-left-color:#ffd34d"><b>Te pide</b><div>${esc(a.tePide)}</div></div>`;
   if (a.loUltimo) html += `<div class="tarjeta" style="border-left-color:#79c0ff"><b>Lo último que hizo</b><div>${esc(a.loUltimo)}</div></div>`;
   if (hayTele() && (a.ojos || jefe && a.casa === 'calleros')) html += htmlVigia();   // lo que se ve ahorita en la tele
-  if (a.ronda || jefe && a.casa === 'calleros') html += htmlInformes();   // lo que el Ayudante le ha pasado a Calleros esta noche
+  if (a.ronda || a.descansa && !a.ojos || jefe && a.casa === 'calleros') html += htmlInformes();   // lo que el Ayudante le ha pasado a Calleros esta noche
   html += filasFicha([
     ['Su sesión', jefe ? (a.ausente ? 'Cerrada' : 'Abierta') : ''], ['Sesión', jefe && a.sesionNombre !== a.nombre ? a.sesionNombre : ''], ['Proyecto', a.proyecto], ['Persona', a.persona],
     ['Dispositivo', jefe || a.ayuda ? a.dispositivo : ''], ['Trabaja con', conQueTrabaja(a) + (a.ultra ? ' · ULTRA' : '')], ['Último aviso', a.ts ? hace(a.ts / 1000) : ''],
