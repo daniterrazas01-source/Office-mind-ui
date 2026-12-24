@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-24T13:58:48Z",
+  "actualizado": "2026-12-24T22:59:05Z",
   "monitos": [
     {
       "actividad": "",
@@ -3972,13 +3972,13 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-24T12:59:00Z",
+      "actualizado": "2026-12-24T22:42:36Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-24T12:57:00Z",
+        "cuando": "2026-12-24T22:42:36Z",
         "quedan": 29,
-        "quite": 4
+        "quite": 0
       },
       "casa": "terrazas",
       "descripcion": "Reportero de Fórmula 1. Dos veces al día, en la mañana y en la tarde, busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
@@ -4109,8 +4109,8 @@
             }
           ],
           "cierre": "Bandera a cuadros por hoy. Ferrari sigue sin jefe; el muro se queda atento al relevo.",
-          "creado": "2026-12-24T12:50:00Z",
-          "enviado": "2026-12-24T12:58:00Z",
+          "creado": "2026-12-24T22:42:36Z",
+          "enviado": "2026-12-24T22:42:36Z",
           "envios": [
             {
               "para": "almacen",
@@ -4120,7 +4120,7 @@
             },
             {
               "para": "noticias",
-              "texto": "- Ferrari aplaza a enero la elección de su jefe de equipo (24 de diciembre)\n- Rivola, en pausa según Soymotor (sin fecha visible)\n- Horner, Elkann retoma contactos (rumor, sin fecha visible)\n- Elkann y Rivola, sin reunión en persona (sin fecha visible)\n- Ferrari sin jefe; Vigna, interino desde el 14 de diciembre\n- Aston Martin: Wheatley, jefe desde el 1 de enero (10 de diciembre)\n- Williams, librea FW50 el 8 de febrero (18 de diciembre)",
+              "texto": "- Ferrari aplaza a enero la elección de su jefe de equipo (24 de diciembre)\n- Rivola, en pausa según Soymotor (sin fecha visible)\n- Elkann y Rivola, sin reunión en persona (sin fecha visible)\n- Horner, de vuelta en la lista de Ferrari (rumor, sin fecha visible)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
@@ -4139,7 +4139,7 @@
             }
           ],
           "fecha": "24 de diciembre de 2026",
-          "intro": "Buenos días desde el muro de boxes. Busqué en español e inglés, también con búsqueda extendida, y casi no hay notas nuevas que pueda confirmar. Lo más fresco es del 24: Ferrari aplaza a enero la elección de su jefe de equipo, y Massimo Rivola quedó en pausa según reportes. No hay carreras hasta marzo de 2027.",
+          "intro": "Segunda pasada de la tarde desde el muro de boxes. Busqué otra vez en español e inglés y no encontré notas nuevas de hoy que pueda confirmar. Lo más reciente sigue siendo del 24: Ferrari aplaza a enero la elección de su jefe de equipo, y Massimo Rivola quedó en pausa según reportes. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
           "puntos": [
             {
               "cuando": "24 de diciembre",
@@ -9032,8 +9032,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-24T12:55:00Z",
-          "texto": "- Con fecha: Formula1.com, Autosport, Sky Sports, Racer, Grand Prix, GPFans, PlanetF1, Motorsport Week, RacingNews365, Yahoo Sports, Automoto, Mundiario.\n- Sin fecha visible (marcar): Paddock News24, Motor16, Soymotor, MSN, GPFans en algunas notas.\n- Rumores: marcar como reporte. Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- 24 dic: búsqueda en español e inglés, y extendida. Casi no hubo notas nuevas; Mundiario fechó la del día.\n- Sin abrir: Athlon, Infobae, WiseVoter, Motorsport Week del 21 (solo titular).\n- formula1.com a veces no abre desde esta sesión; no cito lo que no pude leer.",
+          "actualizado": "2026-12-24T22:42:36Z",
+          "texto": "- Con fecha: Formula1.com, Autosport, Sky Sports, Racer, Grand Prix, GPFans, PlanetF1, Motorsport Week, RacingNews365, Yahoo Sports, Automoto, Mundiario.\n- Sin fecha visible (marcar): Paddock News24, Motor16, Soymotor, MSN, GPFans en algunas notas.\n- Rumores: marcar como reporte. Agregadores sin fecha (Flashscore, GPBlog, WiseVoter, f1-fansite): no citar sin verificar.\n- 24 dic: búsqueda en español e inglés, y extendida (mañana y tarde). Casi no hubo notas nuevas; Mundiario fechó la del día. Páginas índice (motorsport.com, tags de GPFans, formula1.com/latest) no sirven.\n- Sin abrir: Athlon, Infobae, WiseVoter, Motorsport Week del 21 (solo titular).\n- formula1.com a veces no abre desde esta sesión; no cito lo que no pude leer.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
