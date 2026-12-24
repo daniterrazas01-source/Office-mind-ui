@@ -1,6 +1,6 @@
 // Calleros supervisa a los que trabajan en el Área de Dibujo y Diseño, pero solo a cuatro a la vez. Si hay más, manda
-// llamar a un ayudante, que no se sienta en ninguna oficina: anda en el piso, de lugar en lugar, viendo trabajar a los
-// que le tocan. Aquí van las cuentas (son funciones puras, con pruebas en test/); el monito se mueve en oficina.html.
+// llamar a un ayudante, que las cuida desde el banco de la barra de café del lounge, viendo hacia el piso. Aquí van
+// las cuentas (son funciones puras, con pruebas en test/); el monito se mueve en oficina.html.
 
 export const MAX_JEFE = 4;
 
@@ -12,7 +12,7 @@ export function repartirSupervision(ids, antes = [], max = MAX_JEFE) {
   return { jefe, ayudante: hay.filter((id) => !jefe.includes(id)) };
 }
 
-// Dónde se para el ayudante para ver a alguien: a unos dos pasos, de preferencia a un lado o detrás (de frente taparía su
+// Dónde se para el ayudante cuando va con alguien (a pasarle el informe al jefe, si no cabe frente a su escritorio): a unos dos pasos, de preferencia a un lado o detrás (de frente taparía su
 // pantalla), y volteando hacia esa persona. Busca caminando desde su lugar, así nunca queda del otro lado de una pared.
 // `seCamina(x, y)`: por ahí se puede pasar · `libre(x, y)`: ahí se puede quedar parado.
 export function puestoParaVer(de, seCamina, libre, lejos = 3) {
