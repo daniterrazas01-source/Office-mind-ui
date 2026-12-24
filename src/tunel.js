@@ -20,8 +20,8 @@ export const ESTACIONES = {
   'calleros':          { tx: 12, ty: 37, lado: 'der',   nombre: 'Oficina Calleros',  pie: { tx: 11, ty: 37 } },
   'cerebro delta':     { tx: 17, ty: 37, lado: 'izq',   nombre: 'Cerebro Delta',     pie: { tx: 18, ty: 37 } },
   'terrazas':          { tx: 9,  ty: 53, lado: 'der',   nombre: 'Oficina Terrazas',  pie: { tx: 8, ty: 53 } },
-  'centro de pensado': { tx: 22, ty: 53, lado: 'izq',   nombre: 'Centro de Pensado', pie: { tx: 23, ty: 53 } },
-  'noticias':          { tx: 22, ty: 60, lado: 'izq',   nombre: 'Sala de Noticias',  pie: { tx: 23, ty: 60 } },
+  'centro de pensado': { tx: 22, ty: 60, lado: 'izq',   nombre: 'Centro de Pensado', pie: { tx: 23, ty: 60 } },
+  'noticias':          { tx: 22, ty: 53, lado: 'izq',   nombre: 'Sala de Noticias',  pie: { tx: 23, ty: 53 } },
   'ampliacion':        { tx: 17, ty: 82, lado: 'abajo', nombre: 'Ampliación',        pie: { tx: 15, ty: 83 }, boca: { tx: 15, ty: 81 } },
   // Cuartos de abajo del cuerpo de en medio
   'espacio d':         { tx: 5,  ty: 69, lado: 'arriba', nombre: 'Espacio libre D',  pie: { tx: 5, ty: 70 } },
@@ -64,8 +64,8 @@ export const NODOS = {
   cruce: { x: 240, y: fila(37) },          // de aquí salen los ramales a Calleros y al Cerebro
   boca: { x: 240, y: 704 },                // pasillo 3, llegando al túnel central
   giro: { x: TRONCO.x, y: 704 },           // se alinea con el tronco
-  tm: { x: TRONCO.x, y: fila(53) },        // ramales a Terrazas y al Centro de Pensado
-  tn: { x: TRONCO.x, y: fila(60) },        // ramal a la Sala de Noticias
+  tm: { x: TRONCO.x, y: fila(53) },        // ramales a Terrazas y a la Sala de Noticias
+  tn: { x: TRONCO.x, y: fila(60) },        // ramal al Centro de Pensado
   p4: { x: TRONCO.x, y: 66 * T },          // pasillo 4: de aquí salen los ramales a las alas
   ce: { x: TRONCO.x, y: fila(72) },        // ramal al cuarto libre de en medio
   pd: { x: 5 * T + 8, y: 66 * T },         // ramal al cuarto libre de la izquierda
@@ -94,7 +94,7 @@ const TRONCALES = [
   ['e4', 'f4'], ['e5', 'f5'], ['f4', 'fb'], ['fb', 'f5'], ['f5', 'f3'], ['f3', 'ala este 2'],   // Estudio de Clipping
 ];
 export const RAMALES = [
-  ['cruce', 'calleros'], ['cruce', 'cerebro delta'], ['tm', 'terrazas'], ['tm', 'centro de pensado'], ['tn', 'noticias'],
+  ['cruce', 'calleros'], ['cruce', 'cerebro delta'], ['tm', 'terrazas'], ['tm', 'noticias'], ['tn', 'centro de pensado'],
   ['pd', 'espacio d'], ['ce', 'espacio e'], ['pf', 'espacio f'], ['pt', 'taller'], ['ph', 'espacio h'],
   ['o1', 'oeste 1'], ['o1', 'oeste 2'], ['o2', 'oeste 3'], ['o2', 'oeste 4'], ['o3', 'oeste 5'], ['o3', 'taller 2'],
   ['e1', 'este 1'], ['e1', 'este 2'], ['e2', 'este 3'], ['e2', 'este 4'], ['e3', 'este 5'], ['e3', 'este 6'],

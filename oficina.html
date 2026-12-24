@@ -111,10 +111,16 @@ body[data-gafete="C"] .gaf:where(:not(.muestra)),.muestra.gaf[data-g="C"]{paddin
 .nombre .jefe{color:#ffd34d;margin-right:calc(var(--s)*1px)}
 .nombre .reloj{color:#7fe7ff;margin-right:calc(var(--s)*1px)}
 .pantalla{position:absolute;overflow:hidden;color:#d7f3ff;pointer-events:none;z-index:1;display:flex;flex-direction:column;gap:calc(var(--s)*.5px);
-  padding:calc(var(--s)*1.5px) calc(var(--s)*2px);font-size:max(6px,calc(var(--s)*4px));line-height:1.12;font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
+  padding:calc(var(--s)*1.5px) calc(var(--s)*2px);font-size:max(6px,calc(var(--s)*4px));line-height:1.16;font-family:-apple-system,system-ui,"Segoe UI",sans-serif}
 .pantalla b{color:#ffd34d;font-size:.8em;letter-spacing:.1em}
-.pantalla #ptTitulo{font-weight:700;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pantalla #ptTexto{color:#9fc7dd;font-size:.9em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.pantalla #ptTitulo{font-weight:700;color:#fff;font-size:calc(var(--letra,1)*1.12em);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none}
+.pantalla #ptTexto{color:#9fc7dd;font-size:calc(var(--letra,1)*.95em);display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.pantalla #ptAire{flex:1 1 0;min-height:0}
+.pantalla #ptDespues{flex:none;border-top:1px solid #24344a;padding-top:calc(var(--s)*1px);font-size:.8em;color:#c4d6e4}
+.pantalla #ptDespues div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pantalla #ptDespues i{font-style:normal;font-weight:700;letter-spacing:.06em;margin-right:.5em}
+.pantalla small{flex:none}
+.pantalla.chica #ptDespues{display:none}
 .pantalla small{color:#6f8fa5;font-size:.72em}
 .viaje{position:absolute;transform:translate(-50%,-190%);white-space:nowrap;background:#12202c;color:#bfeeff;font-weight:700;
   font-size:max(8px,calc(var(--s)*3.4px));line-height:1.3;padding:calc(var(--s)*.5px) calc(var(--s)*2px);box-shadow:0 0 0 calc(var(--s)*.6px) #7fe7ff;z-index:2;pointer-events:none;display:none}
@@ -299,7 +305,7 @@ button.eqNodo:hover,.eqMas button:hover{background:#372c45}
 <header>
   <div class="titulo"><span class="logo"></span>OFICINA · MONITOREO</div>
   <div class="senal" id="senal"><span class="punto"></span><span id="senalTexto">Conectando…</span></div>
-  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><a id="irTexto" href="#vista" role="button" title="Cómo se ven los monitos: gafetes, burbujas o lista">◧ Vista</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Pensado</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a></nav>
+  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><a id="irTexto" href="#vista" role="button" title="Cómo se ven los monitos: gafetes, burbujas o lista">◧ Vista</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Noticias</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a></nav>
   <div class="derecha"><span id="ultimo"></span><span id="cuantos"></span><span id="reloj"></span></div>
 </header>
 <div id="tip"></div>
@@ -315,7 +321,7 @@ button.eqNodo:hover,.eqMas button:hover{background:#372c45}
 <div id="escenario">
   <div id="mundo">
     <canvas id="lienzo"></canvas>
-    <div id="capa"><div class="vacia" id="vacia">Nadie trabajando por ahora</div><div class="viaje" id="viaje"></div><div class="pantalla" id="pantalla"><b id="ptTipo"></b><div id="ptTitulo"></div><div id="ptTexto"></div><small id="ptPie"></small></div></div>
+    <div id="capa"><div class="vacia" id="vacia">Nadie trabajando por ahora</div><div class="viaje" id="viaje"></div><div class="pantalla" id="pantalla"><b id="ptTipo"></b><div id="ptTitulo"></div><div id="ptTexto"></div><div id="ptAire"></div><div id="ptDespues"></div><small id="ptPie"></small></div></div>
   </div>
 </div>
 <div class="aviso" id="aviso"><div id="avisoTexto">
@@ -447,9 +453,10 @@ const MAPA = (() => {
   llenar(1, 42, 9, 42, '='); llenar(11, 42, 20, 42, '='); llenar(22, 42, 30, 42, '=');
   llenar(1, 43, 9, 58, 't');                                  // t = Oficina Terrazas (larga)
   llenar(11, 43, 20, 58, 'h');                                // gran pasillo, con el túnel en medio
-  llenar(22, 43, 30, 50, 'k');                                // k = Centro de Pensado y almacén
-  llenar(22, 52, 30, 52, '='); llenar(22, 53, 30, 58, 'n');   // n = Sala de Noticias (la pantalla)
-  for (const x of [4, 5, 25, 26]){ m[41][x] = 'D'; m[42][x] = 'D'; }
+  llenar(22, 43, 30, 50, 'n');                                // n = Sala de Noticias: el cuarto grande, con la pantalla de pared a pared
+  llenar(22, 52, 30, 52, '='); llenar(22, 53, 30, 58, 'k');   // k = Centro de Pensado y almacén
+  for (const x of [4, 5]){ m[41][x] = 'D'; m[42][x] = 'D'; }
+  m[47][21] = 'D'; m[48][21] = 'D';                           // a Noticias se entra de lado, por el gran pasillo: así la pantalla ocupa toda la pared
   // ---- Planta de hasta abajo: pasillo 4 y tres cuartos libres más ----
   llenar(1, 60, 30, 60, '='); llenar(1, 61, 30, 62, 'h');
   for (const x of [12, 13, 14, 17, 18, 19]) for (const y of [41, 42, 59, 60]) m[y][x] = 'D';   // entradas anchas del gran pasillo
@@ -512,7 +519,7 @@ const MAPA = (() => {
 })();
 const CAMINABLE = new Set(['h', 'b', 'e', 'i', 'j', 'd', 'D', 'E', 'c', 'x', 'v', 't', 'k', 'n', 'a', 'g', 'w', 'q', 'r', 'z', 'p']);
 /* Túnel subterráneo: una escotilla en la Oficina Terrazas y otra en el Centro de Pensado (filas de antes) */
-const ESCOTILLAS = [{ x: 1, y: 46 }, { x: 22, y: 45 }];   // la de Terrazas, junto al sable azul
+const ESCOTILLAS = [{ x: 1, y: 46 }, { x: 22, y: 54 }];   // la de Terrazas, junto al sable azul
 const BLOQUEO = new Set();
 function bloquear(x0, y0, x1 = x0, y1 = y0){ for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) BLOQUEO.add(FILA(y) * COLS + x + ALA); }   // con medidas de antes
 function caminable(x, y){ return x >= 0 && y >= 0 && x < COLS && y < ROWS && CAMINABLE.has(MAPA[y][x]) && !BLOQUEO.has(y * COLS + x); }
@@ -527,8 +534,8 @@ const AREAS = {
   'calleros':       { letrero: 'OFICINA CALLEROS', x0: 1, y0: 27, x1: 12, y1: 36, pose: 'teclear' },
   'cerebro delta':  { letrero: 'CEREBRO DELTA',  x0: 17, y0: 27, x1: 30, y1: 36, pose: 'leer' },
   'terrazas':       { letrero: 'OFICINA TERRAZAS', x0: 1, y0: 43, x1: 9, y1: 58, pose: 'teclear' },
-  'centro de pensado': { letrero: 'CENTRO DE PENSADO', x0: 22, y0: 43, x1: 27, y1: 50, pose: 'leer' },
-  'almacen':        { letrero: 'ALMACÉN',        x0: 28, y0: 44, x1: 30, y1: 50, pose: 'leer' },
+  'centro de pensado': { letrero: 'CENTRO DE PENSADO', x0: 22, y0: 53, x1: 27, y1: 58, pose: 'leer' },
+  'almacen':        { letrero: 'ALMACÉN',        x0: 28, y0: 54, x1: 30, y1: 58, pose: 'leer' },
   'agentes':        { letrero: 'CUARTO DE AGENTES', x0: 1, y0: 92, x1: 9, y1: 99, pose: 'descansar' },
   'taller':         { letrero: 'TALLER',         x0: 11, y0: 92, x1: 20, y1: 99, pose: 'parado' },
   // El Estudio de Clipping (edición de video), en el segundo tramo del Ala Este
@@ -539,7 +546,7 @@ const AREAS = {
   'diseno 3d':      { letrero: 'ÁREA DE DISEÑO 3D', x0: 46, y0: 65, x1: 53, y1: 76, pose: 'teclear' },   // unida al Área de Dibujo y Diseño, donde estaba Este 2
   'lounge de diseno': { letrero: 'LOUNGE DE DISEÑO', x0: 55, y0: 63, x1: 62, y1: 71, oculto: true, pose: 'descansar' },
   'taller 2':       { letrero: 'TALLER 2',       x0: -8, y0: 92, x1: -1, y1: 99, pose: 'parado' },   // ala oeste
-  'noticias':       { letrero: 'NOTICIAS',       x0: 22, y0: 55, x1: 30, y1: 58, pose: 'leer' },
+  'noticias':       { letrero: 'NOTICIAS',       x0: 22, y0: 47, x1: 30, y1: 50, pose: 'leer' },
 };
 const L = (tx, ty, dir, extra = {}) => Object.assign({ tx, ty, ox: 0, oy: 0, dir, sentado: false, silla: null }, extra);
 const LUGARES = {
@@ -606,22 +613,22 @@ const LUGARES = {
     L(18, 33, 'izq', { tubo: true }),
   ],
   'centro de pensado': [
-    L(27, 50, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),   // en la computadora de la memoria
-    L(24, 48, 'arriba'),                                               // frente al foco de ideas
-    L(27, 46, 'izq'),
-    L(23, 49, 'izq', { tubo: true }),
+    L(26, 56, 'arriba', { ox: 8, oy: -3, sentado: true, silla: 'oficina' }),   // en la computadora de la memoria
+    L(24, 55, 'arriba'),                                               // frente al foco de ideas
+    L(26, 53, 'izq'),
+    L(23, 56, 'izq', { tubo: true }),
   ],
   'almacen': [
-    L(29, 44, 'arriba'),                                               // guardando en los anaqueles
-    L(28, 46, 'der'),
+    L(29, 54, 'arriba'),                                               // guardando en los anaqueles
+    L(28, 56, 'der'),
   ],
   'noticias': [
-    L(23, 55, 'abajo'),                                                // quien presenta, junto a la pantalla
-    L(25, 57, 'arriba', { sentado: true, puf: '#2bb3a3' }),
-    L(27, 57, 'arriba', { sentado: true, puf: '#f2c230' }),
-    L(29, 57, 'arriba', { sentado: true, puf: '#d97757' }),
-    L(30, 55, 'izq'),
-    L(23, 56, 'izq', { tubo: true }),
+    L(24, 48, 'abajo'),                                                // quien presenta, junto a la pantalla
+    L(25, 50, 'arriba', { sentado: true, puf: '#2bb3a3' }),
+    L(27, 50, 'arriba', { sentado: true, puf: '#f2c230' }),
+    L(29, 50, 'arriba', { sentado: true, puf: '#d97757' }),
+    L(30, 48, 'izq'),
+    L(23, 49, 'izq', { tubo: true }),
   ],
   'agentes': [                                                         // solo para los agentes: el sillón, los pufs, la cama y las lavadoras
     L(4, 98, 'arriba', { oy: 6, sentado: true }),                      // el sillón, al fondo, de espaldas, viendo hacia la puerta
@@ -1173,12 +1180,12 @@ function tallerDragTree(){
 
 /* ---------- Centro de Pensado: un foco gigante que prende cuando alguien piensa ahí, y el almacén ---------- */
 function centroDePensado(){
-  bloquear(23, 46, 25, 47);
-  mueble(47 * T + 14, (t) => {
-    const cx = 392, cy = 738, activo = trabajandoEn('centro de pensado') || hayAlguien('centro de pensado');
+  bloquear(23, 53, 25, 54);
+  mueble(54 * T + 14, (t) => {
+    const cx = 392, cy = 850, activo = trabajandoEn('centro de pensado') || hayAlguien('centro de pensado');
     const pulso = 0.5 + 0.5 * Math.sin(t * (activo ? 5 : 1.6));
-    R(368, 760, 48, 14, K); R(369, 761, 46, 12, '#243a52'); R(369, 761, 46, 2, '#3a5a7c'); R(374, 768, 36, 2, '#d9a441');   // pedestal
-    R(385, 750, 14, 10, K); R(386, 751, 12, 8, '#8a92a8'); R(386, 753, 12, 1, '#5a6278'); R(386, 756, 12, 1, '#5a6278');     // rosca del foco
+    R(368, 872, 48, 14, K); R(369, 873, 46, 12, '#243a52'); R(369, 873, 46, 2, '#3a5a7c'); R(374, 880, 36, 2, '#d9a441');   // pedestal
+    R(385, 862, 14, 10, K); R(386, 863, 12, 8, '#8a92a8'); R(386, 865, 12, 1, '#5a6278'); R(386, 868, 12, 1, '#5a6278');     // rosca del foco
     g.globalAlpha = (activo ? 0.2 : 0.08) + 0.16 * pulso; disco(cx, cy, 19, '#ffd76a'); g.globalAlpha = 1;                  // resplandor
     disco(cx, cy, 13, K); disco(cx, cy, 12, activo ? '#ffe9a0' : '#c9c2a0'); disco(cx - 3, cy - 3, 6, activo ? '#fff8dc' : '#ddd8bd');
     const f = activo ? '#e0761a' : '#7a705a';                                                                                 // filamento
@@ -1190,11 +1197,11 @@ function centroDePensado(){
     }
     g.globalAlpha = 1;
   });
-  escritorioMueble(27, 49, 0, 'centro de pensado');   // la computadora de la memoria: prende cuando alguien la usa
+  escritorioMueble(26, 55, 0, 'centro de pensado');   // la computadora de la memoria: prende cuando alguien la usa
   /* Almacén: en los anaqueles hay una caja por cada día guardado; la de hoy trae foquito */
-  bloquear(28, 43, 30, 43);
-  mueble(702, (t) => {
-    const x0 = 450, y0 = 664, w = 44, h = 38, dias = diasArchivados();
+  bloquear(28, 53, 30, 53);
+  mueble(862, (t) => {
+    const x0 = 450, y0 = 824, w = 44, h = 38, dias = diasArchivados();
     R(x0, y0, w, h, K); R(x0 + 1, y0 + 1, w - 2, h - 2, '#4a5568'); R(x0 + 1, y0 + 1, w - 2, 1, '#6b7890');
     for (let rep = 0; rep < 3; rep++){
       const fy = y0 + 2 + rep * 12;
@@ -1209,12 +1216,12 @@ function centroDePensado(){
       R(x0 + 1, fy + 10, w - 2, 2, '#6b7890');
     }
   });
-  caja(30, 46); caja(30, 47, true); caja(29, 47); caja(30, 49);
-  bloquear(28, 49);
-  mueble(49 * T + 15, () => {                                        // tambo
-    R(450, 782, 12, 17, K); R(451, 783, 10, 15, '#3f6f9c'); R(451, 786, 10, 1, '#2a4d70'); R(451, 793, 10, 1, '#2a4d70'); R(452, 783, 3, 15, '#5a8fc0');
+  caja(30, 55); caja(30, 56, true); caja(30, 57); caja(30, 58);
+  bloquear(28, 58);
+  mueble(58 * T + 15, () => {                                        // tambo
+    R(450, 926, 12, 17, K); R(451, 927, 10, 15, '#3f6f9c'); R(451, 930, 10, 1, '#2a4d70'); R(451, 937, 10, 1, '#2a4d70'); R(452, 927, 3, 15, '#5a8fc0');
   });
-  planta(22, 43);
+  planta(22, 53);
 }
 
 /* ---------- Estaciones del túnel: una en cada cuarto principal ----------
@@ -2338,7 +2345,7 @@ function salaTresD(){
 }
 
 /* ---------- La basura: lo viejo que se junta en la Sala de Noticias y en el Almacén ---------- */
-const PILAS = { noticias: { x: 448, y: 908 }, almacen: { x: 474, y: 798 } };   // medidas de antes
+const PILAS = { noticias: { x: 448, y: 792 }, almacen: { x: 472, y: 930 } };   // medidas de antes
 const RECOGIDO = new Set();           // lo que el droide ya recogió: deja de verse aunque la base tarde en avisar
 let PAPELERA = [], PERDONADOS = new Set(), DB = null, dbDroide = null, cacheBasura = null, cacheBasuraT = 0;
 let DROIDE_CFG = { protegidos: PROTEGIDOS.slice(), ultimaLimpieza: null, perdonados: [], bitacora: [] };
@@ -2448,8 +2455,8 @@ function sitio(tx, ty, dir, area){ return { droide: true, area, idx: -1, tx, ty,
 function crearDroide(){
   SITIOS.base = sitio(ALA + 12, FILA(98), 'abajo', 'taller'); SITIOS.repara = sitio(ALA + 18, FILA(97), 'abajo', 'taller');
   SITIOS.tirar = sitio(ALA + 13, FILA(93), 'izq', 'taller'); SITIOS.banco = sitio(ALA + 19, FILA(93), 'arriba', 'taller');
-  SITIOS.noticias = Object.assign(sitio(ALA + 26, FILA(56), 'der', 'noticias'), { pila: { x: OX + PILAS.noticias.x, y: PY(PILAS.noticias.y) } });
-  SITIOS.almacen = Object.assign(sitio(ALA + 29, FILA(48), 'abajo', 'almacen'), { pila: { x: OX + PILAS.almacen.x, y: PY(PILAS.almacen.y) } });
+  SITIOS.noticias = Object.assign(sitio(ALA + 26, FILA(49), 'der', 'noticias'), { pila: { x: OX + PILAS.noticias.x, y: PY(PILAS.noticias.y) } });
+  SITIOS.almacen = Object.assign(sitio(ALA + 29, FILA(56), 'abajo', 'almacen'), { pila: { x: OX + PILAS.almacen.x, y: PY(PILAS.almacen.y) } });
   rolo = crearAgente(DROIDE.id, { nombre: DROIDE.nombre, aspecto: 'normal' });
   Object.assign(rolo, { droide: true, rol: 'droide', vel: 1.35, estadoTxt: 'droide', modelo: null, nombre: DROIDE.nombre });
   rolo.d = { estado: abierta(Date.now()) ? 'cargando' : 'hibernando', bateria: 55 + Math.round(hashTexto(new Date().toDateString()) * 40), hasta: 0, quieto: 4,
@@ -2658,16 +2665,16 @@ function panelDroide(foco){
 }
 
 /* ---------- Sala de Noticias: una pantalla grande donde los monitos muestran lo que traen ---------- */
-const PANTALLA = { x: 364, y: 832, w: 120, h: 48 };
+const PANTALLA = { x: 359, y: 677, w: 130, h: 73 };
 function salaDeNoticias(){
-  bloquear(23, 53, 29, 54);
-  mueble(884, (t) => {
-    R(360, 828, 128, 56, K); R(361, 829, 126, 54, '#2b2f3a'); R(361, 829, 126, 1, '#4a5368'); R(363, 831, 122, 50, '#0b1220');
-    for (const bx of [353, 489]){ R(bx - 1, 836, 7, 34, K); R(bx, 837, 5, 32, '#3a3f4d'); for (let i = 0; i < 4; i++) R(bx + 1, 840 + i * 8, 3, 3, '#1c1e26'); }
-    R(480, 880, 2, 2, Math.floor(t * 2) % 2 ? '#ff5b5b' : '#5a1e1e');                      // foquito de "al aire"
-    g.globalAlpha = 0.10 + 0.05 * Math.sin(t * 2); R(366, 884, 116, 5, '#7fd0ff'); g.globalAlpha = 1;   // reflejo en el piso
+  bloquear(22, 43, 30, 46);
+  mueble(758, (t) => {                                               // de pared a pared; la bocina va en el marco de abajo
+    R(353, 671, 142, 87, K); R(354, 672, 140, 85, '#2b2f3a'); R(354, 672, 140, 1, '#4a5368'); R(358, 676, 132, 75, '#0b1220');
+    for (let i = 0; i < 26; i++) R(373 + i * 4, 753, 2, 2, '#14161c');
+    R(484, 753, 3, 2, Math.floor(t * 2) % 2 ? '#ff5b5b' : '#5a1e1e');                      // foquito de "al aire"
+    g.globalAlpha = 0.10 + 0.05 * Math.sin(t * 2); R(360, 758, 128, 6, '#7fd0ff'); g.globalAlpha = 1;   // reflejo en el piso
   });
-  planta(22, 58); planta(30, 58);
+  planta(30, 50);
 }
 
 function construirMuebles(){
@@ -2873,9 +2880,9 @@ function construirMuebles(){
   for (const lista of Object.values(LUGARES)) for (const l of lista){ if (l.silla) silla(l); if (l.puf) puf(l); }
 
   /* Lo único que se puede tocar (solo para leer) */
-  zonaLectura(352, 704, 90, 112, () => `Computadora del Centro de Pensado: ${notasDeMemoria()} notas de memoria`, () => panelMemoria());
-  zonaLectura(442, 664, 54, 152, () => `Almacén: ${diasArchivados()} días guardados`, () => panelArchivo());
-  zonaLectura(352, 828, 144, 60, () => 'Pantalla de noticias: ver la cartelera', () => panelCartelera());
+  zonaLectura(352, 832, 90, 112, () => `Computadora del Centro de Pensado: ${notasDeMemoria()} notas de memoria`, () => panelMemoria());
+  zonaLectura(442, 824, 54, 120, () => `Almacén: ${diasArchivados()} días guardados`, () => panelArchivo());
+  zonaLectura(352, 668, 144, 92, () => 'Pantalla de noticias: ver la cartelera', () => panelCartelera());
   zonaLectura(16, 672, 144, 272, () => `Oficina Terrazas: ${archivosTableta().length} archivos en los estantes`, () => panelTerrazas());
 }
 
@@ -2896,8 +2903,8 @@ function caraDe(xa, y){
   if (y === 1) return x <= 9 ? CARA.biblioteca : x <= 20 ? CARA.escritorio : CARA.internet;
   if (y === 10 || y === 22 || y === 38 || y === 60) return CARA.pasillo;
   if (y === 26) return x <= 12 ? CARA.calleros : CARA.cerebro;
-  if (y === 42) return x <= 9 ? CARA.terrazas : x <= 20 ? CARA.pasillo : CARA.pensado;
-  if (y === 52) return CARA.noticias;
+  if (y === 42) return x <= 9 ? CARA.terrazas : x <= 20 ? CARA.pasillo : CARA.noticias;
+  if (y === 52) return CARA.pensado;
   if (y === 64 || y === 74) return CARA.vacio;
   if (y === 87) return CARA.pasillo;
   if (y === 91) return x <= 9 ? CARA.agentes : x <= 20 ? CARA.taller : CARA.vacio;
@@ -2933,6 +2940,10 @@ function baldosa(x, y){
         if (!CAMINABLE.has(MAPA[y][x - 1])){ R(px, py, 2, T, '#6b4a2b'); R(px + 2, py, 1, T, '#4a3018'); }
         if (!CAMINABLE.has(MAPA[y][x + 1])){ R(px + T - 2, py, 2, T, '#6b4a2b'); R(px + T - 3, py, 1, T, '#4a3018'); }
       }
+      if (c === 'D' && MAPA[y][x - 1] !== '#' && MAPA[y][x + 1] !== '#'){   // un paso de lado: el marco va arriba y abajo
+        if (MAPA[y - 1][x] === '#'){ R(px, py, T, 2, '#6b4a2b'); R(px, py + 2, T, 1, '#4a3018'); }
+        if (MAPA[y + 1][x] === '#'){ R(px, py + T - 2, T, 2, '#6b4a2b'); R(px, py + T - 3, T, 1, '#4a3018'); }
+      }
       if (c === 'E'){ R(px + 9, py, 7, T, '#221d29'); R(px + 8, py, 1, T, '#6b4a2b'); }
       break;
     case 'e':
@@ -2966,13 +2977,15 @@ function baldosa(x, y){
       R(px, py, T, T, '#231c38'); R(px, py, T, 1, '#2d2547'); R(px, py, 1, T, '#2d2547');
       if ((x * 3 + y * 5) % 7 === 0) R(px + 7, py + 7, 2, 2, '#6b4fd8');
       break;
-    case 't': { // Oficina Terrazas: losas grandes de concreto pulido
-      const lx = x >> 1, ly = y >> 1, c = ['#6c7382', '#68707e', '#707786'][(lx * 5 + ly * 7) % 3];
-      R(px, py, T, T, c); if (!(x & 1)) R(px, py, 1, T, '#565c6a'); if (!(y & 1)){ R(px, py, T, 1, '#565c6a'); R(px, py + 1, T, 1, '#7b8393'); }
-      if ((x * 7 + y * 5) % 6 === 0) R(px + 4 + (x * 3) % 8, py + 5 + (y * 5) % 8, 2, 1, tono(c, -8));
-      if ((x * 3 + y * 11) % 7 === 0) R(px + 9, py + 11, 1, 1, tono(c, 12));
+    case 't':   // Oficina Terrazas: duela de roble tostado, en tablas largas (el taller, abajo, se pinta aparte)
+      for (let i = 0; i < 2; i++){
+        const yy = py + i * 8, fila = y * 2 + i, corte = ((fila * 23) % 48), tabla = q => tono('#a5774d', [0, -9, 5, -4, 9, -13, 2][(fila * 3 + Math.floor((q + 480 - corte) / 48) * 5) % 7]);
+        for (let q = 0; q < T; q++) R(px + q, yy, 1, 8, tabla(px - OX + q));
+        for (let q = 0; q < T; q++) if ((px - OX + q + 480 - corte) % 48 === 0) R(px + q, yy, 1, 7, '#7b5433');
+        R(px, yy + 7, T, 1, '#83593a'); R(px, yy, T, 1, 'rgba(255,226,180,0.10)');
+        R(px + (fila * 5 + x * 3) % 9, yy + 2 + (x + fila) % 3, 5, 1, 'rgba(90,55,28,0.22)');   // la veta
+      }
       break;
-    }
     case 'n':   // Sala de Noticias: alfombra oscura
       R(px, py, T, T, ((x + y) & 1) ? '#2e3346' : '#2a2f41'); R(px + 3, py + 4, 1, 1, '#3d445c'); R(px + 11, py + 11, 1, 1, '#3d445c');
       break;
@@ -3046,18 +3059,18 @@ function pintarEstatica(){
 }
 
 /* Las zonas del Estudio de Clipping se marcan en el piso, como en un startup: con alfombras de oficina */
+const lisa = (x, y, w, h, orilla, base) => {                          // alfombra de oficina: tablones del mismo tono, con orilla delgada
+  R(x, y, w, h, orilla); recortado(x + 2, y + 2, w - 4, h - 4, () => {
+    for (let j = 0; j * 8 < h; j++) for (let i = -1; i * 32 < w; i++) R(x + i * 32 + (j % 2) * 16, y + j * 8, 32, 8, tono(base, [0, 5, -4, 3, -6][(i * 3 + j * 2 + 15) % 5]));
+    for (let j = 0; j * 8 < h; j++) for (let i = 0; i * 32 < w + 32; i++) R(x + i * 32 + (j % 2) * 16, y + j * 8, 1, 8, tono(base, -10));
+  });
+};
+const moderno = (x, y, w, h, orilla, fondo, dibujo) => {              // tapete de sala: liso, con una línea adentro y arcos grandes
+  R(x, y, w, h, orilla); R(x + 1, y + 1, w - 2, h - 2, fondo);
+  recortado(x + 1, y + 1, w - 2, h - 2, () => { for (const [cx, cy] of [[x + w - 14, y + 10], [x + 12, y + h - 8]]) for (const rr of [44, 38, 28, 22]) disco(cx, cy, rr + 0.3, rr % 4 ? fondo : dibujo); });
+  R(x + 4, y + 4, w - 8, 1, orilla); R(x + 4, y + h - 5, w - 8, 1, orilla); R(x + 4, y + 4, 1, h - 8, orilla); R(x + w - 5, y + 4, 1, h - 8, orilla);
+};
 function alfombrasClipping(){
-  const lisa = (x, y, w, h, orilla, base) => {                          // alfombra de oficina: tablones del mismo tono, con orilla delgada
-    R(x, y, w, h, orilla); recortado(x + 2, y + 2, w - 4, h - 4, () => {
-      for (let j = 0; j * 8 < h; j++) for (let i = -1; i * 32 < w; i++) R(x + i * 32 + (j % 2) * 16, y + j * 8, 32, 8, tono(base, [0, 5, -4, 3, -6][(i * 3 + j * 2 + 15) % 5]));
-      for (let j = 0; j * 8 < h; j++) for (let i = 0; i * 32 < w + 32; i++) R(x + i * 32 + (j % 2) * 16, y + j * 8, 1, 8, tono(base, -10));
-    });
-  };
-  const moderno = (x, y, w, h, orilla, fondo, dibujo) => {              // tapete de sala: liso, con una línea adentro y arcos grandes
-    R(x, y, w, h, orilla); R(x + 1, y + 1, w - 2, h - 2, fondo);
-    recortado(x + 1, y + 1, w - 2, h - 2, () => { for (const [cx, cy] of [[x + w - 14, y + 10], [x + 12, y + h - 8]]) for (const rr of [44, 38, 28, 22]) disco(cx, cy, rr + 0.3, rr % 4 ? fondo : dibujo); });
-    R(x + 4, y + 4, w - 8, 1, orilla); R(x + 4, y + h - 5, w - 8, 1, orilla); R(x + 4, y + 4, 1, h - 8, orilla); R(x + w - 5, y + 4, 1, h - 8, orilla);
-  };
   moderno(884, 1043, 124, 114, '#c98f6b', '#e6dcc8', '#dccdb2');         // lounge, bajo los sillones, los pufs y el futbolito
   lisa(1112, 1056, 120, 146, '#6d86ad', '#4a5f80');                      // edición de video: azul, de las mesas a su pantalla
   lisa(1104, 1204, 128, 182, '#7b7f89', '#54575f');                      // Higgsfield: grafito
@@ -3130,13 +3143,17 @@ function adornosFijos(){
   // Cuarto de Agentes: tapete redondo para estar
   R(36, 1508, 108, 62, '#2a2f45'); R(38, 1510, 104, 58, '#c9a86a'); R(42, 1514, 96, 50, '#7a5a9a'); R(46, 1518, 88, 42, '#8f6bb0');
   for (let i = 0; i < 6; i++) R(50 + i * 14, 1564, 6, 2, '#c9a86a');
-  // Oficina Terrazas: tapete de hule bajo el escritorio
-  R(84, 746, 62, 26, '#3b414e'); R(85, 747, 60, 24, '#444b59'); for (let i = 0; i < 28; i++) R(88 + (i % 14) * 4, 751 + Math.floor(i / 14) * 12, 2, 1, '#505868');
+  // Oficina Terrazas: tapetes sobre la duela
+  lisa(78, 740, 78, 34, '#7d8cab', '#3f4c66');                                                         // bajo el escritorio y las sillas: azul marino
+  moderno(36, 708, 38, 52, '#e3cfae', '#a5443d', '#8f3833');                                            // el de estar, junto a los estantes
+  R(65, 691, 30, 11, '#23262f'); R(66, 692, 28, 9, '#3a3f4b'); for (let i = 0; i < 13; i++) R(67 + i * 2, 693 + i % 2, 1, 7, '#4b515f');   // la entrada
+  R(26, 776, 60, 28, '#1f222a'); R(27, 777, 58, 26, '#343944'); for (let j = 0; j < 6; j++) for (let i = 0; i < 14; i++) R(29 + i * 4 + (j % 2) * 2, 779 + j * 4, 2, 1, '#454b58');   // hule bajo el motor, para no manchar la madera
   // Centro de Pensado: cables del foco de ideas hacia la consola, la escotilla y el almacén; zona del almacén marcada en el piso
   const cable = (x0, y0, x1, y1) => { const pasos = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= pasos; i += 3) R(Math.round(x0 + (x1 - x0) * i / pasos), Math.round(y0 + (y1 - y0) * i / pasos), 1, 1, '#d9a441'); };
-  cable(392, 770, 440, 790); cable(380, 760, 362, 732); cable(404, 760, 446, 730); cable(392, 772, 392, 812);
-  cinta(442, 706, 50, 104);
-  for (let i = 0; i < 9; i++) R(444 + i * 5, 808, 3, 2, i % 2 ? K : '#e6c229');
+  cable(416, 880, 424, 880); cable(380, 886, 366, 906); cable(392, 886, 392, 938); cable(436, 884, 448, 868);
+  cinta(442, 866, 50, 74);
+  // Sala de Noticias: el tapete donde se sientan a ver la pantalla
+  lisa(376, 780, 104, 34, '#6f7fb0', '#3a4264');
   // Túnel subterráneo: escotillas con escalones y, en el gran pasillo, losas de vidrio por donde se ve pasar
   for (const e of ESCOTILLAS){
     const ex = (e.x - ALA) * T, ey = FILA_V(e.y) * T;                // e.x ya va en columnas de ahora; este dibujo, en las del cuerpo de en medio
@@ -5153,7 +5170,7 @@ function ajustarEscala(){
   document.documentElement.style.setProperty('--s', escala.toFixed(3));
   acomodarLetreros();
   $('vacia').style.top = (PY(262) * escala) + 'px'; $('vacia').style.left = ((OX + NUCLEO * T / 2) * escala) + 'px';
-  { const el = $('pantalla').style; el.left = (PANTALLA.x * escala) + 'px'; el.top = (PANTALLA.y * escala) + 'px'; el.width = (PANTALLA.w * escala) + 'px'; el.height = (PANTALLA.h * escala) + 'px'; }
+  { const el = $('pantalla').style; el.left = (PANTALLA.x * escala) + 'px'; el.top = (PANTALLA.y * escala) + 'px'; el.width = (PANTALLA.w * escala) + 'px'; el.height = (PANTALLA.h * escala) + 'px'; $('pantalla').classList.toggle('chica', escala < 1.7); ajustarLetraPantalla(); }
   for (const a of agentes.values()){ a.medir = true; a.medirNombre = true; }
   const re = escenario.getBoundingClientRect(), rl = lienzo.getBoundingClientRect();   // dónde empieza el lienzo dentro del escenario
   LIENZO_OFF = { x: (rl.left - re.left + escenario.scrollLeft) / escala, y: (rl.top - re.top + escenario.scrollTop) / escala };
@@ -5368,10 +5385,22 @@ function enPantalla(ahora){   // qué sección toca y qué cosa de ella
   return Object.assign({ i: t.i, total: sec.items.length, vuelta: tn.vuelta, cambia: tn.cambia, seccion: sec.titulo, sid: sec.id, color: colorSeccion(sec) }, sec.items[t.i]);
 }
 let firmaPantalla = '';
+function ajustarLetraPantalla(){   // la letra más grande con la que la noticia cabe completa
+  const caja = $('pantalla'), t = $('ptTitulo'), x = $('ptTexto');
+  for (const n of [1.8, 1.6, 1.45, 1.3, 1.15, 1]){
+    caja.style.setProperty('--letra', n);
+    if ([caja, t, x].every(e => e.scrollHeight <= e.clientHeight + 1)) break;
+  }
+}
 function pintarPantalla(){
   const ahora = Date.now(), x = enPantalla(ahora);
   const sig = new Date(turnoDe(ahora, 1).cambia).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
-  const firma = x ? x.sid + '|' + x.i + '|' + x.titulo + '|' + x.texto + '|' + sig : 'nada';
+  const despues = [];                                                // lo que sigue: para eso alcanza la pantalla grande
+  if (x) for (let i = 1; i <= 6 && despues.length < 2; i++){
+    const y = enPantalla(ahora + i * CADA_PANTALLA);
+    if (y && y.titulo && y.titulo !== x.titulo && !despues.some(d => d.titulo === y.titulo)) despues.push(y);
+  }
+  const firma = x ? x.sid + '|' + x.i + '|' + x.titulo + '|' + x.texto + '|' + sig + '|' + despues.map(d => d.titulo).join('|') : 'nada';
   if (firma === firmaPantalla) return;
   firmaPantalla = firma;
   $('ptTipo').textContent = x ? x.seccion + ' · ' + x.tipo + (x.cuando ? ' · ' + String(x.cuando).toUpperCase() : '') : 'SALA DE NOTICIAS';
@@ -5379,7 +5408,9 @@ function pintarPantalla(){
   $('pantalla').style.borderTop = x ? `calc(var(--s)*1.5px) solid ${x.color}` : '';
   $('ptTitulo').textContent = x ? x.titulo || '' : 'Sin novedades por ahora';
   $('ptTexto').textContent = x ? x.texto || '' : 'Aquí saldrá lo que traigan los monitos.';
+  $('ptDespues').innerHTML = despues.map(d => `<div><i style="color:${d.color}">DESPUÉS · ${esc(d.seccion)}</i>${esc(d.titulo)}</div>`).join('');
   $('ptPie').textContent = x ? `${x.seccion} ${x.i + 1} de ${x.total} · cambia a las ${sig}` : '';
+  ajustarLetraPantalla();
 }
 function tarjetaCartelera(x, ahora, color){
   const u = enlaceSeguro(x.url);

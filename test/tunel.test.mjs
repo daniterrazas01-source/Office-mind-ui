@@ -24,7 +24,7 @@ test('de arriba hacia abajo se pasa por el tronco central', () => {
 
 test('cuartos vecinos no dan la vuelta por el tronco', () => {
   assert.equal(largoRuta(rutaTunel('calleros', 'cerebro delta')), 80);        // solo cruzan el pasillo
-  assert.equal(largoRuta(rutaTunel('terrazas', 'centro de pensado')), 208);   // cruzan el tronco en línea recta
+  assert.equal(largoRuta(rutaTunel('terrazas', 'noticias')), 208);   // cruzan el tronco en línea recta
   assert.equal(rutaTunel('calleros', 'cerebro delta').length, 3);
 });
 
@@ -34,7 +34,7 @@ test('ida y vuelta miden lo mismo', () => {
 });
 
 test('el paquete avanza de la salida a la llegada', () => {
-  const ruta = rutaTunel('terrazas', 'noticias'), largo = largoRuta(ruta);
+  const ruta = rutaTunel('terrazas', 'centro de pensado'), largo = largoRuta(ruta);
   assert.deepEqual(puntoEnRuta(ruta, 0), ruta[0]);
   assert.deepEqual(puntoEnRuta(ruta, largo + 50), ruta[ruta.length - 1]);
   const medio = puntoEnRuta(ruta, largo / 2);
