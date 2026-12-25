@@ -1596,7 +1596,7 @@ function alas(){
    acabar regresan. No tiene puerta: se entra y se sale nada más por su terminal, que está donde estaba la puerta, y de cada alcoba
    sale un riel del color de su droide que llega hasta ahí. En medio, el holograma de la estación: abajo trae un foquito por droide,
    prendido el que anda trabajando. Hasta abajo, la boca del hangar con su escudo. Medidas de antes. */
-const EQUIPO_DROIDES = ['r2d2', 'c3po', 'k2so', 'ig11', 'bd1', 'chopper'];   // quiénes son (de DROIDES); caben siete
+const EQUIPO_DROIDES = ['r2d2', 'c3po', 'k2so', 'r3a2', 'bb9e', 'chopper', 'deo'];   // quiénes son (de DROIDES); caben siete: los cuatro primeros van en la pared
 const ALCOBAS = alcobas(EQUIPO_DROIDES.length), RIELES = rieles(EQUIPO_DROIDES.length);
 const ASTROS = [];                                                     // ya creados, en el mismo orden
 const T2X = TERMINAL_DROIDES.x, T2Y = TERMINAL_DROIDES.plataforma;
@@ -3173,13 +3173,13 @@ try { const v = DEMO ? null : JSON.parse(localStorage.getItem('oficina.droides')
 const guardarDroides = () => { if (!DEMO) try { localStorage.setItem('oficina.droides', JSON.stringify({ de: [...DROIDE_DE], hoja: HOJA_DROIDES })); } catch (e) {} };
 const enAlcoba = a => a.fase === 'trabajando' && a.lugar === a.casaDroide;
 const DICE_DROIDE = { r2d2: ['¡Bip-bup biip!', 'Bip… ¡wuuu!'], c3po: ['¡Estamos perdidos!', 'Domino seis millones de idiomas', '¡Cielos, R2!'], k2so: ['No me gustan nuestras probabilidades', 'Yo no dije nada'], ig11: ['Protocolo de niñera activo', 'Cumplo con mi programación'],
-  bd1: ['¡Bup-biip!', '¿Bu-bup?'], chopper: ['¡Wah wah waah!', '¡Bah bop!'], hk47: ['Afirmación: estoy listo, amo', 'Pregunta: ¿a quién ayudo?'], b1: ['¡Roger, roger!', '¿Y ahora qué hacemos?'], droideka: ['Escudo listo'], gonk: ['Gonk.', 'Gonk… gonk.'], bb9e: ['Bip. Brrr.'] };
+  bd1: ['¡Bup-biip!', '¿Bu-bup?'], chopper: ['¡Wah wah waah!', '¡Bah bop!'], hk47: ['Afirmación: estoy listo, amo', 'Pregunta: ¿a quién ayudo?'], b1: ['¡Roger, roger!', '¿Y ahora qué hacemos?'], droideka: ['Escudo listo'], gonk: ['Gonk.', 'Gonk… gonk.'], bb9e: ['Bip. Brrr.', '¡Brrr-bop!'], deo: ['Ho-hola. Soy D-O', 'No, gracias', 'Rueda chillona… chillona'], r3a2: ['¡Biiip-bop!', 'Bip… aquí no hace frío'], r5d4: ['Bip… ¡puf!'] };
 const enTaller = (x, y, dir) => Object.assign(sitio(ALA + Math.floor(x / T), FILA(Math.floor(y / T)), dir, 'taller 2'), { x: OX + x, y: PY(y) });   // un punto de los rieles
 function crearAstros(){
   EQUIPO_DROIDES.forEach((clave, i) => {
     const q = DROIDES[clave], [cx, cy] = ALCOBAS[i], a = crearAgente('droide-' + clave, { nombre: q.nombre, aspecto: 'normal' });
-    a.casaDroide = enTaller(cx, cy, 'abajo');
-    Object.assign(a, { astro: clave, nombre: q.nombre, lugar: a.casaDroide, x: a.casaDroide.x, y: a.casaDroide.y, areaDestino: 'taller 2', saleT: performance.now() / 1000 + 15 + i * 22 + Math.random() * 40, vuelveT: 0 });
+    a.casaDroide = enTaller(cx, cy, clave === 'deo' ? 'der' : 'abajo');   // D-O, de lado: así se le ve el cono
+    Object.assign(a, { astro: clave, nombre: q.nombre, lugar: a.casaDroide, dir: a.casaDroide.dir, x: a.casaDroide.x, y: a.casaDroide.y, areaDestino: 'taller 2', saleT: performance.now() / 1000 + 15 + i * 22 + Math.random() * 40, vuelveT: 0 });
     descansaDroide(a); agentes.set(a.id, a); ASTROS.push(a);
   });
 }

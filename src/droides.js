@@ -178,8 +178,9 @@ function deo(p) {
   if (dir === 'arriba') { disco(x + mira, h - 6, 3, S); disco(x + mira, h - 6, 1, V); return; }
   disco(x + mira, h - 6, 4, V2); disco(x + mira, h - 6, 3, B); disco(x + mira, h - 6, 2, K); ojo(p, x + mira, h - 7, 1, 2, '#7fe7ff');
 }
-function r2d2(p) {
-  const { R, K, x, lado, dir, camina, giro, duerme, teclea, t, s } = p, y = p.y - (camina && Math.floor(giro / 5) % 2 ? 1 : 0), B = '#f0f3f6', S = '#b6c0cc', Z = '#2f66c4', Z2 = '#1f4a96';
+/* Los astromecánicos: el mismo cuerpo de Arturito; cambian sus colores y la cabeza (domo, domo de cristal o cono) */
+function astromecanico(p, { Z, Z2, cabeza }) {
+  const { R, K, x, lado, dir, camina, giro, duerme, teclea, t, s } = p, y = p.y - (camina && Math.floor(giro / 5) % 2 ? 1 : 0), B = '#f0f3f6', S = '#b6c0cc';
   sombra(p, 8);
   if (lado) {                                                                    // de lado: el cuerpo recargado hacia atrás y la pata grande enfrente
     const c = x + (camina ? -lado : 0);
@@ -193,15 +194,38 @@ function r2d2(p) {
     for (const q of [-1, 1]) { const px = q < 0 ? x - 9 : x + 6; R(px, y - 16, 4, 13, K); R(px + 1, y - 15, 2, 11, B); R(px + 1, y - 13, 2, 3, Z); R(px - (q < 0 ? 0 : 1), y - 4, 5, 4, K); R(px + (q < 0 ? 1 : 0), y - 3, 3, 2, S); }
     if (camina) { R(x - 1, y - 3, 3, 3, K); R(x, y - 2, 1, 1, S); }
   }
-  const h = y + (duerme ? 1 : 0), ox = lado * 2;                                 // el domo
+  cabeza(p, y + (duerme ? 1 : 0), lado * 2, S, Z);
+  if (teclea) { const u = 3 + Math.floor(t * 6) % 2; R(x + (lado || 1) * 5 - 1, y - 12, 3 + u, 2, K); R(x + (lado || 1) * 5, y - 12, 1 + u, 1, S); }   // el bracito con el que se conecta
+}
+const domo = (p, h, ox, S, Z) => {
+  const { R, K, x, lado, dir, duerme, t, s } = p;
   R(x - 2, h - 23, 5, 1, K); R(x - 4, h - 22, 9, 1, K); R(x - 5, h - 21, 11, 5, K);
   R(x - 2, h - 22, 5, 1, '#e8edf2'); R(x - 4, h - 21, 9, 4, S); R(x - 3, h - 21, 5, 1, '#e8edf2'); R(x - 4, h - 17, 9, 1, Z);
   if (dir !== 'arriba') {
     R(x - 1 + ox, h - 21, 3, 3, K); R(x + ox, h - 20, 1, 1, duerme ? '#26323d' : '#ffffff');
     R(x + 3 - (lado > 0 ? 6 : 0), h - 19, 1, 1, duerme ? '#5a2a26' : Math.floor(t * 3 + s * 9) % 2 ? '#ff5b5b' : '#4fa3ff'); if (!lado) R(x - 4, h - 20, 2, 2, Z);
   } else { R(x - 3, h - 20, 2, 2, Z); R(x + 1, h - 20, 3, 2, Z); }
-  if (teclea) { const u = 3 + Math.floor(t * 6) % 2; R(x + (lado || 1) * 5 - 1, y - 12, 3 + u, 2, K); R(x + (lado || 1) * 5, y - 12, 1 + u, 1, S); }   // el bracito con el que se conecta
-}
+};
+const domoDeCristal = (p, h, ox, S, Z) => {                                      // se le ven los foquitos de adentro
+  const { R, K, x, lado, dir, duerme, t, s } = p;
+  R(x - 2, h - 23, 5, 1, K); R(x - 4, h - 22, 9, 1, K); R(x - 5, h - 21, 11, 5, K);
+  R(x - 2, h - 22, 5, 1, '#d9f1f7'); R(x - 4, h - 21, 9, 3, '#5f8794'); R(x - 4, h - 21, 1, 3, '#bfe3ec'); R(x - 3, h - 21, 2, 1, '#eafaff'); R(x + 4, h - 20, 1, 2, '#8fb9c5');
+  R(x - 4, h - 18, 9, 2, Z); R(x - 4, h - 18, 9, 1, '#ffa45c');
+  const c = ['#ffd34d', '#ff5b5b', '#7fe7ff', '#5dff7a'];
+  for (let i = 0; i < 4; i++) R(x - 2 + i * 2 - (i > 2 ? 1 : 0), h - 19 - (i % 2), 1, 1, duerme ? '#2f4650' : c[(i + Math.floor(t * 2.5 + s * 7)) % 4]);
+  if (dir !== 'arriba') { R(x - 1 + ox, h - 20, 3, 4, K); R(x + ox, h - 19, 1, 2, duerme ? '#26323d' : '#ffffff'); if (!lado) { R(x - 4, h - 17, 1, 1, '#f0f3f6'); R(x + 4, h - 17, 1, 1, '#f0f3f6'); } }
+  else { R(x - 3, h - 17, 2, 1, '#f0f3f6'); R(x + 2, h - 17, 2, 1, '#f0f3f6'); }
+};
+const cono = (p, h, ox, S, Z) => {                                               // la cabeza de florero de los R5
+  const { R, K, x, lado, dir, duerme, t, s } = p, B = '#f0f3f6';
+  R(x - 3, h - 24, 7, 2, K); R(x - 4, h - 22, 9, 3, K); R(x - 5, h - 19, 11, 3, K);
+  R(x - 2, h - 23, 5, 1, Z); R(x - 3, h - 22, 7, 3, B); R(x - 4, h - 19, 9, 2, B); R(x + 3, h - 21, 1, 4, S); R(x - 4, h - 17, 9, 1, Z);
+  if (dir !== 'arriba') { R(x - 1 + ox, h - 21, 3, 3, K); ojo(p, x + ox, h - 20, 1, 1, '#ff5b4a'); if (!lado) { R(x - 3, h - 21, 1, 3, Z); R(x + 3, h - 21, 1, 3, Z); } R(x + 3 - (lado > 0 ? 6 : 0), h - 18, 1, 1, duerme ? '#5a2a26' : Math.floor(t * 3 + s * 9) % 2 ? '#7fe7ff' : '#ffd34d'); }
+  else { R(x - 2, h - 21, 2, 3, Z); R(x + 1, h - 21, 2, 3, Z); }
+};
+const r2d2 = (p) => astromecanico(p, { Z: '#2f66c4', Z2: '#1f4a96', cabeza: domo });
+const r3a2 = (p) => astromecanico(p, { Z: '#f26a1b', Z2: '#b8480d', cabeza: domoDeCristal });
+const r5d4 = (p) => astromecanico(p, { Z: '#c9352a', Z2: '#8f2018', cabeza: cono });
 /* El de mantenimiento: orugas, un mástil y ojos de binocular, con sus brazos de herramienta (limpia las terminales) */
 function treadwell(p) {
   const { R, K, x, lado, dir, camina, giro, duerme, teclea, t, s } = p, y = p.y, M = '#a7a08f', L = '#d3ccba', O = '#6c675a', N = '#d98a2e';
@@ -219,6 +243,8 @@ function treadwell(p) {
 /* w, h: lo que ocupa (para picarle); cabeza: de ahí para arriba va su burbuja */
 export const DROIDES = {
   r2d2:     { nombre: 'R2-D2',    color: '#4f8fe6', w: 19, h: 23, pinta: r2d2,     es: 'Droide astromecánico', de: 'Arturito. Se conecta a todo y siempre salva el día.' },
+  r3a2:     { nombre: 'R3-A2',    color: '#ff6f2e', w: 19, h: 23, pinta: r3a2,     es: 'Droide astromecánico', de: 'El Arturito naranja, con cúpula de cristal. Sale en la base de Hoth, en El Imperio contraataca.' },
+  r5d4:     { nombre: 'R5-D4',    color: '#d8402f', w: 19, h: 24, pinta: r5d4,     es: 'Droide astromecánico', de: 'El blanco con rojo que Luke casi compra en vez de Arturito.' },
   c3po:     { nombre: 'C-3PO',    color: '#e6b030', w: 17, h: 26, pinta: c3po,     es: 'Droide de protocolo', de: 'Citripio. Habla seis millones de idiomas y se preocupa por todo.' },
   k2so:     { nombre: 'K-2SO',    color: '#76819a', w: 15, h: 29, pinta: k2so,     es: 'Droide de seguridad imperial', de: 'El alto y sarcástico de Rogue One.' },
   ig11:     { nombre: 'IG-11',    color: '#cfc8b8', w: 13, h: 33, pinta: ig11,     es: 'Droide cazarrecompensas', de: 'El que cuidó a Grogu en The Mandalorian.' },
