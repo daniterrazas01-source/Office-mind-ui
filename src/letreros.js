@@ -33,7 +33,7 @@ export const TRAMOS = {
   'espacio-o2':        { de: -46,  a: 20,   y: arriba, pega: 'izq', corto: 'OESTE 2' },
   'oeste-4':           { de: -128, a: 0,    y: 1176, pega: 'centro', corto: 'OESTE 4' },
   'oeste-5':           { de: -270, a: -208, y: abajo, pega: 'izq', corto: 'OESTE 5' },
-  'taller 2':          { de: -46,  a: 20,   y: abajo, pega: 'izq' },
+  'taller 2':          { de: -128, a: 0,    y: abajo, pega: 'centro' },   // sin puerta: queda encima de su terminal
   // Ala este
   'ala-este':          { de: 514,  a: 862,  y: 952,  pega: 'centro' },
   'espacio-e1':        { de: 594,  a: 656,  y: arriba, pega: 'izq', corto: 'ESTE 1' },

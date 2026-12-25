@@ -35,7 +35,7 @@ export const ESTACIONES = {
   'oeste 3':           { tx: -15, ty: 84, lado: 'der',  nombre: 'Oeste 3',           pie: { tx: -16, ty: 84 } },
   'oeste 4':           { tx: -8,  ty: 84, lado: 'izq',  nombre: 'Oeste 4',           pie: { tx: -7, ty: 84 } },
   'oeste 5':           { tx: -15, ty: 99, lado: 'der',  nombre: 'Oeste 5',           pie: { tx: -16, ty: 99 } },
-  'taller 2':          { tx: -8,  ty: 99, lado: 'izq',  nombre: 'Taller 2',          pie: { tx: -7, ty: 99 } },
+  'taller 2':          { tx: -5,  ty: 96, lado: 'arriba', nombre: 'Taller 2',        pie: { tx: -4, ty: 96 }, compuerta: true },   // la de los droides: donde estaba la puerta, mide dos casillas de ancho y se pasa por en medio
   'ala oeste':         { tx: -10, ty: 102, lado: 'abajo', nombre: 'Ala Oeste',       pie: { tx: -13, ty: 103 }, boca: { tx: -12, ty: 102 } },
   // Ala este (de izquierda a derecha: primero el de adentro)
   'este 1':            { tx: 39, ty: 72, lado: 'der',   nombre: 'Este 1',            pie: { tx: 38, ty: 72 } },
@@ -52,7 +52,7 @@ export const ESTACIONES = {
   'ala este 2':        { tx: 64, ty: 102, lado: 'abajo', nombre: 'Área de Dibujo y Diseño', pie: { tx: 67, ty: 103 }, boca: { tx: 65, ty: 102 } },
 };
 
-const centro = (e) => (e.boca ? { x: e.boca.tx * T + 16, y: e.boca.ty * T + 16 } : { x: e.tx * T + 8, y: e.ty * T + 8 });
+const centro = (e) => (e.boca ? { x: e.boca.tx * T + 16, y: e.boca.ty * T + 16 } : { x: e.tx * T + (e.compuerta ? 16 : 8), y: e.ty * T + 8 });
 const fila = (ty) => ty * T + 8;
 
 // Nudos del periférico. Los que se llaman como una estación son su mueble.
@@ -71,6 +71,7 @@ export const NODOS = {
   pd: { x: 5 * T + 8, y: 66 * T },         // ramal al cuarto libre de la izquierda
   pf: { x: 24 * T + 8, y: 66 * T },        // ramal al cuarto libre de la derecha
   pt: { x: 17 * T + 8, y: 93 * T },        // pasillo 5: ramal al Taller
+  pd2: { x: -4 * T, y: 93 * T },           // pasillo 5: justo detrás de la terminal de los droides (Taller 2)
   ph: { x: 24 * T + 8, y: 93 * T },        // pasillo 5: ramal al cuarto libre de abajo a la derecha
 };
 for (const [lado, x] of [['o', -11 * T], ['e', 43 * T], ['f', 66 * T]]){   // el pasillo de en medio de cada ala
@@ -90,13 +91,13 @@ const TRONCALES = [
   ['p4', 'pd'], ['pd', 'o4'], ['p4', 'pf'], ['pf', 'e4'],                                  // los dos ramales a las alas
   ['o4', 'o1'], ['o1', 'o2'], ['o2', 'o5'], ['o5', 'o3'], ['o3', 'ala oeste'],
   ['e4', 'e1'], ['e1', 'e2'], ['e2', 'e5'], ['e5', 'e3'], ['e3', 'ala este'],
-  ['o5', 'pt'], ['pt', 'ph'], ['ph', 'e5'],                                                // por el pasillo 5
+  ['o5', 'pd2'], ['pd2', 'pt'], ['pt', 'ph'], ['ph', 'e5'],                                                // por el pasillo 5
   ['e4', 'f4'], ['e5', 'f5'], ['f4', 'fb'], ['fb', 'f5'], ['f5', 'f3'], ['f3', 'ala este 2'],   // Estudio de Clipping
 ];
 export const RAMALES = [
   ['cruce', 'calleros'], ['cruce', 'cerebro delta'], ['tm', 'terrazas'], ['tm', 'noticias'], ['tn', 'centro de pensado'],
   ['pd', 'espacio d'], ['ce', 'espacio e'], ['pf', 'espacio f'], ['pt', 'taller'], ['ph', 'espacio h'],
-  ['o1', 'oeste 1'], ['o1', 'oeste 2'], ['o2', 'oeste 3'], ['o2', 'oeste 4'], ['o3', 'oeste 5'], ['o3', 'taller 2'],
+  ['o1', 'oeste 1'], ['o1', 'oeste 2'], ['o2', 'oeste 3'], ['o2', 'oeste 4'], ['o3', 'oeste 5'], ['pd2', 'taller 2'],
   ['e1', 'este 1'], ['e1', 'este 2'], ['e2', 'este 3'], ['e2', 'este 4'], ['e3', 'este 5'], ['e3', 'este 6'],
   ['fb', 'clipping abajo'], ['f3', 'este 11'], ['f3', 'este 12'],
 ];
@@ -126,11 +127,15 @@ for (const [a, b] of TRAMOS){ (VECINOS[a] ||= []).push(b); (VECINOS[b] ||= []).p
 // Por dónde viaja algo de una estación a otra: lista de puntos en pixeles, o null si no hay viaje.
 export function rutaTunel(de, para){
   if (!ESTACIONES[de] || !ESTACIONES[para] || de === para) return null;
-  const previo = { [de]: null }, cola = [de];
-  while (cola.length){
-    const n = cola.shift();
+  const previo = { [de]: null }, lejos = { [de]: 0 }, por = new Set([de]);   // el camino más corto en distancia (de ida y de vuelta mide lo mismo)
+  while (por.size){
+    let n = null; for (const c of por) if (n === null || lejos[c] < lejos[n]) n = c;
+    por.delete(n);
     if (n === para) break;
-    for (const v of VECINOS[n] || []) if (!(v in previo)){ previo[v] = n; cola.push(v); }
+    for (const v of VECINOS[n] || []){
+      const d = lejos[n] + Math.hypot(NODOS[v].x - NODOS[n].x, NODOS[v].y - NODOS[n].y);
+      if (!(v in lejos) || d < lejos[v]){ lejos[v] = d; previo[v] = n; por.add(v); }
+    }
   }
   if (!(para in previo)) return null;
   const ruta = [];

@@ -162,6 +162,8 @@ test('el periférico llega a los cuartos de las dos alas y a los de abajo', () =
     assert.ok(r && r.length > 2, c);
     for (let i = 1; i < r.length; i++) assert.ok(r[i].x === r[i - 1].x || r[i].y === r[i - 1].y, `${c}: tramo ${i} recto`);
   }
+  const d = rutaTunel('taller', 'taller 2'), fin = d[d.length - 1];
+  assert.deepEqual([fin.x, d[d.length - 2].x], [-64, -64], 'a la terminal de los droides se llega derecho desde el pasillo 5');
   const r = rutaTunel('oeste 1', 'este 1');
   assert.ok(r.some((p) => p.y === 66 * 16) || r.some((p) => p.y === 93 * 16), 'cruza por el pasillo 4 o el 5');
 });

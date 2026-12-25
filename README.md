@@ -56,7 +56,7 @@ Debajo de la Ampliación hay un pasillo más (el 5) y tres cuartos. El de la izq
 - **De ambiente:** los primeros 6 minutos de cada uno de los dos descansos del día («Lavándome la memoria», luego «¡Memoria limpia!» y «En mi descanso»).
 - **De verdad:** el paso 4B «Baño de memoria» de la tarea de Nitro y de Pole. Cada ronda ya empieza sin contexto (sesión nueva); lo que se arrastra de un día a otro son sus notas de memoria, que leen al empezar. En el baño las recortan («Ya lo conté»: últimos 7 días, máximo 15; «Pendientes»: lo abierto, máximo 8; «Fuentes»: máximo 6; «Instrucciones del jefe» no se toca) y anotan en su ficha `bano: { cuando, quite, quedan }`, que sale en la ficha del monito («Último baño de memoria»). Mientras su aviso diga `area: "agentes"` y «Lavándome la memoria», el monito está en la lavadora.
 
-Un encargo de verdad de su jefe le gana al baño de ambiente. El cuarto de en medio es el Taller (abajo) y el de la derecha sigue libre.
+Un encargo de verdad de su jefe le gana al baño de ambiente. El cuarto de en medio es el Taller 1 (abajo) y el de la derecha sigue libre.
 
 ### DragTree: supervisor con su sesión de la computadora de Terrazas
 
@@ -156,23 +156,25 @@ Desde el 22 de diciembre el espacio abierto son **cuatro estaciones**, cada una 
   - Quién va: lo que diga 3D, Blender, CAD, STL, three.js… (`ES_3D`) o imprimir (`ES_IMPRESION`, directo a una impresora). Hacer el render sigue en Renderizado, y una imagen o un video con IA, en Higgsfield. El aviso manda «Modelando en 3D» cuando una sesión usa Blender o el 3D de Higgsfield.
 - El cuarto de abajo de adentro (Este 11) sigue libre. En el área abierta hay **una sola estación** del periférico, «Diseño (entrada)», junto a la entrada de abajo (la de arriba se quitó para que la pantalla grande, `PANTALLA_DISENO`, llegue hasta el periférico); Renderizado tiene la suya y la terminal del pasillo se llama Estudio de Clipping y lugares para los monitos, así que un agente o una sesión ya puede ir ahí diciendo el cuarto (también entiende «clipping», «edición» y «lounge»).
 
-### Taller y el droide BB-8
+### Taller 1: BB-8 y los droides de limpieza
 
-Junto al Cuarto de Agentes está el **Taller** (`taller`, piso `w`, `tallerDeDroides()`): la casa de los droides. Tiene dos bases de carga con su gabinete (la de BB-8 y una libre, con «+», para el próximo droide), la **máquina de reparación** (dos postes, viga y un brazo que suelda), la **compactadora** (donde se tira la basura; su número es lo que hay en la papelera), una mesa de trabajo con un domo de repuesto y, en la pared, el tablero de herramientas y la pantallita con la batería.
+Junto al Cuarto de Agentes está el **Taller 1** (`taller`, piso `w`, `tallerDeDroides()`): la casa de los droides que cuidan la oficina. A la izquierda, el **rack** donde duermen los de limpieza y, enfrente, la **compactadora**; a su derecha, la tarima con los cubos de hoy. También están la base de carga de BB-8 (su gabinete trae la pila), la **máquina de reparación** (dos postes, viga y un brazo que suelda), una mesa de trabajo con un domo de repuesto y el tablero de herramientas.
+
+La **compactadora** (`dibujarCompactadora()`, `cicloCompacta()`) es una sola para los tres droides: cae la carga por la tolva, dos paredes dentadas se juntan echando chispas mientras suben los foquitos de presión, y sale un cubo al rojo por la compuerta de abajo. El montón de adentro crece con lo que se ha tirado hoy. Sus dos números: a la izquierda cuántas cosas van hoy y a la derecha lo que hay en la papelera. Quieta, de vez en cuando se asoma un ojo, como en la de la Estrella de la Muerte.
 
 **BB-8** es el droide rodante con la estética de BB-8: esfera blanca que rueda con paneles naranjas que giran, domo con franjas naranjas, ojo negro grande y uno chico, y dos antenas. Su gafete solo dice su nombre y el porcentaje de pila. No viene en los datos: vive en la página (`crearDroide()`, `droide()`, `dibujarDroide()`); su lógica pura está en `src/droide.js` (con pruebas). Qué hace:
 - **Patrulla** pasillos y cuartos (menos el Cuarto de Agentes), pita (notitas ♪) y escanea; a veces revisa sus refacciones en la mesa.
-- **Limpia** tres veces al día: 10:00 a.m., 3:00 p.m. y media hora antes de cerrar (`rondas()`); si nadie tenía la oficina abierta a esa hora, lo hace en cuanto alguien la abra. Aspira la basura y la lleva a la compactadora del Taller. Le tocan los avisos de la oficina con más de 4 días y los envíos sueltos con más de 3 (`basura()`); los resúmenes viejos del Almacén, las noticias pasadas y las terminales son de R2-D2 y MSE-6 (abajo). **Nunca tira** lo que menciona un proyecto protegido (de inicio Drag Tree, Calleros y Cerebro Delta; se cambian en su panel). A quién va dirigido un envío (`para`, `de`) no cuenta como mención: antes, como casi todo resumen lleva un envío a «calleros» o «cerebro delta», que también son cuartos, todo salía protegido y el Almacén nunca se vaciaba.
+- **Limpia** tres veces al día: 10:00 a.m., 3:00 p.m. y media hora antes de cerrar (`rondas()`); si nadie tenía la oficina abierta a esa hora, lo hace en cuanto alguien la abra. Aspira la basura y la lleva a la compactadora del Taller 1. Le tocan los avisos de la oficina con más de 4 días y los envíos sueltos con más de 3 (`basura()`); los resúmenes viejos del Almacén, las noticias pasadas y las terminales son de WED-15 y MSE-6 (abajo). **Nunca tira** lo que menciona un proyecto protegido (de inicio Drag Tree, Calleros y Cerebro Delta; se cambian en su panel). A quién va dirigido un envío (`para`, `de`) no cuenta como mención: antes, como casi todo resumen lleva un envío a «calleros» o «cerebro delta», que también son cuartos, todo salía protegido y el Almacén nunca se vaciaba.
 - Lo que tira va a la **papelera** (colección `papelera`, con los datos completos): se puede **rescatar** 7 días desde su panel (y ya no lo vuelve a tirar, `perdonados`); después la compactadora lo borra para siempre en su siguiente ronda.
 - **Se recarga** en su base cuando baja de 25 % de batería; a la **1:00 p.m.** pasa 10 minutos en la máquina de reparación; **de noche hiberna** en su base (lente apagada, zZ).
 
 Su panel (tocar a BB-8, su base, la compactadora o la máquina) muestra qué hace, lo que va a recoger, «Mandarlo a limpiar ahora», los proyectos protegidos y la papelera. Su configuración va en el documento `oficina/droide` (`protegidos`, `ultimaLimpieza`, `perdonados`, `bitacora`). En la página web (sin base) lo que recoge solo se esconde en ese aparato; se tira de verdad cuando la oficina se abre en Claude. `?depurar` deja ver por dentro desde la consola (`window.oficinaDepurar`).
 
-### Taller 2: los droides de limpieza (R2-D2 y MSE-6)
+#### Los droides de limpieza (WED-15 y MSE-6)
 
-Viven en el **Taller 2** (`taller 2`, `tallerDos()`), apagados en un **rack** con una bahía para cada uno (pantalla con lo que trae pendiente, tira de luz y pila). Cuando hay algo que recoger parpadea el foco del rack, despiertan, van, cargan **máximo 3 cosas por vuelta** (`MAX_CARGA`; se ven encima de ellos), las tiran en el **triturador** (dos paredes que se cierran, unos 10 segundos, uno a la vez) y regresan a dormir y recargarse. La tarima junta un cubo por vuelta del día. Son puro código de la página: **no gastan tokens**.
+Viven en el **Taller 1**, apagados en un **rack** con una bahía para cada uno (pantalla con lo que trae pendiente, tira de luz y pila). Cuando hay algo que recoger parpadea el foco del rack, despiertan, van, cargan **máximo 3 cosas por vuelta** (`MAX_CARGA`; se ven encima de ellos), las tiran en la **compactadora** (unos 10 segundos, uno a la vez) y regresan a dormir y recargarse. La tarima junta un cubo por vuelta del día. Son puro código de la página: **no gastan tokens**. WED-15 hace lo que antes hacía R2-D2; por eso en el código y en lo guardado su clave sigue siendo `r2`.
 
-| | R2-D2 | MSE-6 |
+| | WED-15 | MSE-6 |
 |---|---|---|
 | Cómo va | por el periférico | por los pasillos, rápido |
 | Archivos | lo de más de 24 h en las terminales (se ve amontonado al pie de cada una) | las ediciones y notas de más de 3 días de la Sala de Noticias (la última de cada monito se queda) y los resúmenes de más de 7 días del Almacén |
@@ -184,7 +186,20 @@ Viven en el **Taller 2** (`taller 2`, `tallerDos()`), apagados en un **rack** co
 - **Qué se borra**: lo de las terminales y Noticias son copias (el resumen original sigue en el Almacén). Los resúmenes del Almacén pasan por la papelera y se rescatan 7 días. Lo que menciona un proyecto protegido no lo tocan.
 - **Es por aparato**: la memoria está en `localStorage` (`oficina.limpieza`). La página web no puede borrar de `monitos.json` (rama `datos`), que guarda los últimos 30 resúmenes de cada monito.
 
-Sus reglas puras están en `src/limpieza.js` (con pruebas). Su panel (tocar al droide, el rack o el triturador) dice qué le falta, cuánto trabajo es, sus últimas vueltas y trae «Mandarlo a una vuelta ahora».
+Sus reglas puras están en `src/limpieza.js` (con pruebas). Su panel (tocar al droide, el rack o la tarima) dice qué le falta, cuánto trabajo es, sus últimas vueltas y trae «Mandarlo a una vuelta ahora».
+
+### Taller 2: los droides agentes
+
+El **Taller 2** (`taller 2`, piso `s`, `tallerDos()`) es una sala de la Estrella de la Muerte. Ahí viven los droides que se vuelven agentes de las sesiones de **Terrazas** (la nube, la laptop de Terrazas y la tableta; `esDeTerrazas()`). En las de Calleros todos los agentes son normales.
+
+- **La mitad son droides** (`repartir()`): con 1 agente, normal; con 2, un droide; con 4, dos. La cuenta es entre todos los agentes de Terrazas que haya en ese momento. Quien ya empezó un encargo se queda con él hasta acabar, y primero sale el que lleva más descansando. Son los mismos agentes con otra pinta: **no gastan tokens de más**.
+- **Quiénes son**: la lista `EQUIPO_DROIDES`, en `oficina.html` (caben siete). Los dibujos, nombres y colores de todos los que hay para escoger están en `DROIDES`, en `src/droides.js`. Ningún nombre se repite.
+- **El gafete**: libre trae nada más su nombre; cuando una sesión lo toma, trae el de cualquier agente, con el color de su modelo, y su ficha dice qué encargo tiene. Al acabar vuelve a su puro nombre.
+- **No tiene puerta**: se entra y se sale solo por la **terminal de los droides** (`terminalDroides()`), una compuerta donde estaba la puerta; el periférico pasa justo detrás, por el pasillo 5. Se abre sola cuando uno llega o se va.
+- **Los rieles** (`rieles()`, `porRiel()`): uno por droide, de su color, de su alcoba a la plataforma de enfrente de la compuerta; otro le da la vuelta al holograma y es por donde pasean los que están libres (máximo dos a la vez). Nunca se salen de ellos.
+- **El holograma** trae abajo un foquito por droide, prendido el que anda trabajando. De noche se apaga y los libres duermen.
+
+La memoria de a quién le tocó cada droide y cuántos encargos lleva es por aparato (`localStorage` `oficina.droides`). Las pruebas están en `test/droides.test.mjs`.
 
 ### Vistas de los monitos (botón «Vista»)
 
