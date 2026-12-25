@@ -41,6 +41,10 @@ const textoDe = (o) => {
   return partes.join(' ');
 };
 
+// Para saber si algo habla de un proyecto protegido no cuenta a qué cuarto se mandó: "Calleros" y "Cerebro Delta" también
+// son cuartos, y casi todos los resúmenes traen un envío para allá (por eso antes no se tiraba ninguno).
+const sinDestino = (o) => { const c = Object.assign({}, o); delete c.para; delete c.de; delete c.envios; return c; };
+
 // Lo que el droide puede recoger ahorita, por cuarto. Cada cosa trae `ruta` (el documento en la base),
 // `datos` (para poder regresarla desde la papelera), su título y de quién es.
 export function basura({ avisos = [], monitos = [], envios = [] } = {}, ahora, lista = PROTEGIDOS){
@@ -53,13 +57,13 @@ export function basura({ avisos = [], monitos = [], envios = [] } = {}, ahora, l
   for (const m of Array.isArray(monitos) ? monitos : []){
     for (const r of Array.isArray(m && m.reportes) ? m.reportes : []){
       const t = cuando(r && r.creado) ?? cuando(r && r.id);
-      if (!r || !r.id || t == null || ahora - t <= DIAS_REPORTE * DIA || protegido(textoDe(r), lista)) continue;
+      if (!r || !r.id || t == null || ahora - t <= DIAS_REPORTE * DIA || protegido(textoDe(sinDestino(r)), lista)) continue;
       almacen.push({ tipo: 'resumen', ruta: `monitos/${m.id}/reportes/${r.id}`, titulo: r.titulo || 'Resumen del ' + r.id, de: m.nombre || m.id, creado: t, datos: sinId(r) });
     }
   }
   for (const e of Array.isArray(envios) ? envios : []){
     const t = cuando(e && e.creado);
-    if (!e || !e.id || t == null || ahora - t <= DIAS_ENVIO * DIA || protegido(textoDe(e), lista)) continue;
+    if (!e || !e.id || t == null || ahora - t <= DIAS_ENVIO * DIA || protegido(textoDe(sinDestino(e)), lista)) continue;
     almacen.push({ tipo: 'envío', ruta: 'envios/' + e.id, titulo: e.titulo || 'Envío', de: e.autor || e.de || '', creado: t, datos: sinId(e) });
   }
   const viejo = (p, q) => p.creado - q.creado;

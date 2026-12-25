@@ -162,11 +162,29 @@ Junto al Cuarto de Agentes está el **Taller** (`taller`, piso `w`, `tallerDeDro
 
 **BB-8** es el droide rodante con la estética de BB-8: esfera blanca que rueda con paneles naranjas que giran, domo con franjas naranjas, ojo negro grande y uno chico, y dos antenas. Su gafete solo dice su nombre y el porcentaje de pila. No viene en los datos: vive en la página (`crearDroide()`, `droide()`, `dibujarDroide()`); su lógica pura está en `src/droide.js` (con pruebas). Qué hace:
 - **Patrulla** pasillos y cuartos (menos el Cuarto de Agentes), pita (notitas ♪) y escanea; a veces revisa sus refacciones en la mesa.
-- **Limpia** tres veces al día: 10:00 a.m., 3:00 p.m. y media hora antes de cerrar (`rondas()`); si nadie tenía la oficina abierta a esa hora, lo hace en cuanto alguien la abra. Va a la Sala de Noticias y al Almacén, aspira la basura (se ven montoncitos de papel cuando hay) y la lleva a la compactadora. Basura (`basura()`): avisos de la oficina con más de 4 días; resúmenes de los monitos con más de 7 días; envíos con más de 3 días. **Nunca tira** lo que menciona un proyecto protegido (de inicio Drag Tree, Calleros y Cerebro Delta; se cambian en su panel).
+- **Limpia** tres veces al día: 10:00 a.m., 3:00 p.m. y media hora antes de cerrar (`rondas()`); si nadie tenía la oficina abierta a esa hora, lo hace en cuanto alguien la abra. Aspira la basura y la lleva a la compactadora del Taller. Le tocan los avisos de la oficina con más de 4 días y los envíos sueltos con más de 3 (`basura()`); los resúmenes viejos del Almacén, las noticias pasadas y las terminales son de R2-D2 y MSE-6 (abajo). **Nunca tira** lo que menciona un proyecto protegido (de inicio Drag Tree, Calleros y Cerebro Delta; se cambian en su panel). A quién va dirigido un envío (`para`, `de`) no cuenta como mención: antes, como casi todo resumen lleva un envío a «calleros» o «cerebro delta», que también son cuartos, todo salía protegido y el Almacén nunca se vaciaba.
 - Lo que tira va a la **papelera** (colección `papelera`, con los datos completos): se puede **rescatar** 7 días desde su panel (y ya no lo vuelve a tirar, `perdonados`); después la compactadora lo borra para siempre en su siguiente ronda.
 - **Se recarga** en su base cuando baja de 25 % de batería; a la **1:00 p.m.** pasa 10 minutos en la máquina de reparación; **de noche hiberna** en su base (lente apagada, zZ).
 
 Su panel (tocar a BB-8, su base, la compactadora o la máquina) muestra qué hace, lo que va a recoger, «Mandarlo a limpiar ahora», los proyectos protegidos y la papelera. Su configuración va en el documento `oficina/droide` (`protegidos`, `ultimaLimpieza`, `perdonados`, `bitacora`). En la página web (sin base) lo que recoge solo se esconde en ese aparato; se tira de verdad cuando la oficina se abre en Claude. `?depurar` deja ver por dentro desde la consola (`window.oficinaDepurar`).
+
+### Taller 2: los droides de limpieza (R2-D2 y MSE-6)
+
+Viven en el **Taller 2** (`taller 2`, `tallerDos()`), apagados en un **rack** con una bahía para cada uno (pantalla con lo que trae pendiente, tira de luz y pila). Cuando hay algo que recoger parpadea el foco del rack, despiertan, van, cargan **máximo 3 cosas por vuelta** (`MAX_CARGA`; se ven encima de ellos), las tiran en el **triturador** (dos paredes que se cierran, unos 10 segundos, uno a la vez) y regresan a dormir y recargarse. La tarima junta un cubo por vuelta del día. Son puro código de la página: **no gastan tokens**.
+
+| | R2-D2 | MSE-6 |
+|---|---|---|
+| Cómo va | por el periférico | por los pasillos, rápido |
+| Archivos | lo de más de 24 h en las terminales (se ve amontonado al pie de cada una) | las ediciones y notas de más de 3 días de la Sala de Noticias (la última de cada monito se queda) y los resúmenes de más de 7 días del Almacén |
+| Piso | Servidores, Cómputo y Cerebro Delta | Dibujo y Diseño, y Centro de Pensado |
+
+- **Ritmo** (`cadencia()`): reparte sus vueltas en lo que queda de la jornada, una cada 4 a 30 minutos; nunca acaban de corrido. Sin nada que recoger, o con la oficina cerrada, duermen. No andan de paseo.
+- **La basura del piso** (`MIGAS`: papeles, bocetos, cables, pelusa, vasos) sale solo donde alguien está trabajando de verdad, y en Servidores y Cómputo según los racks prendidos. Máximo 4 por cuarto y 14 en total.
+- **Con la página cerrada** no se dibujan, pero al abrirla se ponen al día con las vueltas que alcanzaban en horario de oficina (`vueltasMientras()`, máximo 2 días).
+- **Qué se borra**: lo de las terminales y Noticias son copias (el resumen original sigue en el Almacén). Los resúmenes del Almacén pasan por la papelera y se rescatan 7 días. Lo que menciona un proyecto protegido no lo tocan.
+- **Es por aparato**: la memoria está en `localStorage` (`oficina.limpieza`). La página web no puede borrar de `monitos.json` (rama `datos`), que guarda los últimos 30 resúmenes de cada monito.
+
+Sus reglas puras están en `src/limpieza.js` (con pruebas). Su panel (tocar al droide, el rack o el triturador) dice qué le falta, cuánto trabajo es, sus últimas vueltas y trae «Mandarlo a una vuelta ahora».
 
 ### Vistas de los monitos (botón «Vista»)
 
