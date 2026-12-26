@@ -48,7 +48,6 @@ export class Senales {
   async leer(c) {
     const t = destino(c);
     if (t.sub != null && this.elm.cap.cea === false) throw new ErrorElm('no-entiende');
-    await this.elm.usarBits(t.bits);
     const pet = aBytes(c.c);
     const op = { cab: t.cab, sub: t.sub, ms: 180 };
     if (t.rx) op.rx = t.rx; else op.filtro = t.bits === 11 ? ['700', '700'] : ['18DAF100', '1FFFFF00'];
@@ -61,7 +60,7 @@ export class Senales {
 
   /** Pregunta por cada dato una vez y se queda con los que el carro sí contesta. */
   async descubrir(lista, { avance = () => {}, hallado = () => {}, seguir = () => true }) {
-    const base = this.elm.bits, sinRespuesta = new Map();
+    const sinRespuesta = new Map();
     let hechos = 0;
     try {
       for (const c of lista) {
@@ -79,7 +78,7 @@ export class Senales {
           if (e.id === 'rechazo') sinRespuesta.set(dir, 0); else sinRespuesta.set(dir, (sinRespuesta.get(dir) || 0) + 1);
         }
       }
-    } finally { if (!this.elm.cerrado) await this.elm.tarea(() => this.elm.usarBits(base), 2).catch(() => {}); }
+    } finally { if (!this.elm.cerrado) await this.elm.tarea(() => this.elm.aCasa(), 2).catch(() => {}); }
     avance({ hechos: lista.length, total: lista.length });
   }
 }

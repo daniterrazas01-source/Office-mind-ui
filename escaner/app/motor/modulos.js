@@ -33,6 +33,9 @@ export const MAPA = {
   chinas: { dif: 8, lista: t(`7E0 Motor; 7E1 Transmisión`) },
   generico: { dif: 8, lista: t(`7E0 Motor; 7E1 Transmisión; 7E2 Módulo 3; 7E3 Módulo 4; 7E4 Módulo 5; 7E5 Módulo 6; 7E6 Módulo 7; 7E7 Módulo 8`), l29: t(`10 Motor; 18 Transmisión; 28 Frenos; 30 Dirección; 40 Carrocería; 60 Tablero`) },
 };
+/** Redes que no pasan por los pines 6 y 14 y solo alcanza un adaptador STN. */
+export const RED_EXTRA = { ford: 'ms', mazda: 'ms', gm: 'sw' };
+export const NOMBRE_RED = { ms: 'red media, pines 3 y 11', sw: 'red de un cable, pin 1' };
 const CARPETAS = { Engine: 'Motor', Transmission: 'Transmisión', Battery: 'Batería de alto voltaje', Climate: 'Clima', Doors: 'Puertas', Tires: 'Llantas o frenos', Lights: 'Luces', Movement: 'Frenos y movimiento', Electrical: 'Sistema eléctrico', Fuel: 'Combustible', Trips: 'Tablero', Windows: 'Ventanas', Seats: 'Asientos', DPF: 'Motor' };
 const num = (h) => parseInt(h, 16);
 const vacio = (e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; return []; };
@@ -66,7 +69,7 @@ export class Modulos {
 
   /** ¿Hay alguien en esta dirección? */
   async presente(c) {
-    const op = { cab: c.cab, sub: c.sub, filtro: c.bits === 11 ? c.filtro : ['18DAF100', '1FFFFF00'], ms: 100 };
+    const op = { cab: c.cab, sub: c.sub, red: c.red, filtro: c.bits === 11 ? c.filtro : ['18DAF100', '1FFFFF00'], ms: 100 };
     const r = await this.elm.pedir([0x3e, 0x00], op).catch(vacio);
     const m = r.find((x) => x.ecu !== c.cab && (!c.rx || x.ecu === c.rx) && (c.subRx == null || x.sub === c.subRx));
     return m ? { ...c, rx: m.ecu } : null;
@@ -76,14 +79,17 @@ export class Modulos {
     if (!this.elm.esCan) throw new ErrorElm('viejo', 'Este carro usa un protocolo anterior a CAN. Con este adaptador solo se alcanza la computadora del motor.');
     if (!this.elm.cap.lista) await this.elm.tarea(() => this.elm.examinar(), 3);
     const lista = candidatos(this.grupo, senales, completo);
-    const base = this.elm.bits, vistos = new Set(), sal = [];
+    // Con un adaptador STN hay una segunda vuelta por la red extra de la marca.
+    const red = this.elm.stn ? RED_EXTRA[this.grupo] : null;
+    if (red) lista.push(...lista.filter((c) => c.bits === 11 && c.sub == null && !/^7E/.test(c.cab)).map((c) => ({ ...c, red })));
+    const vistos = new Set(), sal = [];
     try {
       for (let i = 0; i < lista.length; i++) {
         if (!seguir()) break;
         const c = lista[i];
         avance({ hechos: i, total: lista.length, nombre: c.nombre });
         if (c.sub != null && this.elm.cap.cea === false) continue;
-        const m = await this.elm.tarea(async () => { await this.elm.usarBits(c.bits); return this.presente(c); }, 2);
+        const m = await this.elm.tarea(() => this.presente(c), 2).catch((e) => { if (c.red && e.id === 'no-entiende') return null; throw e; });
         if (!m || vistos.has(m.rx + (m.sub ?? ''))) continue;
         vistos.add(m.rx + (m.sub ?? ''));
         m.nombre = m.nombre.replace(/\?$/, ' (probable)');
@@ -93,13 +99,13 @@ export class Modulos {
         hallado(m, 'leido');
       }
     } finally {
-      if (!this.elm.cerrado) await this.elm.tarea(() => this.elm.usarBits(base), 2).catch(() => {});
+      if (!this.elm.cerrado) await this.elm.tarea(() => this.elm.aCasa(), 2).catch(() => {});
     }
     avance({ hechos: lista.length, total: lista.length });
     return sal;
   }
 
-  op(c, ms = 300) { return { cab: c.cab, rx: c.rx, sub: c.sub, ms }; }
+  op(c, ms = 300) { return { cab: c.cab, rx: c.rx, sub: c.sub, red: c.red, ms }; }
 
   async codigos(c) {
     const METODOS = [
@@ -125,7 +131,7 @@ export class Modulos {
   /** GM (A9 81): contesta en cuadros sueltos por la dirección 5xx. */
   async codigosGm(c) {
     const rx = hex(num(c.cab) + 0x300, 3);
-    const r = await this.elm.pedirSuelto([0xa9, 0x81, 0x12], c.cab, rx).catch(vacio);
+    const r = await this.elm.pedirSuelto([0xa9, 0x81, 0x12], c.cab, rx, c.red).catch(vacio);
     if (!r.length) return null;
     return { tipo: 'gm', codigos: deGm(tramas(r, 11)) };
   }

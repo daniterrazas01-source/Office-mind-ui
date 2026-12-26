@@ -15,7 +15,8 @@ app/motor/   El motor de diagnóstico. JavaScript puro, sin pantalla: se prueba 
   isotp.js       arma los mensajes largos
   seguridad.js   candado: solo lectura, más borrar códigos con confirmación
   obd.js pids.js servicios OBD2 genéricos (modos 01 a 0A)
-  modulos.js     direcciones de cada marca; escaneo, códigos, identificación y borrado por módulo
+  modulos.js     direcciones de cada marca; escaneo, códigos, identificación y borrado por módulo.
+                 Con un adaptador STN también entra a la segunda red de Ford/Mazda (pines 3 y 11) y GM (pin 1)
   senales.js     datos propios de cada marca (OBDb) y PID de Torque en CSV
   dtc.js guias.js diagnostico.js   qué significa y qué revisar
   simulador.js   un ELM327 y siete carros de mentira

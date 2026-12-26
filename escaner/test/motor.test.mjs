@@ -99,7 +99,8 @@ for (const [id, n] of Object.entries(ESPERADOS)) for (const clon of [false, true
   const g = leerVin(CARROS[id].vin).grupo;
   const r = await new Modulos(elm, g).escanear({ senales: datos(`senales/${g}.json`) });
   // El clon no puede entrar a subdirecciones (ATCEA): pierde solo esas.
-  const def = CARROS[id].modulos.filter((m) => !clon || m.sub == null);
+  // La segunda red solo la alcanza un adaptador STN.
+  const def = CARROS[id].modulos.filter((m) => !m.red && (!clon || m.sub == null));
   assert.equal(r.length, def.length, r.map((x) => x.nombre).join(', '));
   if (!clon) assert.equal(r.length, n);
   for (const d of def) {
@@ -235,4 +236,27 @@ test('Respuestas basura o a medias no tumban el motor', async () => {
   sim.responder = r;
   await elm.crudo('ATI');
   assert.ok(Obd.valores(await obd.leer([0x0c])).rpm > 0);
+});
+
+for (const [id, red] of [['f150', 'ms'], ['silverado', 'sw']]) test(`Adaptador STN: también encuentra la segunda red (${CARROS[id].nombre})`, async () => {
+  const { elm, obd } = await conectar(id, { stn: true });
+  await obd.soportados();
+  const g = leerVin(CARROS[id].vin).grupo, m = new Modulos(elm, g);
+  const r = await m.escanear({ senales: datos(`senales/${g}.json`) });
+  assert.equal(r.length, CARROS[id].modulos.length, r.map((x) => x.nombre).join(', '));
+  const x = r.find((y) => y.red === red && y.codigos.length);
+  assert.ok(x);
+  assert.equal(elm.redAct || null, null);
+  assert.equal((await m.borrar(x)).ok, true);
+  // Después de tocar la otra red, los datos del motor vuelven solos.
+  assert.ok(Obd.valores(await obd.leer([0x0c])).rpm > 0);
+});
+test('Datos en vivo durante un escaneo que salta entre 11 y 29 bits', async () => {
+  const { elm, obd } = await conectar('cherokee');
+  await obd.soportados();
+  let vivo = true, n = 0, malos = 0;
+  const lector = (async () => { while (vivo) { const v = Obd.valores(await elm.tarea(() => obd.leer([0x0c, 0x0d]), 0)); if (v.rpm > 0) n++; else malos++; } })();
+  const r = await new Modulos(elm, 'chrysler').escanear({ senales: datos('senales/chrysler.json') });
+  vivo = false; await lector;
+  assert.equal(r.length, 6); assert.ok(n > 5); assert.equal(malos, 0);
 });

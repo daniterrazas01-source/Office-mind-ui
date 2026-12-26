@@ -175,6 +175,15 @@ export class Elm {
   #protocolo(p) { this.proto = p; this.bits = PROTOCOLOS[p][1]; }
   get esCan() { return this.bits > 0; }
 
+  /** Regresa a la red principal del carro. */
+  aCasa() { return this.esCan ? this.#lugar(null) : null; }
+
+  /** Cada petición va en su red: así los datos en vivo y un escaneo se pueden turnar sin estorbarse. */
+  async #lugar(cab, red = null) {
+    if ((this.redAct || null) !== (red || null)) await this.red(red);
+    if (!red) await this.usarBits(cab ? (cab.length === 8 ? 29 : 11) : PROTOCOLOS[this.protoCarro ?? this.proto][1]);
+  }
+
   /** Cambia entre CAN de 11 y 29 bits a la misma velocidad (varias marcas usan los dos). */
   async usarBits(bits) {
     if (!this.esCan || bits === this.bits) return;
@@ -260,6 +269,7 @@ export class Elm {
       return m;
     }
 
+    await this.#lugar(op.cab, op.red);
     const cab = op.cab || (this.bits === 11 ? '7DF' : '18DB33F1');
     await this.#cabecera(cab);
     if (op.filtro) await this.#filtro(...op.filtro);
@@ -333,8 +343,9 @@ export class Elm {
   }
 
   /** Petición cuya respuesta no viene en formato ISO-TP (GM manda un cuadro por código). Devuelve el texto crudo. */
-  async pedirSuelto(bytes, cab, rx) {
+  async pedirSuelto(bytes, cab, rx, red = null) {
     revisar(bytes);
+    await this.#lugar(cab, red);
     await this.#cabecera(cab);
     await this.#filtro(rx, '7FF');
     await this.espera(300);
@@ -345,10 +356,12 @@ export class Elm {
 
   /** Redes extra que solo alcanzan los adaptadores STN: 'ms' (Ford, pines 3 y 11) y 'sw' (GM, pin 1). */
   async red(cual) {
-    if (!this.stn) return false;
     const p = { ms: 53, sw: 63 }[cual];
-    if (!p) { this.estado = {}; return this.at(`ATSP${this.protoCarro}`); }
+    if (p && !this.stn) throw new ErrorElm('no-entiende', 'Este adaptador no alcanza esa red.');
     this.estado = {};
-    return this.at(`STP${p}`);
+    if (!p) { this.#protocolo(this.protoCarro); this.redAct = null; return this.at(`ATSP${this.protoCarro}`); }
+    if (!(await this.at(`STP${p}`))) { await this.at(`ATSP${this.protoCarro}`); throw new ErrorElm('no-entiende', 'Este adaptador no alcanza esa red.'); }
+    this.redAct = cual; this.bits = 11;
+    return true;
   }
 }

@@ -135,7 +135,7 @@ export class ElmSimulado {
   responder(c) {
     const s = this.s, clon = this.op.clon;
     if (c === '' ) return '';
-    if (/^ST/.test(c)) return this.op.stn ? (c === 'STI' ? 'STN2120 v5.6.19' : 'OK') : '?';
+    if (/^ST/.test(c)) { if (!this.op.stn) return '?'; if (c === 'STI') return 'STN2120 v5.6.19'; if (/^STP\d+$/.test(c)) { s.red = { STP53: 'ms', STP63: 'sw' }[c] || null; s.activo = s.proto = 6; } return 'OK'; }
     if (/^AT/.test(c)) {
       const a = c.slice(2); let m;
       if (a === 'Z') { this.reset(); return `\r\r${this.op.dice}`; }
@@ -144,7 +144,7 @@ export class ElmSimulado {
       if ((m = /^E([01])$/.exec(a))) { s.eco = m[1] === '1'; return 'OK'; }
       if ((m = /^H([01])$/.exec(a))) { s.enc = m[1] === '1'; return 'OK'; }
       if ((m = /^S([01])$/.exec(a))) { s.esp = m[1] === '1'; return 'OK'; }
-      if ((m = /^(SP|TP)A?([0-9A])$/.exec(a))) { s.proto = parseInt(m[2], 16); s.activo = s.proto; return 'OK'; }
+      if ((m = /^(SP|TP)A?([0-9A])$/.exec(a))) { s.proto = parseInt(m[2], 16); s.activo = s.proto; s.red = null; return 'OK'; }
       if (a === 'DPN') return (s.auto ? 'A' : '') + hex(s.activo || 0, 1);
       if ((m = /^SH([0-9A-F]{3}|[0-9A-F]{6}|[0-9A-F]{8})$/.exec(a))) { if (m[1].length === 8) return '?'; s.sh = m[1]; return 'OK'; }
       if ((m = /^CP([0-9A-F]{2})$/.exec(a))) { s.cp = m[1]; return 'OK'; }
@@ -195,6 +195,7 @@ export class ElmSimulado {
     }
     const sal = [];
     for (const m of car.modulos) {
+      if ((m.red || null) !== (s.red || null)) continue;
       const func = cab === '7DF' || cab === '18DB33F1';
       if (!(m.cab === cab || (func && m.obd && (m.bits || 11) === bits))) continue;
       if (func && datos[0] > 0x0a) continue;
@@ -235,11 +236,12 @@ export const CARROS = {
     { cab: '750', rx: '758', sub: 0x40, dtc: [['U0142', 0x87, 0x08], ['B1244', 0, 0x2f]] }, { cab: '750', rx: '758', sub: 0x2a, dtc: [['C2121', 0, 0x2f], ['C2122', 0, 0x2f]] }] },
   f150: { nombre: 'Ford F-150 2016', modelo: 'Ford F 150', vin: '1FTEW1EP0GFA12345', cal: 'FL3A-14C204-AXC', mil: true, falla: 'bujia', codigos: ['P0303', 'P0316'], pendientes: ['P0300'], permanentes: ['P0303'], modulos: [
     { cab: '7E0', rx: '7E8', obd: true, dtc: [['P0303', 0, 0xaf], ['P0316', 0, 0x2f]] }, { cab: '7E1', rx: '7E9', dtc: [] }, { cab: '760', rx: '768', parte: 'GL34-2C219-AD', dtc: [['C0040', 0x13, 0x2f]] }, { cab: '737', rx: '73F', dtc: [] },
-    { cab: '726', rx: '72E', parte: 'FU5T-14B476-FC', dtc: [['B1304', 0x15, 0x08], ['U0151', 0, 0x08], ['B10D7', 0x13, 0x2f]] }, { cab: '720', rx: '728', dtc: [], dids: { '404C': () => [0x0e, 0x5a, 0x32], '61A5': () => [0x20] } }, { cab: '730', rx: '738', dtc: [] }, { cab: '716', rx: '71E', dtc: [] }, { cab: '7D0', rx: '7D8', dtc: [['U3000', 0x49, 0x08]] }, { cab: '733', rx: '73B', dtc: [] }] },
+    { cab: '726', rx: '72E', parte: 'FU5T-14B476-FC', dtc: [['B1304', 0x15, 0x08], ['U0151', 0, 0x08], ['B10D7', 0x13, 0x2f]] }, { cab: '720', rx: '728', dtc: [], dids: { '404C': () => [0x0e, 0x5a, 0x32], '61A5': () => [0x20] } }, { cab: '730', rx: '738', dtc: [] }, { cab: '716', rx: '71E', dtc: [] }, { cab: '7D0', rx: '7D8', dtc: [['U3000', 0x49, 0x08]] }, { cab: '733', rx: '73B', dtc: [] },
+    { cab: '740', rx: '748', red: 'ms', dtc: [['B1138', 0x11, 0x2f]] }, { cab: '727', rx: '72F', red: 'ms', dtc: [] }, { cab: '7A7', rx: '7AF', red: 'ms', dtc: [] }] },
   jetta: { nombre: 'Volkswagen Jetta 2017', modelo: 'Volkswagen Jetta', vin: '3VWDB7AJ7HM123456', cal: '04E906016DE', mil: true, falla: 'pobre', codigos: ['P0171'], pendientes: ['P2187'], permanentes: [], modulos: [
     { cab: '7E0', rx: '7E8', obd: true, dtc: [['P0171', 0, 0xaf]], parte: '04E906016DE' }, { cab: '7E1', rx: '7E9', dtc: [], parte: '0CW300048' }, { cab: '713', rx: '77D', dtc: [['C0045', 0x13, 0x2f]], parte: '5Q0614517BA' }, { cab: '715', rx: '77F', dtc: [['B1000', 0x13, 0x08]], parte: '5Q0959655AA' }, { cab: '714', rx: '77E', dtc: [], parte: '5C6920950' }, { cab: '710', rx: '77A', dtc: [], parte: '5Q0907530AB' }, { cab: '70E', rx: '778', dtc: [['B1320', 0x15, 0x08]], parte: '5K0937087' }, { cab: '712', rx: '77C', dtc: [], parte: '5Q0909144' }] },
   silverado: { nombre: 'Chevrolet Silverado 2014', modelo: 'Chevrolet Silverado 1500', vin: '3GCUKREC0EG123456', cal: '12653993', mil: true, falla: 'evap', codigos: ['P0442'], pendientes: [], permanentes: ['P0442'], modulos: [
-    { cab: '7E0', rx: '7E8', obd: true, dtc: [['P0442', 0, 0xaf]] }, { cab: '7E2', rx: '7EA', dtc: [['P0741', 0, 0x08]] }, { cab: '241', rx: '641', rx5: '541', gm: true, dtc: [['B2575', 4, 0x90], ['U0184', 0, 0x10]] }, { cab: '243', rx: '643', rx5: '543', gm: true, dtc: [['C0050', 0x0f, 0x92]] }, { cab: '247', rx: '647', rx5: '547', gm: true, dtc: [] }, { cab: '24C', rx: '64C', rx5: '54C', gm: true, dtc: [] }] },
+    { cab: '7E0', rx: '7E8', obd: true, dtc: [['P0442', 0, 0xaf]] }, { cab: '7E2', rx: '7EA', dtc: [['P0741', 0, 0x08]] }, { cab: '241', rx: '641', rx5: '541', gm: true, dtc: [['B2575', 4, 0x90], ['U0184', 0, 0x10]] }, { cab: '243', rx: '643', rx5: '543', gm: true, dtc: [['C0050', 0x0f, 0x92]] }, { cab: '247', rx: '647', rx5: '547', gm: true, dtc: [] }, { cab: '24C', rx: '64C', rx5: '54C', gm: true, dtc: [] }, { cab: '244', rx: '644', rx5: '544', red: 'sw', gm: true, dtc: [['B1271', 0, 0x10]] }] },
   versa: { nombre: 'Nissan Versa 2018', modelo: 'Nissan Versa', vin: '3N1CN7AD0JK123456', cal: '9KK4A', falla: null, codigos: [], pendientes: [], modulos: [
     { cab: '7E0', rx: '7E8', obd: true, dtc: [] }, { cab: '7E1', rx: '7E9', dtc: [] }, { cab: '740', rx: '760', kwp: true, dtc: [['C1130', 0, 0x60]] }, { cab: '752', rx: '772', kwp: true, dtc: [] }, { cab: '743', rx: '763', kwp: true, dtc: [] }, { cab: '745', rx: '765', kwp: true, dtc: [['B2562', 0, 0x60]] }] },
   cherokee: { nombre: 'Jeep Grand Cherokee 2016', modelo: 'Jeep Grand Cherokee', vin: '1C4RJFAG0GC123456', cal: '68259000AB', bits: 29, mil: false, falla: null, codigos: [], pendientes: ['P0456'], modulos: [

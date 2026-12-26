@@ -155,7 +155,7 @@ const PANT = {
   adaptador(z) {
     const c = h('div', h('p', 'Probando qué comandos entiende…')); z.append(c);
     tarea(async () => { const e = S.elm; e.cap.lista = null; await e.examinar(); const t = []; for (let i = 0; i < 6; i++) { await e.pedir([1, 0x0c], { ms: 100 }).catch(() => {}); t.push(e.ultimoTiempo); } return t.sort((a, b) => a - b)[3]; }).then((ms) => {
-      const k = S.elm.cap, T = { profesional: ['bien', 'Adaptador profesional', 'Entiende todo lo que esta app le pide y además alcanza redes extra de Ford y GM.'], completo: ['bien', 'Buen adaptador', 'Entiende todos los comandos que hacen falta para leer módulos.'], intermedio: ['aviso', 'Clon con limitaciones', 'Sirve para lo que hace esta app. Los módulos fuera del motor se leen con un método alterno, más lento, y no entra a subdirecciones de Toyota y BMW.'], basico: ['grave', 'Clon muy limitado', 'Solo sirve bien para el motor. Los demás módulos pueden no aparecer.'] }[k.nivel];
+      const k = S.elm.cap, T = { profesional: ['bien', 'Adaptador profesional', 'Entiende todo lo que esta app le pide. En Ford, Mazda y GM también busca módulos en su segunda red.'], completo: ['bien', 'Buen adaptador', 'Entiende todos los comandos que hacen falta para leer módulos.'], intermedio: ['aviso', 'Clon con limitaciones', 'Sirve para lo que hace esta app. Los módulos fuera del motor se leen con un método alterno, más lento, y no entra a subdirecciones de Toyota y BMW.'], basico: ['grave', 'Clon muy limitado', 'Solo sirve bien para el motor. Los demás módulos pueden no aparecer.'] }[k.nivel];
       vaciar(c, h('div.veredicto', { clase: T[0] }, h('div.sello', icono(T[0] === 'bien' ? 'bien' : 'aviso', 30)), h('div', h('h1', T[1]), h('p.suave', T[2]))),
         h('table', { estilo: 'margin-top:18px' }, h('tr', h('td', 'Dice ser'), h('td', S.elm.stn ? `${S.elm.version}, chip ${S.elm.stn}` : S.elm.version)), h('tr', h('td', 'Tarda en contestar'), h('td', `${num(ms)} ms por pregunta`)), k.lista.map((p) => h('tr', h('td', p.nombre), h('td', { clase: p.ok ? 'bien' : 'aviso' }, p.ok ? 'Sí' : 'No lo entiende')))),
         k.dice >= 2 && !S.elm.stn ? h('p.suave', { estilo: 'margin-top:14px' }, 'Los que dicen "v2.1" casi siempre son clones: el chip original de esa versión es raro y caro.') : null,
@@ -175,14 +175,14 @@ const PANT = {
       try {
         for (let i = 0; i < 256 && corre && conectado(); i++) {
           t.textContent = `${i + 1} de 256, ${vistos.size} contestaron`;
-          const r = await tarea(async () => { await S.elm.usarBits(m.bits || 11); return S.elm.pedir([0x22, p, i], { cab: m.cab, rx: m.rx, sub: m.sub, ms: 80 }); }, 1).catch((e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; return null; });
+          const r = await tarea(() => S.elm.pedir([0x22, p, i], { cab: m.cab, rx: m.rx, sub: m.sub, red: m.red, ms: 80 }), 1).catch((e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; return null; });
           if (!r) { if (++mudo > 12 && !vistos.size) { t.textContent = 'Este módulo no acepta este tipo de lectura.'; break; } continue; } mudo = 0;
           const x = r.find((y) => y.bytes[0] === 0x62); if (!x) continue;
           const d = x.bytes.slice(3), tx = aTexto(d); vistos.set(i, d);
           tab.append(h('tr', h('td.n', hex(p) + hex(i)), h('td', aHex(d).replace(/(..)/g, '$1 ')), h('td', tx.length >= 4 && tx.length >= d.length * 0.7 ? tx : d.length <= 2 ? `= ${d.reduce((a, y) => a * 256 + y, 0)}` : '')));
         }
       } catch (e) { avisar(mensajeDe(e), 'grave'); }
-      await S.elm?.tarea(() => S.elm.usarBits(S.elm.protoCarro % 2 ? 29 : 11), 1).catch(() => {});
+      await S.elm?.tarea(() => S.elm.aCasa(), 1).catch(() => {});
       corre = false; b.textContent = 'Buscar';
     } }, 'Buscar');
     z.append(h('p', 'Pregunta por 256 datos seguidos y muestra los que el módulo contesta. Solo lee. Para saber qué es cada uno, repite moviendo algo (acelerador, puerta, temperatura) y fíjate cuál cambia.'), h('div.par', h('label.campo', h('span', 'Módulo'), sm), h('label.campo', h('span', 'Rango'), sr)), b, t, tab);
