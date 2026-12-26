@@ -63,12 +63,15 @@ export function diagnosticar({ v = {}, codigos = {}, pruebas = [], mon = null, v
 }
 
 /** Calificación general para el encabezado del reporte. */
-export function resumen({ hallazgos, codigos, modulos = [] }) {
+export function resumen({ hallazgos, codigos, modulos = [], leyo = true, sordos = 0 }) {
+  // Silencio no es salud: si no se oyó al carro no se puede decir que esté bien.
+  if (!leyo) return { nivel: 'aviso', texto: 'No se pudo leer el carro' };
   const n = new Set([...(codigos?.guardados || []), ...(codigos?.pendientes || [])].map((x) => x.codigo)).size;
   const m = modulos.reduce((a, x) => a + (x.codigos?.length || 0), 0);
   const graves = hallazgos.filter((h) => h.nivel === 'grave').length;
   if (graves) return { nivel: 'grave', texto: graves === 1 ? 'Hay un problema que atender ya' : `Hay ${graves} problemas que atender ya` };
   if (n || hallazgos.some((h) => h.nivel === 'aviso')) return { nivel: 'aviso', texto: 'Hay detalles por revisar' };
   if (m) return { nivel: 'aviso', texto: 'El motor está bien; hay códigos en otros módulos' };
+  if (sordos) return { nivel: 'aviso', texto: 'Motor sin fallas. Los demás módulos no se pudieron revisar' };
   return { nivel: 'bien', texto: 'Sin fallas detectadas' };
 }

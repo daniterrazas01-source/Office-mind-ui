@@ -9,7 +9,7 @@ const callar = (e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; };
 const vacio = (e) => { if (['sin-datos', 'no-entiende', 'can', 'bus', 'buffer'].includes(e.id)) return []; throw e; };
 
 export class Obd {
-  constructor(elm) { this.elm = elm; this.pids = new Map(); this.multi = null; }
+  constructor(elm) { this.elm = elm; this.pids = new Map(); this.multi = undefined; this.directo = elm.perfil.directo === false ? false : undefined; this.contar = elm.perfil.contar === false ? false : undefined; }
 
   /** Qué PID responde cada computadora. */
   async soportados() {

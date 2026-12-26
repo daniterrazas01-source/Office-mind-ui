@@ -2,17 +2,17 @@
 import { leer, guardar, Emisor } from './base.js';
 import { eventos, porQueAbrio } from './nativo.js';
 
-export const VERSION = '1.2';
+export const VERSION = '1.3';
 const l = leer('registro', []);
 export function registrar(que, detalle = '') {
   l.push(`${new Date().toISOString().slice(0, 19).replace('T', ' ')} ${que}${detalle ? ': ' + detalle : ''}`);
-  if (l.length > 500) l.splice(0, l.length - 400);
+  if (l.length > 900) l.splice(0, l.length - 700);
   guardar('registro', l);
 }
 /** Pega los últimos comandos. El VIN se queda fuera. */
 export function anexar(elm, n = 40) {
   const base = elm.bitacora.at(-1)?.t || 0;
-  for (const b of elm.bitacora.slice(-n)) l.push(`    ${((b.t - base) / 1000).toFixed(2)}s ${b.cmd} -> ${/^(0902|22F190)/.test(b.cmd) ? '(VIN)' : b.r.replace(/\n/g, ' | ').slice(0, 120)} (${b.ms} ms)`);
+  for (const b of elm.bitacora.slice(-n)) l.push(`    ${((b.t - base) / 1000).toFixed(2)}s ${b.cmd} -> ${/^(0902|22F190)/.test(b.cmd) && /\d{6}/.test(b.r) ? `(VIN, ${b.r.split('\n').length} renglones)` : b.r.replace(/\n/g, ' | ').slice(0, 120)} (${b.ms} ms)`);
   guardar('registro', l);
 }
 export const registro = () => [...l];

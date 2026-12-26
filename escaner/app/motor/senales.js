@@ -1,5 +1,5 @@
 // Señales profundas por marca (OBDb): aire, transmisión, batería híbrida, odómetro, llantas…
-import { aBytes, aHex } from './isotp.js';
+import { aBytes, aHex, hex } from './isotp.js';
 import { ErrorElm } from './elm.js';
 
 export const UNIDAD = { volts: 'V', millivolts: 'mV', celsius: '°C', fahrenheit: '°F', percent: '%', degrees: '°', rpm: 'rpm', kilometersPerHour: 'km/h', milesPerHour: 'mph', kilometers: 'km', miles: 'mi', meters: 'm', millimeters: 'mm', centimeters: 'cm', newtonMeters: 'Nm', milliseconds: 'ms', seconds: 's', minutes: 'min', hours: 'h', kilopascal: 'kPa', bars: 'bar', psi: 'psi', amps: 'A', milliamps: 'mA', liters: 'L', gallons: 'gal', ampereHours: 'Ah', kilowattHours: 'kWh', kilowatts: 'kW', watts: 'W', gramsPerSecond: 'g/s', kilogramsPerHour: 'kg/h', gravity: 'g', metersPerSecondSquared: 'm/s²', milliohms: 'mΩ', ohms: 'Ω', kiloohms: 'kΩ', megaohms: 'MΩ', hertz: 'Hz', milligramsPerStroke: 'mg/ciclo', litersPerHour: 'L/h', gramsPerLiter: 'g/L', metersPerSecond: 'm/s', radians: 'rad', kilowattHoursPer100Kilometers: 'kWh/100 km' };
@@ -50,7 +50,7 @@ export class Senales {
     if (t.sub != null && this.elm.cap.cea === false) throw new ErrorElm('no-entiende');
     const pet = aBytes(c.c);
     const op = { cab: t.cab, sub: t.sub, ms: 180 };
-    if (t.rx) op.rx = t.rx; else op.filtro = t.bits === 11 ? ['700', '700'] : ['18DAF100', '1FFFFF00'];
+    if (t.rx) op.rx = t.rx; else { op.filtro = t.bits === 11 ? ['700', '700'] : ['18DAF100', '1FFFFF00']; if (t.bits === 11) op.rxProbable = hex(parseInt(t.cab, 16) + 8, 3); }
     const r = await this.elm.pedir(pet, op);
     const m = r.find((x) => x.bytes[0] === pet[0] + 0x40);
     if (!m) throw new ErrorElm('rechazo');

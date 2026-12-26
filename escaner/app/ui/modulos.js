@@ -1,5 +1,6 @@
 import { h, vaciar, confirmar, avisar, hoja, icono } from './base.js';
-import { S, conectado, esperarEnlace } from './sesion.js';
+import { S, conectado, escanearModulos } from './sesion.js';
+import { notaSordos } from './revision.js';
 import { Modulos, NOMBRE_RED } from '../motor/modulos.js';
 import { mensajeDe } from '../motor/elm.js';
 import { renglonDtc } from './codigo.js';
@@ -21,13 +22,12 @@ export function modulos(z) {
   const pinta = () => {
     vaciar(bot, corriendo ? h('button.boton', { alTocar: () => { corriendo = false; } }, 'Detener') : [h('button.boton.principal', { alTocar: () => correr(false) }, S.modulos ? 'Escanear de nuevo' : 'Escanear módulos'), h('button.boton', { alTocar: () => correr(true) }, 'Barrido completo'), S.carro.grupo ? null : h('button.boton', { alTocar: fichaCarro }, 'Elegir marca'), S.modulos?.some((m) => m.codigos.length) ? h('button.boton.peligro', { alTocar: () => borrar(S.modulos.filter((m) => m.codigos.length)) }, icono('borrar', 20), 'Borrar todos') : null]);
     if (!corriendo) { av.hidden = true; vaciar(l, [...(S.modulos || [])].sort((a, b) => b.codigos.length - a.codigos.length).map((m) => fila(m))); }
-    vaciar(nota, !corriendo && S.modulos ? h('p.suave.chico', { estilo: 'margin-top:14px' }, `Contestaron ${S.modulos.length} módulos. ${S.elm.cap.cea === false ? 'Tu escáner es un clon que no puede entrar a subdirecciones, así que algunos módulos de Toyota y BMW no aparecen. ' : ''}${S.elm.stn ? '' : S.carro.grupo === 'ford' ? 'Ford tiene otra red en los pines 3 y 11 (puertas, clima, audio) que este escáner no alcanza.' : S.carro.grupo === 'gm' ? 'GM tiene otra red de un solo cable en el pin 1 que este escáner no alcanza.' : ''}`) : !corriendo ? h('p.suave', { estilo: 'margin-top:14px' }, 'El escaneo normal prueba las direcciones conocidas de la marca. El barrido completo prueba todas; tarda varios minutos y sirve cuando falta un módulo.') : null);
+    vaciar(nota, !corriendo && S.modulos && S.modSordos ? h('div.nota.aviso', { estilo: 'margin-top:16px' }, h('h3', 'Faltan módulos por revisar'), h('p', notaSordos(S.modSordos))) : null, !corriendo && S.modulos ? h('p.suave.chico', { estilo: 'margin-top:14px' }, `Contestaron ${S.modulos.length} módulos. ${S.elm.cap.cea === false ? 'Tu escáner es un clon que no puede entrar a subdirecciones, así que algunos módulos de Toyota y BMW no aparecen. ' : ''}${S.elm.stn ? '' : S.carro.grupo === 'ford' ? 'Ford tiene otra red en los pines 3 y 11 (puertas, clima, audio) que este escáner no alcanza.' : S.carro.grupo === 'gm' ? 'GM tiene otra red de un solo cable en el pin 1 que este escáner no alcanza.' : ''}`) : !corriendo ? h('p.suave', { estilo: 'margin-top:14px' }, 'El escaneo normal prueba las direcciones conocidas de la marca. El barrido completo prueba todas; tarda varios minutos y sirve cuando falta un módulo.') : null);
   };
   const correr = async (completo) => {
     corriendo = true; S.modulos = null; vaciar(l); av.hidden = false; pinta();
     try {
-      S.modulos = await mod().escanear({ senales: S.senales, completo, esperarElm: S.demo ? null : esperarEnlace, seguir: () => corriendo && !!S.elm, avance: (a) => { barra.style.transform = `scaleX(${a.hechos / a.total})`; txt.textContent = a.nombre ? `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ''; }, hallado: (m, fase) => { const f = fila(m, fase === 'encontrado'), v = l.querySelector(`[data-m="${m.cab + (m.sub ?? '') + (m.red ?? '')}"]`); if (v) v.replaceWith(f); else l.append(f); } });
-      S.emitir('modulos');
+      await escanearModulos({ completo, seguir: () => corriendo && !!S.elm, avance: (a) => { barra.style.transform = `scaleX(${a.hechos / a.total})`; txt.textContent = a.previo || a.nombre ? a.previo || `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ''; }, hallado: (m, fase) => { const f = fila(m, fase === 'encontrado'), v = l.querySelector(`[data-m="${m.cab + (m.sub ?? '') + (m.red ?? '')}"]`); if (v) v.replaceWith(f); else l.append(f); } });
       if (!S.modulos.length) avisar('Ningún módulo contestó. Pon la llave en ON.', 'aviso');
     } catch (e) { avisar(mensajeDe(e), 'grave'); }
     corriendo = false; if (z.isConnected) pinta();

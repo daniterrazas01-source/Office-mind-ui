@@ -1,5 +1,5 @@
-import { h, vaciar, icono, hoja, num, fecha, convertir, avisar, confirmar, AJUSTES, guardarAjustes, bdTodos, bdBorrar, leer } from './base.js';
-import { S, vivo, viaje, conectado, leerCodigos, disponibles, senal, nombreProto, nivelSuave, olvidarRitmo } from './sesion.js';
+import { h, poner, vaciar, icono, hoja, num, fecha, convertir, avisar, confirmar, AJUSTES, guardarAjustes, bdTodos, bdBorrar, leer } from './base.js';
+import { S, vivo, viaje, conectado, leerCodigos, disponibles, senal, nombreProto, nivelSuave, olvidarRitmo, olvidarEscaner, conectar } from './sesion.js';
 import { mensajeDe } from '../motor/elm.js';
 import { NRC, aBytes, aTexto, aHex, hex, errorDe } from '../motor/isotp.js';
 import { revisar as candado, AT_PROHIBIDOS } from '../motor/seguridad.js';
@@ -156,11 +156,12 @@ const PANT = {
   adaptador(z) {
     const c = h('div', h('p', 'Probando qué comandos entiende…')); z.append(c);
     tarea(async () => { const e = S.elm; e.cap.lista = null; await e.examinar(); const t = []; for (let i = 0; i < 6; i++) { await e.pedir([1, 0x0c], { ms: 100 }).catch(() => {}); t.push(e.ultimoTiempo); } return t.sort((a, b) => a - b)[3]; }).then((ms) => {
-      const k = S.elm.cap, T = { profesional: ['bien', 'Adaptador profesional', 'Entiende todo lo que esta app le pide. En Ford, Mazda y GM también busca módulos en su segunda red.'], completo: ['bien', 'Buen adaptador', 'Entiende todos los comandos que hacen falta para leer módulos.'], intermedio: ['aviso', 'Clon con limitaciones', 'Sirve para lo que hace esta app. Los módulos fuera del motor se leen con un método alterno, más lento, y no entra a subdirecciones de Toyota y BMW.'], basico: ['grave', 'Clon muy limitado', 'Solo sirve bien para el motor. Los demás módulos pueden no aparecer.'] }[k.nivel];
+      const k = S.elm.cap, T = { profesional: ['bien', 'Adaptador profesional', 'Entiende todo lo que esta app le pide. En Ford, Mazda y GM también busca módulos en su segunda red.'], completo: ['bien', 'Buen adaptador', 'Entiende todos los comandos que hacen falta para leer módulos.'], intermedio: ['aviso', 'Clon con limitaciones', 'Sirve para lo que hace esta app. Los módulos fuera del motor se leen con un método alterno, más lento, y no entra a subdirecciones de Toyota y BMW.'], basico: ['grave', 'Clon muy limitado', 'Lee bien motor y transmisión, pero no puede oír a los demás módulos (ABS, bolsas de aire, carrocería). Para esos hace falta otro adaptador.'] }[k.nivel];
       vaciar(c, h('div.veredicto', { clase: T[0] }, h('div.sello', icono(T[0] === 'bien' ? 'bien' : 'aviso', 30)), h('div', h('h1', T[1]), h('p.suave', T[2]))),
         h('table', { estilo: 'margin-top:18px' }, h('tr', h('td', 'Dice ser'), h('td', S.elm.stn ? `${S.elm.version}, chip ${S.elm.stn}` : S.elm.version)), h('tr', h('td', 'Tarda en contestar'), h('td', `${num(ms)} ms por pregunta`)), k.lista.map((p) => h('tr', h('td', p.nombre), h('td', { clase: p.ok ? 'bien' : 'aviso' }, p.ok ? 'Sí' : 'No lo entiende')))),
         k.dice >= 2 && !S.elm.stn ? h('p.suave', { estilo: 'margin-top:14px' }, 'Los que dicen "v2.1" casi siempre son clones: el chip original de esa versión es raro y caro.') : null,
-        h('button.boton', { estilo: 'margin-top:16px', alTocar: () => compartir('Prueba de escaner.txt', 'text/plain', [`${S.elm.version} ${S.elm.stn || ''}`, `Nivel: ${k.nivel}`, `${ms} ms`, ...k.lista.map((p) => `${p.cmd} ${p.ok ? 'OK' : '?'}`), '', ...S.elm.bitacora.slice(-120).map((b) => `${b.cmd} -> ${b.r.replace(/\n/g, ' | ')}`)].join('\n')) }, icono('compartir', 20), 'Compartir resultado'));
+        S.demo ? null : h('button.boton', { estilo: 'margin:16px 10px 0 0', alTocar: () => { const { tipo, dir, nombre } = S.dir; olvidarEscaner(); ir('inicio'); conectar(tipo, dir, nombre); } }, 'Volver a conocer este escáner'),
+        h('button.boton', { estilo: 'margin-top:16px', alTocar: () => compartir('Prueba de escaner.txt', 'text/plain', [`${S.elm.version} ${S.elm.stn || ''}`, `Nivel: ${k.nivel}`, `${ms} ms`, ...k.lista.map((p) => `${p.cmd} ${p.ok ? 'OK' : '?'}`), JSON.stringify(S.elm.perfil), '', ...S.elm.bitacora.slice(-120).map((b) => `${b.cmd} -> ${b.r.replace(/\n/g, ' | ')}`)].join('\n')) }, icono('compartir', 20), 'Compartir resultado'));
     }).catch(fallo(c));
   },
 
@@ -192,9 +193,9 @@ const PANT = {
 
   registro(z) {
     const l = registro(), n = nivelSuave();
-    z.append(h('div.acciones', h('button.boton.principal', { alTocar: () => compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, icono('compartir', 20), 'Compartir registro'), n ? h('button.boton', { alTocar: () => { olvidarRitmo(); avisar('La próxima conexión irá a la velocidad normal'); ir('mas/registro', true); } }, 'Volver a la velocidad normal') : null),
+    poner(z, [h('div.acciones', h('button.boton.principal', { alTocar: () => compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, icono('compartir', 20), 'Compartir registro'), n ? h('button.boton', { alTocar: () => { olvidarRitmo(); avisar('La próxima conexión irá a la velocidad normal'); ir('mas/registro', true); } }, 'Volver a la velocidad normal') : null),
       n ? h('p', `Este escáner se corta si va rápido, así que la app lo lee más despacio (nivel ${n} de 2).`) : null,
-      h('div.consola', { estilo: 'max-height:none' }, l.slice(-150).reverse().filter((x) => x[0] !== ' ').join('\n') || 'Todavía no hay nada.'));
+      h('div.consola', { estilo: 'max-height:none' }, l.slice(-150).reverse().filter((x) => x[0] !== ' ').join('\n') || 'Todavía no hay nada.')]);
   },
 
   terminal(z) {

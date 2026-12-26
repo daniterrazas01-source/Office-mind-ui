@@ -65,19 +65,29 @@ export function candidatos(grupo, senales, completo = false) {
 }
 
 export class Modulos {
-  constructor(elm, grupo) { this.elm = elm; this.grupo = grupo; this.m = MAPA[grupo] || MAPA.generico; this.metodo = {}; }
+  constructor(elm, grupo) { this.elm = elm; this.sordos = 0; this.grupo = grupo; this.m = MAPA[grupo] || MAPA.generico; this.metodo = {}; }
 
   /** ¿Hay alguien en esta dirección? */
   async presente(c) {
-    const op = { cab: c.cab, sub: c.sub, red: c.red, filtro: c.bits === 11 ? c.filtro : ['18DAF100', '1FFFFF00'], ms: 100 };
-    const r = await this.elm.pedir([0x3e, 0x00], op).catch(vacio);
+    const n = num(c.cab), dif = n >= 0x7e0 && n <= 0x7e7 ? 8 : this.m.dif;
+    const op = { cab: c.cab, sub: c.sub, red: c.red, rxProbable: c.rx || (c.bits === 11 ? hex(n + dif, 3) : null), filtro: c.bits === 11 ? c.filtro : ['18DAF100', '1FFFFF00'], ms: 100 };
+    const r = await this.elm.pedir([0x3e, 0x00], op).catch((e) => { if (e.id === 'sin-filtro') { this.sordos++; return []; } return vacio(e); });
     const m = r.find((x) => x.ecu !== c.cab && (!c.rx || x.ecu === c.rx) && (c.subRx == null || x.sub === c.subRx));
     return m ? { ...c, rx: m.ecu } : null;
   }
 
   async escanear({ senales, completo = false, avance = () => {}, hallado = () => {}, seguir = () => true, esperarElm = null }) {
     if (!this.elm.esCan) throw new ErrorElm('viejo', 'Este carro usa un protocolo anterior a CAN. Con este adaptador solo se alcanza la computadora del motor.');
-    if (!this.elm.cap.lista) await this.elm.tarea(() => this.elm.examinar(), 3);
+    // Si un comando de prueba traba al adaptador, queda descartado y al reconectar se sigue con los demás.
+    if (!this.elm.cap.lista) avance({ hechos: 0, total: 1, previo: 'Conociendo tu escáner. Solo tarda la primera vez' });
+    for (let i = 0; !this.elm.cap.lista; i++) {
+      try { await this.elm.tarea(() => this.elm.examinar(), 3); } catch (e) {
+        const otro = e.id === 'cerrado' && esperarElm && i < 5 ? await esperarElm() : null;
+        if (!otro) throw e;
+        this.elm = otro;
+      }
+    }
+    this.sordos = 0;
     const lista = candidatos(this.grupo, senales, completo);
     // Con un adaptador STN hay una segunda vuelta por la red extra de la marca.
     const red = this.elm.stn ? RED_EXTRA[this.grupo] : null;
@@ -134,6 +144,12 @@ export class Modulos {
       // Servicio no soportado: no tiene caso probar sus variantes.
       if (!r.length && tipo === 'uds' && pet !== '19028F') continue;
     }
+    // Las computadoras de emisiones (motor, transmisión) siempre contestan por OBD2 aunque no acepten lo demás.
+    if (/^7E[0-7]$|^18DA(10|18|1E)F1$/.test(c.cab)) {
+      const lee = async (s) => { const m = (await this.elm.pedir([s], this.op(c, 350)).catch(vacio)).find((x) => x.bytes[0] === s + 0x40); return m && deCorto(m.bytes); };
+      const g = await lee(3), p = await lee(7);
+      if (g || p) return { tipo: 'obd', codigos: [...(g || []), ...(p || []).filter((x) => !g?.some((y) => y.codigo === x.codigo)).map((x) => ({ ...x, pendiente: true, confirmado: false }))] };
+    }
     return { tipo: null, codigos: [], error: negativa || 'no contestó la lectura de códigos' };
   }
 
@@ -148,7 +164,7 @@ export class Modulos {
   /** Borra los códigos de un módulo. Devuelve { ok, motivo }. */
   async borrar(c) {
     let motivo = 'no contestó';
-    for (const p of c.tipo === 'kwp' || c.tipo === 'corto' ? ['14FF00', '14FFFF', '14FFFFFF'] : c.tipo === 'gm' ? ['04'] : ['14FFFFFF', '14FF00']) {
+    for (const p of c.tipo === 'kwp' || c.tipo === 'corto' ? ['14FF00', '14FFFF', '14FFFFFF'] : c.tipo === 'gm' || c.tipo === 'obd' ? ['04'] : ['14FFFFFF', '14FF00']) {
       const r = await this.elm.pedir(p, { ...this.op(c, 1000), permisoBorrar: true }).catch(vacio);
       if (r.some((m) => m.bytes[0] === num(p.slice(0, 2)) + 0x40)) return { ok: true };
       const no = r.find((m) => m.bytes[0] === 0x7f);

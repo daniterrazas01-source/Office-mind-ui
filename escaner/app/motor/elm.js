@@ -22,6 +22,8 @@ const MENSAJES = {
   'can': 'Error en la red CAN del carro.',
   'voltaje': 'El adaptador se reinició por voltaje bajo.',
   'buffer': 'El adaptador se llenó de datos.',
+  'sordo': 'El carro contestó al principio, pero el escáner dejó de oírlo. Desconéctalo 10 segundos y vuelve a intentar.',
+  'sin-filtro': 'Este escáner no puede oír a los módulos fuera del motor y la transmisión.',
 };
 export const mensajeDe = (e) => MENSAJES[e?.id] || e?.message || String(e);
 
@@ -51,6 +53,14 @@ export class Elm {
     this.sucio = false;   // Una respuesta no llegó: puede aparecer tarde y cruzarse con la siguiente.
     this.perdido = false; // Se reinició solo y olvidó su configuración.
     this.mudos = 0; this.reinicios = 0;
+    /**
+     * Lo que este adaptador hace DE VERDAD, comprobado con el carro. Un "OK" no basta: hay clones que contestan OK y
+     * se quedan sordos. Se guarda por adaptador; lo que se estaba probando cuando se trabó queda en false.
+     */
+    this.perfil = {};
+    this.alPerfil = null;
+    this.filtroAct = null;
+    this.filtroSupuesto = null;
     transporte.alRecibir = (s) => this.#recibir(s);
     transporte.alCerrar = (motivo) => this.#cerrar(motivo);
   }
@@ -148,16 +158,15 @@ export class Elm {
     this.listo = false; this.perdido = false;
     for (const c of ['ATD', 'ATE0', 'ATL0', 'ATS0', 'ATH1', 'ATAT1']) await this.at(c);
     if (this.cap.largo) await this.at('ATAL');
-    this.estado = {}; this.redAct = null;
-    if (this.protoCarro) { this.#protocolo(this.protoCarro); await this.at(`ATSP${this.protoCarro}`); }
+    this.estado = {}; this.redAct = null; this.filtroAct = null;
+    if (this.protoCarro) { this.#protocolo(this.protoCarro); await this.at(`ATSP${this.perfil.fijo === false ? 0 : this.protoCarro}`); }
     this.listo = true;
   }
   /** Después de reconectar: mismo carro, mismo protocolo. Dice si el carro contesta. */
   async reanudar(proto) {
     this.protoCarro = proto;
     await this.restablecer();
-    for (let i = 0; i < 2; i++) if (/41 ?00/i.test(await this.crudo('0100', 6000).catch((e) => { if (e.id === 'cerrado') throw e; return ''; }))) return true;
-    return false;
+    return this.oye();
   }
   #anotar(cmd, r) {
     const x = { t: Date.now(), cmd, r, ms: this.ultimoTiempo };
@@ -221,10 +230,86 @@ export class Elm {
     const dpn = (await this.crudo('ATDPN')).replace(/\s/g, '').toUpperCase();
     const p = parseInt(dpn.slice(-1), 16);
     this.#protocolo(PROTOCOLOS[p] ? p : 6);
-    await this.at(`ATSP${this.proto}`);
     this.protoCarro = this.proto;
     this.estado = {};
+    if (this.esCan) await this.#conocer(avisar);
     return this.proto;
+  }
+
+  /** ¿Todavía oye al carro? */
+  async oye(cmd = '0100') {
+    for (let i = 0; i < 2; i++) {
+      const r = await this.crudo(cmd, 6000).catch((e) => { if (e.id === 'cerrado') throw e; return ''; });
+      if (/41 ?00/i.test(r)) return true;
+    }
+    return false;
+  }
+  #anotarPerfil(k, v) { this.perfil[k] = v; this.alPerfil?.(this.perfil); }
+  /** Aplica un comando y comprueba con el carro que no estorbe. Si estorba, lo descarta para siempre y se repone. */
+  async #comprobar(llave, cmds, pregunta = '0100', veces = 1) {
+    if (this.perfil[llave] !== undefined) return this.perfil[llave];
+    this.#anotarPerfil(llave, false); // Si se traba aquí, la próxima vez ya no se intenta.
+    let ok = false;
+    for (let i = 0; i < veces && !ok; i++) {
+      ok = (await this.#mandarTodos(cmds)) && await this.oye(pregunta);
+      if (!ok && !(await this.revivir())) throw new ErrorElm('sordo');
+    }
+    this.#anotarPerfil(llave, ok);
+    return ok;
+  }
+  /** Al revés: apunta el filtro a otro lado y confirma que deja de oír al motor. Si lo sigue oyendo, el "OK" era de adorno. */
+  async #excluye(llave, cmds) {
+    if (this.perfil[llave] !== undefined) return this.perfil[llave];
+    this.#anotarPerfil(llave, false);
+    const puso = await this.#mandarTodos(cmds);
+    const r = await this.crudo('0100', 6000).catch((e) => { if (e.id === 'cerrado') throw e; return ''; });
+    if (!(await this.revivir())) throw new ErrorElm('sordo');
+    this.#anotarPerfil(llave, puso && !/41 ?00/i.test(r));
+    return this.perfil[llave];
+  }
+  async #mandarTodos(cmds) {
+    let ok = true;
+    for (const c of cmds) ok = (await this.at(c).catch((e) => { if (e.id === 'cerrado') throw e; return false; })) && ok;
+    return ok;
+  }
+  /** Lo regresa a un estado en que sí oye al carro: primero por las buenas, luego reiniciando el chip. */
+  async revivir() {
+    await this.restablecer();
+    if (await this.oye()) return true;
+    await this.crudo('ATZ', 4000).catch((e) => { if (e.id === 'cerrado') throw e; });
+    const fijo = this.perfil.fijo; this.perfil.fijo = false; // Con protocolo automático, como en el arranque.
+    try { await this.restablecer(); return await this.oye(); } finally { this.perfil.fijo = fijo; }
+  }
+  async #conocer(avisar) {
+    const nuevo = ['fijo', 'espera', 'directo', 'contar'].some((k) => this.perfil[k] === undefined);
+    if (nuevo) avisar('Conociendo tu escáner');
+    if (nuevo && !(await this.oye()) && !(await this.revivir())) throw new ErrorElm('sordo');
+    await this.#comprobar('fijo', [`ATSP${this.proto}`]);
+    await this.#comprobar('espera', ['ATST32']);
+    if (this.bits === 11) {
+      const directo = await this.#comprobar('directo', ['ATSH7E0']);
+      if (directo) await this.#comprobar('contar', ['ATSH7E0'], '01001');
+    }
+    await this.restablecer();
+    if (!(await this.oye()) && !(await this.revivir())) throw new ErrorElm('sordo');
+  }
+  /** Busca una forma de oír a los módulos que contestan fuera de 7E8-7EF, y la comprueba con el motor. */
+  async probarFiltros() {
+    if (this.perfil.filtro !== undefined) return this.perfil.filtro;
+    const dice = parseFloat((/v?(\d+\.\d+)/i.exec(this.version) || [])[1]);
+    const bueno = !!this.stn || dice < 2;
+    // Sin un motor de 11 bits que conteste no hay contra qué comprobar.
+    if (!this.esCan || PROTOCOLOS[this.protoCarro ?? this.proto][1] !== 11) { this.filtroSupuesto = bueno ? 'cfcm' : 'cra'; return this.filtroSupuesto; }
+    const M = {
+      cra: async () => (await this.#comprobar('cra', ['ATCRA7E8'], '0100', 2)) && (await this.#excluye('craReal', ['ATCRA7D9'])) && (await this.#comprobar('craFuera', ['ATCRA7E8', 'ATCRA']), true),
+      cfcm: async () => (await this.#comprobar('cfcm', ['ATCF700', 'ATCM700'])) && this.#excluye('cfcmReal', ['ATCF7D9', 'ATCM7FF']),
+    };
+    let cual = null;
+    // Hay clones "v2" que con ATCF/ATCM se quedan sordos o se traban: con esos queda al último.
+    for (const n of bueno ? ['cfcm', 'cra'] : ['cra', 'cfcm']) if (await M[n]()) { cual = n; break; }
+    if (!(await this.revivir())) throw new ErrorElm('sordo');
+    this.#anotarPerfil('filtro', cual);
+    return cual;
   }
   #protocolo(p) { this.proto = p; this.bits = PROTOCOLOS[p][1]; }
   get esCan() { return this.bits > 0; }
@@ -247,52 +332,61 @@ export class Elm {
   }
 
   // ── Qué sabe hacer este adaptador ─────────────────────────────────────
+  // [clave en el perfil, comandos, nombre para la pantalla, versión desde la que existe]
   static PRUEBAS = [
-    ['ATAL', 'largo', 'Mensajes largos', '1.0'], ['ATAT1', 'adaptativo', 'Tiempos adaptativos', '1.2'],
-    ['ATCAF1', 'caf', 'Formato CAN', '1.0'], ['ATCFC1', 'cfc', 'Control de flujo automático', '1.0'],
-    ['ATCF7E8', 'cf', 'Filtro CAN', '1.0'], ['ATCM7F8', 'cm', 'Máscara CAN', '1.0'],
-    ['ATCRA7E8', 'cra', 'Filtro por módulo', '1.3'], ['ATFCSH7E0', 'fcsh', 'Control de flujo: dirección', '1.1'],
-    ['ATFCSD300000', 'fcsd', 'Control de flujo: datos', '1.1'], ['ATFCSM1', 'fcsm', 'Control de flujo manual', '1.1'],
-    ['ATFCSM0', 'fcsm0', null, '1.1'], ['ATCEA', 'cea0', null, '1.4'],
-    ['ATCEA40', 'cea', 'Subdirecciones (Toyota, BMW)', '1.4'], ['ATCP18', 'cp', 'CAN de 29 bits', '1.0'], ['ATST32', 'st', 'Ajuste de espera', '1.0'],
+    ['caf', ['ATCAF0', 'ATCAF1'], 'Formato CAN', '1.0'], ['cfc', ['ATCFC0', 'ATCFC1'], 'Control de flujo automático', '1.0'],
+    ['fc', ['ATFCSH7E0', 'ATFCSD300000', 'ATFCSM1'], 'Mensajes largos de otros módulos', '1.1'], ['fcFuera', ['ATFCSH7E0', 'ATFCSD300000', 'ATFCSM1', 'ATFCSM0'], null, '1.1'],
+    ['cea', ['ATCEA40', 'ATCEA'], 'Subdirecciones (Toyota, BMW)', '1.4'], ['cp', ['ATCP18'], 'CAN de 29 bits', '1.0'],
   ];
+  /** Qué más sabe hacer, comprobado contra el carro. Se hace una vez por adaptador, antes del primer escaneo de módulos. */
   async examinar() {
     if (this.cap.lista) return this.cap;
     const lista = [];
-    for (const [cmd, id, nombre, desde] of Elm.PRUEBAS) {
-      // Hay clones que entran a subdirecciones pero no saben salir: con esos ni se intenta.
-      const ok = id === 'cea' && !this.cap.cea0 ? false : await this.at(cmd).catch((e) => { if (e.id === 'cerrado') throw e; return false; });
-      this.cap[id] = ok;
-      if (nombre) lista.push({ cmd, nombre, desde, ok });
+    for (const [k, cmds, nombre, desde] of Elm.PRUEBAS) {
+      const ok = this.esCan && this.protoCarro ? await this.#comprobar(k, cmds) : false;
+      if (nombre) lista.push({ cmd: cmds.join(' '), nombre, desde, ok });
     }
-    this.cap.lista = lista;
+    if (this.esCan && this.protoCarro) lista.unshift({ cmd: `filtro ${await this.probarFiltros()}`, nombre: 'Oír a los demás módulos', desde: '1.0', ok: !!this.filtroModo });
     await this.restablecer();
-    this.cap.flujo = this.cap.fcsh && this.cap.fcsd && this.cap.fcsm;
+    const P = this.perfil;
+    this.cap.cfc = P.cfc; this.cap.cea = P.cea;
+    this.cap.flujo = P.flujo !== false && !!P.fc && !!P.fcFuera;
+    if (P.caf === false) this.#anotarPerfil('manual', false);
     const dice = parseFloat((/v?(\d+\.\d+)/i.exec(this.version) || [])[1]);
     const falla = lista.filter((x) => !x.ok && dice >= parseFloat(x.desde));
     this.cap.dice = dice;
-    this.cap.clon = !this.stn && (dice > 2 || falla.length > 0 || dice === 1.5);
-    this.cap.nivel = this.stn ? 'profesional' : falla.length === 0 ? 'completo' : this.cap.cf && this.cap.caf ? 'intermedio' : 'basico';
+    this.cap.clon = !this.stn && (dice >= 2 || dice === 1.5 || falla.length > 0);
+    this.cap.nivel = this.stn ? 'profesional' : this.esCan && !this.filtroModo ? 'basico' : falla.length === 0 ? 'completo' : 'intermedio';
+    this.cap.lista = lista;
     return this.cap;
   }
 
   // ── Peticiones ────────────────────────────────────────────────────────
+  /**
+   * De fábrica el ELM327 ya deja pasar las respuestas de OBD2 (7E8-7EF, 18DAF1xx), así que para el motor no se toca
+   * ningún filtro. Solo se quita el que haya puesto un escaneo de módulos.
+   */
   async #abrirFiltro() {
-    // Vuelve al filtro normal de OBD2 (7E8-7EF, o 18DAF1xx en 29 bits).
-    if (this.bits === 11) return this.#filtro('7E8', '7F8');
-    if (this.bits === 29) return this.#filtro('18DAF100', '1FFFFF00');
-    return true;
+    if (this.filtroAct == null) return;
+    if (this.filtroModo === 'cfcm') { await this.#filtro(...(this.bits === 11 ? ['7E8', '7F8'] : ['18DAF100', '1FFFFF00'])); return; }
+    if (this.perfil.craFuera !== false && await this.at('ATCRA')) { this.filtroAct = null; return; }
+    await this.restablecer();
   }
+  /** Escuchar a módulos fuera del rango normal. Usa solo el método que ya se comprobó con este adaptador. */
   async #filtro(id, masc) {
     const v = `${id}/${masc}`;
-    if (this.estado.filtro === v || this.cap.cf === false) return true;
-    const ok = (await this.at(`ATCF${id}`)) && (await this.at(`ATCM${masc}`));
-    if (!ok && this.cap.cf === undefined) this.cap.cf = false; // Sin filtros el ELM usa 7E8-7EF, que alcanza para el motor.
-    this.estado.filtro = ok ? v : undefined;
-    return ok;
+    if (this.filtroAct === v) return;
+    let ok = false;
+    if (this.filtroModo === 'cfcm') ok = (await this.at(`ATCF${id}`)) && (await this.at(`ATCM${masc}`));
+    else if (this.filtroModo === 'cra' && id && /^(7FF|1FFFFFFF)$/.test(masc)) ok = await this.at(`ATCRA${id}`);
+    if (!ok) throw new ErrorElm('sin-filtro');
+    this.filtroAct = v;
   }
+  get filtroModo() { return this.perfil.filtro !== undefined ? this.perfil.filtro : this.filtroSupuesto; }
   async #cabecera(cab) {
     if (this.estado.cab === cab) return;
+    // Recién puesto el protocolo ya trae la dirección general: no hay que mandarla.
+    if (this.estado.cab === undefined && (cab === '7DF' || cab === '18DB33F1')) { this.estado.cab = cab; return; }
     if (cab.length === 8) {
       if (this.estado.cp !== cab.slice(0, 2)) { await this.at(`ATCP${cab.slice(0, 2)}`); this.estado.cp = cab.slice(0, 2); }
       await this.at(`ATSH${cab.slice(2)}`);
@@ -300,6 +394,7 @@ export class Elm {
     this.estado.cab = cab;
   }
   async espera(ms) {
+    if (this.perfil.espera === false) return;
     const v = Math.max(4, Math.min(255, Math.round(ms / 4)));
     await this.#fijar('st', v, `ATST${hex(v)}`);
   }
@@ -325,12 +420,17 @@ export class Elm {
       return m;
     }
 
+    // Fuera del motor y la transmisión se usan comandos que hay que haber comprobado antes.
+    const normal = !op.cab || /^7E[0-7]$|^18DB33F1$|^18DA..F1$/.test(op.cab);
+    if (!normal && !this.cap.lista) await this.examinar();
+    const comun = op.rx ? /^7E[89A-F]$|^18DAF1/.test(op.rx) : !op.filtro || op.filtro[0] === '7E8' || op.filtro[0] === '18DAF100';
+    if (!comun) await this.probarFiltros();
     await this.#lugar(op.cab, op.red);
     const cab = op.cab || (this.bits === 11 ? '7DF' : '18DB33F1');
+    if (comun) await this.#abrirFiltro();
+    else if (op.filtro && this.filtroModo === 'cfcm') await this.#filtro(...op.filtro);
+    else await this.#filtro(op.rx || op.rxProbable, cab.length === 3 ? '7FF' : '1FFFFFFF');
     await this.#cabecera(cab);
-    if (op.filtro) await this.#filtro(...op.filtro);
-    else if (op.rx) await this.#filtro(op.rx, op.rx.length === 3 ? '7FF' : '1FFFFFFF');
-    else await this.#abrirFiltro();
     if (this.cap.cea !== false || ext) {
       const v = ext ? hex(op.sub) : '';
       if ((this.estado.cea || '') !== v) {
@@ -341,11 +441,11 @@ export class Elm {
     }
     await this.espera(ms);
 
-    const normal = !op.cab || /^7E[0-7]$/.test(cab) || /^18DB33F1$|^18DA..F1$/.test(cab);
-    const manual = !normal && this.cap.flujo === false && !ext;
+    const manual = !normal && bytes[0] !== 0x3e && this.cap.flujo === false && !ext && this.perfil.manual !== false;
     if (manual) return this.#pedirAMano(bytes, cab, op);
 
-    if (!normal && this.cap.flujo !== false) {
+    // Para solo saludar (3E) la respuesta es corta: no hace falta preparar el mensaje largo.
+    if (!normal && this.cap.flujo !== false && bytes[0] !== 0x3e) {
       const dato = (ext ? hex(op.sub) : '') + '300000';
       await this.#fijar('fcsh', cab, `ATFCSH${cab}`);
       await this.#fijar('fcsd', dato, `ATFCSD${dato}`);
@@ -367,6 +467,15 @@ export class Elm {
     }
     msgs = msgs.filter((m) => !(m.bytes[0] === 0x7f && m.bytes[2] === 0x78));
     if (!msgs.length) throw new ErrorElm(err || 'sin-datos');
+    // Dijo que sabía pedir la continuación y no llegó: de aquí en adelante se le pide a mano.
+    if (!normal && !ext && msgs.some((m) => !m.completa) && this.perfil.manual !== false) {
+      if (this.estado.fcsm === 1) await this.#fijar('fcsm', 0, 'ATFCSM0');
+      const r = await this.#pedirAMano(bytes, cab, op).catch((e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; return []; });
+      const sirve = r.length > 0 && r.every((m) => m.completa);
+      if (sirve) this.cap.flujo = false;
+      this.#anotarPerfil(sirve ? 'flujo' : 'manual', false);
+      if (sirve) return r;
+    }
     return msgs;
   }
   #mios(msgs, servicio, op) {
@@ -402,9 +511,10 @@ export class Elm {
   /** Petición cuya respuesta no viene en formato ISO-TP (GM manda un cuadro por código). Devuelve el texto crudo. */
   async pedirSuelto(bytes, cab, rx, red = null) {
     revisar(bytes);
+    await this.probarFiltros();
     await this.#lugar(cab, red);
-    await this.#cabecera(cab);
     await this.#filtro(rx, '7FF');
+    await this.#cabecera(cab);
     await this.espera(300);
     await this.#fijar('caf', 0, 'ATCAF0');
     try { const r = await this.crudo(aHex([bytes.length, ...bytes]).padEnd(16, '0'), 8000); return errorDe(r) ? '' : r; }

@@ -37,18 +37,23 @@ anterior. No sirve para publicar en Play Store.
 
 ## Clones y cortes de Bluetooth
 
-Lo que se aprendió con un ELM327 mini en un Kia Forte 2018 (la revisión terminaba, los datos en vivo no se sostenían).
-`test/clones.test.mjs` reproduce cada maña:
+Lo que se aprendió con un ELM327 mini "v2.1" en un Kia Forte 2018. `test/clones.test.mjs` reproduce cada maña.
 
+- **Un `OK` no prueba nada.** Ese clon contesta `OK` a `ATCF`/`ATCM` y se queda sordo (`NO DATA` a todo) o se traba y tira el
+  Bluetooth. Por eso cada comando que cambia algo se comprueba preguntándole `0100` al carro (`Elm.#comprobar`), y los filtros
+  también al revés: apuntados a otro lado deben dejar de oír al motor (`#excluye`). El resultado se guarda por adaptador
+  (`Elm.perfil`); lo que se estaba probando cuando se trabó queda en `false` y no se repite.
+- Para el motor **no se toca ningún filtro**: el de fábrica ya deja pasar 7E8-7EF y 18DAF1xx. Solo se usan para los demás
+  módulos, con `ATCRA` o `ATCF`/`ATCM`, según lo que haya pasado la prueba.
+- Silencio no es salud: si no se oyó a un módulo se dice que quedó sin revisar, nunca que está bien.
 - En vivo se le habla directo a la computadora que tiene el dato, y en un clon solo se juntan los PID que caben en un cuadro.
-- Hay un respiro entre comandos. Si aun así se corta leyendo en vivo, ese escáner queda marcado y va más despacio.
+- Siempre se le está preguntando algo al carro, aunque nadie mire: los LED del adaptador muestran que está vivo. Con el carro
+  apagado se pregunta el voltaje y a los 10 minutos la app se desconecta para no gastar batería.
 - Una respuesta que no llega obliga a retomar el paso antes de seguir; si el chip se reinicia solo, se reconfigura.
-- La línea nunca se queda callada: aunque nadie mire datos, se siguen leyendo RPM y velocidad. Con el carro apagado se
-  pregunta el voltaje, que contesta el puro escáner, y a los 10 minutos la app se desconecta para no gastar batería.
-- El Bluetooth se abre primero en modo seguro (como Torque) y espera medio segundo antes del primer comando. Si una conexión
-  dura menos de 90 segundos, la siguiente prueba otro modo.
-- Un corte de Bluetooth se reconecta solo y retoma el escaneo donde iba. *Más › Registro de conexión* guarda los últimos
-  comandos antes de cada corte.
+- El Bluetooth se abre primero en modo seguro y espera medio segundo antes del primer comando. Un corte se reconecta solo y
+  retoma el escaneo donde iba.
+- *Más › Registro de conexión* guarda los últimos comandos antes de cada corte. Con ese archivo se encontró todo lo anterior:
+  pedirlo siempre antes de suponer.
 
 ## Reglas
 

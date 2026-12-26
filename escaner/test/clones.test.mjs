@@ -57,3 +57,57 @@ test('Examinar el adaptador no lo deja atorado en subdirecciones', async () => {
   assert.equal(elm.cap.cea, false);
   assert.ok(bien(Obd.valores(await obd.leer(VIVOS))));
 });
+
+// ── El caso real: "OK" a los filtros y después sordo (registro del Kia Forte, versión 1.2) ──
+import { Modulos } from '../app/motor/modulos.js';
+import fs from 'node:fs';
+const kia = JSON.parse(fs.readFileSync(new URL('../app/datos/senales/hyundai.json', import.meta.url)));
+const REAL = { clon: false, dice: 'ELM327 v2.1', sordo: true };
+
+test('Clon sordo: lee datos en vivo y nunca le manda el filtro que lo ensordece', async () => {
+  const { sim, elm, obd } = await conectar(REAL);
+  assert.ok(obd.pids.size > 20, `solo ${obd.pids.size} datos`);
+  assert.ok(bien(Obd.valores(await obd.leer(VIVOS))));
+  assert.deepEqual((await obd.codigos()).guardados, []);
+  assert.equal(await obd.vin(), CARROS.forte.vin);
+  assert.equal(elm.bitacora.filter((b) => /^ATC[FM][0-9A-F]{3}/.test(b.cmd)).length, 0);
+
+});
+test('Clon sordo que sí conoce ATCRA: encuentra todos los módulos y el motor sigue vivo', async () => {
+  const { elm, obd } = await conectar(REAL);
+  elm.pausa = 0;
+  const m = new Modulos(elm, 'hyundai');
+  const r = await m.escanear({ senales: kia });
+  assert.equal(r.length, CARROS.forte.modulos.length, r.map((x) => x.nombre).join(', '));
+  assert.deepEqual(r.find((x) => x.cab === '7D1').codigos.map((c) => c.codigo), ['C1201']);
+  assert.ok(bien(Obd.valores(await obd.leer(VIVOS))));
+  assert.equal(elm.perfil.filtro, 'cra');
+});
+test('Clon sordo que tampoco conoce ATCRA: da motor y transmisión, y sabe que no pudo oír lo demás', async () => {
+  const { elm, obd } = await conectar({ ...REAL, sinCra: true });
+  elm.pausa = 0;
+  const m = new Modulos(elm, 'hyundai');
+  const r = await m.escanear({ senales: kia });
+  assert.deepEqual(r.map((x) => x.cab), ['7E0', '7E1']);
+  assert.ok(m.sordos > 5);
+  assert.ok(bien(Obd.valores(await obd.leer(VIVOS))));
+});
+test('Lo que lo traba una vez no se vuelve a intentar', async () => {
+  let perfil = {};
+  const car = new Carro(CARROS.forte);
+  const nuevo = async () => { const sim = new ElmSimulado(car, { dice: 'ELM327 v1.5', sordo: true, traba: 1 }); const elm = new Elm(sim); elm.perfil = { ...perfil }; elm.alPerfil = (p) => { perfil = { ...p }; }; await elm.iniciar(); await elm.conectarCarro(); return elm; };
+  const a = await nuevo();
+  await assert.rejects(a.examinar(), { id: 'cerrado' });
+  assert.equal(perfil.cfcm, false);
+  const b = await nuevo();
+  await b.examinar();
+  assert.equal(b.perfil.filtro, 'cra');
+  assert.equal(b.bitacora.filter((x) => /^ATCM/.test(x.cmd)).length, 0);
+});
+test('Si queda sordo sin remedio lo dice, en vez de decir que no hay fallas', async () => {
+  const sim = new ElmSimulado(new Carro(CARROS.forte), { dice: 'ELM327 v2.1' });
+  const r = sim.responder.bind(sim); let n = 0;
+  sim.responder = (c) => (c === '0100' && ++n > 1 ? 'NO DATA' : r(c));
+  const elm = new Elm(sim); await elm.iniciar();
+  await assert.rejects(elm.conectarCarro(), { id: 'sordo' });
+});

@@ -1,13 +1,13 @@
 // Revisión completa: junta todo lo que el carro puede decir, lo interpreta y lo guarda.
 import { h, hoja, icono, num, fecha, avisar, bdGuardar, bdTodos, bdBorrar, AJUSTES, convertir, confirmar } from './base.js';
-import { S, vivo, leerCodigos, nombreCarro, nombreProto, conEnlace, esperarEnlace } from './sesion.js';
-import { Modulos } from '../motor/modulos.js';
+import { S, vivo, leerCodigos, nombreCarro, nombreProto, conEnlace, escanearModulos } from './sesion.js';
 import { diagnosticar, resumen } from '../motor/diagnostico.js';
 import { explicar } from '../motor/dtc.js';
 import { SENALES } from '../motor/pids.js';
 import { mensajeDe } from '../motor/elm.js';
 import { renglonDtc, tablaCuadro } from './codigo.js';
 import { compartir, imprimir } from './nativo.js';
+import { VERSION } from './registro.js';
 
 export async function revisar() {
   let seguir = true;
@@ -31,16 +31,16 @@ export async function revisar() {
     const t0 = Date.now(); while (Date.now() - t0 < 5000 && vivo.valores.ajl1 === undefined && seguir) await new Promise((r) => setTimeout(r, 150));
     const v = { ...vivo.valores };
     soltar(); // Ya se midió: que los datos en vivo no se atraviesen en el escaneo.
-    let modulos = [], notaModulos = null;
+    let modulos = [], notaModulos = null, sordos = 0;
     try {
-      modulos = await new Modulos(S.elm, S.carro.grupo || 'generico').escanear({ esperarElm: S.demo ? null : esperarEnlace, senales: S.senales, seguir: () => seguir, avance: (a) => va(0.28 + 0.68 * (a.hechos / a.total), 'Preguntando a cada módulo', a.nombre ? `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ' ') });
-      S.modulos = modulos; S.emitir('modulos');
+      modulos = await escanearModulos({ seguir: () => seguir, avance: (a) => va(0.28 + 0.68 * (a.hechos / a.total), 'Preguntando a cada módulo', a.previo || a.nombre ? a.previo || `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ' ') });
+      if (S.modSordos) { sordos = S.modSordos; notaModulos = notaSordos(sordos); }
     } catch (e) { if (e.id !== 'viejo') throw e; notaModulos = mensajeDe(e); }
     if (!seguir) return;
     const hallazgos = diagnosticar({ v, codigos, pruebas, mon: codigos.mon, voltaje, modulos, norteAmerica: S.carro.norteamerica });
-    const r = { id: Date.now(), nombre: nombreCarro(), carro: { ...S.carro }, demo: !!S.demo, proto: nombreProto(), adaptador: S.elm?.stn || S.elm?.version, voltaje, codigos, cuadro, pruebas, modulos, notaModulos, hallazgos, valores: v };
-    r.resumen = resumen({ hallazgos, codigos, modulos });
-    const antes = (await bdTodos('revisiones').catch(() => [])).filter((y) => y.carro.id === r.carro.id && !!y.demo === r.demo).sort((a, b) => b.id - a.id)[0];
+    const r = { id: Date.now(), version: VERSION, nombre: nombreCarro(), carro: { ...S.carro }, demo: !!S.demo, proto: nombreProto(), adaptador: S.elm?.stn || S.elm?.version, voltaje, codigos, cuadro, pruebas, modulos, notaModulos, hallazgos, valores: v };
+    r.resumen = resumen({ hallazgos, codigos, modulos, sordos, leyo: v.rpm != null || !!codigos.mon });
+    const antes = (await bdTodos('revisiones').catch(() => [])).filter((y) => !y.invalida && y.carro.id === r.carro.id && !!y.demo === r.demo).sort((a, b) => b.id - a.id)[0];
     if (antes) r.cambios = comparar(antes, r);
     await bdGuardar('revisiones', r).catch(() => {});
     x.cerrar();
@@ -51,8 +51,27 @@ export async function revisar() {
 const todos = (r) => new Map([...r.codigos.guardados, ...r.codigos.pendientes].map((c) => [c.codigo, 'Motor']).concat(r.modulos.flatMap((m) => m.codigos.map((c) => [c.codigo, m.nombre]))));
 function comparar(a, b) { const x = todos(a), y = todos(b); return { desde: a.id, nuevos: [...y.keys()].filter((k) => !x.has(k)), idos: [...x.keys()].filter((k) => !y.has(k)) }; }
 
+export const notaSordos = (n) => `Tu escáner no puede oír a ${n} direcciones donde suelen estar ABS, bolsas de aire, carrocería y otros. No quiere decir que estén bien: quedaron sin revisar. Es un límite de los adaptadores clon.`;
+
+/**
+ * La versión 1.0 podía guardar "Sin fallas detectadas" cuando el escáner en realidad no había oído al carro.
+ * Esas revisiones se marcan para que nadie se confíe de ellas.
+ */
+export async function sanear() {
+  for (const r of await bdTodos('revisiones')) {
+    if (r.version || r.demo || r.invalida || r.modulos.length || unir(r.codigos).length || r.codigos.mon || r.valores?.rpm != null) continue;
+    r.invalida = true;
+    r.resumen = { nivel: 'aviso', texto: 'No vale: el escáner no oyó al carro' };
+    await bdGuardar('revisiones', r);
+  }
+}
+
 const NOTA = { grave: 'grave', aviso: 'aviso', info: 'info' };
 export function verRevision(r) {
+  if (r.invalida) {
+    const y = hoja(r.nombre, h('div.veredicto.aviso', h('div.sello', icono('aviso', 30)), h('div', h('h1', 'Esta revisión no vale'), h('p.suave.chico', fecha(r.id)))), h('p', 'La hizo una versión anterior de la app con el escáner sin oír al carro. Decía "sin fallas", pero en realidad no leyó nada. Vuelve a hacerla.'), h('button.boton', { alTocar: async () => { await bdBorrar('revisiones', r.id); y.cerrar(); S.emitir('carro'); S.emitir('estado'); } }, 'Borrarla'));
+    return;
+  }
   const conCod = deModulos(r), sin = r.modulos.filter((m) => !m.codigos.length);
   const g = r.carro.grupo;
   const x = hoja(r.nombre,
@@ -63,7 +82,7 @@ export function verRevision(r) {
     r.cuadro ? tablaCuadro(r.cuadro) : null,
     conCod.length ? conCod.map((m) => h('div', h('h2', { estilo: 'margin-bottom:8px' }, m.nombre), h('div.lista', m.codigos.map((c) => renglonDtc(c, g))))) : null,
     sin.length ? h('div', h('h3', `${sin.length} módulos sin códigos`), h('p.suave', sin.map((m) => m.nombre + (m.error ? ' (no dejó leer)' : '')).join(', '))) : null,
-    r.notaModulos ? h('div.nota.info', h('p', r.notaModulos)) : null,
+    r.notaModulos ? h('div.nota.aviso', h('p', r.notaModulos)) : null,
     h('div.acciones', h('button.boton.principal', { alTocar: () => imprimir(`Revisión ${r.nombre}`, reporte(r)) }, 'Reporte en PDF'), h('button.boton', { alTocar: () => compartir(`Revision ${r.nombre}.txt`, 'text/plain', texto(r)) }, icono('compartir', 20), 'Compartir texto'), h('button.boton', { alTocar: async () => { if (await confirmar('Borrar esta revisión', 'Se quita del historial del teléfono. No cambia nada en el carro.', 'Borrar', true)) { await bdBorrar('revisiones', r.id); x.cerrar(); S.emitir('carro'); S.emitir('estado'); } } }, 'Borrar')));
 }
 /** Códigos de cada módulo, sin repetir los del motor que ya salen en su propia sección. */
@@ -93,7 +112,7 @@ export function reporte(r) {
 <p class="v">${esc(r.resumen.texto)}</p>${r.demo ? '<p><b>Carro simulado: estos datos no son reales.</b></p>' : ''}
 ${r.hallazgos.map((k) => `<div class="k ${k.nivel}"><b>${esc(k.titulo)}</b><br>${esc(k.porque)}${k.revisar.length ? `<ol>${k.revisar.map((q) => `<li>${esc(q)}</li>`).join('')}</ol>` : ''}</div>`).join('')}
 <h2>Códigos de falla</h2>${filas ? `<table><tr><th>Código</th><th>Significado</th><th>Módulo</th><th>Estado</th></tr>${filas}</table>` : '<p>No se encontraron códigos.</p>'}
-<h2>Módulos revisados (${r.modulos.length})</h2><p>${esc(r.modulos.map((m) => m.nombre).join(', ') || r.notaModulos || 'Solo motor')}</p>
+<h2>Módulos revisados (${r.modulos.length})</h2><p>${esc(r.modulos.map((m) => m.nombre).join(', ') || 'Solo motor')}</p>${r.notaModulos ? `<p><b>${esc(r.notaModulos)}</b></p>` : ''}
 ${r.codigos.mon ? `<h2>Monitores para verificación</h2><table>${r.codigos.mon.lista.map((m) => `<tr><td>${esc(m.nombre)}</td><td>${m.listo ? 'Listo' : 'Falta'}</td></tr>`).join('')}</table>` : ''}
 ${med ? `<h2>Mediciones</h2><table>${med}${r.voltaje ? `<tr><td>Voltaje en el conector</td><td>${num(r.voltaje, 1)} V</td></tr>` : ''}</table>` : ''}
 <p><small>Los códigos señalan un circuito o sistema, no siempre la pieza dañada. Confirma antes de cambiar partes.</small></p></html>`;

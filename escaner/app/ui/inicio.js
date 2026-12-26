@@ -1,5 +1,5 @@
-import { h, vaciar, icono, avisar, hoja, num, leer, pedirDatos, bdTodos, fecha } from './base.js';
-import { S, conectar, desconectar, conectarCarro, nombreCarro, nombreProto, elegirCarro } from './sesion.js';
+import { h, poner, vaciar, icono, avisar, hoja, num, leer, pedirDatos, bdTodos, fecha } from './base.js';
+import { S, conectar, desconectar, otraVez, nombreCarro, nombreProto, elegirCarro } from './sesion.js';
 import { conector } from './medidores.js';
 import * as nativo from './nativo.js';
 import { PROTOCOLOS } from '../motor/elm.js';
@@ -54,7 +54,7 @@ function buscando() {
   const mal = S.estado === 'sin-carro';
   return [h('div', conector({ alim: S.estado !== 'adaptador', latido: !mal }), h('h1', { estilo: 'text-align:center;margin-top:14px' }, mal ? 'El carro no contesta' : S.paso || 'Conectando'),
     mal ? h('div.nota.aviso', h('p', S.error), h('ul', h('li', 'Llave en ON o motor encendido'), h('li', 'El escáner hasta el fondo del conector'), h('li', S.volt != null && S.volt < 6 ? 'No le llega corriente al escáner: revisa el fusible del encendedor' : `Al escáner le llegan ${num(S.volt, 1)} V`))) : null),
-  h('div', h('div.acciones', mal ? h('button.boton.principal', { alTocar: () => conectarCarro() }, 'Intentar de nuevo') : null, h('button.boton', { alTocar: desconectar }, mal ? 'Desconectar' : 'Cancelar')))];
+  h('div', h('div.acciones', mal ? h('button.boton.principal', { alTocar: () => otraVez() }, 'Intentar de nuevo') : null, h('button.boton', { alTocar: desconectar }, mal ? 'Desconectar' : 'Cancelar')))];
 }
 function enCarro() {
   const c = S.codigos, car = S.carro;
@@ -82,7 +82,7 @@ function historial(id) {
   bdTodos('revisiones').then((l) => {
     l = l.filter((r) => !id || r.carro.id === id).sort((a, b) => b.id - a.id);
     if (!l.length) return;
-    z.append(h('h2', { estilo: 'margin-bottom:8px' }, id ? 'Revisiones de este carro' : 'Revisiones guardadas'), h('div.lista', l.slice(0, 6).map((r) => h('button', { alTocar: () => verRevision(r) }, h('span.foco', { clase: r.resumen.nivel }), h('span.t', h('b', r.nombre), h('span', `${fecha(r.id)}, ${r.resumen.texto.toLowerCase()}`)), icono('adelante', 18)))), l.length > 6 ? h('button.boton.liga', { alTocar: () => ir('mas/historial') }, 'Ver todas') : null);
+    poner(z, [h('h2', { estilo: 'margin-bottom:8px' }, id ? 'Revisiones de este carro' : 'Revisiones guardadas'), h('div.lista', l.slice(0, 6).map((r) => h('button', { alTocar: () => verRevision(r) }, h('span.foco', { clase: r.resumen.nivel }), h('span.t', h('b', r.nombre), h('span', `${fecha(r.id)}, ${r.resumen.texto.toLowerCase()}`)), icono('adelante', 18)))), l.length > 6 ? h('button.boton.liga', { alTocar: () => ir('mas/historial') }, 'Ver todas') : null]);
   }).catch(() => {});
   return z;
 }

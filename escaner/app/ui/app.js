@@ -11,7 +11,7 @@ import { cargarTorque } from './propias.js';
 import { colorBarra, eventos, compartir } from './nativo.js';
 import { seReinicio, textoRegistro } from './registro.js';
 import { otraApp } from './inicio.js';
-import { unir } from './revision.js';
+import { unir, sanear } from './revision.js';
 
 const RUTAS = { inicio: ['Inicio', inicio], vivo: ['En vivo', enVivo], codigos: ['Códigos', codigos], modulos: ['Módulos', modulos], mas: ['Más', mas] };
 const cab = h('header.cabecera'), pag = h('main.pagina'), nav = h('nav.nav', { 'aria-label': 'Secciones' });
@@ -67,6 +67,7 @@ S.al('carro', () => { cargarTorque(); pintaCab(); });
 S.al('codigos', pintaNav); S.al('ritmo', () => { const e = cab.querySelector('.sub'); if (e && ruta === 'inicio' && conectado() && !S.reconectando) e.textContent = `${S.demo ? 'Demostración' : 'Conectado'}, ${num(vivo.ritmo)} lecturas por segundo`; }); S.al('modulos', pintaNav);
 let u = 0; S.al('valores', () => { if (Date.now() - u > 1000) { u = Date.now(); volt.textContent = S.volt == null ? '' : `${num(S.volt, 1)} V`; } });
 cargar(pedirDatos).catch(() => {});
+sanear().then(() => S.emitir('estado')).catch(() => {});
 cargarTorque();
 history.replaceState('inicio', '');
 ir('inicio');

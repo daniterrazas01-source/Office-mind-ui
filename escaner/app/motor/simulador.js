@@ -129,6 +129,10 @@ export class ElmSimulado {
    *   aguante: comandos seguidos sin respiro (menos de 15 ms entre uno y otro) antes de tirar el Bluetooth
    *   reinicia: cada cuántas peticiones al carro se reinicia solo y olvida su configuración
    *   duerme: ms de silencio antes de tirar el Bluetooth
+   *   sordo: contesta OK a ATCF/ATCM pero deja de oír al carro (visto en un ELM327 mini "v2.1")
+   *   traba: además, cada tantos ATCM se cuelga y se cae el Bluetooth
+   *   trabaCon: comando que lo cuelga siempre
+   *   sinCra: no conoce ATCRA
    *   ceaPegado: acepta ATCEAxx pero no ATCEA, así que se queda en subdirecciones
    */
   constructor(carro, op = {}) {
@@ -150,6 +154,7 @@ export class ElmSimulado {
       if (this.racha > this.op.aguante) { this.cerrado = true; this.cortes = (this.cortes || 0) + 1; setTimeout(() => this.alCerrar?.(), 5); return; }
     }
     if (this.mudo) return;
+    if ((this.op.trabaCon && cmd.startsWith(this.op.trabaCon)) || (this.op.traba && /^ATCM/.test(cmd) && (this.nCm = (this.nCm || 0) + 1) % this.op.traba === 0)) { this.cerrado = true; setTimeout(() => this.alCerrar?.('se trabó'), 300); return; }
     if (this.op.reinicia && !/^(AT|ST)/.test(cmd) && (this.cuenta = (this.cuenta || 0) + 1) % this.op.reinicia === 0) { this.reset(); setTimeout(() => this.alRecibir?.(`\r\r${this.op.dice}\r\r>`), 10); return; }
     const eco = this.s.eco ? cmd + '\r' : '';
     const r = this.responder(cmd);
@@ -178,9 +183,10 @@ export class ElmSimulado {
       if ((m = /^CP([0-9A-F]{2})$/.exec(a))) { s.cp = m[1]; return 'OK'; }
       if ((m = /^CAF([01])$/.exec(a))) { s.caf = m[1] === '1'; return 'OK'; }
       if ((m = /^CFC([01])$/.exec(a))) { s.cfc = m[1] === '1'; return 'OK'; }
+      if (this.op.sordo && /^C[FM][0-9A-F]{3,8}$/.test(a)) { s.sordo = true; return 'OK'; }
       if ((m = /^CF([0-9A-F]{3}|[0-9A-F]{8})$/.exec(a))) { s.cf = parseInt(m[1], 16); return 'OK'; }
       if ((m = /^CM([0-9A-F]{3}|[0-9A-F]{8})$/.exec(a))) { s.cm = parseInt(m[1], 16); return 'OK'; }
-      if ((m = /^CRA([0-9A-FX]{3}|[0-9A-FX]{8})?$/.exec(a))) { if (clon) return '?'; s.cf = m[1] ? parseInt(m[1], 16) : null; s.cm = m[1] ? 0x1fffffff : null; return 'OK'; }
+      if ((m = /^CRA([0-9A-FX]{3}|[0-9A-FX]{8})?$/.exec(a))) { if (this.op.sinCra ?? clon) return '?'; s.cf = m[1] ? parseInt(m[1], 16) : null; s.cm = m[1] ? 0x1fffffff : null; return 'OK'; }
       if ((m = /^ST([0-9A-F]{2})$/.exec(a))) { s.st = parseInt(m[1], 16); return 'OK'; }
       if ((m = /^FCSH([0-9A-F]+)$/.exec(a))) { if (clon) return '?'; s.fcsh = m[1]; return 'OK'; }
       if ((m = /^FCSD([0-9A-F]+)$/.exec(a))) { if (clon) return '?'; s.fcsd = m[1]; return 'OK'; }
@@ -254,6 +260,7 @@ export class ElmSimulado {
   }
   pasa(rx) {
     const s = this.s, n = parseInt(rx, 16);
+    if (s.sordo) return false;
     if (s.cf == null || s.cm == null) return rx.length === 3 ? n >= 0x7e8 && n <= 0x7ef : /^18DAF1/.test(rx);
     return (n & s.cm) === (s.cf & s.cm);
   }
