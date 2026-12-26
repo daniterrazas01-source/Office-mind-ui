@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { DROIDES, esDeTerrazas, repartir, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma, TERMINAL_DROIDES } from '../src/droides.js';
 
 const CLAVES = ['r2d2', 'c3po', 'k2so', 'ig11', 'bd1', 'chopper'], ids = (n) => Array.from({ length: n }, (_, i) => 'a' + (i + 1));
@@ -21,6 +22,18 @@ test('quien ya empezó se queda como empezó, aunque lleguen o se vayan otros', 
 });
 test('primero trabaja el que lleva más descansando', () => {
   assert.ok([...repartir(ids(2), new Map(), ['bd1', 'r2d2']).values()].includes('bd1'));
+});
+test('si un droide ya no es del equipo, su agente toma a otro del equipo', () => {
+  const v = repartir(ids(4), new Map([['a1', 'r2d2'], ['a2', '']]), ['bb9f', 'c3po']);
+  assert.ok(![...v.values()].includes('r2d2')); assert.equal(cuantos(v), 2);
+});
+test('en la oficina nadie se repite: los agentes del Taller 2 y los de limpieza son distintos', () => {
+  const pagina = readFileSync(new URL('../oficina.html', import.meta.url), 'utf8');
+  const equipo = [...pagina.match(/const EQUIPO_DROIDES = \[([^\]]*)\]/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]);
+  const limpian = [...pagina.match(/const LIMPIA = \[([\s\S]*?)\n\];/)[1].matchAll(/nombre: '([^']+)'/g)].map((m) => m[1]);
+  assert.equal(equipo.length, 7); assert.ok(limpian.includes('R2-D2'));
+  const todos = equipo.map((k) => DROIDES[k].nombre).concat(limpian, 'BB-8');
+  assert.equal(new Set(todos).size, todos.length);
 });
 test('solo para las sesiones de Terrazas', () => {
   assert.equal(esDeTerrazas({ equipo: 'Claude en la nube', dispositivo: 'nube' }), true);

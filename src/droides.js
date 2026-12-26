@@ -149,14 +149,16 @@ function gonk(p) {
   const a = lado ? x + lado * 2 : x; R(a - 4, h + 4, 8, 3, K); ojo(p, a - 3, h + 5, 1, 1, '#ff8f3a'); ojo(p, a - 1, h + 5, 2, 1, Math.floor(t * 3 + s * 7) % 2 ? '#5dff7a' : '#1f5a2a'); ojo(p, a + 2, h + 5, 1, 1, '#7fe7ff');
   R(a - 3, h + 10, 2, 2, K); R(a + 1, h + 10, 2, 2, K); R(x - 3, h - 2, 3, 3, K); R(x - 2, h - 1, 1, 1, L);
 }
-function bb9e(p) {
+function bbNegro(p, placa) {
   const { R, K, x, y, lado, dir, camina, giro, t, s, disco } = p, C = '#3a3f4b', L = '#6b7386', cy = y - 7;
   sombra(p, 7); disco(x, cy, 7, K); disco(x, cy, 6, C); R(x - 4, cy - 4, 4, 1, L);
-  for (let i = 0; i < 3; i++) { const f = ((camina ? giro / 14 : 0) + i / 3 + 0.12) % 1, u = (f * 2 - 1), w = Math.round(4 * Math.cos(u * 1.4)); if (Math.abs(u) > 0.85 || w < 1) continue; const px = Math.round(x + (lado || 1) * u * 6), py = lado ? cy : Math.round(cy + (dir === 'arriba' ? -1 : 1) * u * 6); R((lado ? px : x) - (w >> 1), (lado ? cy : py) - 1, w, 3, '#aab4c6'); R((lado ? px : x), (lado ? cy : py), 1, 1, C); }
+  for (let i = 0; i < 3; i++) { const f = ((camina ? giro / 14 : 0) + i / 3 + 0.12) % 1, u = (f * 2 - 1), w = Math.round(4 * Math.cos(u * 1.4)); if (Math.abs(u) > 0.85 || w < 1) continue; const px = Math.round(x + (lado || 1) * u * 6), py = lado ? cy : Math.round(cy + (dir === 'arriba' ? -1 : 1) * u * 6); R((lado ? px : x) - (w >> 1), (lado ? cy : py) - 1, w, 3, placa); R((lado ? px : x), (lado ? cy : py), 1, 1, C); }
   const h = y - 13, d = x + (camina ? lado * 1 : Math.round(Math.sin(t * 0.8 + s * 8) * 0.8));
-  R(d - 3, h - 6, 7, 2, K); R(d - 5, h - 4, 11, 5, K); R(d - 3, h - 5, 7, 2, C); R(d - 4, h - 3, 9, 3, C); R(d - 3, h - 5, 5, 1, L); R(d - 4, h - 1, 9, 1, '#aab4c6'); R(d + 2, h - 9, 1, 4, L);
+  R(d - 3, h - 6, 7, 2, K); R(d - 5, h - 4, 11, 5, K); R(d - 3, h - 5, 7, 2, C); R(d - 4, h - 3, 9, 3, C); R(d - 3, h - 5, 5, 1, L); R(d - 4, h - 1, 9, 1, placa); R(d + 2, h - 9, 1, 4, L);
   if (dir !== 'arriba') { const o = d + lado * 2; R(o - 1, h - 4, 3, 3, K); ojo(p, o, h - 3, 1, 1, '#ff3a3a'); if (!lado) ojo(p, d + 3, h - 3, 1, 1, '#ff8f8f'); }
 }
+const bb9e = (p) => bbNegro(p, '#aab4c6');
+const bb9f = (p) => bbNegro(p, '#d23b45');                                       // su gemelo, con las placas rojas de la Primera Orden
 function deo(p) {
   const { R, K, x, y, lado, dir, camina, giro, teclea, t, s, disco } = p, B = '#eef1ea', S = '#b7c2b4', V = '#3f7d56', V2 = '#6fae82', O = '#2b2f36';
   sombra(p, lado ? 7 : 5);
@@ -255,6 +257,7 @@ export const DROIDES = {
   droideka: { nombre: 'Droideka', color: '#a5713f', w: 23, h: 23, pinta: droideka, es: 'Droide destructor', de: 'Rueda hecho bola y trabaja con su escudo.' },
   gonk:     { nombre: 'Gonk',     color: '#b4ba95', w: 15, h: 22, pinta: gonk,     es: 'Droide de energía', de: 'La cajita con patas que camina diciendo «gonk».' },
   bb9e:     { nombre: 'BB-9E',    color: '#6b7386', w: 15, h: 22, pinta: bb9e,     es: 'Droide de la Primera Orden', de: 'El primo malo de BB-8.' },
+  bb9f:     { nombre: 'BB-9F',    color: '#d23b45', w: 15, h: 22, pinta: bb9f,     es: 'Droide de la Primera Orden', de: 'El gemelo de BB-9E, con las placas rojas.' },
   deo:      { nombre: 'D-O',      color: '#6fae82', w: 14, h: 28, pinta: deo,      es: 'Droide de una rueda', de: 'El «cara de cono» de El ascenso de Skywalker: su cabeza es un cono y camina en una sola rueda.' },
   wed15:    { nombre: 'WED-15',   color: '#d98a2e', w: 19, h: 25, pinta: treadwell, es: 'Droide Treadwell de mantenimiento', de: 'El de orugas y ojos de binocular que arreglaba todo en la granja de Luke.' },
 };

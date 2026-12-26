@@ -1274,7 +1274,7 @@ function estacionTunel(clave){
     const luz = viaja || llego ? (Math.floor(t * 6) % 2 ? '#7fe7ff' : '#2a4a5a') : sin ? (Math.floor(t * 2) % 2 ? '#5dff7a' : '#1f5a2a') : '#26332a';
     R(x + 9, y + 19, 4, 4, K); R(x + 10, y + 20, 2, 2, luz);
     if (sin){ R(x + 11, y - 6, 1, 6, K); R(x + 6, y - 6, 5, 4, K); R(x + 7, y - 5, 4, 2, '#ff5b5b'); }                                    // banderita: hay correo
-    const viejos = pendientesLimpieza().porLugar['t/' + clave] || 0;                                                                     // lo que ya se quedó de más: lo recoge WED-15
+    const viejos = pendientesLimpieza().porLugar['t/' + clave] || 0;                                                                     // lo que ya se quedó de más: lo recoge R2-D2
     for (let i = 0, n = Math.min(9, Math.ceil(viejos / 5)); i < n; i++){ const px = x - 2 + (i % 3) * 6, py = y + 21 - Math.floor(i / 3) * 3 + (i % 3 === 1 ? 1 : 0); R(px, py, 7, 4, K); R(px + 1, py + 1, 5, 2, ['#f7f3ea', '#e2b84a', '#ff8f6b', '#7fe7ff'][(i * 3 + i % 2) % 4]); }
   });
 }
@@ -1390,7 +1390,7 @@ function lavadora(k, x0, yb, t){
 }
 
 /* ---------- Taller 1: la casa de los droides de la oficina ----------
-   A la izquierda, contra la pared, el rack donde duermen los de limpieza (WED-15 y MSE-6); enfrente la compactadora, que usan los
+   A la izquierda, contra la pared, el rack donde duermen los de limpieza (R2-D2 y MSE-6); enfrente la compactadora, que usan los
    tres, y a su derecha la tarima con los cubos de hoy. BB-8 se recarga en su base y se arregla en la máquina de reparación.
    Medidas de antes. */
 const DROIDE = { id: 'droide-bb8', nombre: 'BB-8' };
@@ -1596,7 +1596,7 @@ function alas(){
    acabar regresan. No tiene puerta: se entra y se sale nada más por su terminal, que está donde estaba la puerta, y de cada alcoba
    sale un riel del color de su droide que llega hasta ahí. En medio, el holograma de la estación: abajo trae un foquito por droide,
    prendido el que anda trabajando. Hasta abajo, la boca del hangar con su escudo. Medidas de antes. */
-const EQUIPO_DROIDES = ['r2d2', 'c3po', 'k2so', 'r3a2', 'bb9e', 'chopper', 'deo'];   // quiénes son (de DROIDES); caben siete: los cuatro primeros van en la pared
+const EQUIPO_DROIDES = ['bb9f', 'c3po', 'k2so', 'r3a2', 'bb9e', 'chopper', 'deo'];   // quiénes son (de DROIDES); caben siete: los cuatro primeros van en la pared
 const ALCOBAS = alcobas(EQUIPO_DROIDES.length), RIELES = rieles(EQUIPO_DROIDES.length);
 const ASTROS = [];                                                     // ya creados, en el mismo orden
 const T2X = TERMINAL_DROIDES.x, T2Y = TERMINAL_DROIDES.plataforma;
@@ -1658,7 +1658,7 @@ function terminalDroides(){
     R(x0, 1456, 35, 3, '#4b515e'); R(x0, 1456, 35, 1, '#a5adba'); R(T2X - 9, 1457, 19, 2, K); R(T2X - 8, 1457, 17, 1, luz);
     R(x0 - 1, 1487, 37, 3, K); for (let i = 0; i < 9; i++) R(x0 + i * 4, 1488, Math.min(4, 35 - i * 4), 1, i % 2 ? '#14171e' : ab > 0.05 ? '#7fe7ff' : '#e6c229');
     if (sin){ R(x0 + 2, 1449, 1, 7, K); R(x0 + 3, 1449, 6, 4, K); R(x0 + 3, 1450, 5, 2, '#ff5b5b'); }                                                          // banderita: hay correo
-    const viejos = pendientesLimpieza().porLugar['t/taller 2'] || 0;                                                                                           // lo que se quedó de más: lo recoge WED-15
+    const viejos = pendientesLimpieza().porLugar['t/taller 2'] || 0;                                                                                           // lo que se quedó de más: lo recoge R2-D2
     for (let i = 0, n = Math.min(6, Math.ceil(viejos / 5)); i < n; i++){ const px = T2X + 13 + (i % 2) * 5, py = 1489 - Math.floor(i / 2) * 3; R(px, py, 7, 4, K); R(px + 1, py + 1, 5, 2, ['#f7f3ea', '#e2b84a', '#ff8f6b', '#7fe7ff'][i % 4]); }
   });
 }
@@ -2684,7 +2684,7 @@ function gafeteDroide(){   // el gafete del droide: solo su nombre y su pila
   if (d.gafete === clave) return;
   d.gafete = clave;
   const el = rolo.elNombre; el.innerHTML = '<span class="nom"></span>'; el.firstChild.textContent = DROIDE.nombre;
-  const p = document.createElement('i'); p.textContent = b + '%'; p.style.color = b < 25 ? '#ff6b5b' : '#5dff7a'; el.appendChild(p);
+  const p = document.createElement('i'); p.textContent = b + '%'; p.style.color = b < 25 ? '#ff6b5b' : '#5dff7a'; p.style.marginLeft = '.4em'; el.appendChild(p);
   el.style.setProperty('--c', '#e8731a');
   rolo.medirNombre = true;
 }
@@ -2849,7 +2849,7 @@ function panelDroide(foco){
   const filas = [['Qué es', 'Droide rodante de limpieza y mantenimiento'], ['Vive en', 'Taller 1'], ['Ahora', ESTADO_DROIDE[d.estado] || 'Patrullando'], ['Batería', Math.round(d.bateria) + '%'],
     ['Rondas de limpieza', rondas(HORARIO).map(horaDeMin).join(', ')], ['Mantenimiento', '1:00 p.m. (10 minutos)'],
     ['Última limpieza', DROIDE_CFG.ultimaLimpieza ? fechaCorta(DROIDE_CFG.ultimaLimpieza) : 'todavía ninguna']];
-  let html = `<p>${esc(DROIDE.nombre)} rueda por toda la oficina, pita y escanea. En sus rondas recoge los avisos de la oficina de más de 4 días y los envíos sueltos de más de 3, y los lleva a la compactadora del Taller 1. Las terminales, las noticias viejas y el Almacén les tocan a WED-15 y MSE-6. Lo que habla de un proyecto protegido nunca lo tira. De noche hiberna en su base.</p>` +
+  let html = `<p>${esc(DROIDE.nombre)} rueda por toda la oficina, pita y escanea. En sus rondas recoge los avisos de la oficina de más de 4 días y los envíos sueltos de más de 3, y los lleva a la compactadora del Taller 1. Las terminales, las noticias viejas y el Almacén les tocan a R2-D2 y MSE-6. Lo que habla de un proyecto protegido nunca lo tira. De noche hiberna en su base.</p>` +
     filas.map(([k, v]) => `<div class="fila"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
   html += `<h4 style="margin:16px 0 8px">Para recoger ahorita (${n})</h4><p class="meta" style="margin:0 0 6px">Sala de Noticias</p>` + listaBasura(b.noticias) + '<p class="meta" style="margin:10px 0 6px">Almacén</p>' + listaBasura(b.almacen);
   html += `<div class="botones"><button class="boton principal" id="droideLimpia"${n ? '' : ' disabled'}>Mandarlo a limpiar ahora</button></div>`;
@@ -2875,16 +2875,16 @@ function panelDroide(foco){
   if (foco === 'papelera') $('droidePapelera').scrollIntoView();
 }
 
-/* ---------- Los droides de limpieza: WED-15 y MSE-6 ----------
+/* ---------- Los droides de limpieza: R2-D2 y MSE-6 ----------
    Viven en el rack del Taller 1, apagados. Cuando hay algo que recoger se prende el foco, despiertan, van por lo suyo, cargan
    a lo más tres cosas, las llevan a la compactadora y se regresan a dormir y a recargarse hasta la siguiente vuelta. Las vueltas se
    reparten en la jornada (src/limpieza.js): no acaban de corrido. No gastan tokens: son puro código de esta página.
-     WED-15 se va por el periférico (su clave guardada sigue siendo 'r2', de cuando lo hacía R2-D2): las terminales, y el piso de Servidores, Cómputo y Cerebro Delta.
+     R2-D2  se va por el periférico: las terminales, y el piso de Servidores, Cómputo y Cerebro Delta.
      MSE-6  corre por los pasillos: lo viejo de Noticias y del Almacén, y el piso de Dibujo y Diseño y del Centro de Pensado.
    No andan de paseo: si no hay nada que recoger, no salen. */
 const LIMPIA = [
-  { id: 'droide-wed', clave: 'r2', nombre: 'WED-15', color: '#d98a2e', vel: 0.62, tubo: true, tira: [13, 96], w: 18, h: 25, cabeza: 28, cuartos: ['servidores', 'computo', 'cerebro'],
-    es: 'Droide Treadwell de mantenimiento', deDonde: 'El de orugas y ojos de binocular que arreglaba las máquinas en la granja de Luke. Aquí se mete por el periférico.', zona: 'Las terminales del periférico, y el piso de Servidores, Cómputo y Cerebro Delta' },
+  { id: 'droide-r2', clave: 'r2', nombre: 'R2-D2', color: '#4f8fe6', vel: 0.62, tubo: true, tira: [13, 96], w: 18, h: 24, cabeza: 26, cuartos: ['servidores', 'computo', 'cerebro'],
+    es: 'Droide astromecánico', deDonde: 'Arturito: en las películas se mete por dentro de la nave a arreglarla. Aquí se mete por el periférico.', zona: 'Las terminales del periférico, y el piso de Servidores, Cómputo y Cerebro Delta' },
   { id: 'droide-mse', clave: 'mse', nombre: 'MSE-6', color: '#9aa3ad', vel: 1.25, tubo: false, tira: [14, 96], w: 18, h: 12, cabeza: 14, cuartos: ['diseno', 'pensado'],
     es: 'Droide ratón', deDonde: 'La cajita con ruedas que corre por los pasillos de la Estrella de la Muerte limpiando y llevando encargos.', zona: 'Sala de Noticias y Almacén, y el piso de Dibujo y Diseño y del Centro de Pensado' },
 ];
@@ -3114,17 +3114,17 @@ function dibujarCarga(carga, x, y){
     else { const c = COLOR_ENVIO[tipo] || (tipo === 'resumen' ? '#c79a5b' : '#f7f3ea'); R(x - 6 + dx, yy, 12, 4, K); R(x - 5 + dx, yy + 1, 10, 2, c); R(x - 5 + dx, yy + 1, 4, 1, '#ffffff'); }
   });
 }
-function dibujarLimpia(a, t){ if (a.limpia.tubo) dibujarWED(a, t); else dibujarMSE(a, t); dibujarEscaner(a, t); }
+function dibujarLimpia(a, t){ if (a.limpia.tubo) dibujarR2(a, t); else dibujarMSE(a, t); dibujarEscaner(a, t); }
 function dibujarEscaner(a, t){                                          // la luz con la que revisa lo que va a recoger
   if (a.fase !== 'trabajando' || a.d.estado !== 'recogiendo') return;
   const x = Math.round(a.x), y = Math.round(a.y), s = a.dir === 'izq' ? -1 : 1, u = Math.round(Math.sin(t * 5) * 4), h = a.limpia.tubo ? 17 : 6;
   g.globalAlpha = 0.35; for (let i = 1; i < 5; i++) R(a.dir === 'arriba' || a.dir === 'abajo' ? x - 1 + u : x + s * (6 + i * 3), a.dir === 'abajo' ? y - 2 + i * 2 : a.dir === 'arriba' ? y - h - i * 3 : y - h + Math.round(u * i / 4), 3, 2, '#7fe7ff'); g.globalAlpha = 1;
 }
-function dibujarWED(a, t){
+function dibujarR2(a, t){
   const d = a.d, duerme = a.fase !== 'caminando' && d.estado === 'dormido', x = Math.round(a.x), y = Math.round(a.y);
-  DROIDES.wed15.pinta(lapizDroide(a, t, { duerme, teclea: a.fase === 'trabajando' && d.estado === 'recogiendo' }));
-  if (d.carga.length && d.estado !== 'tirando'){ const l = a.dir === 'izq' ? 1 : -1; R(x + l * 4 - 7, y - 11, 15, 3, K); R(x + l * 4 - 6, y - 10, 13, 1, '#d6dde6'); dibujarCarga(d.carga, x + l * 4, y - 10); }   // la lleva en su plataforma
-  if (duerme) zetas(x, y - 20, t, a.semilla);
+  DROIDES.r2d2.pinta(lapizDroide(a, t, { duerme, teclea: a.fase === 'trabajando' && d.estado === 'recogiendo' }));
+  if (d.carga.length && d.estado !== 'tirando'){ const h = y + (duerme ? 1 : 0); R(x - 8, h - 25, 17, 3, K); R(x - 7, h - 24, 15, 1, '#d6dde6'); dibujarCarga(d.carga, x, h - 24); }   // la charola, como en la barcaza de Jabba
+  if (duerme) zetas(x, y - 21, t, a.semilla);
 }
 function dibujarMSE(a, t){
   const d = a.d, x = Math.round(a.x), camina = a.fase === 'caminando', duerme = !camina && d.estado === 'dormido', y = Math.round(a.y) - (camina && Math.floor(a.recorrido / 4) % 3 === 0 ? 1 : 0);
@@ -3173,7 +3173,7 @@ try { const v = DEMO ? null : JSON.parse(localStorage.getItem('oficina.droides')
 const guardarDroides = () => { if (!DEMO) try { localStorage.setItem('oficina.droides', JSON.stringify({ de: [...DROIDE_DE], hoja: HOJA_DROIDES })); } catch (e) {} };
 const enAlcoba = a => a.fase === 'trabajando' && a.lugar === a.casaDroide;
 const DICE_DROIDE = { r2d2: ['¡Bip-bup biip!', 'Bip… ¡wuuu!'], c3po: ['¡Estamos perdidos!', 'Domino seis millones de idiomas', '¡Cielos, R2!'], k2so: ['No me gustan nuestras probabilidades', 'Yo no dije nada'], ig11: ['Protocolo de niñera activo', 'Cumplo con mi programación'],
-  bd1: ['¡Bup-biip!', '¿Bu-bup?'], chopper: ['¡Wah wah waah!', '¡Bah bop!'], hk47: ['Afirmación: estoy listo, amo', 'Pregunta: ¿a quién ayudo?'], b1: ['¡Roger, roger!', '¿Y ahora qué hacemos?'], droideka: ['Escudo listo'], gonk: ['Gonk.', 'Gonk… gonk.'], bb9e: ['Bip. Brrr.', '¡Brrr-bop!'], deo: ['Ho-hola. Soy D-O', 'No, gracias', 'Rueda chillona… chillona'], r3a2: ['¡Biiip-bop!', 'Bip… aquí no hace frío'], r5d4: ['Bip… ¡puf!'] };
+  bd1: ['¡Bup-biip!', '¿Bu-bup?'], chopper: ['¡Wah wah waah!', '¡Bah bop!'], hk47: ['Afirmación: estoy listo, amo', 'Pregunta: ¿a quién ayudo?'], b1: ['¡Roger, roger!', '¿Y ahora qué hacemos?'], droideka: ['Escudo listo'], gonk: ['Gonk.', 'Gonk… gonk.'], bb9e: ['Bip. Brrr.', '¡Brrr-bop!'], bb9f: ['Brrr. Bip.', '¡Bop-brrr!'], deo: ['Ho-hola. Soy D-O', 'No, gracias', 'Rueda chillona… chillona'], r3a2: ['¡Biiip-bop!', 'Bip… aquí no hace frío'], r5d4: ['Bip… ¡puf!'] };
 const enTaller = (x, y, dir) => Object.assign(sitio(ALA + Math.floor(x / T), FILA(Math.floor(y / T)), dir, 'taller 2'), { x: OX + x, y: PY(y) });   // un punto de los rieles
 function crearAstros(){
   EQUIPO_DROIDES.forEach((clave, i) => {

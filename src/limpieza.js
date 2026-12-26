@@ -1,4 +1,4 @@
-// Los dos droides de limpieza del Taller 1 (WED-15, que en el código se sigue llamando r2, y MSE-6): qué recoge cada uno y a qué ritmo. Funciones puras, con pruebas.
+// Los dos droides de limpieza del Taller 1 (R2-D2 y MSE-6): qué recoge cada uno y a qué ritmo. Funciones puras, con pruebas.
 //
 // No gastan tokens: todo esto lo calcula la página en el aparato donde está abierta la oficina.
 //   - Terminales del periférico: lo que se mandó por el túnel se queda en el buzón de cada cuarto. Son copias; después de
