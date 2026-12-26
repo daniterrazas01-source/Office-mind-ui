@@ -124,14 +124,17 @@ Cada ala tiene su pasillo de en medio, de arriba a abajo, y tres pisos de cuarto
 
 ### Servidores y Cómputo
 
-Todo se calcula en `sala()` una vez por segundo con los monitos que están en la oficina; las reglas (`repartirRacks`, `medirPotencia`, `origenDe`) están en `src/servidores.js`.
+Todo se calcula en `sala()` una vez por segundo con los monitos que están en la oficina; las reglas (`repartirSala`, `rutaCable`, `medirPotencia`, `origenDe`) están en `src/servidores.js`.
 
 - **Solo cuenta quien trabaja de verdad.** Los que viven en la oficina (DragTree, Calleros, Nitro, Pole…) no salen aquí mientras descansan.
-- **Los 8 racks:** cada monito que trabaja prende uno con su carita y las primeras letras de su nombre; al terminar se apaga. Se llena en su color según su esfuerzo (`capacidadDe`: bajo 20 %, medio 40, alto 60, extra alto 80, máximo o ultracode 100) y desde 70 % (`MUCHO`) se pone morado pixeleado, como el ultracode. Cada quien regresa a su mismo rack; con más de ocho trabajando se comparten. Al picar: la lista y de ahí a la ficha de cada uno.
-- **La pantalla:** quién trabaja, con el color de su rack y su esfuerzo; si alguien renderiza, alterna con una animación de render. La onda es azul claro y toma el color del tipo de trabajo (`TIPOS`, `tipoDeTrabajo`); si hay varios, se turnan.
+- **Los 5 servidores grandes son de las sesiones** (y de los monitos de la oficina que trabajan): cada una prende el suyo con su carita y las primeras letras de su nombre; al terminar se apaga. Se llena en su color según su esfuerzo (`capacidadDe`: bajo 20 %, medio 40, alto 60, extra alto 80, máximo o ultracode 100) y desde 70 % (`MUCHO`) se pone morado pixeleado, como el ultracode.
+- **Los 7 chicos (AG1 a AG7) son de los agentes.** Cuando una sesión pide uno, sale un cable de su servidor grande por el piso (`rutaCable`, `CABLES`), llega al chico y lo prende; los dos quedan del mismo color. Al terminar, el cable se recoge. Si la sesión acaba antes que sus agentes, su servidor sigue prendido y conectado (con tres puntitos, `espera`, si la sesión ya se cerró). Un agente del que no se sabe quién lo pidió prende el suyo en azul claro, sin cable.
+- Cada quien regresa a su mismo servidor (`repartirSala`, `LUGAR_DE`); si no alcanzan, se comparten y se turnan la pantalla. Al picar: la lista, con los agentes debajo de su sesión, y de ahí a la ficha de cada uno.
+- **El aire** (`elAire()`): cuatro abanicos en la pared que da al periférico y su termostato. Giran más rápido y la temperatura sube (`temperatura`: de 18° a 30°) con la potencia.
+- **La pantalla:** quién trabaja, con el color de su servidor y su esfuerzo (los agentes, con el cuadrito más chico); si alguien renderiza, alterna con una animación de render. La onda es azul claro y toma el color del tipo de trabajo (`TIPOS`, `tipoDeTrabajo`); si hay varios, se turnan.
 - **El globo:** la conexión de la oficina (azul bien, rojo sin señal), con un punto por monito trabajando. Al picar: desde dónde se conecta cada quien y si los monitos con horario ya entregaron su nota.
 - **La computadora cuántica:** la potencia, que es la suma del esfuerzo de los que trabajan (cuatro al máximo = 100 %). La columna izquierda dice cuántos trabajan y la derecha la potencia. En azul fijo.
-- **La mesa, las torres, las baterías y los tubos:** una tarjeta por rack; renders y video; racks libres; y cuántos trabajan con cada modelo (H, S, O, F).
+- **La mesa, las torres, las baterías y los tubos:** una tarjeta por servidor (cinco grandes y siete chicas); renders y video; servidores libres (la izquierda, los grandes; la otra, los chicos); y cuántos trabajan con cada modelo (H, S, O, F).
 
 ### Área de Dibujo y Diseño (antes Estudio de Clipping)
 
@@ -181,7 +184,7 @@ Viven en el **Taller 1**, apagados en un **rack** con una bahía para cada uno (
 | Piso | Servidores, Cómputo y Cerebro Delta | Dibujo y Diseño, y Centro de Pensado |
 
 - **Ritmo** (`cadencia()`): reparte sus vueltas en lo que queda de la jornada, una cada 4 a 30 minutos; nunca acaban de corrido. Sin nada que recoger, o con la oficina cerrada, duermen. No andan de paseo.
-- **La basura del piso** (`MIGAS`: papeles, bocetos, cables, pelusa, vasos) sale solo donde alguien está trabajando de verdad, y en Servidores y Cómputo según los racks prendidos. Máximo 4 por cuarto y 14 en total.
+- **La basura del piso** (`MIGAS`: papeles, bocetos, cables, pelusa, vasos) sale solo donde alguien está trabajando de verdad, y en Servidores y Cómputo según los servidores prendidos. Máximo 4 por cuarto y 14 en total.
 - **Con la página cerrada** no se dibujan, pero al abrirla se ponen al día con las vueltas que alcanzaban en horario de oficina (`vueltasMientras()`, máximo 2 días).
 - **Qué se borra**: lo de las terminales y Noticias son copias (el resumen original sigue en el Almacén). Los resúmenes del Almacén pasan por la papelera y se rescatan 7 días. Lo que menciona un proyecto protegido no lo tocan.
 - **Es por aparato**: la memoria está en `localStorage` (`oficina.limpieza`). La página web no puede borrar de `monitos.json` (rama `datos`), que guarda los últimos 30 resúmenes de cada monito.
