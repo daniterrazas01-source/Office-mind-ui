@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "test:escaner": "node --test escaner/test/*.test.mjs",
     "oficina": "node collector/recolector.mjs --servir",
     "demo": "node collector/recolector.mjs --servir --demo"
   }

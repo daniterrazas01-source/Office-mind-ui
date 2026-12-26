@@ -1,0 +1,72 @@
+// Arranque y navegación.
+import { h, vaciar, icono, num, AJUSTES, pedirDatos, cerrarHoja, cerrarHojas, avisar } from './base.js';
+import { S, nombreCarro, conectado, conectar } from './sesion.js';
+import { cargar } from '../motor/dtc.js';
+import { inicio, demo } from './inicio.js';
+import { enVivo } from './vivo.js';
+import { codigos } from './codigos.js';
+import { modulos } from './modulos.js';
+import { mas, tituloMas } from './mas.js';
+import { cargarTorque } from './propias.js';
+import { colorBarra, eventos } from './nativo.js';
+import { unir } from './revision.js';
+
+const RUTAS = { inicio: ['Inicio', inicio], vivo: ['En vivo', enVivo], codigos: ['Códigos', codigos], modulos: ['Módulos', modulos], mas: ['Más', mas] };
+const cab = h('header.cabecera'), pag = h('main.pagina'), nav = h('nav.nav', { 'aria-label': 'Secciones' });
+let salir = null, ruta = 'inicio';
+
+export function ir(r, atras = false) {
+  if (!atras && r !== ruta) history.pushState(r, '');
+  ruta = r;
+  salir?.();
+  const [a, b] = r.split('/');
+  vaciar(pag); pag.scrollTop = 0;
+  salir = RUTAS[a][1](pag, b) || null;
+  if (typeof salir !== 'function') salir = null;
+  pintaCab(); pintaNav();
+}
+export function sinConexion(z, texto) {
+  z.append(h('div.vacia', texto ? h('p', texto) : null, h('p', 'Conéctate al carro para usar esta parte.'), h('div.acciones', { estilo: 'justify-content:center' }, h('button.boton.principal', { alTocar: () => ir('inicio') }, 'Conectar'), h('button.boton', { alTocar: demo }, 'Usar un carro simulado'))));
+  const q = S.al('estado', () => { if (!z.isConnected) return q(); if (conectado()) { q(); ir(ruta, true); } });
+  return q;
+}
+const volt = h('span.volt');
+function pintaCab() {
+  const [a, b] = ruta.split('/');
+  const nivel = conectado() ? 'bien' : S.estado === 'desconectado' ? '' : 'aviso';
+  const est = conectado() ? (S.demo ? 'Demostración' : 'Conectado') : S.estado === 'desconectado' ? 'Sin conexión' : S.estado === 'sin-carro' ? 'El carro no contesta' : 'Conectando';
+  vaciar(cab, b ? h('button.redondo', { 'aria-label': 'Atrás', alTocar: () => history.back() }, icono('atras')) : null,
+    h('div.titulo', h('h1', b ? tituloMas(b) : a === 'inicio' ? (S.carro && conectado() ? nombreCarro() : 'Sonda') : RUTAS[a][0]), h('div.sub', a === 'inicio' || !conectado() ? est : `${nombreCarro()}${S.demo ? ', simulado' : ''}`)), conectado() ? volt : null, h('span.foco', { clase: nivel, title: est }));
+  volt.textContent = S.volt == null ? '' : `${num(S.volt, 1)} V`;
+}
+function pintaNav() {
+  const a = ruta.split('/')[0], n = { codigos: S.codigos ? unir(S.codigos).length : 0, modulos: S.modulos ? S.modulos.reduce((t, m) => t + m.codigos.length, 0) : 0 };
+  vaciar(nav, Object.entries(RUTAS).map(([k, [t]]) => h('button', { 'aria-current': k === a ? 'page' : null, alTocar: () => ir(k) }, icono(k), t, n[k] ? h('span.cuenta', String(n[k])) : null)));
+}
+export function aplicarTema() {
+  const claro = AJUSTES.tema === 'sol' || (AJUSTES.tema === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.dataset.tema = claro ? 'sol' : 'cabina';
+  const color = claro ? '#e6ebfa' : '#121d52';
+  document.querySelector('meta[name=theme-color]').content = color;
+  colorBarra(color, claro);
+}
+
+/** Android llama aquí con el botón de atrás. Devuelve false si ya no hay a dónde regresar. */
+globalThis.__atras = () => { if (cerrarHoja()) return true; if (ruta !== 'inicio') { ruta.includes('/') ? ir('mas') : ir('inicio'); return true; } return false; };
+addEventListener('popstate', (e) => { if (cerrarHoja()) { history.pushState(ruta, ''); return; } ir(e.state || 'inicio', true); });
+eventos.al('error', (t) => avisar(t, 'grave'));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHoja(); });
+
+aplicarTema();
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', aplicarTema);
+document.getElementById('app').append(cab, pag, nav);
+S.al('estado', () => { if (S.estado === 'desconectado') cerrarHojas(); pintaCab(); pintaNav(); });
+S.al('carro', () => { cargarTorque(); pintaCab(); });
+S.al('codigos', pintaNav); S.al('modulos', pintaNav);
+let u = 0; S.al('valores', () => { if (Date.now() - u > 1000) { u = Date.now(); volt.textContent = S.volt == null ? '' : `${num(S.volt, 1)} V`; } });
+cargar(pedirDatos).catch(() => {});
+cargarTorque();
+history.replaceState('inicio', '');
+ir('inicio');
+const d = new URLSearchParams(location.search).get('demo');
+if (d) conectar('demo', d, d);

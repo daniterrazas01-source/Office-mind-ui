@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cobalto">#121D52</color>
+    <style name="Tema" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/cobalto</item>
+        <item name="android:statusBarColor">@color/cobalto</item>
+        <item name="android:navigationBarColor">@color/cobalto</item>
+    </style>
+</resources>
