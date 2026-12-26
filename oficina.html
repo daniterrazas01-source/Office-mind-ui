@@ -364,24 +364,24 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=96';
-import { estadoDemo } from './src/demo.js?v=96';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=96';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=96';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=96';
-import { nombreDeSesion } from './src/nombres.js?v=96';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=96';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=96';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=96';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=96';
-import { deLaTableta } from './src/dragtree.js?v=96';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=96';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=96';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=96';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=96';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=96';
-import { fuentes } from './src/lecturas.js?v=96';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=96';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=97';
+import { estadoDemo } from './src/demo.js?v=97';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=97';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=97';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=97';
+import { nombreDeSesion } from './src/nombres.js?v=97';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=97';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=97';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=97';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=97';
+import { deLaTableta } from './src/dragtree.js?v=97';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=97';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=97';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=97';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=97';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=97';
+import { fuentes } from './src/lecturas.js?v=97';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=97';
 (() => {
 'use strict';
 
@@ -391,7 +391,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '96';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '97';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -637,8 +637,12 @@ const LUGARES = {
     L(19, 19, 'arriba', { oy: 6, sentado: true }),
     L(17, 19, 'arriba', { oy: 6, sentado: true }),
     L(20, 19, 'arriba', { oy: 6, sentado: true }),
-    L(27, 18, 'abajo', { sentado: true, puf: '#2bb3a3' }),
-    L(29, 18, 'abajo', { sentado: true, puf: '#f2c230' }),
+    L(27, 19, 'arriba', { ox: -3, oy: 6, sentado: true }),            // el tercero, junto a la planta, viendo a la maquinita morada
+    L(28, 19, 'arriba', { ox: -3, oy: 6, sentado: true }),
+    L(26, 19, 'arriba', { ox: -3, oy: 6, sentado: true }),
+    L(29, 19, 'arriba', { ox: -3, oy: 6, sentado: true }),
+    L(27, 17, 'abajo', { sentado: true, puf: '#2bb3a3' }),
+    L(29, 17, 'abajo', { sentado: true, puf: '#f2c230' }),
     L(25, 16, 'arriba', {}),
   ],
   'calleros': [
@@ -728,8 +732,12 @@ const LUGARES = {
     L(60, 70, 'arriba', { oy: 6, sentado: true }),                     // el sillón extra
     L(61, 70, 'arriba', { oy: 6, sentado: true }),
     L(62, 70, 'arriba', { oy: 6, sentado: true }),
-    L(56, 66, 'der', { sentado: true, puf: '#e08a5f' }),
-    L(56, 68, 'der', { sentado: true, puf: '#5f9ea0' }),
+    L(56, 65, 'abajo', { ox: 3, oy: -15, sentado: true }),             // el grande, de frente, junto al refri
+    L(57, 65, 'abajo', { ox: 2, oy: -15, sentado: true }),
+    L(55, 65, 'abajo', { ox: 4, oy: -15, sentado: true }),
+    L(58, 65, 'abajo', { ox: 1, oy: -15, sentado: true }),
+    L(56, 67, 'der', { sentado: true, puf: '#e08a5f' }),               // los pufs, a los lados del futbolito
+    L(62, 67, 'izq', { sentado: true, puf: '#5f9ea0' }),
     L(59, 66, 'abajo'),                                                // jugando futbolito
     L(59, 69, 'arriba'),
     L(61, 65, 'arriba'),                                               // haciendo un café
@@ -2490,7 +2498,7 @@ function estudioClipping(){
     for (let i = 0; i < 14; i++) R(932 + i * 6, y + (i % 2), 2, 2, COLOR_CLIP[(i + Math.floor(t)) % COLOR_CLIP.length]);
   });
   bloquear(59, 64, 62, 64);
-  mueble(64 * T + 15, (t) => {                                         // el refri y la barra de café, de roble con cubierta blanca
+  mueble(64 * T + 8, (t) => {                                          // el refri y la barra de café, de roble con cubierta blanca
     R(944, 1012, 16, 28, K); R(945, 1013, 14, 26, '#3a4250'); R(945, 1013, 14, 1, '#7c8596'); R(947, 1015, 10, 20, '#16202c');
     for (let f = 0; f < 3; f++) for (let i = 0; i < 3; i++) R(948 + i * 3, 1016 + f * 7, 2, 4, COLOR_CLIP[(f * 4 + i) % COLOR_CLIP.length]);
     for (let f = 0; f < 3; f++) R(947, 1020 + f * 7, 10, 1, '#59617a'); g.globalAlpha = 0.2 + 0.05 * Math.sin(t * 2); R(947, 1015, 10, 20, '#9fd8ff'); g.globalAlpha = 1; R(957, 1022, 1, 8, '#c9ced6');
@@ -2522,7 +2530,17 @@ function estudioClipping(){
   };
   bloquear(56, 71, 58, 71); sillon(890, '#b9b2a4', ['#e08a5f', '#3f5f78']);
   bloquear(60, 71, 62, 71); sillon(954, '#4f7a80', ['#ffd34d', '#e9e5da']);
-  planta(55, 64, MACETA_CLARA);
+  bloquear(55, 64, 58, 64);
+  mueble(64 * T + 12, () => {                                          // el grande: de cuatro, de frente, con la misma tela y base de roble
+    const x = 880, tela = '#4a6b8a', claro = tono(tela, 22), oscuro = tono(tela, -30);
+    R(x + 4, 1040, 2, 3, K); R(x + 62, 1040, 2, 3, K); R(x, 1019, 68, 22, K);
+    R(x + 1, 1020, 66, 9, tela); R(x + 1, 1020, 66, 1, claro);         // respaldo
+    R(x + 5, 1029, 58, 8, claro); R(x + 5, 1029, 58, 1, tono(tela, 40)); R(x + 1, 1037, 66, 3, ROBLE_OSCURO); R(x + 1, 1037, 66, 1, ROBLE);
+    for (const k of [19, 34, 49]){ R(x + k, 1021, 1, 8, oscuro); R(x + k, 1029, 1, 8, tela); }
+    for (const bx of [x + 1, x + 63]){ R(bx, 1023, 4, 14, oscuro); R(bx, 1023, 4, 1, claro); }
+    R(x + 7, 1024, 8, 6, '#e08a5f'); R(x + 7, 1024, 8, 1, tono('#e08a5f', 26)); R(x + 53, 1024, 8, 6, '#e9e5da'); R(x + 53, 1024, 8, 1, '#ffffff');
+  });
+  planta(63, 64, MACETA_CLARA);
   zonaLectura(1104, 1066, 128, 134, 'Edición de video: la estación azul', () => mensaje('Edición de video', 'La estación azul del Área de Dibujo y Diseño: dos computadoras para editar y una pantalla que va corriendo el video. Aquí se sientan las sesiones que editan videos, clips o fondos animados.'));
   zonaLectura(1104, 1200, 128, 180, 'Higgsfield: la estación de imagen y video con IA', () => mensaje('Higgsfield', 'La estación de Higgsfield: cuatro computadoras para generar imagen y video con IA. En su pantalla se ve cómo la imagen va saliendo del ruido. Aquí se sientan las sesiones que están usando Higgsfield.'));
   zonaLectura(1120, 1456, 112, 144, 'Renderizado: la estación lila', () => mensaje('Renderizado', 'La estación de Renderizado del Área de Dibujo y Diseño: dos computadoras, la granja de render y su pantalla, donde se ve cómo se va pintando el modelo. Aquí se sientan las sesiones que hacen render, 3D o que están exportando un video.'));
@@ -3509,16 +3527,19 @@ function construirMuebles(){
     R(468, 228, 8, 7, '#0b0b14'); R(469 + Math.floor(t * 4) % 6, 230 + Math.floor(t * 3) % 3, 2, 2, cols[Math.floor(t * 2) % 4]);
     R(467, 238, 10, 4, '#3d2463'); R(469, 238, 1, 2, '#d24040'); R(472, 239, 2, 1, '#ffd34d'); R(475, 239, 1, 1, '#5dff7a');
   });
-  bloquear(17, 20, 20, 20);
-  mueble(19 * T + 2, () => {                                           // segundo sillón, de espaldas, frente al primero: los cojines
-    R(271, 304, 66, 12, K); R(272, 305, 64, 10, '#3f6fb0'); R(272, 305, 64, 1, '#5f8fd0');
-    R(288, 305, 1, 10, '#335a90'); R(304, 305, 1, 10, '#335a90'); R(320, 305, 1, 10, '#335a90');
-  });
-  mueble(20 * T + 15, () => {                                          // respaldo y brazos (delante de quien se sienta)
-    R(271, 314, 66, 13, K); R(272, 315, 64, 11, '#36609a'); R(272, 315, 64, 1, '#4f7fc0'); R(272, 324, 64, 2, '#284a78');
-    R(267, 304, 6, 23, K); R(268, 305, 4, 21, '#284a78'); R(335, 304, 6, 23, K); R(336, 305, 4, 21, '#284a78');
-    R(278, 311, 8, 5, '#f2c230'); R(322, 311, 8, 5, '#d97757');
-  });
+  const deEspaldas = (x, c) => {                                       // sillón de cuatro visto por atrás: los cojines y, delante de quien se sienta, el respaldo y los brazos
+    mueble(19 * T + 2, () => {
+      R(x + 4, 304, 66, 12, K); R(x + 5, 305, 64, 10, c.asiento); R(x + 5, 305, 64, 1, c.luz);
+      for (const k of [21, 37, 53]) R(x + k, 305, 1, 10, c.costura);
+    });
+    mueble(20 * T + 15, () => {
+      R(x + 4, 314, 66, 13, K); R(x + 5, 315, 64, 11, c.respaldo); R(x + 5, 315, 64, 1, c.filo); R(x + 5, 324, 64, 2, c.brazo);
+      for (const bx of [x, x + 68]){ R(bx, 304, 6, 23, K); R(bx + 1, 305, 4, 21, c.brazo); }
+      R(x + 11, 311, 8, 5, c.cojines[0]); R(x + 55, 311, 8, 5, c.cojines[1]);
+    });
+  };
+  bloquear(17, 20, 20, 20); deEspaldas(267, { asiento: '#3f6fb0', luz: '#5f8fd0', costura: '#335a90', respaldo: '#36609a', filo: '#4f7fc0', brazo: '#284a78', cojines: ['#f2c230', '#d97757'] });   // frente al rojo
+  bloquear(26, 20, 29, 20); deEspaldas(408, { asiento: '#7d57bd', luz: '#a07fdc', costura: '#654499', respaldo: '#6b479f', filo: '#8f69cb', brazo: '#4e3379', cojines: ['#2bb3a3', '#f2c230'] });   // frente a la maquinita
   planta(16, 20); planta(30, 20);
 
   /* Pasillo */

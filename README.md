@@ -90,7 +90,7 @@ Si una sesión o un monito está usando un agente (subagente), el agente sale co
 
 ### Detalles de Descanso y de la Oficina Terrazas
 
-**Descanso** tiene dos sillones frente a frente, con la mesita en medio (el rojo de arriba y uno azul de espaldas abajo): ocho lugares para que los que descansan se sienten y no anden por cualquier lado.
+**Descanso** tiene dos sillones frente a frente, con la mesita en medio (el rojo de arriba y uno azul de espaldas abajo), y uno morado junto a la planta, frente a la maquinita: doce lugares para que los que descansan se sienten y no anden por cualquier lado.
 
 La **Oficina Terrazas** es mitad programador, mitad mecánico (`estanteArchivos()`, `tableroHerramientas()`, `escritorioTerrazas()`, `tallerDragTree()`):
 
@@ -151,7 +151,7 @@ Desde el 22 de diciembre el espacio abierto son **cuatro estaciones**, cada una 
 - **Diseño** (`diseno aux 2`, verde): dos computadoras con tableta de dibujo, el muro de ideas, la impresora de pósters y su pantalla (`teleArte()`) con dos pufs. Dibujo, logos, fotografía y diseño en general.
 - **Higgsfield** (`centro de diseno`, grafito): cuatro computadoras de imagen y video con IA; en las pantallas la imagen va saliendo del ruido (`ruido()`, `generadorIA()`). Cualquier sesión que use Higgsfield se sienta aquí: el aviso (`relevo/oficina_aviso.py`) manda «Creando con Higgsfield» cuando usa sus herramientas. Su pantalla (`teleIA()`) queda abajo de las mesas, donde estaba el set de pantalla verde.
 - **Renderizado** (`diseno aux 3`, lila; antes Diseño aux 3): dos computadoras, la granja de render y su pantalla (`teleRender()`). Render y exportar videos. Se baja por un paso ancho sin puerta; el pedazo de pasillo 5 que quedaba en medio ya es parte del área y un muro (columna 68, filas 87–89) lo separa del periférico, así que **toda el área tiene una sola entrada**, la del periférico.
-- **Lounge de diseño** (`lounge de diseno`): pegado al periférico de arriba. Sillones, pufs, futbolito, refri y barra de café.
+- **Lounge de diseño** (`lounge de diseno`): pegado al periférico de arriba. Tres sillones (uno de cuatro, junto al refri, y dos de tres), dos pufs, futbolito, refri y barra de café: doce lugares para sentarse, más el banco del Ayudante.
 - Los muebles son `mesaEdicion()` (roble con patas de metal y dos pantallas delgadas; lo que hay encima cambia según la estación), la silla `moderna`, `letreroEstacion()` (mampara de tablillas con el nombre) y las alfombras de `alfombrasClipping()`.
 - **Área de Diseño 3D** (`diseno 3d`, terracota; `salaTresD()`): donde estaba Este 2, unida al área por un paso de tres casillas (columna 54, filas 72–74). Este 2 y Este 4 van **volteados de tamaño** en el mapa (`if (lado === 1)`): arriba el grande, abajo Este 4, chico y en obra. Ya no tiene puerta al pasillo 4, así que toda el área sigue con una sola entrada. Es un cuarto aparte para la luz.
   - Se modela en dos computadoras (`mesa3D()`) y se ve en la pantalla (`tele3D()`): primero los alambres, luego las caras. Las piezas (`PIEZAS`, `pieza3D()`) son las mismas en las pantallas, las impresoras y la mesa.
