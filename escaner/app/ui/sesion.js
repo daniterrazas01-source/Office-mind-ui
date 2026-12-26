@@ -33,7 +33,7 @@ export async function conectar(tipo, dir, nombre) {
     await elm.tarea(() => elm.iniciar(paso), 9);
     if (S.demo) elm.pausa = 0; else cuidar(elm);
     S.volt = await elm.tarea(() => elm.voltaje(), 9).catch(() => null);
-    registrar('Adaptador', `${elm.version} ${elm.stn || ''} ${S.volt ?? '?'} V`);
+    registrar('Adaptador', `${t.modo || ''}, ${elm.version} ${elm.stn || ''} ${S.volt ?? '?'} V`);
     if (tipo !== 'demo') guardar('ultimo', S.dir);
     nativo.despierta(true);
     await conectarCarro();
@@ -74,6 +74,7 @@ async function reconectar() {
   const yo = turno, { tipo, dir } = S.dir, { protoCarro: proto, cap } = S.elm, previo = S.obd;
   const seguidos = cortes.filter((t) => Date.now() - t < 120000).length;
   if (seguidos === 1) avisar('Se cortó la conexión. Reconectando sola…', 'aviso');
+  if (seguidos === 3) S.emitir('cortes', seguidos);
   const ESPERAS = [700, 1500, 2500, 3500, 5000, 5000];
   for (let i = 0; i < ESPERAS.length && seguidos < 7; i++) {
     cambia({ reconectando: i + 1 });
@@ -92,7 +93,7 @@ async function reconectar() {
       S.elm = elm;
       S.obd = cuidarObd(Object.assign(new Obd(elm), { pids: previo.pids, porEcu: previo.porEcu, directo: previo.directo }));
       vigilar(elm);
-      registrar('Reconectó', `intento ${i + 1}, el carro ${contesta ? 'contesta' : 'no contesta'}`);
+      registrar('Reconectó', `intento ${i + 1}, ${t.modo || ''}, el carro ${contesta ? 'contesta' : 'no contesta'}`);
       cambia({ reconectando: 0 });
       vivo.arrancar();
       return;
@@ -204,18 +205,25 @@ export const vivo = {
   arrancar() { this._ciclo(S.elm); },
   parar(conservar = false) { this.activo = false; this.valores = {}; S.emitir('valores', {}); if (!conservar) { this.nulas.clear(); this.historia.clear(); } },
   async _ciclo(elm) {
-    let n = 0, t0 = performance.now(), lect = 0, mudo = 0;
+    let n = 0, t0 = performance.now(), lect = 0, mudo = 0, ultimaVida = Date.now();
     // Apagaron el carro: mejor sin datos que con datos viejos.
     const callado = async () => {
       if (++mudo === 3) { registrar('Silencio en vivo, se restablece el adaptador'); anexar(elm, 12); await elm.tarea(() => elm.restablecer(), 0).catch(() => {}); }
       if (mudo <= 5) return;
       if (mudo === 6) { this.valores = {}; S.emitir('valores', {}); avisar('El carro dejó de contestar. Revisa que la llave siga en ON.', 'aviso'); }
-      await new Promise((r) => setTimeout(r, 1500));
+      if (Date.now() - ultimaVida > 10 * 60000) { registrar('Se desconecta sola', '10 minutos sin respuesta del carro'); desconectar(); avisar('Me desconecté: el carro lleva 10 minutos apagado y el escáner gasta batería.', 'aviso'); return; }
+      // Al carro se le pregunta de vez en cuando; mientras, el voltaje lo contesta el puro escáner y mantiene viva la línea.
+      for (let i = 0; i < 8 && !elm.cerrado && S.elm === elm; i++) { S.volt = await elm.tarea(() => elm.voltaje(), 0).catch(() => S.volt); await new Promise((r) => setTimeout(r, 200)); }
     };
     this.activo = true;
     while (this.activo && S.elm === elm && !elm.cerrado) {
       const ids = new Set();
       for (const s of this.quien.values()) for (const i of s) { const c = CALCULADAS[i]; if (c) c.usa.forEach((x) => ids.add(x)); else ids.add(i); }
+      // Nadie está mirando: se sigue leyendo un par de datos. Hay clones que tiran el Bluetooth si la línea se calla.
+      const solo = !ids.size;
+      // Si hay un escaneo en marcha la línea ya está ocupada: no hace falta y solo lo haría más lento.
+      if (solo && performance.now() - elm.finOtro < 500) { await new Promise((r) => setTimeout(r, 200)); continue; }
+      if (solo) { ids.add('rpm'); ids.add('velocidad'); }
       const pids = new Set(), extras = [];
       for (const i of ids) {
         const s = SENALES[i];
@@ -223,17 +231,16 @@ export const vivo = {
       }
       if (!pids.size && !extras.length) {
         n++;
-        if (!ids.size) await new Promise((r) => setTimeout(r, 300));
-        if (n % 6 === 0) S.volt = await elm.tarea(() => elm.voltaje(), 0).catch(() => S.volt);
+        S.volt = await elm.tarea(() => elm.voltaje(), 0).catch(() => S.volt);
         this._avisar();
-        await new Promise((r) => setTimeout(r, 30));
+        await new Promise((r) => setTimeout(r, 150));
         continue;
       }
       try {
         const lista = [...pids];
         for (let i = 0; i < lista.length; i += 6) {
           const m = await elm.tarea(() => S.obd.leer(lista.slice(i, i + 6)), 0);
-          if (m.size) mudo = 0;
+          if (m.size) { mudo = 0; ultimaVida = Date.now(); }
           const v = Obd.valores(m);
           for (const [p, b] of m) for (const [id] of PIDS[p]?.slice(1) || []) if (v[id] === undefined && b.length) this.nulas.add(id);
           Object.assign(this.valores, v);
@@ -248,6 +255,7 @@ export const vivo = {
         await callado();
         await new Promise((r) => setTimeout(r, 300));
       }
+      if (solo) await new Promise((r) => setTimeout(r, 180));
       n++;
       const t = performance.now();
       if (t - t0 > 1500) { this.ritmo = lect / ((t - t0) / 1000); t0 = t; lect = 0; S.emitir('ritmo', this.ritmo); latir(!S.demo); }

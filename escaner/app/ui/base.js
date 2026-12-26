@@ -83,4 +83,5 @@ export function convertir(v, u) {
 export async function pedirDatos(ruta) { const r = await fetch(new URL('../datos/' + ruta, import.meta.url)); if (!r.ok) throw new Error('No se encontraron los datos ' + ruta); return r.json(); }
 
 /** Emisor mínimo de eventos. */
-export class Emisor { #m = new Map(); al(ev, f) { (this.#m.get(ev) || this.#m.set(ev, new Set()).get(ev)).add(f); return () => this.#m.get(ev).delete(f); } emitir(ev, x) { for (const f of [...(this.#m.get(ev) || [])]) f(x); } }
+export class Emisor { #m = new Map(); al(ev, f) { (this.#m.get(ev) || this.#m.set(ev, new Set()).get(ev)).add(f); return () => this.#m.get(ev).delete(f); } emitir(ev, x) { for (const f of [...(this.#m.get(ev) || [])]) try { f(x); } catch (e) { Emisor.alFallar(ev, e); } } }
+Emisor.alFallar = (ev, e) => console.error(ev, e);

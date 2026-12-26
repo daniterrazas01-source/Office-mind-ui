@@ -45,6 +45,7 @@ export class Elm {
     this.ultimoTiempo = 0;
     this.pausa = 0;       // Respiro entre comandos, en ms: los clones se ahogan sin él.
     this.fin = 0;
+    this.finOtro = 0;     // Último comando que no fue de datos en vivo.
     this.enVivo = true;
     this.listo = false;   // Ya está configurado (sin eco, con encabezados).
     this.sucio = false;   // Una respuesta no llegó: puede aparecer tarde y cruzarse con la siguiente.
@@ -128,7 +129,7 @@ export class Elm {
         reloj = setTimeout(() => { this.pend = null; no(new ErrorElm('tiempo')); }, ms);
         Promise.resolve(this.t.escribir(texto)).catch(() => { this.pend = null; no(new ErrorElm('cerrado')); });
       });
-    } finally { clearTimeout(reloj); this.ultimoTiempo = Date.now() - t0; this.fin = performance.now(); }
+    } finally { clearTimeout(reloj); this.ultimoTiempo = Date.now() - t0; this.fin = performance.now(); if (!this.enVivo) this.finOtro = this.fin; }
   }
   /** Después de un silencio: interrumpe lo que esté haciendo y espera a que vuelva a tomar el paso. */
   async #resincronizar() {

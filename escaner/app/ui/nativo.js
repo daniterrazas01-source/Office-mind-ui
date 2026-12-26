@@ -12,6 +12,10 @@ export const puede = { bt: esApp, wifi: esApp, ble: esApp, serial: hayWebSerial 
 export const permisoBt = () => (N ? N.permisoBt() : false);
 export const listaBt = () => (N ? JSON.parse(N.listaBt()) : []);
 export const buscarBt = (si) => N?.buscarBt(si);
+/** Otras apps de OBD2 instaladas: si corren por detrás le quitan el Bluetooth a esta. */
+export const otrasApps = () => (N?.otrasApps ? JSON.parse(N.otrasApps()) : []);
+export const ajustesApp = (p) => N?.ajustesApp?.(p);
+export const porQueAbrio = () => (N?.porQueAbrio ? N.porQueAbrio() : 'navegador');
 export const ajustesBt = () => N?.ajustesBt();
 export const despierta = (si) => (N ? N.despierta(si) : si ? navigator.wakeLock?.request('screen').catch(() => {}) : null);
 export const colorBarra = (c, claro) => N?.colorBarra(c, claro);
@@ -41,7 +45,7 @@ export function abrir(tipo, dir) {
     const t = { escribir: (s) => N.escribir(s), cerrar: () => { quitar.forEach((f) => f()); N.desconectar(); }, alRecibir: null, alCerrar: null };
     let abierto = false;
     quitar.push(eventos.al('dato', (s) => t.alRecibir?.(s)));
-    quitar.push(eventos.al('conectado', () => { abierto = true; si(t); }));
+    quitar.push(eventos.al('conectado', (modo) => { abierto = true; t.modo = modo; si(t); }));
     quitar.push(eventos.al('cerrado', (motivo) => { quitar.forEach((f) => f()); if (abierto) t.alCerrar?.(motivo); else no(new Error((motivo || 'No se pudo conectar con el adaptador.').split('|')[0])); }));
     N.conectar(tipo, dir);
   });

@@ -26,10 +26,12 @@ import java.util.UUID;
 /** Una conexión con el escáner: Bluetooth clásico, BLE o WiFi. */
 @SuppressLint("MissingPermission")
 abstract class Enlace {
-    interface Oyente { void conectado(); void dato(String s); void cerrado(String motivo); }
+    interface Oyente { void conectado(String modo); void dato(String s); void cerrado(String motivo); }
 
     final Oyente oyente;
     private boolean cerrado;
+    /** La cerró el usuario, no se cayó. */
+    volatile boolean suelta;
     Enlace(Oyente o) { oyente = o; }
 
     abstract void abrir();
@@ -40,9 +42,12 @@ abstract class Enlace {
     /** Cierra una sola vez y avisa el motivo. */
     final void cerrar(String motivo) {
         synchronized (this) { if (cerrado) return; cerrado = true; }
+        suelta = motivo == null;
         soltar();
         oyente.cerrado(motivo);
     }
+    /** Cómo se abrió, para el registro. */
+    String modo() { return ""; }
     static void callar(Closeable c) { try { if (c != null) c.close(); } catch (IOException e) { /* ya estaba cerrado */ } }
 
     static Enlace crear(Context c, String tipo, String dir, Oyente o) {
@@ -56,6 +61,7 @@ abstract class Enlace {
     // ── Lo común de un flujo de bytes ─────────────────────────────────
     private abstract static class Flujo extends Enlace {
         InputStream en; OutputStream sal;
+        volatile long desde;
         Flujo(Oyente o) { super(o); }
         abstract void conectar() throws IOException;
         abstract String excusa();
@@ -64,7 +70,8 @@ abstract class Enlace {
                 @Override public void run() {
                     try { conectar(); } catch (Exception e) { cerrar(excusa()); return; }
                     if (!vivo()) { soltar(); return; }
-                    oyente.conectado();
+                    desde = System.currentTimeMillis();
+                    oyente.conectado(modo());
                     byte[] b = new byte[1024];
                     try {
                         for (int n; (n = en.read(b)) >= 0;) if (n > 0) oyente.dato(new String(b, 0, n, "ISO-8859-1"));
@@ -82,20 +89,26 @@ abstract class Enlace {
     private static final class Clasico extends Flujo {
         static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
         /** La forma de conectar que funcionó la última vez: al reconectar se empieza por ella. */
-        private static volatile int buena = 0;
+        private static volatile int buena = -1;
+        private static final String[] MODOS = { "seguro", "no seguro", "canal 1" };
+        private int usada;
         final BluetoothAdapter a; final BluetoothDevice d; volatile BluetoothSocket s;
         Clasico(BluetoothAdapter a, BluetoothDevice d, Oyente o) { super(o); this.a = a; this.d = d; }
         @Override void conectar() throws IOException {
             a.cancelDiscovery();
             IOException ultimo = null;
+            // Vinculado: primero el modo seguro, que es el que usan Torque y Car Scanner.
+            if (buena < 0) buena = d.getBondState() == BluetoothDevice.BOND_BONDED ? 0 : 1;
             // Muchos clones no publican bien su servicio: por eso el tercer intento va directo al canal 1.
             for (int k = 0; k < 3 && vivo(); k++) {
                 int i = (buena + k) % 3;
                 try {
-                    s = i == 0 ? d.createInsecureRfcommSocketToServiceRecord(SPP) : i == 1 ? d.createRfcommSocketToServiceRecord(SPP) : (BluetoothSocket) d.getClass().getMethod("createRfcommSocket", int.class).invoke(d, 1);
+                    s = i == 0 ? d.createRfcommSocketToServiceRecord(SPP) : i == 1 ? d.createInsecureRfcommSocketToServiceRecord(SPP) : (BluetoothSocket) d.getClass().getMethod("createRfcommSocket", int.class).invoke(d, 1);
                     s.connect();
                     en = s.getInputStream(); sal = s.getOutputStream();
-                    buena = i;
+                    buena = usada = i;
+                    // Los clones necesitan un momento entre aceptar la conexión y el primer comando.
+                    try { Thread.sleep(500); } catch (InterruptedException e) { /* sigue */ }
                     return;
                 } catch (IOException e) { ultimo = e; callar(s); } catch (Exception e) { ultimo = new IOException(e); }
                 try { Thread.sleep(300); } catch (InterruptedException e) { break; }
@@ -103,7 +116,12 @@ abstract class Enlace {
             throw ultimo != null ? ultimo : new IOException("cancelado");
         }
         @Override String excusa() { return "El escáner no aceptó la conexión. Revisa que tenga luz, que ninguna otra app (como Torque) lo esté usando, y que esté vinculado en Bluetooth."; }
-        @Override void soltar() { callar(s); }
+        @Override String modo() { return MODOS[usada]; }
+        @Override void soltar() {
+            // Si duró poco, la próxima vez se prueba con otra forma de conectar.
+            if (desde > 0 && System.currentTimeMillis() - desde < 90000 && !suelta) buena = (usada + 1) % 3;
+            callar(s);
+        }
     }
 
     // ── WiFi ──────────────────────────────────────────────────────────
@@ -145,7 +163,7 @@ abstract class Enlace {
                 }
                 @Override public void onMtuChanged(BluetoothGatt x, int mtu, int st) { if (st == BluetoothGatt.GATT_SUCCESS) trozo = Math.max(20, mtu - 3); x.discoverServices(); }
                 @Override public void onServicesDiscovered(BluetoothGatt x, int st) { if (!elegir(x)) cerrar("Este dispositivo BLE no parece un escáner OBD2."); }
-                @Override public void onDescriptorWrite(BluetoothGatt x, BluetoothGattDescriptor q, int st) { if (!listo) { listo = true; oyente.conectado(); } }
+                @Override public void onDescriptorWrite(BluetoothGatt x, BluetoothGattDescriptor q, int st) { if (!listo) { listo = true; oyente.conectado("BLE"); } }
                 @Override public void onCharacteristicChanged(BluetoothGatt x, BluetoothGattCharacteristic k) {
                     byte[] v = k.getValue();
                     try { if (v != null) oyente.dato(new String(v, "ISO-8859-1")); } catch (java.io.UnsupportedEncodingException e) { throw new AssertionError(e); }
@@ -169,7 +187,7 @@ abstract class Enlace {
                 w.setWriteType((w.getProperties() & BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE) != 0 ? BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE : BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT);
                 x.setCharacteristicNotification(avisa, true);
                 BluetoothGattDescriptor q = avisa.getDescriptor(CCCD);
-                if (q == null) { listo = true; oyente.conectado(); return true; }
+                if (q == null) { listo = true; oyente.conectado("BLE"); return true; }
                 q.setValue((avisa.getProperties() & BluetoothGattCharacteristic.PROPERTY_NOTIFY) != 0 ? BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE : BluetoothGattDescriptor.ENABLE_INDICATION_VALUE);
                 return x.writeDescriptor(q);
             }

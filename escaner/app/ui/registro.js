@@ -1,7 +1,8 @@
 // Bitácora que sobrevive a cerrar la app: qué pasó con la conexión y los últimos comandos antes de cada corte.
-import { leer, guardar } from './base.js';
+import { leer, guardar, Emisor } from './base.js';
+import { eventos, porQueAbrio } from './nativo.js';
 
-export const VERSION = '1.1';
+export const VERSION = '1.2';
 const l = leer('registro', []);
 export function registrar(que, detalle = '') {
   l.push(`${new Date().toISOString().slice(0, 19).replace('T', ' ')} ${que}${detalle ? ': ' + detalle : ''}`);
@@ -19,6 +20,13 @@ export const textoRegistro = () => [`Sonda ${VERSION}`, navigator.userAgent, '',
 
 // Si la app se cerró de golpe a media sesión, queda escrito.
 const latido = leer('latido', null);
-registrar('Abre la app', VERSION);
-if (latido && Date.now() - latido < 20000) registrar('La sesión anterior se cortó porque la app se reinició');
+/** La app se reinició a media sesión: hay que volver a conectar sin que el usuario haga nada. */
+export const seReinicio = !!latido && Date.now() - latido < 30000;
+registrar('Abre la app', `${VERSION}, ${porQueAbrio()}${seReinicio ? '. SE REINICIÓ A MEDIA SESIÓN' : ''}`);
+eventos.al('sistema', (t) => registrar('Android', t));
+const vistos = new Set();
+const error = (de, e) => vistos.has(de + e) || vistos.add(de + e) && registrar(`Error en ${de}`, String(e?.stack || e).split('\n').slice(0, 3).join(' < ').slice(0, 300));
+Emisor.alFallar = (ev, e) => { console.error(ev, e); error(`pantalla (${ev})`, e); };
+addEventListener('error', (e) => error('la app', e.error || e.message));
+addEventListener('unhandledrejection', (e) => { if (!e.reason?.id) error('la app', e.reason); });
 export const latir = (si) => guardar('latido', si ? Date.now() : null);

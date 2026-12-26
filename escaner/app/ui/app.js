@@ -1,6 +1,6 @@
 // Arranque y navegación.
-import { h, vaciar, icono, num, AJUSTES, pedirDatos, cerrarHoja, cerrarHojas, avisar } from './base.js';
-import { S, nombreCarro, conectado, conectar } from './sesion.js';
+import { h, vaciar, icono, num, AJUSTES, pedirDatos, cerrarHoja, cerrarHojas, avisar, hoja, leer } from './base.js';
+import { S, nombreCarro, conectado, conectar, vivo } from './sesion.js';
 import { cargar } from '../motor/dtc.js';
 import { inicio, demo } from './inicio.js';
 import { enVivo } from './vivo.js';
@@ -8,7 +8,9 @@ import { codigos } from './codigos.js';
 import { modulos } from './modulos.js';
 import { mas, tituloMas } from './mas.js';
 import { cargarTorque } from './propias.js';
-import { colorBarra, eventos } from './nativo.js';
+import { colorBarra, eventos, compartir } from './nativo.js';
+import { seReinicio, textoRegistro } from './registro.js';
+import { otraApp } from './inicio.js';
 import { unir } from './revision.js';
 
 const RUTAS = { inicio: ['Inicio', inicio], vivo: ['En vivo', enVivo], codigos: ['Códigos', codigos], modulos: ['Módulos', modulos], mas: ['Más', mas] };
@@ -36,7 +38,7 @@ function pintaCab() {
   const nivel = S.reconectando ? 'aviso' : conectado() ? 'bien' : S.estado === 'desconectado' ? '' : 'aviso';
   const est = S.reconectando ? 'Reconectando…' : conectado() ? (S.demo ? 'Demostración' : 'Conectado') : S.estado === 'desconectado' ? 'Sin conexión' : S.estado === 'sin-carro' ? 'El carro no contesta' : 'Conectando';
   vaciar(cab, b ? h('button.redondo', { 'aria-label': 'Atrás', alTocar: () => history.back() }, icono('atras')) : null,
-    h('div.titulo', h('h1', b ? tituloMas(b) : a === 'inicio' ? (S.carro && conectado() ? nombreCarro() : 'Sonda') : RUTAS[a][0]), h('div.sub', a === 'inicio' || !conectado() || S.reconectando ? est : `${nombreCarro()}${S.demo ? ', simulado' : ''}`)), conectado() ? volt : null, h('span.foco', { clase: nivel, title: est }));
+    h('div.titulo', h('h1', b ? tituloMas(b) : a === 'inicio' ? (S.carro && conectado() ? nombreCarro() : 'Sonda') : RUTAS[a][0]), h('div.sub', a === 'inicio' || !conectado() || S.reconectando ? est + (conectado() && !S.reconectando && vivo.ritmo > 0.5 ? `, ${num(vivo.ritmo)} lecturas por segundo` : '') : `${nombreCarro()}${S.demo ? ', simulado' : ''}`)), conectado() ? volt : null, h('span.foco', { clase: nivel, title: est }));
   volt.textContent = S.volt == null ? '' : `${num(S.volt, 1)} V`;
 }
 function pintaNav() {
@@ -62,11 +64,14 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', aplicarTe
 document.getElementById('app').append(cab, pag, nav);
 S.al('estado', () => { if (S.estado === 'desconectado') cerrarHojas(); pintaCab(); pintaNav(); });
 S.al('carro', () => { cargarTorque(); pintaCab(); });
-S.al('codigos', pintaNav); S.al('modulos', pintaNav);
+S.al('codigos', pintaNav); S.al('ritmo', () => { const e = cab.querySelector('.sub'); if (e && ruta === 'inicio' && conectado() && !S.reconectando) e.textContent = `${S.demo ? 'Demostración' : 'Conectado'}, ${num(vivo.ritmo)} lecturas por segundo`; }); S.al('modulos', pintaNav);
 let u = 0; S.al('valores', () => { if (Date.now() - u > 1000) { u = Date.now(); volt.textContent = S.volt == null ? '' : `${num(S.volt, 1)} V`; } });
 cargar(pedirDatos).catch(() => {});
 cargarTorque();
 history.replaceState('inicio', '');
 ir('inicio');
+S.al('cortes', () => hoja('El escáner se sigue cortando', h('p', 'Ya se cortó tres veces seguidas. La app lo sigue intentando sola.'), otraApp(), h('p', 'Mándame el registro: ahí dice qué lo está cortando.'), h('button.boton.principal', { alTocar: () => compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, 'Compartir registro')));
+const antes = leer('ultimo', null);
+if (seReinicio && antes?.dir) conectar(antes.tipo, antes.dir, antes.nombre);
 const d = new URLSearchParams(location.search).get('demo');
 if (d) conectar('demo', d, d);

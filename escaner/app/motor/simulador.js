@@ -128,6 +128,7 @@ export class ElmSimulado {
    *   ahoga: ms que se queda mudo cuando dos computadoras le mandan mensajes largos a la vez
    *   aguante: comandos seguidos sin respiro (menos de 15 ms entre uno y otro) antes de tirar el Bluetooth
    *   reinicia: cada cuántas peticiones al carro se reinicia solo y olvida su configuración
+   *   duerme: ms de silencio antes de tirar el Bluetooth
    *   ceaPegado: acepta ATCEAxx pero no ATCEA, así que se queda en subdirecciones
    */
   constructor(carro, op = {}) {
@@ -142,6 +143,7 @@ export class ElmSimulado {
     // Un carácter suelto interrumpe lo que esté haciendo, como en el ELM327 de verdad.
     if (!/\r/.test(txt)) { if (this.mudo) { clearTimeout(this.mudo); this.mudo = null; setTimeout(() => !this.cerrado && this.alRecibir?.('STOPPED\r\r>'), 5); } return; }
     const cmd = txt.replace(/[\r\n\s]/g, '').toUpperCase();
+    if (this.op.duerme) { clearTimeout(this.sueño); this.sueño = setTimeout(() => { if (this.cerrado) return; this.cerrado = true; this.alCerrar?.(); }, this.op.duerme); }
     if (this.op.aguante) {
       const t = performance.now();
       this.racha = t - (this.libre || 0) < 15 ? (this.racha || 0) + 1 : 0;
@@ -156,7 +158,7 @@ export class ElmSimulado {
     if (this.op.ahoga && this.choque) { this.choque = false; this.mudo = setTimeout(mandar, this.op.ahoga); return; }
     if (pausa) setTimeout(mandar, pausa); else queueMicrotask(mandar);
   }
-  cerrar() { this.cerrado = true; }
+  cerrar() { this.cerrado = true; clearTimeout(this.sueño); }
 
   responder(c) {
     const s = this.s, clon = this.op.clon;

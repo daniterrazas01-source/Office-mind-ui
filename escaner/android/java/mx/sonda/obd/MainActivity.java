@@ -53,10 +53,20 @@ public class MainActivity extends Activity {
     private TextToSpeech voz;
     private ValueCallback<Uri[]> archivo;
     private boolean buscando;
+    /** Sobrevive a que Android recree la pantalla: así se sabe por qué volvió a abrir. */
+    private static String motivo = "arranque normal";
+    private static int veces = 0;
+    private String abrio;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        abrio = veces++ == 0 ? "arranque normal" : motivo;
+        motivo = "Android recreó la pantalla";
+        IntentFilter f = new IntentFilter(BluetoothDevice.ACTION_ACL_CONNECTED);
+        f.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
+        f.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(antena, f, Context.RECEIVER_EXPORTED); else registerReceiver(antena, f);
         web = new WebView(this);
         web.setBackgroundColor(0xFF121D52);
         web.getSettings().setJavaScriptEnabled(true);
@@ -82,6 +92,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         buscar(false);
+        unregisterReceiver(antena);
         Enlace e = enlace; enlace = null;
         if (e != null) e.cerrar(null);
         if (voz != null) voz.shutdown();
@@ -114,11 +125,31 @@ public class MainActivity extends Activity {
             return new WebResourceResponse("text/plain", "utf-8", 404, "No existe", new HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
         }
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) { return !q.getUrl().toString().startsWith(ORIGEN); }
-        @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { recreate(); return true; }
+        @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { motivo = "el visor web se cerró, " + (d.didCrash() ? "tronó" : "faltó memoria"); recreate(); return true; }
     }
     private void emitir(final String tipo, final String json) {
         web.post(new Runnable() { @Override public void run() { web.evaluateJavascript("window.__sonda&&__sonda('" + tipo + "'," + json + ")", null); } });
     }
+
+    @Override protected void onPause() { super.onPause(); emitir("sistema", "\"la app pasó a segundo plano\""); }
+    @Override protected void onResume() { super.onResume(); emitir("sistema", "\"la app volvió al frente\""); }
+
+    /** Lo que Android dice del radio: sirve para saber si se cayó el Bluetooth o solo la app. */
+    private final BroadcastReceiver antena = new BroadcastReceiver() {
+        @Override public void onReceive(Context c, Intent i) {
+            String a = i.getAction(), t;
+            if (BluetoothAdapter.ACTION_STATE_CHANGED.equals(a)) t = "Bluetooth del equipo, estado " + i.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1);
+            else {
+                BluetoothDevice d = i.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                String n = null;
+                try { n = d == null ? null : d.getName(); } catch (SecurityException e) { /* sin permiso */ }
+                t = (BluetoothDevice.ACTION_ACL_CONNECTED.equals(a) ? "radio conectado con " : "radio DESCONECTADO de ") + n;
+                int r = i.getIntExtra("android.bluetooth.device.extra.REASON", -1);
+                if (r >= 0) t += ", razón " + r;
+            }
+            emitir("sistema", JSONObject.quote(t));
+        }
+    };
 
     // ── Permisos ──────────────────────────────────────────────────────
     private String[] permisos() {
@@ -188,13 +219,22 @@ public class MainActivity extends Activity {
             return l.toString();
         }
         @JavascriptInterface public void buscarBt(final boolean si) { enPantalla(new Runnable() { @Override public void run() { buscar(si); } }); }
+        @JavascriptInterface public String porQueAbrio() { return abrio + ", Android " + Build.VERSION.RELEASE + ", " + Build.MODEL; }
+        @JavascriptInterface public String otrasApps() {
+            JSONArray l = new JSONArray();
+            for (String p : new String[] { "org.prowl.torque", "org.prowl.torquefree", "com.ovz.carscanner", "com.pnn.obdcardoctor", "com.pnn.obdcardoctor_full" }) {
+                try { l.put(new JSONObject().put("paquete", p).put("nombre", getPackageManager().getApplicationLabel(getPackageManager().getApplicationInfo(p, 0)).toString())); } catch (PackageManager.NameNotFoundException e) { /* no está */ } catch (JSONException e) { throw new AssertionError(e); }
+            }
+            return l.toString();
+        }
+        @JavascriptInterface public void ajustesApp(String p) { if (p.matches("[A-Za-z0-9._]+")) abre(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + p))); }
         @JavascriptInterface public void ajustesBt() { abre(new Intent(permitido() ? Settings.ACTION_BLUETOOTH_SETTINGS : Settings.ACTION_APPLICATION_DETAILS_SETTINGS, permitido() ? null : Uri.parse("package:" + getPackageName()))); }
 
         @JavascriptInterface public void conectar(final String tipo, final String dir) {
             desconectar();
             final Enlace[] e = new Enlace[1];
             Enlace.Oyente o = new Enlace.Oyente() {
-                @Override public void conectado() { if (enlace == e[0]) emitir("conectado", "true"); }
+                @Override public void conectado(String modo) { if (enlace == e[0]) emitir("conectado", JSONObject.quote(modo)); }
                 @Override public void dato(String s) { if (enlace == e[0]) emitir("dato", JSONObject.quote(s)); }
                 @Override public void cerrado(String m) { if (enlace == e[0]) { enlace = null; emitir("cerrado", JSONObject.quote(m == null ? "" : m)); } }
             };

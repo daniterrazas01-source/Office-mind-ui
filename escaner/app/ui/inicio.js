@@ -42,6 +42,7 @@ function suelto() {
     h('div.centro', conector(), h('h1', { estilo: 'margin-top:14px' }, S.error ? 'No se pudo conectar' : 'Conecta el escáner al carro'),
       S.error ? [h('div.nota.grave', { estilo: 'text-align:left' }, h('p', S.error), S.cortado ? h('ul', h('li', 'Cierra Torque por completo (Forzar detención): si abre en segundo plano, le quita la conexión'), h('li', 'Desconecta el escáner del carro 10 segundos y vuélvelo a poner'), h('li', 'Acerca la tableta: estos escáneres tienen poco alcance')) : null), h('button.boton', { estilo: 'margin-top:12px', alTocar: () => nativo.compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, icono('compartir', 20), 'Compartir registro')] : h('p.suave', 'Enchúfalo debajo del volante y pon la llave en ON. Vincúlalo en el Bluetooth del teléfono con el PIN 1234 o 0000.')),
     h('div',
+      otraApp(),
       u && nativo.esApp ? h('button.boton.principal.grande', { alTocar: () => conectar(u.tipo, u.dir, u.nombre) }, icono('bt'), `Conectar con ${u.nombre}`) : null,
       nativo.esApp ? [lista, h('div.acciones', h('button.boton', { alTocar: buscar }, icono('buscar', 20), 'Buscar escáner'), h('button.boton', { alTocar: () => nativo.ajustesBt() }, 'Vincular uno nuevo'), h('button.boton', { alTocar: wifi }, 'Es WiFi'))] : null,
       nativo.puede.serial ? h('button.boton.principal.grande', { alTocar: () => conectar('serial', null, 'el escáner') }, icono('bt'), 'Conectar escáner') : null,
@@ -97,6 +98,11 @@ function buscar() {
 function wifi() {
   const u = leer('ultimo', {}), i = h('input', { valor: u.tipo === 'wifi' ? u.dir : '192.168.0.10:35000', inputmode: 'url', autocomplete: 'off' });
   const x = hoja('Escáner WiFi', h('p', 'Primero conecta el teléfono a la red WiFi del escáner. Se llama WiFi_OBDII o algo parecido.'), h('label.campo', h('span', 'Dirección y puerto'), i), h('button.boton.principal', { alTocar: () => { x.cerrar(); conectar('wifi', i.value.trim(), 'el escáner WiFi'); } }, 'Conectar'));
+}
+/** Aviso si hay otra app de OBD2 que pueda estar ocupando el escáner. */
+export function otraApp() {
+  const l = nativo.otrasApps();
+  return l.length ? h('div.nota.aviso', { estilo: 'text-align:left' }, h('h3', `Tienes ${l.map((a) => a.nombre).join(' y ')}`), h('p', 'Si está abierta por detrás, le quita el Bluetooth a Sonda. Ciérrala con Forzar detención.'), h('div.acciones', { estilo: 'margin-top:8px' }, l.map((a) => h('button.boton', { alTocar: () => nativo.ajustesApp(a.paquete) }, `Abrir ajustes de ${a.nombre}`)))) : null;
 }
 export function demo() {
   const x = hoja('Carros simulados', h('p.suave', 'Los datos son inventados. Sirven para conocer la app sin estar en el carro.'), h('div.lista', Object.entries(CARROS).map(([id, c]) => h('button', { alTocar: () => { x.cerrar(); conectar('demo', id, c.nombre); } }, h('span.t', h('b', c.nombre), h('span', c.codigos.length ? `Con ${c.codigos.join(', ')}` : 'Sin códigos en el motor')), icono('adelante', 18)))));

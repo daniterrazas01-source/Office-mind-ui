@@ -43,6 +43,10 @@ Lo que se aprendió con un ELM327 mini en un Kia Forte 2018 (la revisión termin
 - En vivo se le habla directo a la computadora que tiene el dato, y en un clon solo se juntan los PID que caben en un cuadro.
 - Hay un respiro entre comandos. Si aun así se corta leyendo en vivo, ese escáner queda marcado y va más despacio.
 - Una respuesta que no llega obliga a retomar el paso antes de seguir; si el chip se reinicia solo, se reconfigura.
+- La línea nunca se queda callada: aunque nadie mire datos, se siguen leyendo RPM y velocidad. Con el carro apagado se
+  pregunta el voltaje, que contesta el puro escáner, y a los 10 minutos la app se desconecta para no gastar batería.
+- El Bluetooth se abre primero en modo seguro (como Torque) y espera medio segundo antes del primer comando. Si una conexión
+  dura menos de 90 segundos, la siguiente prueba otro modo.
 - Un corte de Bluetooth se reconecta solo y retoma el escaneo donde iba. *Más › Registro de conexión* guarda los últimos
   comandos antes de cada corte.
 
