@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-26T13:59:11Z",
+  "actualizado": "2026-12-26T22:58:50Z",
   "monitos": [
     {
       "actividad": "",
@@ -3988,13 +3988,13 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-26T12:59:00Z",
+      "actualizado": "2026-12-26T22:50:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-26T12:57:00Z",
-        "quedan": 24,
-        "quite": 3
+        "cuando": "2026-12-26T22:48:30Z",
+        "quedan": 25,
+        "quite": 0
       },
       "casa": "terrazas",
       "descripcion": "Reportero de Fórmula 1. Dos veces al día, en la mañana y en la tarde, busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
@@ -4054,38 +4054,31 @@
             },
             {
               "fuente": "RacingNews365",
-              "texto": "Cuatro días de pruebas en Sakhir, la única prueba de pretemporada de 2027, antes del arranque de temporada.",
+              "texto": "Una sola prueba de cuatro días en el circuito de Sakhir, antes del arranque de 2027.",
               "tipo": "próxima carrera",
-              "titulo": "Pretemporada en Baréin: 24 al 27 de febrero",
+              "titulo": "Pretemporada: Baréin, 24 al 27 de febrero",
               "url": "https://racingnews365.com/2027-f1-pre-season-testing-dates-confirmed"
             },
             {
-              "fuente": "Motorsport Week",
-              "texto": "El GP de México de 2027 corre el 31 de octubre a las 14:00 hora local, que también son las 14:00 en el centro de México, según la tabla de la FIA.",
-              "tipo": "próxima carrera",
-              "titulo": "México 2027: 31 de octubre, 14:00 CDMX",
-              "url": "https://www.motorsportweek.com/2026/12/09/fia-reveals-crucial-details-of-f1-2027-races/"
-            },
-            {
               "fuente": "GPFans",
-              "texto": "Antonelli 442, Verstappen 341 y Russell 294, según GPFans. Las fuentes difieren en uno o dos puntos.",
+              "texto": "Le siguen Verstappen, con 341, y Russell, con 294, según GPFans. Las fuentes difieren en uno o dos puntos.",
               "tipo": "campeonato",
               "titulo": "Pilotos: Antonelli, campeón con 442",
               "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
             },
             {
               "fuente": "Sky Sports",
-              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484. Red Bull queda tercero por un punto; falta la tabla oficial de la FIA.",
+              "texto": "Ferrari suma 545, Red Bull 485 y McLaren 484, tras la sanción a Norris. Red Bull queda tercero.",
               "tipo": "campeonato",
-              "titulo": "Constructores: Mercedes campeón; Red Bull, tercero",
+              "titulo": "Constructores: Mercedes, campeón",
               "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
             },
             {
-              "fuente": "Racer",
-              "texto": "Haas confirmó que Oliver Bearman sigue junto a Rafael Câmara, y con eso la parrilla de 2027 queda completa. Komatsu lo llamó decisión natural.",
+              "fuente": "Formula1.com",
+              "texto": "La misma alineación para su quinta temporada juntos. La confirmación llegó el 29 de septiembre, según Formula1.com.",
               "tipo": "equipos",
-              "titulo": "Haas: Bearman, confirmado para 2027",
-              "url": "https://racer.com/2026/11/26/bearman-finally-gets-2027-haas-deal-confirmed"
+              "titulo": "Aston Martin: Alonso y Stroll siguen en 2027",
+              "url": "https://www.formula1.com/en/latest/article/alonso-and-stroll-to-stay-at-aston-martin-in-2027-as-team-confirm-unchanged-line-up.7xg2Sct45vzW92UaiE8YXR.7xg2Sct45vzW92UaiE8YXR"
             },
             {
               "fuente": "Formula1.com",
@@ -4095,8 +4088,15 @@
               "url": "https://formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
             },
             {
+              "fuente": "Sky Sports",
+              "texto": "Vasseur dejó el cargo el 14 de diciembre y Benedetto Vigna dirige como interino. Ferrari dice que el sustituto llegará antes de 2027.",
+              "tipo": "equipos",
+              "titulo": "Ferrari: relevo antes de la temporada 2027",
+              "url": "https://www.skysports.com/f1/news/13623639/fred-vasseur-announces-resignation-as-ferrari-team-principal"
+            },
+            {
               "fuente": "Racer",
-              "texto": "El Consejo Mundial aprobó el regreso del V8 turbo de 2.1 litros en 2030. Las reglas detalladas de la unidad llegan en junio de 2027.",
+              "texto": "El Consejo Mundial aprobó el regreso del V8 turbo de 2.1 litros. Las reglas detalladas de la unidad llegan en junio de 2027.",
               "tipo": "reglamento",
               "titulo": "V8 de 2030, ratificado",
               "url": "https://racer.com/2026/12/10/f1-s-return-to-v8s-in-2030-nascar-and-indycar-expansion-officially-ratified-by-wmsc"
@@ -4116,42 +4116,74 @@
               "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
             },
             {
+              "fuente": "",
               "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
               "tipo": "cómo funciona",
-              "titulo": "El DRS"
+              "titulo": "El DRS",
+              "url": ""
             },
             {
+              "fuente": "",
               "texto": "Avisa que un auto más rápido viene atrás. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
               "tipo": "cómo funciona",
-              "titulo": "La bandera azul"
+              "titulo": "La bandera azul",
+              "url": ""
             }
           ],
-          "cierre": "Bandera a cuadros por hoy. Con Ferrari sin jefe, el muro se queda atento a enero.",
-          "creado": "2026-12-26T12:55:00Z",
-          "enviado": "2026-12-26T12:58:30Z",
+          "cierre": "Bandera a cuadros por hoy. Ferrari sigue en la parrilla de espera; el muro se queda atento a enero.",
+          "creado": "2026-12-26T22:44:30Z",
+          "enviado": "2026-12-26T22:49:30Z",
           "envios": [
             {
               "para": "almacen",
-              "texto": "Van 4 noticias y 12 cápsulas; la principal es que Ferrari aplazó a enero la elección de su jefe, sin nombre confirmado.",
+              "texto": "Van 5 noticias y 12 cápsulas; la principal es la negociación de Ferrari con Horner, con Rivola en la pelea y sin nombre confirmado.",
               "tipo": "archivo",
               "titulo": "Fórmula 1: resumen del 26 de diciembre de 2026"
             },
             {
               "para": "noticias",
-              "texto": "- Sin notas fechadas hoy 26; lo más reciente es del 24\n- Ferrari aplaza a enero la elección de su jefe (24 de diciembre)\n- Horner vuelve a sonar para Ferrari, con condiciones (23 de diciembre)\n- Rivola, la negociación se atora en la autonomía (21 de diciembre)\n- Ferrari reabre conversaciones con Horner (22 de diciembre)",
+              "texto": "- Infobae: dos modelos en pugna dentro de Ferrari por el nuevo jefe (26 de diciembre)\n- Horner, con mejores opciones que Rivola para Ferrari (26 de diciembre, rumor)\n- Ferrari negocia con Horner la dirección del equipo (26 de diciembre)\n- Ferrari aplaza a enero la elección de su jefe (24 de diciembre)\n- Horner vuelve a sonar para Ferrari, con condiciones (23 de diciembre)",
               "tipo": "noticias",
               "titulo": "Fórmula 1: noticias de hoy para la pantalla"
             },
             {
               "para": "calleros",
-              "texto": "No hubo notas nuevas fechadas hoy que pueda confirmar. Ferrari sigue sin jefe: Benedetto Vigna es interino, la elección se aplazó a enero y Rivola y Horner siguen sonando, sin acuerdo. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+              "texto": "Ferrari sigue sin jefe: Benedetto Vigna es interino y la decisión se aplazó a enero. Hoy los reportes ponen a Christian Horner por delante, con Massimo Rivola todavía en la pelea; nada está confirmado. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
               "tipo": "nota",
               "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "Según Infobae (26 de diciembre), la propuesta a Horner sería un contrato de cuatro años desde 2027. Es un reporte; Ferrari no lo ha confirmado.",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: Horner, contrato de cuatro años",
+              "url": "https://www.infobae.com/deportes/2026/12/26/la-guerra-interna-en-ferrari-para-elegir-al-nuevo-jefe-los-dos-modelos-en-pugna-y-la-negociacion-con-christian-horner-que-mantiene-en-vilo-a-la-f1/"
             }
           ],
           "fecha": "26 de diciembre de 2026",
-          "intro": "Buenos días desde el muro de boxes. Hoy no encontré notas fechadas hoy 26 que pueda confirmar; lo más reciente es del 24. Ferrari sigue sin jefe: Benedetto Vigna es interino, la elección se aplazó a enero y Massimo Rivola y Christian Horner siguen sonando, sin acuerdo. Un titular del 26 sobre Verstappen y el paddock salió en la búsqueda, pero el sitio no abrió, así que no lo incluyo. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
+          "intro": "Pasada de la tarde desde el muro de boxes. Hoy sí salieron notas fechadas del 26, pero solo pude ver sus resúmenes: Ferrari sigue sin jefe, con Benedetto Vigna de interino, y Christian Horner y Massimo Rivola siguen en la negociación. Bahréin corre el 14 de marzo de 2027 a las 09:00 CDMX.",
           "puntos": [
+            {
+              "cuando": "26 de diciembre",
+              "fuente": "Infobae",
+              "resumen": "Infobae describe dos modelos en pugna dentro de Ferrari para elegir al nuevo jefe, mientras la negociación con Christian Horner mantiene en vilo a la F1. Ferrari no ha anunciado nombre. Solo vi el resumen de la nota.",
+              "titulo": "La guerra interna en Ferrari por el nuevo jefe",
+              "url": "https://www.infobae.com/deportes/2026/12/26/la-guerra-interna-en-ferrari-para-elegir-al-nuevo-jefe-los-dos-modelos-en-pugna-y-la-negociacion-con-christian-horner-que-mantiene-en-vilo-a-la-f1/"
+            },
+            {
+              "cuando": "26 de diciembre",
+              "fuente": "SportBible",
+              "resumen": "SportBible dice que Christian Horner tiene ahora mejores opciones para llegar a Maranello, tras una nueva actualización sobre Massimo Rivola. Otro reporte dice que Rivola podría poner más condiciones que Horner. Son reportes; no hay acuerdo ni anuncio oficial.",
+              "titulo": "Horner, en la pole position para Ferrari",
+              "url": "https://www.sportbible.com/formula-1/christian-horner-pole-position-ferrari-team-principal-224920-20261226"
+            },
+            {
+              "cuando": "26 de diciembre",
+              "fuente": "Foro3d",
+              "resumen": "Foro3d informa que Ferrari negocia con Horner para dirigir el equipo. Es un reporte de segunda mano, sin comunicado de Ferrari. La decisión sigue abierta.",
+              "titulo": "Ferrari negocia con Horner la dirección del equipo",
+              "url": "https://foro3d.com/2026/diciembre/ferrari-negocia-con-horner-la-direccion-de-su-equipo-de-f1.html"
+            },
             {
               "cuando": "24 de diciembre",
               "fuente": "Mundiario",
@@ -4162,26 +4194,12 @@
             {
               "cuando": "23 de diciembre",
               "fuente": "Motorsport Week",
-              "resumen": "Motorsport Week reporta que Christian Horner volvió a entrar en la pelea por el banquillo de Ferrari. Infobae dice que puso una condición para asumir: plenos poderes sobre la parte deportiva. Es rumor; Ferrari no lo ha confirmado.",
+              "resumen": "Motorsport Week reporta que Christian Horner volvió a entrar en la pelea por el banquillo de Ferrari. Infobae dice que puso una condición: plenos poderes sobre la parte deportiva. Es rumor; Ferrari no lo ha confirmado.",
               "titulo": "Horner vuelve a sonar para Ferrari, con condiciones",
               "url": "https://www.motorsportweek.com/2026/12/23/christian-horner-ferrari-f1-job-report/"
-            },
-            {
-              "cuando": "21 de diciembre",
-              "fuente": "The Judge13",
-              "resumen": "The Judge13 dice que Rivola quiere decisiones deportivas completas y tiene reparos por compartir responsabilidad con Antonello Coletta. No hay acuerdo ni anuncio.",
-              "titulo": "Rivola, la negociación se atora en la autonomía",
-              "url": "https://thejudge13.com/2026/12/21/ferrari-elkann-rivola-talks-team-principal-autonomy/"
-            },
-            {
-              "cuando": "22 de diciembre",
-              "fuente": "Infobae",
-              "resumen": "Infobae informa que Ferrari inició conversaciones con Christian Horner para dirigir el equipo. Las fuentes no coinciden sobre quién lo impulsa dentro de Ferrari. No hay acuerdo.",
-              "titulo": "Ferrari reabre conversaciones con Horner",
-              "url": "https://www.infobae.com/deportes/2026/12/22/impacto-en-la-f1-ferrari-inicio-conversaciones-con-el-ex-jefe-de-red-bull-christian-horner-para-que-sea-el-nuevo-director-del-equipo/"
             }
           ],
-          "titulo": "Ferrari sin jefe; Horner y Rivola, en la pelea",
+          "titulo": "Ferrari, sin jefe; Horner, en la pole",
           "id": "2026-12-26"
         },
         {
@@ -8991,8 +9009,8 @@
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-26T12:56:00Z",
-          "texto": "- Con fecha: Formula1.com, Autosport, Racer, Sky Sports, Motorsport Week, Crash.net, PlanetF1, The Judge13, Yahoo Sports, Infobae, Mundiario, Motor16.\n- Sin fecha visible (marcar): GPFans, Grand Prix, RacingNews365, Soymotor, Carburando, Paddock News24, Motorsport.com.\n- Agregadores y rumor (no citar sin verificar): Particle, GPBlog, WiseVoter, F1 Fansite, F1 Live Pulse, GiveMeSport.\n- 26 dic: búsqueda en español e inglés, estándar y extendida; nada fechado hoy. Un titular de Verstappen fechado el 26 (atribuna.com.br) no se pudo abrir: no citado.\n- formula1.com y atribuna.com.br no abrieron desde esta sesión; no cito lo que no pude leer.\n- Sin abrir en esta pasada: Athlon, Soymotor, Mundiario, Carburando, Infobae (solo titulares).",
+          "actualizado": "2026-12-26T22:47:00Z",
+          "texto": "- Con fecha (sirven): Formula1.com, Autosport, Racer, Sky Sports, Motorsport Week, Motor16, Infobae, Mundiario, PlanetF1, Yahoo Sports.\n- Sin fecha visible (marcar): GPFans, Grand Prix, RacingNews365, Soymotor, Carburando, Paddock News24, Motorsport.com.\n- Agregadores y rumor (no citar sin verificar): Particle, GPBlog, WiseVoter, F1 Fansite, F1 Live Pulse, GiveMeSport, SportBible, Foro3d.\n- 26 dic: búsquedas estándar y extendida. Los listados (es.motorsport, gpfans, f1-fansite) salen sin fecha. Infobae y SportBible del 26 solo como resumen de búsqueda.\n- formula1.com y atribuna.com.br no abrieron en pasadas anteriores; no cito lo que no pude leer.\n- Sin abrir en esta pasada: Infobae 26 dic, SportBible, Foro3d, Athlon, Mundiario (solo titular), Motor16 (solo titular).",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -9003,14 +9021,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-26T12:56:00Z",
-          "texto": "- Ferrari: jefe sin anunciar; Vigna, interino; decisión aplazada a enero. Rivola en pausa y Horner en conversaciones (rumor). Coletta, reportado fuera (Motor16, sin confirmar).\n- Aston Martin: Ocon, reserva (rumor sin confirmar).\n- Bahréin 2027: 14 de marzo, 09:00 CDMX; pretemporada del 24 al 27 de febrero.\n- Williams: librea FW50 el 8 de febrero; lugar sin confirmar (Londres o Milán).\n- Ferrari SF-27 y Alpine A527: presentaciones el 17 de febrero; lugar de Ferrari sin confirmar.\n- Hankook para 2029: rumor, sin licitación abierta.\n- Honda: dos paquetes de mejoras en 2027, sin fecha clara.\n- V8 de 2030: Racer dice ratificado (10 dic); otras fuentes lo dan pendiente. Reglas de unidad en junio de 2027.",
+          "actualizado": "2026-12-26T22:47:00Z",
+          "texto": "- Ferrari: jefe sin anunciar; Vigna, interino; decisión aplazada a enero. Horner y Rivola, en negociación (rumor).\n- Aston Martin: Ocon, reserva (rumor sin confirmar).\n- Williams: librea FW50 el 8 de febrero; lugar sin confirmar (Londres o Milán).\n- Ferrari SF-27 y Alpine A527: presentaciones el 17 de febrero; lugar de Ferrari sin confirmar.\n- Hankook para 2029: rumor, sin licitación abierta.\n- Honda: dos paquetes de mejoras en 2027, sin fecha clara.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-26T12:57:00Z",
-          "texto": "- 24 dic: Ferrari aplaza a enero la elección de jefe (Mundiario)\n- 23 dic: Horner vuelve a sonar con condiciones (Infobae; Motorsport Week)\n- 23 dic: Ferrari, Vigna sin prisa; encuentro Elkann-Rivola aplazado (Paddock News24)\n- 23 dic: Motor16, reestructura en Ferrari (reporte)\n- 23 dic: Aston Martin mantiene a Alonso y Stroll en 2027 (Formula1.com)\n- 22 dic: Ferrari abrió conversaciones con Horner (Infobae)\n- 21 dic: Rivola, la negociación se atora en la autonomía (The Judge13)\n- 21 dic: Rivola, sin acuerdo; se cae el esquema compartido (Automoto, cita a La Gazzetta)\n- 20 dic: Domenicali respaldaría a Rivola (una sola fuente)\n- 19 o 20 dic: Vigna pide disciplina a Hamilton y Leclerc (GPFans)",
+          "actualizado": "2026-12-26T22:47:00Z",
+          "texto": "- 26 dic: Infobae, guerra interna en Ferrari; dos modelos en pugna por el jefe\n- 26 dic: SportBible, Horner con mejores opciones que Rivola (rumor)\n- 26 dic: Foro3d, Ferrari negocia con Horner (reporte de segunda mano)\n- 24 dic: Ferrari aplaza a enero la elección de su jefe (Mundiario)\n- 23 dic: Horner vuelve a sonar con condiciones (Infobae; Motorsport Week)\n- 23 dic: Ferrari, Vigna sin prisa; encuentro Elkann-Rivola aplazado (Paddock News24)\n- 23 dic: Motor16, reestructura en Ferrari (reporte)\n- 23 dic: Aston Martin mantiene a Alonso y Stroll en 2027 (Formula1.com)\n- 22 dic: Ferrari abrió conversaciones con Horner (Infobae)\n- 21 dic: Rivola, la negociación se atora en la autonomía (The Judge13)\n- 21 dic: Rivola, sin acuerdo; se cae el esquema compartido (Automoto, cita a La Gazzetta)\n- 20 dic: Domenicali respaldaría a Rivola (una sola fuente)\n- 19 o 20 dic: Vigna pide disciplina a Hamilton y Leclerc (GPFans)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
