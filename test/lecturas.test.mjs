@@ -21,6 +21,12 @@ test('si una dirección falla se usa lo último que se supo, por un rato', async
   assert.equal(await L.traer('x', 'u', { vigente: Infinity }), 'dato');
 });
 
+test('a la que falla no se le insiste en cada vuelta', async () => {
+  let hora = 1000, veces = 0; const L = fuentes(async () => { veces++; throw new Error('429'); }, () => hora);
+  for (const h of [1000, 4000, 9000, 12000]) { hora = h; assert.equal(await L.traer('t', 'u', { cada: 60000 }), null); }
+  assert.equal(veces, 2);
+});
+
 test('lo que cambia poco se pide de vez en cuando; sin dirección no se pide', async () => {
   let hora = 1000, veces = 0; const L = fuentes(async () => ++veces, () => hora);
   for (const h of [1000, 16000, 31000, 61500]) { hora = h; await L.traer('m', 'u', { cada: 60000 }); }

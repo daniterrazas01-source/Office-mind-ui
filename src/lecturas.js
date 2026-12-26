@@ -3,17 +3,19 @@
 //     y, en cuanto llega, avisa (alLlegar) para que entre.
 //   - Lo que cambia poco se pide de vez en cuando (cada).
 //   - Lo último que se supo vale un rato (vigente); después cuenta como que no hay.
+//   - Si una falla no se insiste en cada vuelta: así no atrasa a las que sí contestan.
+const REINTENTO = 10000;
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function fuentes(leer, ahora = Date.now) {
   const todas = new Map();
-  const de = (clave) => { if (!todas.has(clave)) todas.set(clave, { dato: null, t: 0, yendo: null, avisa: null }); return todas.get(clave); };
+  const de = (clave) => { if (!todas.has(clave)) todas.set(clave, { dato: null, t: 0, fallo: -Infinity, yendo: null, avisa: null }); return todas.get(clave); };
   return {
     async traer(clave, url, { cada = 0, paciencia = 8000, vigente = 180000, alLlegar = null } = {}) {
       if (!url) return null;
       const f = de(clave);
-      if (!f.yendo && (!f.t || ahora() - f.t >= cada)) {
-        f.yendo = Promise.resolve().then(() => leer(url)).then((d) => { f.dato = d; f.t = ahora(); return true; }, () => false)
+      if (!f.yendo && (!f.t || ahora() - f.t >= cada) && ahora() - f.fallo >= Math.min(cada, REINTENTO)) {
+        f.yendo = Promise.resolve().then(() => leer(url)).then((d) => { f.dato = d; f.t = ahora(); return true; }, () => { f.fallo = ahora(); return false; })
           .then((bien) => { f.yendo = null; const avisa = f.avisa; f.avisa = null; if (bien && avisa) setTimeout(avisa, 0); return bien; });
       }
       if (f.yendo) {

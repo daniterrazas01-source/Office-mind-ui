@@ -364,24 +364,24 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=100';
-import { estadoDemo } from './src/demo.js?v=100';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=100';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=100';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=100';
-import { nombreDeSesion } from './src/nombres.js?v=100';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=100';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=100';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=100';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=100';
-import { deLaTableta } from './src/dragtree.js?v=100';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=100';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=100';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=100';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=100';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=100';
-import { fuentes } from './src/lecturas.js?v=100';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=100';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=101';
+import { estadoDemo } from './src/demo.js?v=101';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=101';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=101';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=101';
+import { nombreDeSesion } from './src/nombres.js?v=101';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=101';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=101';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=101';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=101';
+import { deLaTableta } from './src/dragtree.js?v=101';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=101';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=101';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=101';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=101';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=101';
+import { fuentes } from './src/lecturas.js?v=101';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=101';
 (() => {
 'use strict';
 
@@ -391,7 +391,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '100';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '101';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -427,9 +427,25 @@ const CADA_SESIONES_MS = 30000; // cada cuánto se pide la lista de sesiones
 const CALLADO_MIN = 10;         // un visitante con más de esto sin actividad ya no trae viñeta, solo duerme
 /* Quiénes son supervisores y cuánto aguanta un visitante: config/oficina.json */
 let CONFIG = { supervisores: [] };
+/* Lo último que se supo (sesiones, noticias y configuración) se queda en el aparato: así la oficina abre de una vez con todos en su lugar
+   y se pone al corriente en cuanto contesta internet. Mientras, el letrero de arriba dice «Conectando…». */
+let hayConfig = false, DE_MEMORIA = false;
+const RECORDADO = {};
+function recordar(que, dato, sello){                   // sello: solo se vuelve a guardar si cambió
+  if (!EN_NUBE || EN_CLAUDE || DEMO || !dato || RECORDADO[que] === sello) return;
+  try { localStorage.setItem('oficina.ultimo.' + que, JSON.stringify(dato)); RECORDADO[que] = sello; } catch (e) {}
+}
+const recuerdo = que => { try { return JSON.parse(localStorage.getItem('oficina.ultimo.' + que) || 'null'); } catch (e) { return null; } };
+function abrirConLoUltimo(){
+  if (!EN_NUBE || EN_CLAUDE || DEMO || location.protocol === 'file:') return;
+  const c = recuerdo('config'), relevo = recuerdo('relevo'), mon = recuerdo('monitos');
+  if (!c || !relevo || !mon) return;                   // la primera vez en este aparato: espera a internet, como siempre
+  CONFIG = c; DE_MEMORIA = true;
+  procesar(ultimosDatos = unirDatos(recuerdo('base'), recuerdo('terrazas'), mon, relevo));
+}
 async function cargarConfig(){
   if (EN_CLAUDE) return;          // dentro de claude.ai los supervisores se eligen en la página
-  try { const c = await leerJSON('config/oficina.json'); if (c && typeof c === 'object') CONFIG = c; } catch (e) {}
+  try { const c = await leerJSON('config/oficina.json'); if (c && typeof c === 'object'){ CONFIG = c; hayConfig = true; recordar('config', c, JSON.stringify(c)); } } catch (e) {}
 }
 const VELOCIDAD = 100;          // pixeles por segundo al caminar
 const AVISO = 0.35;             // segundos con "!" antes de levantarse
@@ -5517,7 +5533,7 @@ function hilosAyuda(t){
   }
 }
 function procesar(datos, fresco = false){               // fresco: trae el aviso de las sesiones recién llegado
-  const ahora = Date.now(), deGolpe = primeraLectura || ACOMODA, regresando = ACOMODA && ACOMODA_DESDE > 0 && ahora - ACOMODA_DESDE < ACOMODA_MAX;
+  const ahora = Date.now(), deGolpe = primeraLectura || ACOMODA, regresando = ACOMODA && (ACOMODA_DESDE > 0 || DE_MEMORIA) && ahora - Math.max(ACOMODA_DESDE, performance.timeOrigin) < ACOMODA_MAX;
   if (datos && Array.isArray(datos.visitas)) VISITAS_DEMO = datos.visitas;
   const conPase = Object.assign({}, datos, { agentes: conVisitas(datos && datos.agentes, EN_CLAUDE && !DEMO ? VISITAS : VISITAS_DEMO, ahora) });   // + las que entraron con pase
   const deSesion = (conPase.agentes || []).filter(esAgenteDeSesion); conPase.agentes = (conPase.agentes || []).filter(r => !esAgenteDeSesion(r));   // los agentes van con su jefe
@@ -5745,11 +5761,25 @@ async function conectarClaude(){
 }
 
 const LECTURAS = fuentes(leerJSON);
+function unirDatos(base, terr, mon, relevo){            // lo que llega de cada lado, en un solo estado
+  const datos = juntar(base || {}, terr);
+  datos.monitos = mon && Array.isArray(mon.monitos) ? mon.monitos : MONITOS_DEMO;   // si falla la lectura, se quedan los que ya había
+  datos.avisos = mon && Array.isArray(mon.avisos) ? mon.avisos : AVISOS_DEMO;
+  datos.envios = mon && Array.isArray(mon.envios) ? mon.envios : ENVIOS_DEMO;
+  datos.visitas = mon && Array.isArray(mon.visitas) ? mon.visitas : VISITAS_DEMO;
+  if (relevo && Array.isArray(relevo.agentes)){                         // el relevo trae las sesiones de todos lados (ver relevo/INSTALAR.md)
+    const ya = new Set(datos.agentes.map(a => String(a.id)));
+    datos.agentes = datos.agentes.concat(relevo.agentes.filter(a => a && !ya.has(String(a.id))).map(a => Object.assign({}, a, { relevo: true })));
+    datos.agentes = deLaTableta(datos.agentes);                         // DragTree, el de la computadora de Terrazas, vive en su oficina
+    if (Array.isArray(relevo.archivos_recientes)) datos.archivos_recientes = datos.archivos_recientes.concat(relevo.archivos_recientes);
+  }
+  return datos;
+}
 async function leerEstado(){
   if (location.protocol === 'file:' || leyendo && Date.now() - leyendo < 40000) return;
   const turno = leyendo = Date.now();
   try {
-    await Promise.race([configLista, new Promise(r => setTimeout(r, 4000))]);
+    if (!DE_MEMORIA) await Promise.race([configLista, new Promise(r => setTimeout(r, 4000))]);
     let datos, llego = 0, fresco = true;
     if (DEMO) datos = estadoDemo();
     else if (EN_CLAUDE){
@@ -5761,26 +5791,17 @@ async function leerEstado(){
     }
     else if (EN_NUBE){
       const nube = Object.assign({}, NUBE, CONFIG.nube);
-      const conCalma = { paciencia: 2500, cada: 3000, alLlegar: leerEstado };          // si uno viene lento no detiene a los demás: entra cuando llegue
+      const conCalma = { paciencia: DE_MEMORIA ? 400 : 2500, cada: 60000, alLlegar: leerEstado };         // si uno viene lento no detiene a los demás: entra cuando llegue
       const [base, terr, mon, relevo] = await Promise.all([
         LECTURAS.traer('base', nube.estado, conCalma), LECTURAS.traer('terrazas', nube.terrazas, conCalma),
-        LECTURAS.traer('monitos', nube.monitos, { ...conCalma, cada: 60000, vigente: Infinity }),   // las noticias pesan y cambian pocas veces al día
-        LECTURAS.traer('relevo', nube.relevo && String(nube.relevo).replace(/\/$/, '') + '/estado', { paciencia: 9000, cada: 3000, vigente: Infinity, alLlegar: leerEstado })]);   // sin señal se quedan las que ya había: cada una cuenta desde su último aviso
-      fresco = !nube.relevo || !!relevo && avisoFresco();
+        LECTURAS.traer('monitos', nube.monitos, { ...conCalma, cada: 300000, vigente: Infinity }),   // las noticias pesan y cambian pocas veces al día (y GitHub de todos modos las renueva cada 5 minutos)
+        LECTURAS.traer('relevo', nube.relevo && String(nube.relevo).replace(/\/$/, '') + '/estado', { paciencia: DE_MEMORIA ? 3000 : 9000, cada: 3000, vigente: Infinity, alLlegar: leerEstado })]);   // sin señal se quedan las que ya había: cada una cuenta desde su último aviso
+      fresco = nube.relevo ? !!relevo && avisoFresco() : hayConfig;       // si todavía no llega la configuración, tampoco se sabe de las sesiones
       if (fresco) reintentos = 0; else if (ACOMODA && reintentos < 5){ reintentos++; setTimeout(leerEstado, 3000); }   // el primer aviso no llegó: se vuelve a pedir pronto
       llego = LECTURAS.ultima('base', 'relevo');
       if (llego <= ultimaOK) throw new Error('No llegó nada nuevo');
-      datos = juntar(base || {}, terr);
-      datos.monitos = mon && Array.isArray(mon.monitos) ? mon.monitos : MONITOS_DEMO;   // si falla la lectura, se quedan los que ya había
-      datos.avisos = mon && Array.isArray(mon.avisos) ? mon.avisos : AVISOS_DEMO;
-      datos.envios = mon && Array.isArray(mon.envios) ? mon.envios : ENVIOS_DEMO;
-      datos.visitas = mon && Array.isArray(mon.visitas) ? mon.visitas : VISITAS_DEMO;
-      if (relevo && Array.isArray(relevo.agentes)){                   // el relevo trae las sesiones de todos lados (ver relevo/INSTALAR.md)
-        const ya = new Set(datos.agentes.map(a => String(a.id)));
-        datos.agentes = datos.agentes.concat(relevo.agentes.filter(a => a && !ya.has(String(a.id))).map(a => Object.assign({}, a, { relevo: true })));
-        datos.agentes = deLaTableta(datos.agentes);                   // DragTree, el de la computadora de Terrazas, vive en su oficina
-        if (Array.isArray(relevo.archivos_recientes)) datos.archivos_recientes = datos.archivos_recientes.concat(relevo.archivos_recientes);
-      }
+      datos = unirDatos(base || DE_MEMORIA && recuerdo('base'), terr, mon || DE_MEMORIA && recuerdo('monitos'), relevo || DE_MEMORIA && recuerdo('relevo'));
+      recordar('relevo', relevo, Math.floor(Date.now() / 60000)); recordar('base', base, base && base.actualizado); recordar('terrazas', terr, terr && terr.actualizado); recordar('monitos', mon, mon && mon.actualizado);
     } else {
       try { datos = await leerJSON('estado.json'); }
       catch (e) { if (e instanceof SyntaxError) return; throw e; }   // a medio escribir: se ignora esta vuelta
@@ -6435,7 +6456,7 @@ function repartirDiseno(jefe, suyas, lista, ahora){   // de día, hasta cuatro l
   const turno = noche ? inicioDelTurno(ahora) : 0;
   if (turno !== TURNO){ TURNO = turno; INFORMES = []; ULTIMO_INFORME = 0; AVISO_TELE = { cuando: 0, texto: '' }; EN_GUARDIA.clear(); }   // cada noche empieza en blanco: lo de anoche se borra al abrir
   if (noche) for (const r of suyas) EN_GUARDIA.set(llaveDe(r), r.nombre);
-  if (ayudante.length){ if (!LLAMO) LLAMO = primeraLectura ? 1 : ahora; ULTIMA_RONDA = ahora; }
+  if (ayudante.length){ if (!LLAMO) LLAMO = primeraLectura || ACOMODA ? 1 : ahora; ULTIMA_RONDA = ahora; }
   else if (!noche && !suyas.length || ahora - ULTIMA_RONDA > RONDA_EXTRA) LLAMO = 0;
   const descansa = noche && yaPuedenDescansar(ahora);
   if (LLAMO || noche) lista.push(Object.assign({ id: 'ayudante-de-calleros', nombre: 'Ayudante', rol: 'ayudante', ayuda: jefe.nombre, ayudaId: llaveDe(jefe), aspecto: 'casco', area: 'lounge de diseno', suArea: true, fijo: true, suelto: true,
@@ -7364,6 +7385,13 @@ function sombras(){
 /* Cada parte va por su lado: si una falla, la oficina se sigue viendo y conectando sin ella */
 const FALLAS = new Set();
 function aSalvo(que, fn, ...con){ try { return fn(...con); } catch (e) { if (!FALLAS.has(que)){ FALLAS.add(que); console.error('Falló ' + que + ':', e); } } }
+/* Versión nueva: la página abre siempre con lo guardado (al instante) y la nueva se baja por detrás. Ya que está completa, sw.js avisa y la
+   oficina se vuelve a abrir sola con ella; si la estás usando, espera a que la escondas. */
+let TOCO = false, HAY_NUEVA = false, REGISTRO = null;
+function estrenar(){
+  try { if (Date.now() - (+sessionStorage.getItem('oficina.estreno') || 0) < 60000) return; sessionStorage.setItem('oficina.estreno', String(Date.now())); } catch (e) { return; }   // nunca dos veces seguidas
+  location.reload();
+}
 let anterior = 0;
 function bucle(ms){
   requestAnimationFrame(bucle);
@@ -7406,12 +7434,17 @@ escenario.scrollLeft = centroX();   // al abrir, el cuerpo de en medio al centro
 aSalvo('los lados', vigilarLados);
 window.addEventListener('resize', ajustarEscala);
 if (location.protocol === 'file:') $('aviso').style.display = 'flex';
-document.addEventListener('visibilitychange', () => { if (document.hidden) seFue = Date.now(); else { volvio = Date.now(); if (seFue && volvio - seFue > FUERA_MS){ ACOMODA = true; ACOMODA_DESDE = volvio; reintentos = 0; } leerEstado(); if (EN_CLAUDE && !sesionesFalla) consultarSesiones(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden){ seFue = Date.now(); TOCO = false; if (HAY_NUEVA) estrenar(); } else { if (REGISTRO) REGISTRO.update().catch(() => {}); volvio = Date.now(); if (seFue && volvio - seFue > FUERA_MS){ ACOMODA = true; ACOMODA_DESDE = volvio; reintentos = 0; } leerEstado(); if (EN_CLAUDE && !sesionesFalla) consultarSesiones(); } });
+aSalvo('lo último que se supo', abrirConLoUltimo);
 const configLista = cargarConfig();
 setInterval(cargarConfig, 60000);
 leerEstado();
 setInterval(leerEstado, CADA_MS);
-if ('serviceWorker' in navigator && EN_NUBE && !EN_CLAUDE) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && EN_NUBE && !EN_CLAUDE){
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.oficina && e.data.oficina !== VERSION){ HAY_NUEVA = true; if (document.hidden || !TOCO) estrenar(); } });
+  for (const q of ['pointerdown', 'keydown']) addEventListener(q, () => { TOCO = true; }, { capture: true, passive: true });
+  navigator.serviceWorker.register('sw.js').then(r => { REGISTRO = r; setInterval(() => r.update().catch(() => {}), 30 * 60000); }).catch(() => {});
+}
 $('conexionBoton').addEventListener('click', () => { sesionesFalla = ''; pintarConexion(); consultarSesiones(); });
 $('conexionDemo').addEventListener('click', () => { DEMO = true; pintarConexion(); leerEstado(); });
 aSalvo('la cuenta', conectarClaude);
