@@ -22,6 +22,20 @@ Para volver a publicar: la página web sale de la rama `gh-pages`; el Artifact s
 
 **Es una sola oficina vista en dos lugares.** Los dos salen de este código, así que todo cambio se publica en los dos en la misma vuelta: primero `git fetch` y partir de lo último de `gh-pages`, luego subir la página y volver a armar el Artifact. Nunca se cambia solo uno. El Artifact no se borra: ahí vive la base con los monitos, sus noticias y su memoria.
 
+## Jugar: caminar por la oficina
+
+El botón **▶ Jugar** (o `?jugar` al final de la dirección, o el acceso directo «Jugar» de la app instalada) te mete a la misma oficina con tu propio personaje. La vista de monitoreo no cambia: con «Salir» regresas a ella donde andabas. Es solo para ver: no manda nada a las sesiones ni publica nada nuevo.
+
+- **Personajes:** seis (droide, guardián del sable, héroe del Olimpo, cazadora de la luna, explorador y piloto estelar), cada uno con cuatro colores, y tu nombre. Se guardan en el aparato, junto con el lugar donde te quedaste y los cuartos que ya conoces.
+- **Moverse:** flechas o WASD, Shift para correr; en el teléfono y la tableta, la palanca (hasta la orilla, corre). La rueda o el pellizco acercan. No se atraviesan paredes ni muebles; a los monitos sí.
+- **Interactuar:** al acercarte a un monito, una pantalla, un servidor o cualquier cosa que ya se podía picar, sale su tarjeta con lo que dice en ese momento; con E, Enter o el botón VER se abre completa.
+- **Periférico y camino secreto:** en una estación escoges a qué cuarto viajar (al Taller 2 solo se entra así); las dos escotillas te llevan por el camino secreto.
+- **Mapa (M):** todos los que están y en qué andan. Al picar a uno, o con «Guíame hasta aquí» en su ficha, se pinta en el piso el camino hasta él, aunque se mueva.
+- **Avisos:** arriba a la izquierda sale cuando una sesión empieza, cambia de tarea o termina. Salen de los mismos datos de siempre, nunca inventados.
+- **Qué tan en vivo:** jugando, la página web lee el relevo cada 4 segundos (`CADA_JUEGO`) en vez de cada 15. En el Artifact depende de la lista de sesiones, que se pide cada 30.
+
+Las reglas y los dibujos de los personajes están en `src/juego.js` (con pruebas en `test/juego.test.mjs`); la palanca, la cámara, las tarjetas y el mapa, en la sección «El juego» de `oficina.html`. Una zona nueva con `zonaLectura()` ya sale en el juego sola. Un cuarto que deje de estar libre se cambia también en `OTROS_CUARTOS`.
+
 ## Elegir supervisores
 
 En el Artifact se eligen desde la página: toca un monito y pica **★ Hacer supervisor**. Queda guardado para todos tus aparatos.

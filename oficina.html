@@ -151,7 +151,8 @@ body[data-gafete="C"] .gaf:where(:not(.muestra)),.muestra.gaf[data-g="C"]{paddin
 .aviso .boton{font-size:15px;padding:9px 14px;margin:0 8px 0 0}
 
 /* Botones para ir de piso en piso */
-.pisos{display:flex;gap:6px}
+.pisos{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none}   /* si no caben, se recorren de lado */
+.pisos>*{flex:none}
 .pisos button,#bajar{background:#3a2f48;color:var(--texto);border:0;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer;box-shadow:0 2px 0 #120e17}
 .pisos button:hover,#bajar:hover{background:#4a3d5c}
 .pisos a{background:var(--naranja);color:#1a120e;font-weight:700;padding:5px 10px;font-size:12px;text-decoration:none;box-shadow:0 2px 0 #120e17;white-space:nowrap}
@@ -299,13 +300,105 @@ button.eqNodo:hover,.eqMas button:hover{background:#372c45}
   .renglon .q{display:flex;flex-wrap:wrap;column-gap:8px}.renglon .q>span{flex:0 0 100%}   /* qué hace y con qué modelo, en un renglón */
   #bajar{display:none}
 }
+/* ---------- El juego: caminar por la oficina ---------- */
+#irJugar{background:#ffd34d}
+body.jugando header,body.jugando #bajar,body.jugando .lado,body.jugando #zoomTip,body.jugando #siguiendo{display:none!important}
+body.jugando #escenario{top:0!important;overflow:hidden!important;touch-action:none;padding:36vh 0 52vh;scroll-behavior:auto}
+body.jugando #panel{z-index:9}
+#juego{display:none}
+body.jugando #juego{display:block}
+#juego{--orilla:max(10px,env(safe-area-inset-left,0px));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.jCaja{background:rgba(27,21,34,.93);box-shadow:0 -3px 0 #0c090f,0 3px 0 #0c090f,-3px 0 0 #0c090f,3px 0 0 #0c090f}
+#jIzq{position:fixed;left:var(--orilla);top:calc(10px + env(safe-area-inset-top,0px));z-index:7;display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:min(300px,calc(100vw - 160px));pointer-events:none}
+#jCuarto{padding:7px 12px 8px;border-left:5px solid var(--naranja);max-width:100%}
+#jCuarto b{display:block;font-size:16px;letter-spacing:.04em;line-height:1.2}
+#jCuarto span{display:block;font-size:12.5px;color:#cbbda9;margin-top:2px}
+#jCuarto.mal{border-left-color:var(--rojo)}
+#jCuarto.entra b{animation:jEntra .45s steps(6,end)}
+@keyframes jEntra{0%{transform:translateX(-14px);opacity:0}}
+#jGuia{display:none;align-items:center;gap:8px;padding:5px 5px 5px 11px;pointer-events:auto;font-size:13px;max-width:100%}
+#jGuia.ver{display:flex}
+#jGuia span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5dff7a}
+#jGuia button{flex:none;width:34px;height:34px;background:#3a2f48;color:var(--texto);border:0;font:inherit;cursor:pointer}
+#jAvisos{display:flex;flex-direction:column;gap:8px;max-width:100%}
+.jAviso{display:block;max-width:100%;text-align:left;border:0;font:inherit;font-size:12.5px;line-height:1.3;color:var(--texto);padding:6px 10px;pointer-events:auto;cursor:pointer;animation:jEntra .3s steps(5,end)}
+.jAviso b{color:var(--e,#6fd36f)}
+.jAviso.nota{cursor:default}
+#jDer{position:fixed;right:max(10px,env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+#jMini{padding:4px;border:0;cursor:pointer;display:block;line-height:0}
+#jMini canvas{width:116px;height:120px;image-rendering:pixelated}
+.jMenu{display:flex;gap:9px}
+.jMenu button{min-width:44px;height:40px;border:0;color:var(--texto);font:inherit;font-size:13px;cursor:pointer;padding:0 10px}
+.jMenu button:hover,.jAviso:not(.nota):hover{background:#43364f}
+#jMono canvas{width:30px;height:33px;image-rendering:pixelated;display:block;margin:auto}
+#jMono{padding:0 4px}
+#jTarjeta{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:7;width:min(560px,calc(100vw - 24px));display:none;gap:13px;align-items:center;padding:10px 12px;border:0;color:var(--texto);font:inherit;text-align:left;cursor:pointer}
+#jTarjeta.ver{display:flex}
+#jTarjeta:hover{background:rgba(48,38,58,.97)}
+#jCara{flex:none;width:60px;height:66px;image-rendering:pixelated;box-shadow:0 0 0 3px var(--c,#d97757)}
+#jTarjeta.cosa #jCara{display:none}
+#jDatos{flex:1;min-width:0;display:block}
+#jDatos b{display:block;font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#jDatos .hace{display:block;font-size:14px;line-height:1.3;margin-top:3px;color:#fff3dc;overflow-wrap:anywhere}
+#jDatos .mas{display:block;font-size:12.5px;line-height:1.35;color:#cbbda9;margin-top:3px}
+#jDatos .punto{display:inline-block;width:9px;height:9px;background:var(--e,#6fd36f);margin-right:7px}
+#jTecla{flex:none;text-align:center;font-size:12px;color:#ffd34d;line-height:1.3}
+#jTecla kbd,.jAyuda kbd{display:inline-block;font:700 14px/1 Consolas,monospace;background:#f3e9d7;color:#17131d;padding:6px 9px;box-shadow:0 3px 0 #a99a8b}
+#jTecla kbd{display:table;margin:0 auto 7px}
+#jPalanca,#jA{display:none;position:fixed;z-index:7;touch-action:none}
+#jPalanca{left:calc(var(--orilla) + 4px);bottom:calc(20px + env(safe-area-inset-bottom,0px));width:150px;height:150px;border-radius:50%;background:rgba(27,21,34,.5);box-shadow:inset 0 0 0 4px rgba(243,233,215,.55),inset 0 0 0 26px rgba(12,9,15,.2)}
+#jPalanca i{position:absolute;left:45px;top:45px;width:60px;height:60px;border-radius:50%;background:#f3e9d7;box-shadow:inset 0 -7px 0 #b9a990,0 0 0 4px rgba(12,9,15,.75)}
+#jPalanca.corre i{background:#ffd34d;box-shadow:inset 0 -7px 0 #c99a1e,0 0 0 4px rgba(12,9,15,.75)}
+#jA{right:max(20px,env(safe-area-inset-right,0px));bottom:calc(48px + env(safe-area-inset-bottom,0px));width:88px;height:88px;border-radius:50%;border:0;background:var(--naranja);color:#1a120e;font:700 15px/1.1 Consolas,monospace;box-shadow:inset 0 -8px 0 #a94e32,0 0 0 4px rgba(12,9,15,.75);opacity:.45}
+#jA.listo{opacity:1}
+#jA:active{transform:translateY(3px)}
+body.tactil #jPalanca,body.tactil #jA{display:block}
+body.tactil #jTecla{display:none}
+body.tactil #jTarjeta{bottom:calc(188px + env(safe-area-inset-bottom,0px))}
+.jNombre{position:absolute;left:0;top:0;transform:translate(-50%,0);white-space:nowrap;font-weight:700;color:#17131d;background:#ffd34d;font-size:max(9px,calc(var(--s)*3.6px));line-height:1.25;padding:0 calc(var(--s)*2.2px);box-shadow:0 0 0 calc(var(--s)*.5px) #151015;z-index:4;display:none}
+body.jugando .jNombre{display:block}
+dialog.jVentana{border:0;padding:0;background:#1f1927;color:var(--texto);box-shadow:0 0 0 4px #0c090f,0 0 0 8px #3a2f48;width:min(640px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;font-family:"Segoe UI",system-ui,sans-serif}
+dialog.jVentana::backdrop{background:rgba(12,9,15,.72)}
+.jVentana form,.jVentana .dentro{padding:18px 18px 20px}
+.jVentana h2{font:700 21px/1.2 Consolas,"Lucida Console",monospace;margin:0 0 14px}
+.jGente{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jGente button{background:#2a2234;color:var(--texto);border:0;padding:10px 6px 11px;font:inherit;cursor:pointer;box-shadow:inset 0 -3px 0 #120e17}
+.jGente button:hover{background:#372c45}
+.jGente button[aria-pressed=true]{background:#43364f;box-shadow:0 0 0 3px #ffd34d}
+.jGente canvas{display:block;margin:0 auto 6px;width:96px;height:108px;image-rendering:pixelated;max-width:100%}
+.jGente b{display:block;font-size:14px;line-height:1.2}
+.jGente small{display:block;font-size:12px;color:#cbbda9;margin-top:3px;line-height:1.3}
+.jFila{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;margin:18px 0}
+.jFila label,.jFila .rot{display:block;font-size:13px;color:#cbbda9;margin-bottom:6px}
+.jFila input{background:#120e17;border:2px solid #4a3d5c;color:var(--texto);font:inherit;font-size:16px;padding:8px 10px;width:170px}
+.jColores{display:flex;gap:9px}
+.jColores button{width:44px;height:44px;border:0;background:linear-gradient(135deg,var(--b) 0 50%,var(--a) 50%);box-shadow:0 0 0 2px #0c090f;cursor:pointer}
+.jColores button[aria-pressed=true]{box-shadow:0 0 0 2px #0c090f,0 0 0 5px #ffd34d}
+.jEntrar{display:block;width:100%;min-height:52px;background:var(--naranja);color:#1a120e;border:0;font:700 17px/1 Consolas,"Lucida Console",monospace;cursor:pointer;box-shadow:inset 0 -5px 0 #a94e32}
+.jAyuda{font-size:13.5px;line-height:2.1;color:#cbbda9;margin:14px 0 0}
+body.tactil .jAyuda{line-height:1.5}
+.jVentana :focus-visible,#juego :focus-visible{outline:3px solid #7fe7ff;outline-offset:2px}
+.jCabeza{display:flex;align-items:flex-start;gap:10px}
+.jCabeza h2{flex:1}
+#jPlanoLienzo{display:block;width:100%;height:auto;image-rendering:pixelated;background:#120e17;cursor:pointer}
+#jPlanoGente{margin-top:14px}
+@media (max-width:760px){
+  #jIzq{width:calc(100vw - 156px)}
+  .jGente{gap:8px}.jGente canvas{width:80px;height:90px}.jGente b{font-size:13px}.jGente small{display:none}
+}
+@media (max-height:520px){                                                /* teléfono acostado: la tarjeta va entre la palanca y el botón */
+  body.tactil #jTarjeta{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100vw - 330px));margin-left:24px}
+  #jMini canvas{width:78px;height:81px}
+  #jAvisos .jAviso:nth-child(n+3){display:none}
+}
+@media (prefers-reduced-motion:reduce){#jCuarto.entra b,.jAviso{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="titulo"><span class="logo"></span>OFICINA · MONITOREO</div>
   <div class="senal" id="senal"><span class="punto"></span><span id="senalTexto">Conectando…</span></div>
-  <nav class="pisos"><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><a id="irTexto" href="#vista" role="button" title="Cómo se ven los monitos: gafetes, burbujas o lista">◧ Vista</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Noticias</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a></nav>
+  <nav class="pisos"><a id="irJugar" href="#jugar" role="button" title="Camina por la oficina con tu personaje">▶ Jugar</a><a id="irSeguir" href="#seguir" role="button" title="Seguir a un monito por la oficina">◎ Follow</a><a id="irTexto" href="#vista" role="button" title="Cómo se ven los monitos: gafetes, burbujas o lista">◧ Vista</a><button data-fila="0">Planta principal</button><button data-fila="21">Calleros · Cerebro</button><button data-fila="37">Terrazas · Noticias</button><button data-fila="59">Espacios libres</button><button data-fila="72">Ampliación</button><button data-fila="86">Agentes · Taller</button><button data-fila="59" data-x="12">Ala Oeste</button><button data-fila="59" data-x="66">Ala Este</button><button data-fila="59" data-x="89">Diseño</button><a id="irPase" href="#pase" role="button">＋ Sesión</a><a id="irHorario" href="#horario" role="button" title="Horario de la oficina">Horario</a></nav>
   <div class="derecha"><span id="ultimo"></span><span id="cuantos"></span><span id="reloj"></span></div>
 </header>
 <div id="tip"></div>
@@ -313,6 +406,19 @@ button.eqNodo:hover,.eqMas button:hover{background:#372c45}
 <button id="bajar">↓ Baja: Oficina Calleros y Cerebro Delta</button>
 <button id="ladoIzq" class="lado" aria-label="Ir a la izquierda"></button><button id="ladoDer" class="lado" aria-label="Ir a la derecha"></button>
 <div id="zoomTip">Pellizca para acercar</div>
+<section id="juego" aria-label="El juego">
+  <div id="jIzq"><div id="jCuarto" class="jCaja"><b></b><span></span></div><div id="jGuia" class="jCaja"><span></span><button id="jGuiaNo" aria-label="Quitar la guía">✕</button></div><div id="jAvisos" aria-live="polite"></div></div>
+  <div id="jDer"><button id="jMini" class="jCaja" aria-label="Abrir el mapa"><canvas></canvas></button><div class="jMenu"><button id="jMono" class="jCaja" aria-label="Cambiar de personaje" title="Cambiar de personaje"><canvas width="30" height="33"></canvas></button><button id="jSalir" class="jCaja">Salir</button></div></div>
+  <button id="jTarjeta" class="jCaja"><canvas id="jCara" width="40" height="44" aria-hidden="true"></canvas><span id="jDatos"></span><span id="jTecla"><kbd>E</kbd><span></span></span></button>
+  <div id="jPalanca" aria-hidden="true"><i></i></div><button id="jA" aria-label="Interactuar">VER</button>
+</section>
+<dialog id="jElegir" class="jVentana" aria-labelledby="jElegirT"><form method="dialog">
+  <h2 id="jElegirT">Elige tu personaje</h2><div class="jGente" id="jGente"></div>
+  <div class="jFila"><div><label for="jApodo">Tu nombre</label><input id="jApodo" maxlength="14" autocomplete="off" placeholder="Tú"></div><div><span class="rot">Color</span><div class="jColores" id="jColores"></div></div></div>
+  <button class="jEntrar" value="entrar">Entrar a la oficina</button><p class="jAyuda" id="jAyuda"></p></form></dialog>
+<dialog id="jPlano" class="jVentana" aria-labelledby="jPlanoT"><div class="dentro">
+  <div class="jCabeza"><h2 id="jPlanoT">Mapa de la oficina</h2><form method="dialog" style="padding:0"><button class="cerrar" style="width:44px;height:44px" aria-label="Cerrar el mapa">✕</button></form></div>
+  <canvas id="jPlanoLienzo" role="img" aria-label="Plano de la oficina con los que están ahorita"></canvas><div id="jPlanoGente"></div></div></dialog>
 <aside id="lista" aria-label="Lista de monitos"><button id="listaCab" aria-expanded="true"></button><div id="listaCuerpo"></div></aside>
 <aside id="panel" aria-label="Detalles">
   <div class="cabeza"><span id="panelTitulo"></span><button class="cerrar" id="panelCerrar" title="Cerrar (Esc)">✕</button></div>
@@ -364,24 +470,25 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=99';
-import { estadoDemo } from './src/demo.js?v=99';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=99';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=99';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=99';
-import { nombreDeSesion } from './src/nombres.js?v=99';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=99';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=99';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=99';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=99';
-import { deLaTableta } from './src/dragtree.js?v=99';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=99';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=99';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=99';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=99';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=99';
-import { fuentes } from './src/lecturas.js?v=99';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=99';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=100';
+import { estadoDemo } from './src/demo.js?v=100';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=100';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=100';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=100';
+import { nombreDeSesion } from './src/nombres.js?v=100';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=100';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=100';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=100';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=100';
+import { deLaTableta } from './src/dragtree.js?v=100';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=100';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=100';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=100';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=100';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=100';
+import { fuentes } from './src/lecturas.js?v=100';
+import { PERSONAJES, personaje, PASO, CARRERA, esDeMover, rumboTeclas, rumboPalanca, mirada, cabe, avanzar, enfrente, cambios } from './src/juego.js?v=100';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=100';
 (() => {
 'use strict';
 
@@ -391,7 +498,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '99';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '100';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -443,6 +550,7 @@ const ctx = lienzo.getContext('2d');
 const capa = document.getElementById('capa');
 let g = ctx;                    // contexto donde se dibuja ahorita
 let escala = 2, k = 2, zoom = 1;
+const J = { on: false, x: 0, y: 0, dir: 'abajo', ruta: [], bajo: false };   // tu personaje (sección «El juego»)
 
 function R(x, y, w, h, c){ g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); }
 function tono(hex, d){
@@ -1329,10 +1437,10 @@ function construirEstaciones(){
     if (CAMINABLE.has(MAPA[y][x]) && !BLOQUEO.has(i)) ANCHO.set(i, ANCHO.has(i) && ANCHO.get(i) !== s ? 'x' : s);
   }
   for (const [clave, e] of Object.entries(ESTACIONES)) if (e.boca)
-    zonaLectura(e.boca.tx * T - 4, e.boca.ty * T - 6, 40, 40, () => `Terminal del periférico · ${e.nombre}` + (SIN_LEER[clave] ? ` · ${SIN_LEER[clave]} sin leer` : ''), () => panelEstacion(clave));
+    zonaLectura(e.boca.tx * T - 4, e.boca.ty * T - 6, 40, 40, () => `Terminal del periférico · ${e.nombre}` + (SIN_LEER[clave] ? ` · ${SIN_LEER[clave]} sin leer` : ''), () => panelEstacion(clave)), ZONAS[ZONAS.length - 1].estacion = clave;
   zonaLectura(TRONCO.x - 20, TRONCO.y0, 40, TRONCO.y1 - TRONCO.y0, () => `Periférico: ${enviosTodos().length} envíos`, () => panelTunel());
   for (const [clave, e] of Object.entries(ESTACIONES))
-    zonaLectura(e.tx * T - 2, e.ty * T - (e.compuerta ? 16 : 13), e.compuerta ? 36 : 20, 31, () => `${e.compuerta ? 'Terminal de los droides' : 'Estación del periférico'} · ${e.nombre}` + (SIN_LEER[clave] ? ` · ${SIN_LEER[clave]} sin leer` : ''), () => panelEstacion(clave));
+    zonaLectura(e.tx * T - 2, e.ty * T - (e.compuerta ? 16 : 13), e.compuerta ? 36 : 20, 31, () => `${e.compuerta ? 'Terminal de los droides' : 'Estación del periférico'} · ${e.nombre}` + (SIN_LEER[clave] ? ` · ${SIN_LEER[clave]} sin leer` : ''), () => panelEstacion(clave)), ZONAS[ZONAS.length - 1].estacion = clave;
 }
 /* Después de armar los muebles (con medidas de antes), todo lo que usan los monitos pasa a medidas de ahora. */
 function mudar(){
@@ -5747,7 +5855,7 @@ async function leerEstado(){
     }
     else if (EN_NUBE){
       const nube = Object.assign({}, NUBE, CONFIG.nube);
-      const conCalma = { paciencia: 2500, alLlegar: leerEstado };          // si uno viene lento no detiene a los demás: entra cuando llegue
+      const conCalma = { paciencia: 2500, alLlegar: leerEstado, cada: 10000 };          // si uno viene lento no detiene a los demás: entra cuando llegue
       const [base, terr, mon, relevo] = await Promise.all([
         LECTURAS.traer('base', nube.estado, conCalma), LECTURAS.traer('terrazas', nube.terrazas, conCalma),
         LECTURAS.traer('monitos', nube.monitos, { ...conCalma, cada: 60000, vigente: Infinity }),   // las noticias pesan y cambian pocas veces al día
@@ -6606,7 +6714,7 @@ function refrescarFicha(){   // mientras está abierta, la cara de la ficha sigu
   const e = estadoFicha(a), pon = (id, v) => { if ($(id).textContent !== v) $(id).textContent = v; };
   pon('fcEstado', a.descansa ? 'Descansando' : a.ronda && !a.ronda.length ? 'De guardia' : a.vigila || a.ronda ? 'Supervisando' : a.alPendiente && a.estadoTxt !== 'trabajando' ? 'Al pendiente' : a.ojos ? (vigiaPuesto() ? 'Supervisando' : 'Fuera de su lugar') : ESTADO_FICHA[e.clave] || 'En la oficina'); pon('fcDonde', e.donde); pon('fcDice', e.dice);
   $('fcEstado').style.setProperty('--e', ESTADO_COLOR[e.clave] || '#8a8a8a');
-  const sigue = SIGUIENDO === a.id ? '✕ Dejar de seguir' : '◎ Seguir';
+  const sigue = SIGUIENDO === a.id ? (J.on ? '✕ Quitar la guía' : '✕ Dejar de seguir') : J.on ? '◎ Guíame hasta aquí' : '◎ Seguir';
   if ($('botonSeguir')) pon('botonSeguir', sigue);
 }
 setInterval(refrescarFicha, 125);
@@ -6816,6 +6924,7 @@ function seguir(id){
 }
 function dejarDeSeguir(){ SIGUIENDO = null; $('irSeguir').classList.remove('on'); $('siguiendo').classList.remove('ver'); }
 function camara(){
+  if (J.on) return camaraJuego();
   if (!SIGUIENDO) return;
   const a = agentes.get(SIGUIENDO);
   if (!a || a.fase === 'saliendo'){ dejarDeSeguir(); return; }
@@ -6828,8 +6937,8 @@ function camara(){
 }
 let dedos = 0;
 escenario.addEventListener('touchstart', e => { dedos = e.touches.length; }, { passive: true });
-escenario.addEventListener('touchmove', e => { if (SIGUIENDO && e.touches.length === 1 && dedos === 1) dejarDeSeguir(); }, { passive: true });   // lo mueves tú: ya no lo sigue
-escenario.addEventListener('wheel', e => { if (SIGUIENDO && !e.ctrlKey) dejarDeSeguir(); }, { passive: true });
+escenario.addEventListener('touchmove', e => { if (!J.on && SIGUIENDO && e.touches.length === 1 && dedos === 1) dejarDeSeguir(); }, { passive: true });   // lo mueves tú: ya no lo sigue
+escenario.addEventListener('wheel', e => { if (!J.on && SIGUIENDO && !e.ctrlKey) dejarDeSeguir(); }, { passive: true });
 $('sigDejar').addEventListener('click', dejarDeSeguir);
 $('sigFicha').addEventListener('click', () => { const a = agentes.get(SIGUIENDO); if (a) fichaAgente(a); });
 function panelSeguir(){
@@ -6945,6 +7054,7 @@ const TRAMOS_LADO = [['Ala Oeste', 0, ALA], ['Centro', ALA, ALA + NUCLEO], ['Ala
 const xVista = () => (escenario.scrollLeft + escenario.clientWidth / 2) / escala - LIENZO_OFF.x;   // el centro de lo que se ve, en pixeles del mapa
 const verAlas = () => (escenario.scrollTop + escenario.clientHeight * 0.75) / escala - LIENZO_OFF.y > FILA(60) * T;
 function vigilarLados(){
+  if (J.on){ clearTimeout(vigilarLados.espera); return; }
   const alas = verAlas(), ancho = escenario.clientWidth;
   const i0 = (LIENZO_OFF.x + OX) * escala - 8, i1 = i0 + NUCLEO * T * escala + 16 - ancho;   // de dónde a dónde se ve solo el cuerpo de en medio
   const cabe = i1 <= i0 + 24;                                          // el cuerpo de en medio cabe a lo ancho (sin zoom)
@@ -6989,10 +7099,11 @@ function zoomEn(nuevo, cx, cy){
   escenario.scrollLeft = px * escala - (cx - r.left); escenario.scrollTop = py * escala - (cy - r.top);
   escenario.style.scrollBehavior = '';
   $('zoomTip').style.display = 'none';
+  if (J.on) J.escala = escala;
 }
 const distancia = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
 escenario.addEventListener('touchstart', e => {
-  if (e.touches.length === 2) pinza = { d: distancia(e.touches), z: zoom };
+  if (e.touches.length === 2 && !(J.on && J.palanca)) pinza = { d: distancia(e.touches), z: zoom };
 }, { passive: true });
 escenario.addEventListener('touchmove', e => {
   if (!pinza || e.touches.length !== 2) return;
@@ -7003,8 +7114,356 @@ escenario.addEventListener('touchmove', e => {
   pinza.pendiente = { z, cx, cy };
 }, { passive: false });
 escenario.addEventListener('touchend', e => { if (e.touches.length < 2) pinza = null; });
-escenario.addEventListener('wheel', e => { if (e.ctrlKey){ e.preventDefault(); zoomEn(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); } }, { passive: false });
+escenario.addEventListener('wheel', e => { if (e.ctrlKey || J.on){ e.preventDefault(); zoomEn(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); } }, { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());   // iPhone: que no haga zoom a toda la página
+
+/* ---------- El juego ----------
+   La misma oficina, pero caminando: con «▶ Jugar» (o ?jugar en la dirección) escoges un personaje y te paseas por los
+   cuartos con las flechas o WASD (Shift corre) y, en el teléfono, con la palanca. Al acercarte a un monito o a una cosa sale su tarjeta
+   con lo que está haciendo de verdad; con E (o el botón VER) se abre completa. Solo muestra: no cambia nada en las sesiones.
+   · Las reglas y los dibujos de los personajes están en src/juego.js; aquí, lo que toca la página.
+   · En las estaciones del periférico se viaja a otro cuarto; por las escotillas, por el camino secreto.
+   · «Guíame hasta aquí» (el Follow de siempre) pinta en el piso el camino hasta ese monito, aunque se mueva. */
+const CADA_JUEGO = 4000;                                                  // jugando, el relevo se lee cada 4 s en vez de cada 15
+Object.assign(J, { recorrido: 0, camina: false, corre: false, quien: PERSONAJES[0].id, color: 0, nombre: '', vio: new Set(), escala: 0, corrida: 0,
+  teclas: new Set(), palanca: null, cerca: null, cuarto: '', guia: null, antes: null, fluido: true, lento: 0, revisa: 0, pinta: 0 });
+try {
+  const v = JSON.parse(localStorage.getItem('oficina.jugador') || 'null');
+  if (v && typeof v === 'object'){ J.guardado = true; J.quien = personaje(v.quien, 0).q.id; J.color = v.color | 0; J.nombre = String(v.nombre || '').slice(0, 14); if (+v.x && +v.y){ J.x = +v.x; J.y = +v.y; } if (Array.isArray(v.vio)) J.vio = new Set(v.vio.map(String)); }
+} catch (e) {}
+function guardarJugador(){ try { localStorage.setItem('oficina.jugador', JSON.stringify({ quien: J.quien, color: J.color, nombre: J.nombre, x: Math.round(J.x), y: Math.round(J.y), vio: [...J.vio] })); } catch (e) {} }
+const pisable = (tx, ty) => caminable(tx, ty);
+const elNombreJ = document.createElement('div'); elNombreJ.className = 'jNombre'; capa.appendChild(elNombreJ);
+const tactil = si => document.body.classList.toggle('tactil', si);
+tactil(!!(window.matchMedia && matchMedia('(pointer: coarse)').matches));
+window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') tactil(true); }, true);
+
+/* En qué cuarto estás. Los que no son áreas de trabajo van aquí (columnas y filas de antes: [nombre, col, fila, col, fila]) */
+const OTROS_CUARTOS = [['Servidores', -22, 65, -15, 73], ['Cómputo', -22, 74, -15, 86], ['Fuente grande', -8, 75, -1, 86], ['Fuente chica', -22, 92, -15, 99], ['Oeste 2 · libre', -8, 65, -1, 72],
+  ['Espacio libre D', 1, 65, 9, 72], ['Espacio libre E', 11, 65, 20, 72], ['Espacio libre F', 22, 65, 30, 72], ['Ampliación (en obra)', 1, 75, 30, 86], ['Espacio libre H', 22, 92, 30, 99],
+  ['Este 1 · libre', 32, 65, 39, 72], ['Este 3 (en obra)', 32, 75, 39, 86], ['Este 4 (en obra)', 46, 79, 53, 86], ['Este 5 · libre', 32, 92, 39, 99], ['Este 6 · libre', 46, 92, 53, 99], ['Este 11 · libre', 55, 92, 62, 99],
+  ['Área de Dibujo y Diseño', 55, 61, 76, 91]].map(([n, x0, y0, x1, y1]) => [n, x0 + ALA, FILA(y0), x1 + ALA, FILA(y1)]);
+const TODOS_CUARTOS = new Set([...Object.values(NOMBRE_AREA), ...OTROS_CUARTOS.map(c => c[0])]);
+function cuartoEn(x, y){
+  const tx = Math.floor(x / T), ty = Math.floor((y - 1) / T), c = MAPA[ty] && MAPA[ty][tx];
+  if (c === 'D') return '';                                               // en la puerta todavía es el de antes
+  if (c === 'h' || c === 'E' || c === 'u') return ty >= FILA(43) && ty <= FILA(58) ? 'Gran pasillo' : 'Pasillo';
+  if (c === 'n') return NOMBRE_AREA.noticias;
+  for (const [k, a] of Object.entries(AREAS)) if (tx >= a.x0 && tx <= a.x1 && ty >= a.y0 && ty <= a.y1) return NOMBRE_AREA[k] || k;
+  const o = OTROS_CUARTOS.find(q => tx >= q[1] && ty >= q[2] && tx <= q[3] && ty <= q[4]);
+  return o ? o[0] : 'Pasillo';
+}
+const genteJ = () => [...agentes.values()].filter(a => a.fase !== 'saliendo' && !a.droide);
+const trabajaJ = a => a.estadoTxt === 'trabajando' && !a.ausente && !a.callado;
+
+/* ---------- Entrar, escoger personaje y salir ---------- */
+const lapizJ = (t, mas) => Object.assign({ R, alfa: v => { g.globalAlpha = v; }, x: Math.round(J.x), y: Math.round(J.y), dir: J.dir, paso: J.camina ? Math.floor(J.recorrido / 6) % 4 : 0, camina: J.camina, t }, mas);
+function pintarPersonaje(c, id, color, t, mas){                           // su retrato, en cualquier lienzo
+  const antes = g, { q, c: col } = personaje(id, color);
+  g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, c.width, c.height);
+  try { q.pinta(lapizJ(t, Object.assign({ x: Math.round(c.width / 2), y: c.height - 3, dir: 'abajo', paso: 0, camina: false }, mas)), col); } finally { g = antes; }
+}
+const eleccion = { quien: '', color: 0 };
+function pintarEleccion(){
+  $('jGente').innerHTML = PERSONAJES.map(q => `<button type="button" data-quien="${q.id}" aria-pressed="${q.id === eleccion.quien}"><canvas width="40" height="45" aria-hidden="true"></canvas><b>${esc(q.nombre)}</b><small>${esc(q.es)}</small></button>`).join('');
+  $('jColores').innerHTML = personaje(eleccion.quien, 0).q.colores.map((c, i) => `<button type="button" data-color="${i}" aria-pressed="${i === eleccion.color}" aria-label="${esc(c.nombre)}" title="${esc(c.nombre)}" style="--a:${c.a};--b:${c.b}"></button>`).join('');
+}
+function animarEleccion(){                                                // el elegido camina y voltea; los demás esperan
+  if (!$('jElegir').open) return;
+  const t = performance.now() / 1000;
+  for (const b of $('jGente').children){
+    const suyo = b.dataset.quien === eleccion.quien, anda = suyo && !SIN_ANIMAR;
+    pintarPersonaje(b.firstChild, b.dataset.quien, suyo ? eleccion.color : 0, t, anda ? { camina: true, paso: Math.floor(t * 7) % 4, dir: ['abajo', 'der', 'arriba', 'izq'][Math.floor(t / 1.4) % 4] } : {});
+  }
+  requestAnimationFrame(animarEleccion);
+}
+function elegirPersonaje(){
+  soltarControles();
+  Object.assign(eleccion, { quien: J.quien, color: J.color }); $('jApodo').value = J.nombre;
+  $('jAyuda').innerHTML = document.body.classList.contains('tactil') ? 'Mueve la palanca para caminar y llévala hasta la orilla para correr. Acércate a alguien para ver qué hace.'
+    : '<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> caminar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ver · <kbd>M</kbd> mapa';
+  pintarEleccion(); cerrarPanel();
+  if (!$('jElegir').open) $('jElegir').showModal();
+  animarEleccion();
+}
+$('jGente').addEventListener('click', e => { const b = e.target.closest('[data-quien]'); if (!b) return; if (eleccion.quien !== b.dataset.quien) Object.assign(eleccion, { quien: b.dataset.quien, color: 0 }); pintarEleccion(); $('jGente').querySelector('[aria-pressed=true]').focus(); });
+$('jColores').addEventListener('click', e => { const b = e.target.closest('[data-color]'); if (!b) return; eleccion.color = +b.dataset.color; pintarEleccion(); $('jColores').querySelector('[aria-pressed=true]').focus(); });
+$('jElegir').addEventListener('close', () => {
+  if ($('jElegir').returnValue !== 'entrar') return;
+  $('jElegir').returnValue = '';
+  Object.assign(J, { quien: eleccion.quien, color: eleccion.color, nombre: $('jApodo').value.trim().slice(0, 14), guardado: true });
+  if (J.on) vestirJugador(); else entrarAlJuego();
+  guardarJugador();
+});
+function vestirJugador(){ elNombreJ.textContent = J.nombre || 'Tú'; pintarPersonaje($('jMono').firstChild, J.quien, J.color, 1); }
+function abrirJuego(){ if (J.on) return; if (J.guardado) entrarAlJuego(); else elegirPersonaje(); }
+function entrarAlJuego(){
+  if (!cabe(J.x, J.y, pisable)){ J.x = ENTRADA.tx * T - 4; J.y = ENTRADA.ty * T + 13; J.dir = 'izq'; }   // la primera vez entras por la puerta
+  Object.assign(J, { on: true, ruta: [], bajo: false, camina: false, cerca: null, cuarto: '', antes: null, corrida: 0, fluido: true, lento: 0, callaHasta: performance.now() + 2500, vistaAntes: VISTA });
+  soltarControles(); cerrarPanel(); tip.style.display = 'none'; zonaEncima = null;
+  if (document.activeElement) document.activeElement.blur();
+  if (VISTA === 'lista') ponerVista('auto', false);                       // la lista de lado taparía la palanca
+  document.body.classList.add('jugando');
+  vestirJugador(); acercarJuego();
+  $('jAvisos').textContent = '';
+  avisoJ('nota', document.body.classList.contains('tactil') ? 'Acércate a un monito para ver qué hace' : 'Flechas para caminar, Shift para correr, E para ver', '#ffd34d');
+}
+function salirDelJuego(){
+  guardarJugador(); J.on = false; soltarControles(); cerrarPanel();
+  document.body.classList.remove('jugando'); dejarDeSeguir(); zoom = 1; if (J.vistaAntes !== VISTA) ponerVista(J.vistaAntes, false);
+  ajustarEscala(); vigilarLados(); irAFila(Math.max(0, J.y / T - 11), J.x);
+}
+$('irJugar').addEventListener('click', ev => { ev.preventDefault(); abrirJuego(); });
+$('jSalir').addEventListener('click', salirDelJuego);
+$('jMono').addEventListener('click', elegirPersonaje);
+window.addEventListener('pagehide', () => { if (J.on) guardarJugador(); });
+
+/* ---------- Teclas y palanca ---------- */
+const hayVentana = () => $('jElegir').open || $('jPlano').open;
+function soltarControles(){ J.teclas.clear(); J.corre = false; soltarPalanca(); }
+function soltarPalanca(){ J.palanca = null; $('jPalanca').classList.remove('corre'); $('jPalanca').firstChild.style.transform = ''; }
+document.addEventListener('keydown', e => {
+  if (!J.on || hayVentana() || e.ctrlKey || e.metaKey || e.altKey) return;
+  const foco = e.target instanceof Element ? e.target : null;
+  if (foco && foco.closest('input,textarea,select')) return;
+  if (esDeMover(e.code)){ J.teclas.add(e.code); e.preventDefault(); return; }
+  if (e.key === 'Shift'){ J.corre = true; return; }
+  if (e.repeat) return;
+  const boton = foco && foco.closest('button,a,summary');
+  if (e.code === 'KeyE' || !boton && (e.code === 'Enter' || e.code === 'Space')){ e.preventDefault(); if (panel.classList.contains('abierto')) cerrarPanel(); else interactuar(); }
+  else if (e.code === 'KeyM') abrirPlano();
+});
+document.addEventListener('keyup', e => { J.teclas.delete(e.code); if (e.key === 'Shift') J.corre = false; });
+window.addEventListener('blur', () => { if (J.on) soltarControles(); });
+{
+  const base = $('jPalanca'), R0 = 52;
+  const mover = e => {
+    const r = base.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, n = Math.min(1, R0 / d);
+    J.palanca = Object.assign(rumboPalanca(dx, dy, R0), { id: e.pointerId });
+    base.firstChild.style.transform = `translate(${dx * n}px,${dy * n}px)`; base.classList.toggle('corre', J.palanca.corre);
+  };
+  base.addEventListener('pointerdown', e => { e.preventDefault(); if (J.palanca) return; base.setPointerCapture(e.pointerId); mover(e); });
+  base.addEventListener('pointermove', e => { if (J.palanca && J.palanca.id === e.pointerId) mover(e); });
+  for (const que of ['pointerup', 'pointercancel', 'lostpointercapture']) base.addEventListener(que, e => { if (J.palanca && J.palanca.id === e.pointerId) soltarPalanca(); });
+  $('jA').addEventListener('click', interactuar);
+  $('jTarjeta').addEventListener('click', () => { interactuar(); $('jTarjeta').blur(); });
+  $('juego').addEventListener('contextmenu', e => e.preventDefault());
+}
+
+/* ---------- Un cuadro del juego ---------- */
+function jugar(dt, t){
+  const antes = J.x + J.y;
+  if (J.ruta.length) irPorAbajo(dt);
+  else {
+    const p = J.palanca, r = hayVentana() ? { x: 0, y: 0 } : p && (p.x || p.y) ? p : rumboTeclas(J.teclas), v = (r.corre || J.corre ? CARRERA : PASO) * Math.min(dt, 0.1);
+    if (r.x || r.y){
+      const q = avanzar(J, r.x * v, r.y * v, pisable), d = Math.hypot(q.x - J.x, q.y - J.y);
+      J.dir = mirada(r.x, r.y, J.dir); J.x = q.x; J.y = q.y; J.camina = d > 0.05; J.recorrido += d;
+    } else J.camina = false;
+  }
+  pon(elNombreJ, 'left', (Math.round(J.x) * escala) + 'px'); pon(elNombreJ, 'top', ((Math.round(J.y) + 2) * escala) + 'px'); pon(elNombreJ, 'visibility', J.bajo ? 'hidden' : 'visible');
+  if (t - J.revisa > 0.12){ J.revisa = t; mirarAlrededor(); tarjetaJ(t); guiaJ(t); }
+  if (t - J.pinta > 0.5){ J.pinta = t; cuartoJ(); novedadesJ(); pintarMini(t); if ($('jPlano').open) pintarPlano(t); }
+}
+function irPorAbajo(dt){                                                  // por el periférico o por el camino secreto: vas solo hasta la otra punta
+  let resto = J.vel * dt;
+  while (resto > 0 && J.ruta.length){
+    const p = J.ruta[0], dx = p.x - J.x, dy = p.y - J.y, d = Math.hypot(dx, dy);
+    if (d <= resto){ J.x = p.x; J.y = p.y; resto -= d; J.ruta.shift(); } else { J.x += dx / d * resto; J.y += dy / d * resto; resto = 0; }
+  }
+  if (!J.ruta.length){ haceLugar(); J.bajo = false; J.dir = 'abajo'; J.camina = false; guardarJugador(); }
+}
+function haceLugar(){                                                     // si quedaste encima de algo (la compuerta del Taller 2 va entre dos casillas), a lo más cercano donde quepas
+  for (let r = 0; r < 48; r += 2) for (let i = 0; i < 16; i++){ const x = J.x + Math.sin(i * Math.PI / 8) * r, y = J.y + Math.cos(i * Math.PI / 8) * r; if (cabe(x, y, pisable)){ J.x = x; J.y = y; return; } }
+}
+function viajarPor(puntos){
+  let largo = 0; puntos.reduce((a, b) => (largo += Math.hypot(b.x - a.x, b.y - a.y), b), J);
+  J.ruta = puntos; J.bajo = true; J.camina = false; J.vel = Math.max(260, largo / 3.2);   // el viaje más largo dura unos 3 segundos
+  cerrarPanel(); soltarControles();
+}
+function viajar(de, a){
+  const r = rutaTunel(de, a), pie = ESTACIONES[a] && ESTACIONES[a].pie; if (!r || !pie) return;
+  viajarPor(r.map(q => ({ x: q.x, y: q.y })).concat({ x: pieX(pie.tx, pie.ty), y: pie.ty * T + 13 }));
+}
+function porElCaminoSecreto(i){
+  const centro = ([x, y]) => ({ x: (x + ALA) * T + 8, y: FILA(y) * T + 13 }), puntos = PASADIZO.map(centro);
+  viajarPor(i ? puntos.reverse() : puntos);
+}
+const NOMBRE_ESTACION = k => ({ 'oeste 1': 'Servidores', 'oeste 3': 'Cómputo', 'oeste 4': 'Fuente grande', 'oeste 5': 'Fuente chica', taller: 'Taller 1' })[k] || ESTACIONES[k].nombre;
+function panelViaje(de){
+  const cuantos = new Map(); for (const a of genteJ()) if (!a.bajo){ const c = cuartoEn(a.x, a.y); cuantos.set(c, (cuantos.get(c) || 0) + 1); }
+  const lista = Object.keys(ESTACIONES).filter(k => k !== de && ESTACIONES[k].pie && rutaTunel(de, k)).map(k => { const p = ESTACIONES[k].pie; return { k, nombre: NOMBRE_ESTACION(k), n: cuantos.get(cuartoEn(p.tx * T + 8, p.ty * T + 13)) || 0, libre: /libre|^(Este|Oeste) \d/.test(NOMBRE_ESTACION(k)) }; });
+  lista.sort((p, q) => p.libre - q.libre || q.n - p.n || p.nombre.localeCompare(q.nombre));
+  abrirPanel('PERIFÉRICO · ' + NOMBRE_ESTACION(de).toUpperCase(), `<p>¿A dónde vas?</p>` + lista.map(x => `<button class="item" data-viajar="${esc(x.k)}">${esc(x.nombre)}${x.n ? `<small>${cuantas(x.n, 'monito', 'monitos')} ahí ahorita</small>` : ''}</button>`).join('')
+    + `<div class="botones"><button class="boton" id="jBuzon">Ver el buzón de esta estación${SIN_LEER[de] ? ` · ${SIN_LEER[de]} sin leer` : ''}</button></div>`);
+  cuerpo.querySelectorAll('[data-viajar]').forEach(b => b.addEventListener('click', () => viajar(de, b.dataset.viajar)));
+  $('jBuzon').addEventListener('click', () => panelEstacion(de));
+}
+
+/* ---------- Lo que tienes enfrente ---------- */
+function cosasDelJuego(){
+  const sale = [];
+  for (const a of agentes.values()) if (a.fase !== 'saliendo' && !a.bajo){ const m = a.limpia || a.droide && !a.astro ? { w: 16, h: 20 } : medidasDe(a); sale.push({ id: 'a:' + a.id, a, gente: true, x: a.x - m.w / 2, y: a.y - m.h, w: m.w, h: m.h }); }
+  ZONAS.forEach((z, i) => sale.push({ id: 'z:' + i, z, x: z.x, y: z.y, w: z.w, h: z.h }));
+  ESCOTILLAS.forEach((e, i) => sale.push({ id: 'e:' + i, escotilla: i, x: e.x * T, y: e.y * T, w: T, h: T }));
+  return sale;
+}
+function mirarAlrededor(){ J.cerca = J.bajo || hayVentana() ? null : enfrente(J, cosasDelJuego(), J.cerca && J.cerca.id); }
+function interactuar(){
+  if (!J.on || J.bajo || hayVentana()) return;
+  mirarAlrededor(); const c = J.cerca; if (!c) return;
+  soltarControles();
+  if (c.a) fichaAgente(c.a); else if (c.z) c.z.estacion ? panelViaje(c.z.estacion) : c.z.accion(); else porElCaminoSecreto(c.escotilla);
+}
+let firmaTarjeta = '';
+function tarjetaJ(t){
+  const c = J.cerca, abierto = panel.classList.contains('abierto'), el = $('jTarjeta');
+  el.classList.toggle('ver', !!c && !abierto); $('jA').classList.toggle('listo', !!c); $('jA').style.visibility = $('jPalanca').style.visibility = abierto && innerWidth <= 760 ? 'hidden' : '';
+  if (!c || abierto) return;
+  let html, accion = 'Ver', color = '#d97757';
+  if (c.a){
+    const a = c.a, e = estadoFicha(a), ayudan = genteJ().filter(x => x.ayudaId && (x.ayudaId === a.id || 'monito-' + x.ayudaId === a.id)).length; color = colorDe(a);
+    const mas = [a.ayuda ? 'Ayudando a ' + a.ayuda : a.rol === 'supervisor' ? 'Supervisor' : a.rol === 'programado' ? 'Agente' : a.droide ? 'Droide' : 'Sesión de Claude', a.droide ? '' : conQueTrabaja(a), ayudan ? cuantas(ayudan, 'agente a su cargo', 'agentes a su cargo') : '', a.ts && !a.droide ? 'Último aviso ' + hace(a.ts / 1000) : ''].filter(Boolean).join(' · ');
+    html = `<b><span class="punto" style="--e:${ESTADO_COLOR[e.clave] || '#8a8a8a'}"></span>${esc(a.nombre)}</b><span class="hace">${esc(e.dice || ESTADO_FICHA[e.clave] || 'En la oficina')}</span><span class="mas">${esc(mas)}</span>`;
+    accion = 'Ver todo';
+  } else if (c.z){
+    const titulo = typeof c.z.titulo === 'function' ? c.z.titulo() : c.z.titulo;
+    html = `<b>${c.z.estacion ? 'Estación del periférico' : esc(titulo.split(/[:·] /)[0].trim())}</b><span class="hace">${c.z.estacion ? 'Viaja a otro cuarto' + (SIN_LEER[c.z.estacion] ? ' · ' + SIN_LEER[c.z.estacion] + ' sin leer en el buzón' : '') : esc((/[:·] /.test(titulo) ? titulo.slice(titulo.search(/[:·] /) + 1).trim() : ''))}</span>`;
+    if (c.z.estacion) accion = 'Viajar';
+  } else { html = `<b>Escotilla</b><span class="hace">El camino secreto ${c.escotilla ? 'a la Oficina Terrazas' : 'al Centro de Pensado'}</span>`; accion = 'Bajar'; }
+  const retrato = c.a && (!c.a.droide || c.a.astro);
+  if (retrato){ pintarRetrato(c.a, t, $('jCara')); el.style.setProperty('--c', color); }
+  const firma = html + accion + !!retrato;
+  if (firma === firmaTarjeta) return;
+  firmaTarjeta = firma; el.classList.toggle('cosa', !retrato); $('jDatos').innerHTML = html; $('jTecla').lastChild.textContent = accion; $('jA').textContent = accion === 'Ver todo' ? 'VER' : accion.toUpperCase();
+}
+
+/* ---------- Avisos: lo que va cambiando de verdad en las sesiones ---------- */
+function avisoJ(id, html, color, alPicar){
+  const caja = $('jAvisos'), b = document.createElement(alPicar ? 'button' : 'div'); b.className = 'jAviso jCaja' + (alPicar ? '' : ' nota'); b.dataset.de = id; b.style.setProperty('--e', color || '#6fd36f'); b.innerHTML = html;
+  if (alPicar) b.addEventListener('click', () => { alPicar(); b.remove(); });
+  for (const v of [...caja.children]) if (v.dataset.de === id) v.remove();   // de cada quien, solo lo último
+  caja.appendChild(b); while (caja.children.length > (innerWidth <= 760 ? 2 : 4)) caja.firstChild.remove();
+  setTimeout(() => b.remove(), 7000);
+}
+function novedadesJ(){
+  if (document.hidden) return;
+  if (primeraLectura){ J.callaHasta = performance.now() + 4000; return; }   // los que ya estaban al llegar no son novedad
+  const ahora = new Map(sala().trabajan.filter(({ a }) => !a.ronda && !a.ojos && !a.vigila).map(({ a }) => [a.id, { nombre: a.nombre, hace: textoBreve(a.actividadCruda) || a.textoPendiente }]));
+  if (J.antes && performance.now() > J.callaHasta) for (const c of cambios(J.antes, ahora).slice(-4))
+    avisoJ(c.id, `<b>${esc(c.nombre)}</b><br>${esc(c.texto)}`, { empieza: '#6fd36f', cambia: '#7fe7ff', termina: '#ffd34d' }[c.tipo], () => { if (agentes.has(c.id)) seguir(c.id); });
+  J.antes = ahora;
+}
+function cuartoJ(){
+  const c = J.bajo ? 'En camino…' : cuartoEn(J.x, J.y) || J.cuarto || 'Pasillo', el = $('jCuarto');
+  if (c !== J.cuarto){
+    J.cuarto = c; el.firstChild.textContent = c; el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
+    if (TODOS_CUARTOS.has(c) && !J.vio.has(c)){ J.vio.add(c); guardarJugador(); }
+  }
+  const todos = genteJ(), aqui = J.bajo ? [] : todos.filter(a => !a.bajo && cuartoEn(a.x, a.y) === c), w = aqui.filter(trabajaJ).length;
+  const mal = !DEMO && $('senal').classList.contains('mal'), txt = mal ? 'Sin señal: esto es lo último que se supo' : aqui.length ? `${aqui.length} aquí, ${w} trabajando` : `${todos.filter(trabajaJ).length} trabajando en la oficina`;
+  el.classList.toggle('mal', mal); if (el.lastChild.textContent !== txt) el.lastChild.textContent = txt;
+}
+
+/* ---------- La guía: el camino pintado en el piso hasta el que se sigue ---------- */
+function guiaJ(t){
+  const a = SIGUIENDO && agentes.get(SIGUIENDO), el = $('jGuia');
+  el.classList.toggle('ver', !!a);
+  if (!a || a.fase === 'saliendo'){ J.guia = null; if (SIGUIENDO) dejarDeSeguir(); return; }
+  if (J.bajo) return;
+  if (!a.bajo && Math.hypot(a.x - J.x, a.y - J.y) < 26){ avisoJ('guia', `<b>Llegaste con ${esc(a.nombre)}</b>`, '#5dff7a'); dejarDeSeguir(); J.guia = null; return; }
+  const de = casillaInicio({ x: J.x, y: J.y }), fin = casillaInicio(a), clave = [de.x, de.y, fin.x, fin.y].join();
+  if (!J.guia || J.guia.clave !== clave && t - J.guia.t > 0.7){
+    let c = buscarCamino(de, fin, false);
+    if (c.length === 2 && !llegaJunto(c)) c = buscarCamino(de, fin, true);   // a pie no se puede (el Taller 2 no tiene puerta): por el periférico
+    J.guia = { clave, t, c };
+  }
+  const pasos = J.guia.c.length, salta = J.guia.c.some((q, i, l) => i && !llegaJunto([l[i - 1], q]));
+  const txt = `◎ ${a.nombre} · ${salta ? 've al aro verde' : 'a ' + cuantas(Math.max(1, pasos), 'paso', 'pasos')}`;
+  if (el.firstChild.textContent !== txt) el.firstChild.textContent = txt;
+}
+const llegaJunto = c => Math.abs(c[1].x - c[0].x) + Math.abs(c[1].y - c[0].y) <= 1;
+$('jGuiaNo').addEventListener('click', () => { dejarDeSeguir(); J.guia = null; });
+function dibujarGuia(t){
+  if (!SIGUIENDO || !J.guia || J.bajo) return;
+  const c = J.guia.c;
+  for (let i = 1; i < c.length; i++){
+    const p = c[i - 1], q = c[i], dx = q.x - p.x, dy = q.y - p.y;
+    if (Math.abs(dx) + Math.abs(dy) > 1){                                 // aquí hay que meterse a la estación o a la escotilla
+      const r = 8 + Math.sin(t * 5) * 1.5; g.strokeStyle = '#5dff7a'; g.lineWidth = 2; g.beginPath(); g.ellipse(p.x * T + 8, p.y * T + 11, r, r * 0.5, 0, 0, 7); g.stroke(); return;
+    }
+    for (const f of [0.25, 0.75]){
+      const n = (i + f) * 2 - t * 7, on = ((Math.floor(n) % 6) + 6) % 6 < 2, x = Math.round((p.x + dx * f) * T + 8), y = Math.round((p.y + dy * f) * T + 10);
+      R(x - 2, y - 1, 4, 3, '#17371f'); R(x - 1, y - 1, 3, 2, on ? '#eaffea' : '#5dff7a');
+    }
+  }
+}
+
+/* ---------- Dibujo del jugador y cámara ---------- */
+function dibujarJugador(t){
+  g.globalAlpha = 0.9; g.strokeStyle = '#ffd34d'; g.lineWidth = 1; g.beginPath(); g.ellipse(Math.round(J.x), Math.round(J.y) - 0.5, 10, 4, 0, 0, 7); g.stroke(); g.globalAlpha = 1;
+  const { q, c } = personaje(J.quien, J.color); q.pinta(lapizJ(t), c); g.globalAlpha = 1;
+}
+function dibujarSenas(t){                                                 // lo que va encima de todo: la flecha de lo que tienes enfrente, y tu cápsula cuando viajas
+  if (J.bajo){
+    const x = Math.round(J.x), y = Math.round(J.y); for (const [r, f] of [[16, 0.12], [12, 0.18], [9, 0.3]]){ g.globalAlpha = f; disco(x, y, r, '#7fe7ff'); } g.globalAlpha = 1;
+    disco(x, y, 6, '#1f1512'); disco(x, y, 5, '#7fe7ff'); disco(x, y, 3, '#ffffff'); disco(x, y, 2, personaje(J.quien, J.color).c.a); return;
+  }
+  const c = J.cerca; if (!c || panel.classList.contains('abierto')) return;
+  const bota = Math.round(Math.abs(Math.sin(t * 4)) * 2);
+  if (c.a){ const r = 10; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.ellipse(Math.round(c.a.x), Math.round(c.a.y), r, r * 0.45, 0, 0, 7); g.stroke(); return; }
+  if (c.w > 70 && c.h > 70) return;                                       // un cuarto entero no lleva marca
+  const x0 = Math.round(c.x) - 1 - bota, y0 = Math.round(c.y) - 1 - bota, x1 = Math.round(c.x + c.w) + bota, y1 = Math.round(c.y + c.h) + bota;
+  for (const [x, y, sx, sy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]){ R(sx > 0 ? x : x - 4, y, 5, 1, '#ffffff'); R(x, sy > 0 ? y : y - 4, 1, 5, '#ffffff'); }
+}
+function acercarJuego(){                                                  // qué tan cerca se ve: más o menos lo mismo en cualquier pantalla
+  J.escala = Math.max(2, Math.min(6, Math.sqrt(innerWidth * innerHeight) / 340));
+  ajustarZoomJuego();
+}
+function ajustarZoomJuego(){ zoom = 1; ajustarEscala(); zoom = Math.max(1, Math.min(4, J.escala / escala)); ajustarEscala(); }
+window.addEventListener('resize', () => { if (J.on) ajustarZoomJuego(); });
+function camaraJuego(){
+  const tapa = panel.classList.contains('abierto') && innerWidth > 760 ? panel.offsetWidth / 2 : 0; J.corrida += (tapa - J.corrida) * 0.18;   // con un panel abierto te recorres al centro de lo que queda libre
+  const px = window.devicePixelRatio || 1, alto = document.body.classList.contains('tactil') && innerHeight > innerWidth ? 0.42 : 0.5, fino = v => Math.round(v * px) / px;
+  escenario.scrollTo({ left: fino((LIENZO_OFF.x + Math.round(J.x)) * escala - escenario.clientWidth / 2 + J.corrida), top: fino((LIENZO_OFF.y + Math.round(J.y) - 12) * escala - escenario.clientHeight * alto), behavior: 'instant' });
+}
+function medirFluidez(ms){ J.lento += (ms - J.lento) * 0.05; if (J.fluido && J.lento > 12) J.fluido = false; }   // si el aparato no alcanza 60 cuadros, se queda en 30 parejos
+
+/* ---------- Mapa ---------- */
+const COLOR_MAPA = { h: '#8d8069', D: '#8d8069', E: '#8d8069', u: '#33485a', b: '#8a4148', e: '#a56a3c', i: '#37527e', j: '#5d7392', d: '#64975a', c: '#855636', x: '#553f86', t: '#7a6247', n: '#3f5676', k: '#45617a', g: '#6d5490', w: '#5b6a78', s: '#5b6a78', q: '#a88a62', r: '#a88a62', z: '#3c6a86', p: '#7f9a86', v: '#4f4759', a: '#5c5148' };
+let planoBase = null;
+function baseDelMapa(){
+  if (planoBase) return planoBase;
+  planoBase = document.createElement('canvas'); planoBase.width = COLS; planoBase.height = ROWS; const x = planoBase.getContext('2d');
+  MAPA.forEach((fila, y) => fila.forEach((c, i) => { if (c === ' ') return; x.fillStyle = COLOR_MAPA[c] || '#2a2234'; x.fillRect(i, y, 1, 1); }));
+  return planoBase;
+}
+function pintarMapa(c, n, t){                                             // n = pixeles por casilla
+  if (c.width !== COLS * n){ c.width = COLS * n; c.height = ROWS * n; }
+  const x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, c.width, c.height); x.drawImage(baseDelMapa(), 0, 0, c.width, c.height);
+  const punto = (q, r, color, orilla) => { const px = Math.round(q.x / T * n), py = Math.round((q.y - 8) / T * n); x.fillStyle = orilla; x.fillRect(px - r - 1, py - r - 1, r * 2 + 2, r * 2 + 2); x.fillStyle = color; x.fillRect(px - r, py - r, r * 2, r * 2); };
+  if (SIGUIENDO && J.guia){ x.fillStyle = '#5dff7a'; for (const q of J.guia.c) x.fillRect(q.x * n + n / 4, q.y * n + n / 4, n / 2, n / 2); }
+  const r = Math.max(2, n * 0.7 | 0), gente = genteJ().sort((p, q) => trabajaJ(p) - trabajaJ(q));
+  for (const a of gente) punto(a, r, SIGUIENDO === a.id ? '#5dff7a' : trabajaJ(a) ? '#7dff8a' : '#b3a6bb', '#17131d');
+  if (Math.floor(t * 2) % 2 || SIN_ANIMAR) punto(J, r + 1, '#ffd34d', '#ffffff'); else punto(J, r + 1, '#ffffff', '#17131d');
+}
+const pintarMini = t => pintarMapa($('jMini').firstChild, 2, t);
+let firmaPlano = '';
+function pintarPlano(t){
+  pintarMapa($('jPlanoLienzo'), 6, t);
+  const gente = genteJ().sort((p, q) => trabajaJ(q) - trabajaJ(p) || String(p.nombre).localeCompare(String(q.nombre))), vistos = [...J.vio].filter(c => TODOS_CUARTOS.has(c)).length;
+  const html = `<p class="meta" style="font-size:13px;margin:0 0 10px">Verde: trabajando. Gris: en descanso. Amarillo: tú. Conoces ${vistos} de ${TODOS_CUARTOS.size} cuartos.</p>` + (gente.map(a => `<button class="item" data-guia="${esc(a.id)}"><span style="color:${trabajaJ(a) ? '#7dff8a' : '#b3a6bb'}">■</span> ${esc(a.nombre)}<small>${esc([dondeAnda(a), estadoFicha(a).dice].filter(Boolean).join(' · '))}</small></button>`).join('') || '<p class="vacio">Ahorita no hay nadie.</p>');
+  if (html !== firmaPlano){ firmaPlano = html; const f = document.activeElement && document.activeElement.dataset.guia; $('jPlanoGente').innerHTML = html; if (f) for (const b of $('jPlanoGente').querySelectorAll('[data-guia]')) if (b.dataset.guia === f) b.focus({ preventScroll: true }); }
+}
+function abrirPlano(){ soltarControles(); if (!$('jPlano').open) $('jPlano').showModal(); pintarPlano(performance.now() / 1000); }
+$('jMini').addEventListener('click', abrirPlano);
+const guiarA = id => { $('jPlano').close(); if (agentes.has(id)){ J.guia = null; seguir(id); } };
+$('jPlanoGente').addEventListener('click', e => { const b = e.target.closest('[data-guia]'); if (b) guiarA(b.dataset.guia); });
+$('jPlanoLienzo').addEventListener('click', e => {                        // picar un punto del mapa: te guía hasta ese monito
+  const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = (e.clientY - r.top) / r.height * H; let mejor = null, d = 60;
+  for (const a of genteJ()){ const q = Math.hypot(a.x - x, a.y - 8 - y); if (q < d){ d = q; mejor = a; } }
+  if (mejor) guiarA(mejor.id);
+});
 
 /* ---------- Dibujo ---------- */
 function dibujar(t){
@@ -7023,6 +7482,7 @@ function dibujar(t){
   if (SIGUIENDO){ const a = agentes.get(SIGUIENDO); if (a && !a.bajo){            // un aro bajo los pies del que se sigue
     const r = 9 + Math.sin(t * 4) * 1.5; g.globalAlpha = 0.85; g.strokeStyle = '#5dff7a'; g.lineWidth = 1.5;
     g.beginPath(); g.ellipse(a.x, a.y, r + 3, (r + 3) * 0.45, 0, 0, 7); g.stroke(); g.globalAlpha = 1; } }
+  if (J.on){ dibujarGuia(t); if (!J.bajo) items.push({ sortY: J.y + 0.5, dibujar: dibujarJugador }); }
   items.sort((p, q) => p.sortY - q.sortY);
   for (const it of items){ if (!it.a) it.dibujar(t); else if (it.a.droide){ if (!it.a.bajo) (it.a.astro ? dibujarAstro : it.a.limpia ? dibujarLimpia : dibujarDroide)(it.a, t); } else if (!it.a.bajo && !(it.a.fase === 'trabajando' && it.a.lugar && it.a.lugar.lavadora != null)) dibujarAgente(it.a, t); }
   hilosAyuda(t);
@@ -7031,6 +7491,7 @@ function dibujar(t){
   sables(t);
   brillosOeste(t);
   if (nivelNoche && hayTele()){ g.save(); g.translate(OX, PY(508) - 508); pantallitaVigia(t); g.restore(); }   // a oscuras se ve prendida
+  if (J.on) dibujarSenas(t);
   if (zonaEncima){   // marco punteado sobre lo que se puede picar
     const z = zonaEncima, c = Math.floor(t * 4) % 2 ? '#ffe066' : '#fff6c2';
     for (let i = 0; i < z.w; i += 4){ R(z.x + i, z.y, 2, 1, c); R(z.x + i, z.y + z.h - 1, 2, 1, c); }
@@ -7304,6 +7765,7 @@ function iluminar(ahora, dt){   // quién está en cada cuarto y cómo va su luz
     const duerme = a.fase === 'trabajando' && !a.paseo && (a.zzz || a.lugar && (a.lugar.cama || a.lugar.lavadora != null));
     if (duerme || noche && l.reposo) l.dormidos++; else l.despiertos++;
   }
+  if (J.on && !J.bajo){ const l = luzEn(J.x, J.y - 2); if (l) l.despiertos++; }   // por donde pasas también se prende
   const cambioNoche = sombra.base !== nivelNoche;
   for (const r of RECINTOS){
     let cambia = cambioNoche;
@@ -7351,26 +7813,28 @@ function aSalvo(que, fn, ...con){ try { return fn(...con); } catch (e) { if (!FA
 let anterior = 0;
 function bucle(ms){
   requestAnimationFrame(bucle);
-  if (anterior && ms - anterior < 1000 / FPS - 2) return;
+  if (anterior && ms - anterior < 1000 / (J.on && J.fluido ? 60 : FPS) - 2) return;
   const dt = anterior ? Math.min(1, (ms - anterior) / 1000) : 0;   // según el reloj real, aunque el navegador vaya lento
   anterior = ms;
+  const t0 = performance.now();
   leerVista();
   aSalvo('los paseos', pasear); aSalvo('la ronda', hacerRonda);
   aSalvo('BB-8', droide, dt); aSalvo('la limpieza', limpiar, dt); aSalvo('los droides', pasearDroides);
   for (const a of [...agentes.values()]) aSalvo('mover a ' + a.id, moverAgente, a, dt);
+  if (J.on) aSalvo('el juego', jugar, dt, ms / 1000);
   aSalvo('la cámara', camara);
   aSalvo('las luces', iluminar, Date.now(), dt);
   aSalvo('los letreros', letrerosActivos);
   aSalvo('los procesos', letrerosProcesos);
   aSalvo('los gafetes', ubicarVinetas);
-  const t0 = DEPURAR ? performance.now() : 0;
   aSalvo('el dibujo', dibujar, ms / 1000);
+  if (J.on) medirFluidez(performance.now() - t0);
   if (DEPURAR){ TIEMPOS.push(performance.now() - t0); if (TIEMPOS.length > 120) TIEMPOS.shift(); }
 }
 
 /* ?depurar: deja ver por dentro desde la consola (para pruebas) */
 const DEPURAR = new URLSearchParams(location.search).has('depurar'), TIEMPOS = [];
-if (DEPURAR) window.oficinaDepurar = { droide: () => rolo, limpiadores: () => LIMPIADORES, astros: () => ASTROS, droideDe: () => DROIDE_DE, cicloCompacta, pendientesLimpieza, soltarMiga, limpio: () => LIMPIO, migas: () => MIGAS, basuraAhora, SITIOS, panelDroide, RECINTOS, luzEn, lamparas: () => LAMPARAS, sombraDe, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k] };
+if (DEPURAR) window.oficinaDepurar = { J, juego: { jugar, cosas: cosasDelJuego, viajar, cuartoEn, caminable, pisable, camino: buscarCamino, ZONAS, ESTACIONES, COLS, ROWS, entrar: entrarAlJuego }, droide: () => rolo, limpiadores: () => LIMPIADORES, astros: () => ASTROS, droideDe: () => DROIDE_DE, cicloCompacta, pendientesLimpieza, soltarMiga, limpio: () => LIMPIO, migas: () => MIGAS, basuraAhora, SITIOS, panelDroide, RECINTOS, luzEn, lamparas: () => LAMPARAS, sombraDe, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k] };
 
 /* ---------- Arranque ---------- */
 construirMuebles();
@@ -7394,6 +7858,7 @@ const configLista = cargarConfig();
 setInterval(cargarConfig, 60000);
 leerEstado();
 setInterval(leerEstado, CADA_MS);
+setInterval(() => { if (J.on && !document.hidden && CADA_MS > CADA_JUEGO) leerEstado(); }, CADA_JUEGO);   // jugando, más seguido
 if ('serviceWorker' in navigator && EN_NUBE && !EN_CLAUDE) navigator.serviceWorker.register('sw.js').catch(() => {});
 $('conexionBoton').addEventListener('click', () => { sesionesFalla = ''; pintarConexion(); consultarSesiones(); });
 $('conexionDemo').addEventListener('click', () => { DEMO = true; pintarConexion(); leerEstado(); });
@@ -7403,6 +7868,7 @@ setInterval(cargarDatos, 60000);
 setInterval(() => aSalvo('la barra', barra), 1000);
 aSalvo('la barra', barra);
 requestAnimationFrame(bucle);
+if (new URLSearchParams(location.search).has('jugar') || location.hash === '#jugar') aSalvo('el juego', abrirJuego);
 window.oficinaLista = true;   // ya abrió: el guardián del arranque no hace nada
 })();
 </script>
