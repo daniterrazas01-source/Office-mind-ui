@@ -364,24 +364,24 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=97';
-import { estadoDemo } from './src/demo.js?v=97';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=97';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=97';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=97';
-import { nombreDeSesion } from './src/nombres.js?v=97';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=97';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=97';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=97';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=97';
-import { deLaTableta } from './src/dragtree.js?v=97';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=97';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=97';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=97';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=97';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=97';
-import { fuentes } from './src/lecturas.js?v=97';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=97';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=98';
+import { estadoDemo } from './src/demo.js?v=98';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=98';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=98';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=98';
+import { nombreDeSesion } from './src/nombres.js?v=98';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=98';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=98';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=98';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=98';
+import { deLaTableta } from './src/dragtree.js?v=98';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=98';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=98';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=98';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=98';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=98';
+import { fuentes } from './src/lecturas.js?v=98';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=98';
 (() => {
 'use strict';
 
@@ -391,7 +391,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '97';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '98';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -678,14 +678,17 @@ const LUGARES = {
     L(30, 48, 'izq'),
     L(23, 49, 'izq', { tubo: true }),
   ],
-  'agentes': [                                                         // solo para los agentes: el sillón, los pufs, la cama y las lavadoras
-    L(4, 98, 'arriba', { oy: 6, sentado: true }),                      // el sillón, al fondo, de espaldas, viendo hacia la puerta
-    L(5, 98, 'arriba', { oy: 6, sentado: true }),
-    L(3, 98, 'arriba', { oy: 6, sentado: true }),
-    L(6, 98, 'arriba', { oy: 6, sentado: true }),
-    L(3, 96, 'der', { sentado: true, puf: '#8a58cf' }),
-    L(6, 96, 'izq', { sentado: true, puf: '#2bb3a3' }),
-    L(3, 93, 'abajo', { ox: -24, oy: -6, sentado: true, cama: true }), // en la cama (solo quien va a dormir)
+  'agentes': [                                                         // solo para los agentes: el sillón, los pufs, las cuatro camas y las lavadoras
+    L(8, 95, 'izq', { ox: 13, oy: -1, sentado: true }),                // el sillón, de lado contra la pared derecha, debajo de las lavadoras.
+    L(8, 97, 'izq', { ox: 13, oy: -1, sentado: true }),                // Se llena salteado y luego los pufs, para que cada nombre quede junto a su monito
+    L(3, 95, 'der', { sentado: true, puf: '#8a58cf' }),
+    L(6, 95, 'izq', { sentado: true, puf: '#2bb3a3' }),
+    L(8, 98, 'izq', { ox: 13, oy: -1, sentado: true }),
+    L(8, 96, 'izq', { ox: 13, oy: -1, sentado: true }),
+    L(3, 93, 'abajo', { ox: -24, oy: -11, sentado: true, cama: true, de: 'vigia-de-calleros' }),   // las camas: solo quien va a dormir, y cada quien en la suya
+    L(3, 97, 'abajo', { ox: -24, oy: 18, sentado: true, cama: true, de: 'nitro' }),
+    L(3, 98, 'abajo', { ox: 24, oy: 2, sentado: true, cama: true, de: 'pole' }),
+    L(8, 98, 'abajo', { ox: -24, oy: 4, sentado: true, cama: true, de: 'ayudante-de-calleros' }),
     L(6, 94, 'arriba', { ox: 8, lavadora: 0 }),                       // frente a cada lavadora de memoria (adentro no se ve)
     L(8, 94, 'arriba', { ox: 8, lavadora: 1 }),
   ],
@@ -1351,37 +1354,44 @@ function mudar(){
 
 /* ---------- Cuarto de Agentes: solo para ellos. Ahí se toman su descanso un par de veces al día y en la noche ---------- */
 function cuartoDeAgentes(){
-  /* Cama junto a la entrada: cabecera contra la pared y cobija que tapa a quien duerme (se pinta después que él) */
-  bloquear(1, 92, 2, 93);
-  mueble(92 * T + 1, () => {
-    R(17, 1460, 30, 10, K); R(18, 1461, 28, 8, '#7a4b2e'); R(18, 1461, 28, 1, '#9a6a44'); R(22, 1463, 20, 1, '#5f3a22');
-    R(17, 1469, 30, 34, K); R(18, 1470, 28, 32, '#f1ece2');
-    R(21, 1472, 22, 8, '#ffffff'); R(21, 1479, 22, 1, '#d8d2c4');
-  });
-  mueble(93 * T + 15, () => {
-    R(18, 1486, 28, 16, '#5b7fc4'); R(18, 1486, 28, 2, '#8fb0ec'); R(18, 1488, 28, 1, '#4a6aa8');
-    for (let i = 0; i < 4; i++) R(21 + i * 7, 1492, 3, 3, '#7f9fe0');
-    R(17, 1502, 30, 2, K);
-  });
+  /* Cuatro camas, una por agente y con su color: la del Vigía junto a la entrada y las otras tres en fila al fondo.
+     La cobija tapa a quien duerme (se pinta después que él) */
+  const cama = (x, y, cobija) => {                                    // x, y = la esquina de la cabecera
+    const luz = tono(cobija, 42);
+    mueble(y + 13, () => {
+      R(x, y, 30, 10, K); R(x + 1, y + 1, 28, 8, '#7a4b2e'); R(x + 1, y + 1, 28, 1, '#9a6a44'); R(x + 5, y + 3, 20, 1, '#5f3a22');
+      R(x, y + 9, 30, 34, K); R(x + 1, y + 10, 28, 32, '#f1ece2');
+      R(x + 4, y + 12, 22, 8, '#ffffff'); R(x + 4, y + 19, 22, 1, '#d8d2c4');
+    });
+    mueble(y + 43, () => {
+      R(x + 1, y + 26, 28, 16, cobija); R(x + 1, y + 26, 28, 2, luz); R(x + 1, y + 28, 28, 1, tono(cobija, -26));
+      for (let i = 0; i < 4; i++) R(x + 4 + i * 7, y + 32, 3, 3, tono(cobija, 28));
+      R(x, y + 42, 30, 2, K);
+    });
+  };
+  bloquear(1, 92, 2, 93); cama(17, 1460, '#5b7fc4');                  // Vigía
+  bloquear(1, 97, 2, 99); cama(17, 1555, '#c2473d');                  // Nitro, rojo como su gorra
+  bloquear(4, 97, 5, 99); cama(65, 1555, '#3f9467');                  // Pole
+  bloquear(6, 97, 7, 99); cama(97, 1555, '#cf9a2c');                  // Ayudante, amarillo como su casco
   bloquear(3, 92);
   mueble(92 * T + 15, () => {                                        // buró con lamparita
     R(50, 1476, 12, 12, K); R(51, 1477, 10, 10, '#8b5a2b'); R(51, 1477, 10, 1, '#a87040'); R(53, 1482, 6, 1, '#6b4423');
     R(53, 1467, 6, 5, K); R(54, 1468, 4, 3, '#ffe9a0'); R(55, 1472, 2, 4, K);
   });
-  /* Sillón al fondo, de espaldas: se ve el respaldo y quien se sienta mira hacia la puerta */
-  bloquear(3, 99, 6, 99);
-  mueble(98 * T + 2, () => {                                         // asientos (atrás de quien se sienta)
-    R(45, 1576, 70, 12, K); R(46, 1577, 68, 10, '#367c95'); R(46, 1577, 68, 1, '#5aa3bd');
-    R(62, 1577, 1, 10, '#285d70'); R(79, 1577, 1, 10, '#285d70'); R(96, 1577, 1, 10, '#285d70');
+  /* Sillón de cuatro, de lado contra la pared derecha: quien se sienta mira hacia la mesita */
+  bloquear(9, 95, 9, 98);
+  mueble(1518, () => {                                               // respaldo, asientos y el brazo de arriba (atrás de quien se sienta)
+    R(141, 1514, 19, 76, K);
+    R(153, 1515, 6, 74, '#2f6f86'); R(153, 1515, 6, 1, '#4b93ad'); R(158, 1515, 1, 74, '#245468');
+    R(142, 1520, 10, 66, '#367c95'); R(142, 1520, 2, 66, '#5aa3bd'); R(152, 1520, 1, 66, '#285d70');
+    for (const y of [1536, 1552, 1568]) R(142, y, 10, 1, '#285d70');
+    R(142, 1515, 17, 5, '#245468'); R(142, 1515, 17, 1, '#4b93ad'); R(141, 1520, 12, 1, K);
+    R(148, 1523, 5, 8, '#f2c230'); R(148, 1523, 5, 1, '#ffd95a'); R(148, 1573, 5, 8, '#d97757'); R(148, 1573, 5, 1, '#f0a07f');
   });
-  mueble(99 * T + 15, () => {                                        // respaldo y brazos (delante de quien se sienta)
-    R(45, 1586, 70, 13, K); R(46, 1587, 68, 11, '#2f6f86'); R(46, 1587, 68, 1, '#4b93ad'); R(46, 1596, 68, 2, '#245468');
-    R(43, 1576, 6, 23, K); R(44, 1577, 4, 21, '#245468'); R(111, 1576, 6, 23, K); R(112, 1577, 4, 21, '#245468');
-    R(52, 1584, 8, 5, '#f2c230'); R(52, 1584, 8, 1, '#ffd95a'); R(100, 1584, 8, 5, '#d97757'); R(100, 1584, 8, 1, '#f0a07f');
-  });
-  bloquear(4, 96, 5, 96);
-  mueble(96 * T + 14, () => {                                        // mesita de centro
-    const dx = -224, dy = 1264;
+  mueble(1592, () => { R(141, 1583, 19, 9, K); R(142, 1584, 17, 7, '#245468'); R(142, 1584, 17, 1, '#4b93ad'); });   // el brazo de abajo (delante)
+  bloquear(4, 95, 5, 95);
+  mueble(95 * T + 14, () => {                                        // mesita de centro
+    const dx = -224, dy = 1248;
     R(289 + dx, 273 + dy, 30, 13, K); R(290 + dx, 274 + dy, 28, 8, '#8b5a2b'); R(290 + dx, 274 + dy, 28, 1, '#a87040'); R(290 + dx, 282 + dy, 28, 3, '#6b4423');
     R(294 + dx, 276 + dy, 5, 4, '#f2efe6'); R(295 + dx, 276 + dy, 3, 1, '#6b3b1f'); R(306 + dx, 275 + dy, 8, 5, '#3f8f3f'); R(307 + dx, 275 + dy, 6, 1, '#6fcf7b');
   });
@@ -1390,7 +1400,7 @@ function cuartoDeAgentes(){
      de burbujas arriba. */
   bloquear(6, 92, 9, 93);
   for (const k of [0, 1]) mueble(93 * T + 15, (t) => lavadora(k, 98 + k * 32, 93 * T + 15, t));
-  planta(1, 99); planta(9, 99);
+  planta(3, 99); planta(9, 99);
 }
 function quienSeLava(k){   // quién está adentro de la lavadora k (ya llegó y se metió)
   const i = LUGARES.agentes.findIndex(l => l.lavadora === k), id = i >= 0 && OCUPA.agentes[i], a = id && agentes.get(id);
@@ -3897,8 +3907,7 @@ function adornosFijos(){
     for (let i = 0; i < h; i += 6){ R(x, y + i, 1, Math.min(3, h - i), '#e6c229'); R(x + w, y + i, 1, Math.min(3, h - i), '#e6c229'); }
   };
   // Cuarto de Agentes: tapete redondo para estar
-  R(36, 1508, 108, 62, '#2a2f45'); R(38, 1510, 104, 58, '#c9a86a'); R(42, 1514, 96, 50, '#7a5a9a'); R(46, 1518, 88, 42, '#8f6bb0');
-  for (let i = 0; i < 6; i++) R(50 + i * 14, 1564, 6, 2, '#c9a86a');
+  R(26, 1506, 108, 46, '#2a2f45'); R(28, 1508, 104, 42, '#c9a86a'); R(32, 1512, 96, 34, '#7a5a9a'); R(36, 1516, 88, 26, '#8f6bb0');
   // Oficina Terrazas: tapetes sobre la duela
   lisa(78, 740, 78, 34, '#7d8cab', '#3f4c66');                                                         // bajo el escritorio y las sillas: azul marino
   moderno(36, 708, 38, 52, '#e3cfae', '#a5443d', '#8f3833');                                            // el de estar, junto a los estantes
@@ -5090,7 +5099,10 @@ function asignarLugar(a, area){
   if (a.quiereTubo){ const i = lista.findIndex(l => l.tubo); if (i >= 0 && !occ[i]){ idx = i; a.enTubo = true; } }   // va a la estación del túnel
   if (idx < 0 && principal(a) && !occ[0]) idx = 0;
   if (idx < 0 && a.quiereLavar){ const i = lista.findIndex((l, k) => l.lavadora != null && !occ[k]); if (i >= 0) idx = i; }   // a la lavadora que esté libre
-  if (idx < 0 && a.quiereCama){ const i = lista.findIndex((l, k) => l.cama && !occ[k]); if (i >= 0) idx = i; }   // a dormir, si la cama está libre
+  if (idx < 0 && a.quiereCama){                                        // a dormir: en su cama; si no tiene o está ocupada, en la que esté libre
+    const suya = a.id.replace(/^monito-/, ''), libre = ok => lista.findIndex((l, k) => l.cama && !occ[k] && ok(l));
+    idx = libre(l => l.de === suya); if (idx < 0) idx = libre(() => true);
+  }
   if (idx < 0 && a.quiereImprimir) idx = lista.findIndex((l, k) => l.imprime != null && !occ[k]);   // a la impresora 3D que esté libre
   if (idx < 0 && a.ojos === 'cafe' && area === 'descanso') idx = lista.findIndex((l, k) => !l.sentado && !occ[k]);   // el Vigía va por su café, no a sentarse
   if (idx < 0 && (a.vigila || a.ojos) && area === 'sala de juntas') idx = lista.findIndex((l, k) => l.dir === 'arriba' && !occ[k]);   // sentado de frente a la tele

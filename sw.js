@@ -4,7 +4,7 @@
 // La versión va en tres lados que deben decir lo mismo (la prueba version.test.mjs lo revisa): aquí, en los
 // import de oficina.html y en su VERSION. Se cambia con: node tools/version.mjs
 // Cada archivo de src/ se pide con su ?v=, así nunca se juntan una página nueva y un archivo viejo.
-var V = '97';
+var V = '98';
 var CACHE = 'oficina-monitoreo-v' + V;
 var MODULOS = ['reglas', 'demo', 'sesiones', 'tunel', 'pantalla', 'droide', 'limpieza', 'droides', 'letreros', 'gafetes', 'nombres', 'servidores', 'luces', 'supervision', 'arrancones', 'organigrama', 'dragtree', 'lecturas'];
 var FILES = ['./', './oficina.html', './config/oficina.json', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png']
