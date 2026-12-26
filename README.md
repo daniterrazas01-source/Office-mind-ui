@@ -332,3 +332,18 @@ El Artifact muestra solas las sesiones de Claude Code en la nube y las de Remote
 - `src/dragtree.js` pone en la Oficina Terrazas a DragTree, la sesión de la computadora de Terrazas.
 - `para-dragtrim/` es el aviso viejo de la tableta (hook de Claude Code), por si el relevo no está. Ahora conserva las sesiones 24 h en vez de 30 min, para que la oficina decida cuándo se van.
 - Desde el teléfono (GitHub Pages) la página lee los mismos archivos públicos que antes; se pueden cambiar con `"nube": { "estado": "…", "terrazas": "…" }` en la configuración.
+
+## Subir una versión nueva
+
+Antes de publicar cualquier cambio de `oficina.html`, `src/` o `config/`: `node tools/version.mjs`. Sube el número en `sw.js`,
+en los `import` y en `VERSION` (la prueba `version.test.mjs` revisa que digan lo mismo).
+
+Por qué: GitHub deja que el navegador reuse un archivo hasta 10 minutos. Sin el número, un aparato podía abrir la página nueva con
+un archivo viejo de `src/` y la oficina se quedaba en «Conectando…», con los letreros pero sin dibujo. Con `?v=` cada versión
+pide sus propios archivos y no se mezclan.
+
+- `src/lecturas.js`: cada dirección de datos va por su cuenta; una lenta o caída no detiene la entrada. Las noticias se piden cada minuto.
+- Si una parte de la oficina falla (un droide, las luces…), lo demás se sigue viendo y conectando.
+- Si de plano no arranca, vuelve a bajar todo sola una vez; si ni así, arriba sale «Toca aquí para reintentar».
+- Con mala señal, a los 2.5 s abre lo guardado; sin internet también abre.
+- En la ficha del globo («Conexión de la oficina») dice qué versión estás viendo.

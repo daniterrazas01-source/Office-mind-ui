@@ -335,25 +335,53 @@ button.eqNodo:hover,.eqMas button:hover{background:#372c45}
   <button class="boton principal" id="conexionBoton"></button><button class="boton" id="conexionDemo">Ver un ejemplo</button>
 </div></div>
 
-<script>if (location.protocol === 'file:') document.getElementById('aviso').style.display = 'flex';</script>
+<script>
+if (location.protocol === 'file:') document.getElementById('aviso').style.display = 'flex';
+/* Si la oficina no arranca (un archivo viejo, o uno que no bajó), se repara sola: vuelve a bajar todo y abre otra vez.
+   Lo intenta sola una vez por minuto; si ni así, arriba queda un botón para reintentar. Sin internet no tira lo guardado. */
+(function(){
+  var CLAVE = 'oficina.reparada', va = false;
+  function reparar(aMano){
+    if (va || window.oficinaLista || location.protocol === 'file:') return;
+    var antes = 0; try { antes = +localStorage.getItem(CLAVE) || 0; } catch (e) {}
+    var texto = document.getElementById('senalTexto');
+    if (aMano !== true && Date.now() - antes < 60000){ texto.textContent = 'NO ABRIÓ · TOCA AQUÍ PARA REINTENTAR'; texto.parentNode.onclick = function(){ reparar(true); }; return; }
+    va = true; texto.textContent = 'ACTUALIZANDO…';
+    var archivos = [], quita = function(l){ return Promise.all(l.map(function(x){ return x.unregister ? x.unregister() : caches.delete(x); })); };
+    fetch('oficina.html', { cache: 'reload' }).then(function(r){
+      if (!r.ok) throw 0;
+      return r.text();
+    }).then(function(html){                                             // ya hay internet: ahora sí se tira lo guardado
+      archivos = html.match(/\.\/src\/[\w.-]+\.js(\?v=\d+)?/g) || [];
+      try { localStorage.setItem(CLAVE, Date.now()); } catch (e) {}
+      return window.caches ? caches.keys().then(function(k){ return quita(k.filter(function(n){ return n.indexOf('oficina-monitoreo') === 0; })); }) : 0;
+    }).then(function(){ return navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(quita) : 0; })
+    .then(function(){ return Promise.all(archivos.map(function(a){ return fetch(a, { cache: 'reload' }); })); })
+    .then(function(){ location.reload(); }).catch(function(){ va = false; texto.textContent = 'SIN INTERNET · TOCA AQUÍ PARA REINTENTAR'; texto.parentNode.onclick = function(){ reparar(true); }; });
+  }
+  window.addEventListener('error', function(e){ if (e.target === window || e.target.tagName === 'SCRIPT') setTimeout(reparar, 400); }, true);
+  window.addEventListener('load', function(){ setTimeout(reparar, 12000); });
+})();
+</script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js';
-import { estadoDemo } from './src/demo.js';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js';
-import { nombreDeSesion } from './src/nombres.js';
-import { RACKS, COLORES_RACK, repartirRacks, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js';
-import { deLaTableta } from './src/dragtree.js';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=95';
+import { estadoDemo } from './src/demo.js?v=95';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=95';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=95';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=95';
+import { nombreDeSesion } from './src/nombres.js?v=95';
+import { RACKS, COLORES_RACK, repartirRacks, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=95';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=95';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=95';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=95';
+import { deLaTableta } from './src/dragtree.js?v=95';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=95';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=95';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=95';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=95';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=95';
+import { fuentes } from './src/lecturas.js?v=95';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=95';
 (() => {
 'use strict';
 
@@ -363,6 +391,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
+const VERSION = '95';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -2061,7 +2090,7 @@ function panelConexion(){ panelVivo('Conexión de la oficina', () => {
   return `<div class="tarjeta" style="border-left-color:${espera ? '#ffd34d' : bien ? '#5dff7a' : '#ff5b5b'}"><b>${espera ? 'Conectando…' : bien ? 'Todo conectado' : 'Sin señal'}</b><div>${espera ? 'Todavía no llegan los datos.' : bien ? 'La oficina está recibiendo datos.' : 'La oficina no está recibiendo datos nuevos; lo que ves es lo último que llegó.'} ${ultimoReporte ? 'Último reporte de un monito: ' + min(ultimoReporte) + '.' : ''}</div></div>`
     + `<p style="margin-top:14px"><b>Desde dónde se conectan</b></p>${grupos}`
     + (notas ? `<p style="margin-top:14px"><b>Los monitos con horario</b></p>${notas}<p class="meta">El ⚠ sale cuando pasó más de un día sin nota nueva.</p>` : '')
-    + `<p class="meta" style="margin-top:14px">En el globo hay un punto por cada monito que está trabajando (${sala().trabajan.length}), del color de su rack. Si el globo se pone rojo, se perdió la señal.</p>`;
+    + `<p class="meta" style="margin-top:14px">En el globo hay un punto por cada monito que está trabajando (${sala().trabajan.length}), del color de su rack. Si el globo se pone rojo, se perdió la señal.</p><p class="meta">Versión ${VERSION} de la oficina.</p>`;
 }); }
 
 /* ---------- Fuentes decorativas: Oeste 4 (grande, de tres pisos) y Oeste 5 (chica) ---------- */
@@ -3177,6 +3206,7 @@ const DICE_DROIDE = { r2d2: ['¡Bip-bup biip!', 'Bip… ¡wuuu!'], c3po: ['¡Est
 const enTaller = (x, y, dir) => Object.assign(sitio(ALA + Math.floor(x / T), FILA(Math.floor(y / T)), dir, 'taller 2'), { x: OX + x, y: PY(y) });   // un punto de los rieles
 function crearAstros(){
   EQUIPO_DROIDES.forEach((clave, i) => {
+    if (!DROIDES[clave]) return;
     const q = DROIDES[clave], [cx, cy] = ALCOBAS[i], a = crearAgente('droide-' + clave, { nombre: q.nombre, aspecto: 'normal' });
     a.casaDroide = enTaller(cx, cy, clave === 'deo' ? 'der' : 'abajo');   // D-O, de lado: así se le ve el cono
     Object.assign(a, { astro: clave, nombre: q.nombre, lugar: a.casaDroide, dir: a.casaDroide.dir, x: a.casaDroide.x, y: a.casaDroide.y, areaDestino: 'taller 2', saleT: performance.now() / 1000 + 15 + i * 22 + Math.random() * 40, vuelveT: 0 });
@@ -5449,9 +5479,12 @@ function procesar(datos){
 }
 const esTableta = r => /tableta|android/i.test(String(r.dispositivo || r.origen || ''));
 async function leerJSON(url){
-  const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-  if (!r.ok){ const e = new Error('HTTP ' + r.status); e.codigo = r.status; throw e; }
-  return JSON.parse((await r.text()).replace(/^﻿/, ''));
+  const corta = new AbortController(), reloj = setTimeout(() => corta.abort(), 20000);   // con mala señal una lectura puede quedarse colgada: a los 20 s se suelta
+  try {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store', signal: corta.signal });
+    if (!r.ok){ const e = new Error('HTTP ' + r.status); e.codigo = r.status; throw e; }
+    return JSON.parse((await r.text()).replace(/^﻿/, ''));
+  } finally { clearTimeout(reloj); }
 }
 /* Junta lo de la laptop (Calleros) con lo de la tableta (Terrazas), sin mezclarlos */
 function juntar(base, terr){
@@ -5565,12 +5598,13 @@ async function conectarClaude(){
   setInterval(() => { if (!document.hidden && !sesionesFalla) consultarSesiones(); }, CADA_SESIONES_MS);
 }
 
+const LECTURAS = fuentes(leerJSON);
 async function leerEstado(){
   if (location.protocol === 'file:' || leyendo && Date.now() - leyendo < 40000) return;
   const turno = leyendo = Date.now();
   try {
-    await configLista;
-    let datos;
+    await Promise.race([configLista, new Promise(r => setTimeout(r, 4000))]);
+    let datos, llego = 0;
     if (DEMO) datos = estadoDemo();
     else if (EN_CLAUDE){
       if (!sesionesCrudas && !MONITOS.size && !VISITAS.length) return;   // todavía no llega nada
@@ -5581,10 +5615,14 @@ async function leerEstado(){
     }
     else if (EN_NUBE){
       const nube = Object.assign({}, NUBE, CONFIG.nube);
-      const [base, terr, mon, relevo] = await Promise.all([leerJSON(nube.estado), leerJSON(nube.terrazas).catch(() => null),
-        nube.monitos ? leerJSON(nube.monitos).catch(() => null) : null,
-        nube.relevo ? leerJSON(String(nube.relevo).replace(/\/$/, '') + '/estado').catch(() => null) : null]);
-      datos = juntar(base, terr);
+      const conCalma = { paciencia: 2500, alLlegar: leerEstado };          // si uno viene lento no detiene a los demás: entra cuando llegue
+      const [base, terr, mon, relevo] = await Promise.all([
+        LECTURAS.traer('base', nube.estado, conCalma), LECTURAS.traer('terrazas', nube.terrazas, conCalma),
+        LECTURAS.traer('monitos', nube.monitos, { ...conCalma, cada: 60000, vigente: Infinity }),   // las noticias pesan y cambian pocas veces al día
+        LECTURAS.traer('relevo', nube.relevo && String(nube.relevo).replace(/\/$/, '') + '/estado', { paciencia: 9000, alLlegar: leerEstado })]);
+      llego = LECTURAS.ultima('base', 'relevo');
+      if (llego <= ultimaOK) throw new Error('No llegó nada nuevo');
+      datos = juntar(base || {}, terr);
       datos.monitos = mon && Array.isArray(mon.monitos) ? mon.monitos : MONITOS_DEMO;   // si falla la lectura, se quedan los que ya había
       datos.avisos = mon && Array.isArray(mon.avisos) ? mon.avisos : AVISOS_DEMO;
       datos.envios = mon && Array.isArray(mon.envios) ? mon.envios : ENVIOS_DEMO;
@@ -5599,7 +5637,7 @@ async function leerEstado(){
       try { datos = await leerJSON('estado.json'); }
       catch (e) { if (e instanceof SyntaxError) return; throw e; }   // a medio escribir: se ignora esta vuelta
     }
-    ultimosDatos = datos; ultimaOK = Date.now(); fallos = 0;
+    ultimosDatos = datos; ultimaOK = llego || Date.now(); fallos = 0;
     procesar(datos);
   } catch (e) {
     fallos++;
@@ -7171,6 +7209,9 @@ function sombras(){
   }
   g.globalAlpha = 1;
 }
+/* Cada parte va por su lado: si una falla, la oficina se sigue viendo y conectando sin ella */
+const FALLAS = new Set();
+function aSalvo(que, fn, ...con){ try { return fn(...con); } catch (e) { if (!FALLAS.has(que)){ FALLAS.add(que); console.error('Falló ' + que + ':', e); } } }
 let anterior = 0;
 function bucle(ms){
   requestAnimationFrame(bucle);
@@ -7178,16 +7219,16 @@ function bucle(ms){
   const dt = anterior ? Math.min(1, (ms - anterior) / 1000) : 0;   // según el reloj real, aunque el navegador vaya lento
   anterior = ms;
   leerVista();
-  pasear(); hacerRonda();
-  droide(dt); limpiar(dt); pasearDroides();
-  for (const a of [...agentes.values()]) moverAgente(a, dt);
-  camara();
-  iluminar(Date.now(), dt);
-  letrerosActivos();
-  letrerosProcesos();
-  ubicarVinetas();
+  aSalvo('los paseos', pasear); aSalvo('la ronda', hacerRonda);
+  aSalvo('BB-8', droide, dt); aSalvo('la limpieza', limpiar, dt); aSalvo('los droides', pasearDroides);
+  for (const a of [...agentes.values()]) aSalvo('mover a ' + a.id, moverAgente, a, dt);
+  aSalvo('la cámara', camara);
+  aSalvo('las luces', iluminar, Date.now(), dt);
+  aSalvo('los letreros', letrerosActivos);
+  aSalvo('los procesos', letrerosProcesos);
+  aSalvo('los gafetes', ubicarVinetas);
   const t0 = DEPURAR ? performance.now() : 0;
-  dibujar(ms / 1000);
+  aSalvo('el dibujo', dibujar, ms / 1000);
   if (DEPURAR){ TIEMPOS.push(performance.now() - t0); if (TIEMPOS.length > 120) TIEMPOS.shift(); }
 }
 
@@ -7201,15 +7242,15 @@ mudar();
 construirEstaciones();
 calcularCandidatos();
 PUNTOS_PASEO = PUNTOS_PASEO.filter(p => caminable(p[0], p[1]));
-crearDroide();
-crearLimpiadores();
-crearAstros();
-pintarEstatica();
-prepararSables();
-prepararLuces();
+aSalvo('BB-8', crearDroide);
+aSalvo('los de limpieza', crearLimpiadores);
+aSalvo('los droides', crearAstros);
+aSalvo('el fondo', pintarEstatica);
+aSalvo('los sables', prepararSables);
+aSalvo('las luces', prepararLuces);
 ajustarEscala();
 escenario.scrollLeft = centroX();   // al abrir, el cuerpo de en medio al centro (las alas, a los lados)
-vigilarLados();
+aSalvo('los lados', vigilarLados);
 window.addEventListener('resize', ajustarEscala);
 if (location.protocol === 'file:') $('aviso').style.display = 'flex';
 document.addEventListener('visibilitychange', () => { if (!document.hidden){ volvio = Date.now(); leerEstado(); if (EN_CLAUDE && !sesionesFalla) consultarSesiones(); } });
@@ -7220,12 +7261,13 @@ setInterval(leerEstado, CADA_MS);
 if ('serviceWorker' in navigator && EN_NUBE && !EN_CLAUDE) navigator.serviceWorker.register('sw.js').catch(() => {});
 $('conexionBoton').addEventListener('click', () => { sesionesFalla = ''; pintarConexion(); consultarSesiones(); });
 $('conexionDemo').addEventListener('click', () => { DEMO = true; pintarConexion(); leerEstado(); });
-conectarClaude();
-cargarDatos();
+aSalvo('la cuenta', conectarClaude);
+aSalvo('los datos de la laptop', cargarDatos);
 setInterval(cargarDatos, 60000);
-setInterval(barra, 1000);
-barra();
+setInterval(() => aSalvo('la barra', barra), 1000);
+aSalvo('la barra', barra);
 requestAnimationFrame(bucle);
+window.oficinaLista = true;   // ya abrió: el guardián del arranque no hace nada
 })();
 </script>
 </body>

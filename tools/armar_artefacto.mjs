@@ -20,7 +20,7 @@ let codigo = entre('<script type="module">', '</script>');
 
 // Cada `import { a, b } from './src/x.js'` se cambia por el módulo metido en su propia función.
 let modulos = '';
-codigo = codigo.replace(/^import\s*\{([^}]+)\}\s*from\s*'\.\/(src\/[\w.-]+)';\s*$/gm, (_, nombres, archivo) => {
+codigo = codigo.replace(/^import\s*\{([^}]+)\}\s*from\s*'\.\/(src\/[\w.-]+?)(?:\?v=\d+)?';\s*$/gm, (_, nombres, archivo) => {
   const fuente = fs.readFileSync(path.join(RAIZ, archivo), 'utf8');
   if (/^import\s/m.test(fuente)) throw new Error(archivo + ' importa otros módulos: no se puede meter así');
   const lista = nombres.split(',').map((n) => n.trim()).filter(Boolean);
