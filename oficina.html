@@ -364,24 +364,24 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=98';
-import { estadoDemo } from './src/demo.js?v=98';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=98';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=98';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=98';
-import { nombreDeSesion } from './src/nombres.js?v=98';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=98';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=98';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=98';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=98';
-import { deLaTableta } from './src/dragtree.js?v=98';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=98';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=98';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=98';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=98';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=98';
-import { fuentes } from './src/lecturas.js?v=98';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=98';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=99';
+import { estadoDemo } from './src/demo.js?v=99';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=99';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=99';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=99';
+import { nombreDeSesion } from './src/nombres.js?v=99';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=99';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=99';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=99';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=99';
+import { deLaTableta } from './src/dragtree.js?v=99';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=99';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=99';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=99';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=99';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=99';
+import { fuentes } from './src/lecturas.js?v=99';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=99';
 (() => {
 'use strict';
 
@@ -391,7 +391,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '98';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '99';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -6313,7 +6313,11 @@ function ponerHorario(h, guardar){
    a nadie. Los agentes no hacen ninguna tarea: duermen, descansan en su cuarto o en Descanso (donde también se
    pasean). Solo trabaja el agente que la sesión de su jefe esté usando de verdad (encargoReal). */
 const NOCHE_AGENTES = [['agentes', 'Durmiendo'], ['agentes', 'Durmiendo'], ['agentes', 'Descansando en mi cuarto'], ['descanso', 'Descansando'], ['descanso', 'Descansando']];
+/* De 12 a 5 de la mañana los agentes no se turnan: todos se duermen, cada quien en su cama. A quien le toca trabajar de verdad no le aplica. */
+const HORA_DE_DORMIR = { de: 0, a: 5 };
+function horaDeDormir(ahora){ const h = new Date(ahora).getHours(); return !abierta(ahora) && h >= HORA_DE_DORMIR.de && h < HORA_DE_DORMIR.a; }
 function planDeNoche(casa, quien, ahora){
+  if (!String(quien).startsWith('jefe-') && horaDeDormir(ahora)) return { area: 'agentes', actividad: 'Durmiendo', noche: true };
   const eq = EQUIPOS.find(e => e.casa === casa);
   const lista = !String(quien).startsWith('jefe-') ? NOCHE_AGENTES
     : eq ? eq.noche : [[casa || 'descanso', 'Cerrando lo suyo'], ['descanso', 'Descansando'], ['descanso', 'Descansando']];
@@ -6383,7 +6387,7 @@ function ponerVigia(jefe, suyas, lista, ahora){
   const base = { id: ID_VIGIA, nombre: 'Vigía', rol: 'ayudante', ayuda: jefe.nombre, ayudaId: llaveDe(jefe), aspecto: 'vigia', suArea: true, fijo: true, suelto: true, estado: 'por su cuenta', actualizado: new Date(ahora).toISOString() };
   if (!LLAMO){                                                          // nadie trabaja en diseño: se va a descansar al Cuarto de Agentes
     VIGIA_DESDE = 0;
-    lista.push(Object.assign(base, { area: 'agentes', ojos: 'espera', descansa: true, actividad: descansoLibre('vigia', ahora), grita: 'A descansar un rato' })); return;
+    lista.push(Object.assign(base, { area: 'agentes', ojos: 'espera', descansa: true, actividad: descansoLibre('vigia', ahora), grita: horaDeDormir(ahora) ? 'A dormir' : 'A descansar un rato' })); return;
   }
   if (!VIGIA_DESDE){ VIGIA_DESDE = ahora; EN_TELE.clear(); for (const r of suyas) EN_TELE.set(llaveDe(r), r.nombre); }
   const cuantos = suyas.length, cafe = (ahora - VIGIA_DESDE) % CADA_CAFE > CADA_CAFE - DURA_CAFE;
@@ -6401,9 +6405,9 @@ let DE_CALLEROS = [], LLAMO = 0, ULTIMA_RONDA = 0;   // las sesiones que ve él,
 let TURNO = 0;                                       // a qué hora empezó la noche que se está cuidando (0 = es de día)
 function inicioDelTurno(ahora){ const d = new Date(ahora), c = aMinutos(HORARIO.cierra); d.setHours(Math.floor(c / 60), c % 60, 0, 0); if (d.getTime() > ahora) d.setDate(d.getDate() - 1); return d.getTime(); }
 /* De noche, sin nadie trabajando en diseño, el Ayudante y el Vigía son agentes como los demás: se van al Cuarto de Agentes y cada
-   quien hace lo que se le antoja (cambia cada 20 minutos). En cuanto alguien se pone a trabajar, Calleros los llama y se van a su lugar. */
+   quien hace lo que se le antoja (cambia cada 20 minutos); de 12 a 5, a dormir. En cuanto alguien se pone a trabajar, Calleros los llama y se van a su lugar. */
 const EN_DESCANSO = ['Durmiendo', 'Descansando en el cuarto', 'Echando la platicada', 'En mi descanso'];
-const descansoLibre = (quien, ahora) => EN_DESCANSO[Math.floor(azar(Math.floor(hashTexto(quien) * 1e9) + Math.floor(ahora / (20 * 60000)) * 7919)() * EN_DESCANSO.length)];
+const descansoLibre = (quien, ahora) => horaDeDormir(ahora) ? 'Durmiendo' : EN_DESCANSO[Math.floor(azar(Math.floor(hashTexto(quien) * 1e9) + Math.floor(ahora / (20 * 60000)) * 7919)() * EN_DESCANSO.length)];
 const LLAMADA = 25000, recienLlamados = ahora => ahora - LLAMO < LLAMADA;
 const yaPuedenDescansar = ahora => !LLAMO && ahora - ULTIMO_INFORME > 12000 && (!EN_GUARDIA.size || ahora - ULTIMA_RONDA > 3 * RONDA_EXTRA);   // el Ayudante primero entrega el último informe
 const RONDA_EXTRA = 2 * 60000;                       // al bajar a cuatro o menos, el ayudante se queda este rato: una sesión que solo hizo una pausa no lo trae de ida y vuelta
@@ -6420,7 +6424,7 @@ function repartirDiseno(jefe, suyas, lista, ahora){   // de día, hasta cuatro l
   const descansa = noche && yaPuedenDescansar(ahora);
   if (LLAMO || noche) lista.push(Object.assign({ id: 'ayudante-de-calleros', nombre: 'Ayudante', rol: 'ayudante', ayuda: jefe.nombre, ayudaId: llaveDe(jefe), aspecto: 'casco', area: 'lounge de diseno', suArea: true, fijo: true, suelto: true,
     estado: 'por su cuenta', actividad: 'Supervisando a los de diseño', ronda: ayudante, guardia: noche, supervisa: suyas.filter(r => r.aCargo === 'ayudante').map(r => r.nombre), actualizado: new Date(ahora).toISOString(), grita: noche && recienLlamados(ahora) ? '¡Voy, jefe!' : '' },
-    descansa ? { area: 'agentes', actividad: descansoLibre('ayudante', ahora), ronda: null, descansa: true, grita: 'A descansar un rato' } : {}));
+    descansa ? { area: 'agentes', actividad: descansoLibre('ayudante', ahora), ronda: null, descansa: true, grita: horaDeDormir(ahora) ? 'A dormir' : 'A descansar un rato' } : {}));
   if (noche) ponerVigia(jefe, suyas, lista, ahora); else VIGIA_DESDE = 0;
   return ayudante.length;
 }
