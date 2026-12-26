@@ -15,6 +15,7 @@ export function senalesPropias(z) {
   const d = S.senales, sen = new Senales(S.elm, d);
   if (estado?.id !== S.carro.id) estado = { id: S.carro.id, halladas: new Map(), corriendo: false, previas: leer(llave(), []) };
   const barra = h('i'), txt = h('p.suave.chico'), av = h('div', { hidden: true }, h('div.avance', barra), txt), l = h('div.lista'), bot = h('div.acciones', { estilo: 'margin:14px 0' });
+  const qElm = S.al('estado', () => { if (S.elm) sen.elm = S.elm; });
   const iM = d.modelos.indexOf(S.carro.modelo);
   const cuenta = (n) => sen.lista(iM, S.carro.año, n).length;
   z.append(h('p', { estilo: 'margin-top:14px' }, S.carro.modelo ? `Hay ${cuenta('modelo')} consultas confirmadas para ${S.carro.modelo} y ${cuenta('marca')} en total para la marca.` : `Hay ${cuenta('marca')} consultas conocidas para esta marca. Si eliges el modelo, la búsqueda es más corta.`), bot, av, l);
@@ -36,7 +37,7 @@ export function senalesPropias(z) {
   const alternar = (id, c, x, bt) => {
     if (vivo.extra.has(id)) { vivo.extra.delete(id); bt.lastChild.replaceWith(icono('agregar', 20)); avisar('Quitado de tus datos en vivo'); return; }
     if (typeof x.valor === 'string') { avisar('Este dato no es un número: míralo aquí o en la lista'); return; }
-    vivo.extra.set(id, { id, nombre: x.nombre, unidad: x.unidad, min: x.s.i ?? 0, max: Math.min(x.s.x ?? 100, 1e5), dec: x.s.d > 1 || x.s.m < 1 ? 1 : 0, leer: async (elm) => { const r = await sen.leer(c); await elm.aCasa(); return r.valores.find((y) => y.s === x.s)?.valor; } });
+    vivo.extra.set(id, { id, nombre: x.nombre, unidad: x.unidad, min: x.s.i ?? 0, max: Math.min(x.s.x ?? 100, 1e5), dec: x.s.d > 1 || x.s.m < 1 ? 1 : 0, leer: async (elm) => { sen.elm = elm; const r = await sen.leer(c); await elm.aCasa(); return r.valores.find((y) => y.s === x.s)?.valor; } });
     bt.lastChild.replaceWith(icono('bien', 20));
     avisar('Agregado. Ya lo puedes poner en el tablero y las gráficas.');
   };
@@ -56,7 +57,7 @@ export function senalesPropias(z) {
   if (!estado.halladas.size && estado.previas.length) { const m = new Map(d.cmds.map((c) => [clave(c), c])); (async () => { for (const k of estado.previas) { const c = m.get(k); if (!c || !S.elm || !z.isConnected) continue; const r = await S.elm.tarea(() => sen.leer(c), 1).catch(() => null); if (r) { estado.halladas.set(k, { c, r }); poner(c, r); } } await S.elm?.tarea(() => S.elm.aCasa(), 1).catch(() => {}); })(); }
   pintaTorque(l);
   botones();
-  return () => { estado.corriendo = false; };
+  return () => { estado.corriendo = false; qElm(); };
 }
 const txtDe = (v) => (v == null ? '—' : typeof v === 'number' ? num(v, Number.isInteger(v) ? 0 : 1) : v);
 

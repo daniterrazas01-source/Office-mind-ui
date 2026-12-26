@@ -12,7 +12,7 @@ export function codigos(z) {
   const pinta = () => {
     if (!conectado()) { vaciar(caja); sinConexion(caja, 'Aquí se leen y borran los códigos del motor. El buscador de abajo sirve sin conexión.'); return; }
     const c = S.codigos;
-    if (!c) { vaciar(caja, h('p', 'Leyendo códigos…')); return; }
+    if (!c || S.errorCodigos) { vaciar(caja, S.errorCodigos ? [h('div.nota.aviso', h('h3', 'No se pudieron leer los códigos'), h('p', S.errorCodigos)), h('button.boton.principal', { estilo: 'margin-top:14px', alTocar: async (e) => { e.currentTarget.disabled = true; S.errorCodigos = null; await relee(); } }, 'Intentar de nuevo')] : h('p', 'Leyendo códigos…')); return; }
     const l = unir(c);
     vaciar(caja,
       l.length ? [h('h1', l.length === 1 ? 'Un código en el motor' : `${l.length} códigos en el motor`), h('div.lista', { estilo: 'margin-top:12px' }, l.map((x) => renglonDtc(x)))] : h('div.veredicto.bien', h('div.sello', icono('bien', 30)), h('div', h('h1', 'Sin códigos en el motor'), h('p.suave', 'Otros módulos pueden tener los suyos.'))),

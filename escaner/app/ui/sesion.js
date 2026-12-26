@@ -6,6 +6,7 @@ import { PIDS, SENALES } from '../motor/pids.js';
 import { leerVin } from '../motor/vin.js';
 import { ElmSimulado, Carro, CARROS } from '../motor/simulador.js';
 import * as nativo from './nativo.js';
+import { registrar, anexar, latir } from './registro.js';
 
 export const S = Object.assign(new Emisor(), {
   estado: 'desconectado', // desconectado | adaptador | carro | listo
@@ -18,46 +19,123 @@ let turno = 0;
 export async function conectar(tipo, dir, nombre) {
   if (S.elm) desconectar();
   const yo = ++turno;
-  cambia({ estado: 'adaptador', paso: `Conectando con ${nombre || 'el adaptador'}`, error: null, demo: null });
+  cortes.length = 0;
+  cambia({ estado: 'adaptador', paso: `Conectando con ${nombre || 'el adaptador'}`, error: null, demo: null, reconectando: 0, cortado: false });
+  registrar('Conectar', `${tipo} ${nombre || ''}`);
   try {
     let t;
     if (tipo === 'demo') { const car = new Carro(CARROS[dir]); t = new ElmSimulado(car, { retardo: 28, dice: 'ELM327 v1.5' }); S.demo = dir; } else t = await nativo.abrir(tipo, dir);
     if (yo !== turno) { t.cerrar(); return; }
     const elm = new Elm(t);
-    S.elm = elm;
-    elm.alCerrar = () => { if (S.elm !== elm) return; vivo.parar(); cambia({ estado: 'desconectado', elm: null, obd: null, error: 'Se perdió la conexión con el adaptador.' }); nativo.despierta(false); };
+    S.elm = elm; S.dir = { tipo, dir, nombre };
+    vigilar(elm);
     const paso = (p) => cambia({ paso: p });
     await elm.tarea(() => elm.iniciar(paso), 9);
+    if (S.demo) elm.pausa = 0; else cuidar(elm);
     S.volt = await elm.tarea(() => elm.voltaje(), 9).catch(() => null);
-    S.dir = { tipo, dir, nombre };
+    registrar('Adaptador', `${elm.version} ${elm.stn || ''} ${S.volt ?? '?'} V`);
     if (tipo !== 'demo') guardar('ultimo', S.dir);
     nativo.despierta(true);
     await conectarCarro();
   } catch (e) {
     if (yo !== turno) return; // El usuario canceló o empezó otra conexión.
-    if (S.elm) { const x = S.elm; S.elm = null; x.cerrar(); }
+    registrar('No conectó', mensajeDe(e));
+    if (S.elm) { const x = S.elm; S.elm = null; anexar(x, 25); x.cerrar(); }
     cambia({ estado: 'desconectado', elm: null, obd: null, error: mensajeDe(e) });
     nativo.despierta(false);
   }
 }
+
+// ── Cuando el Bluetooth se corta ──────────────────────────────────────
+// Cada escáner recuerda qué tan delicado es: si se corta leyendo en vivo, la siguiente vez va más despacio.
+const RITMO = [{ pausa: 25 }, { pausa: 60, multi: false }, { pausa: 140, multi: false, contar: false }];
+const suavidad = () => Math.min(RITMO.length - 1, leer('suave', {})[S.dir?.dir] || 0);
+export const nivelSuave = suavidad;
+const cuidar = (elm) => { if (!elm.stn) elm.pausa = RITMO[suavidad()].pausa; };
+const cuidarObd = (obd) => { if (!S.demo && !S.elm?.stn) { const { multi, contar } = RITMO[suavidad()]; obd.multi = multi; obd.contar = contar; } return obd; };
+function masSuave() { const s = leer('suave', {}); const n = Math.min(RITMO.length - 1, (s[S.dir.dir] || 0) + 1); if (n !== s[S.dir.dir]) { s[S.dir.dir] = n; guardar('suave', s); registrar('Este escáner necesita ir más despacio', `nivel ${n}`); } }
+export const olvidarRitmo = () => guardar('suave', {});
+
+const cortes = [];
+function vigilar(elm) {
+  elm.alCerrar = (motivo) => {
+    if (S.elm !== elm) return;
+    const enVivo = vivo.quien.size > 0;
+    vivo.parar(true);
+    registrar('SE CORTÓ', `${motivo || 'sin motivo'}. ${enVivo ? 'Leyendo en vivo' : 'Sin leer en vivo'}, ritmo ${suavidad()}, silencios ${elm.mudos}, reinicios ${elm.reinicios}`);
+    anexar(elm);
+    if (S.demo || S.estado !== 'listo') { S.elm = null; if (S.estado !== 'desconectado') cambia({ estado: 'desconectado', obd: null, error: (motivo || '').split('|')[0] || 'Se perdió la conexión con el adaptador.' }); nativo.despierta(false); return; }
+    if (enVivo && !elm.stn) masSuave();
+    cortes.push(Date.now());
+    reconectar();
+  };
+}
+async function reconectar() {
+  const yo = turno, { tipo, dir } = S.dir, { protoCarro: proto, cap } = S.elm, previo = S.obd;
+  const seguidos = cortes.filter((t) => Date.now() - t < 120000).length;
+  if (seguidos === 1) avisar('Se cortó la conexión. Reconectando sola…', 'aviso');
+  const ESPERAS = [700, 1500, 2500, 3500, 5000, 5000];
+  for (let i = 0; i < ESPERAS.length && seguidos < 7; i++) {
+    cambia({ reconectando: i + 1 });
+    await new Promise((r) => setTimeout(r, ESPERAS[i]));
+    if (yo !== turno) return;
+    let elm = null;
+    try {
+      const t = await nativo.abrir(tipo, dir);
+      if (yo !== turno) { t.cerrar(); return; }
+      elm = new Elm(t);
+      await elm.tarea(() => elm.iniciar());
+      cuidar(elm);
+      const contesta = await elm.tarea(() => elm.reanudar(proto));
+      if (yo !== turno) { elm.cerrar(); return; }
+      Object.assign(elm.cap, cap);
+      S.elm = elm;
+      S.obd = cuidarObd(Object.assign(new Obd(elm), { pids: previo.pids, porEcu: previo.porEcu, directo: previo.directo }));
+      vigilar(elm);
+      registrar('Reconectó', `intento ${i + 1}, el carro ${contesta ? 'contesta' : 'no contesta'}`);
+      cambia({ reconectando: 0 });
+      vivo.arrancar();
+      return;
+    } catch (e) { registrar(`Reintento ${i + 1}`, mensajeDe(e)); if (elm && !elm.cerrado) elm.cerrar(); }
+  }
+  if (yo !== turno) return;
+  registrar('Se rindió', `${seguidos} cortes en 2 minutos`);
+  S.elm = null;
+  nativo.despierta(false);
+  cambia({ estado: 'desconectado', obd: null, reconectando: 0, cortado: true, error: seguidos >= 7 ? 'El escáner corta la conexión una y otra vez, aun yendo despacio.' : 'Se cortó la conexión y el escáner ya no contesta.' });
+}
+/** Espera a que termine una reconexión. Devuelve el adaptador nuevo, o null si no se pudo. */
+export const esperarEnlace = () => new Promise((si) => {
+  const listo = () => S.estado !== 'listo' ? null : !S.reconectando && S.elm && !S.elm.cerrado ? S.elm : undefined;
+  const ya = listo(); if (ya !== undefined) { si(ya); return; }
+  const q = S.al('estado', () => { const x = listo(); if (x !== undefined) { q(); si(x); } });
+});
+/** Corre algo con el adaptador; si se corta a la mitad, espera la reconexión y lo repite. */
+export async function conEnlace(fn, veces = 3) {
+  for (let i = 1; ; i++) {
+    try { return await fn(S.elm, S.obd); } catch (e) { if (e.id !== 'cerrado' || i >= veces || S.demo || !(await esperarEnlace())) throw e; }
+  }
+}
+
 export async function conectarCarro() {
   const { elm } = S;
   cambia({ estado: 'carro', error: null });
   try {
     await elm.tarea(() => elm.conectarCarro((paso) => cambia({ paso })), 9);
-  } catch (e) { if (elm.cerrado) throw e; cambia({ estado: 'sin-carro', error: mensajeDe(e) }); return; }
-  const obd = new Obd(elm);
+  } catch (e) { if (elm.cerrado) throw e; anexar(elm, 25); cambia({ estado: 'sin-carro', error: mensajeDe(e) }); return; }
+  const obd = cuidarObd(new Obd(elm));
   S.obd = obd;
   cambia({ paso: 'Leyendo los datos del carro' });
   await elm.tarea(() => obd.soportados(), 9);
   const vin = await elm.tarea(() => obd.vin(), 9).catch(() => null);
   await identificar(vin);
-  S.codigos = null; S.modulos = null;
+  registrar('Carro', `${nombreCarro()}, ${nombreProto()}, computadoras ${[...obd.porEcu.keys()].join(' ')}, ${obd.pids.size} datos`);
+  S.codigos = null; S.modulos = null; S.errorCodigos = null;
   cambia({ estado: 'listo', paso: '' });
   vivo.arrancar();
   leerCodigos().catch(() => {});
 }
-export function desconectar() { turno++; const e = S.elm; if (!e) nativo.cancelar(); vivo.parar(); S.elm = null; e?.cerrar(); nativo.despierta(false); cambia({ estado: 'desconectado', elm: null, obd: null, demo: null, codigos: null, modulos: null, error: null }); }
+export function desconectar() { turno++; latir(false); const e = S.elm; if (!e) nativo.cancelar(); vivo.parar(); S.elm = null; e?.cerrar(); nativo.despierta(false); cambia({ estado: 'desconectado', elm: null, obd: null, demo: null, codigos: null, modulos: null, error: null, reconectando: 0 }); }
 
 // ── El carro ──────────────────────────────────────────────────────────
 async function identificar(vin) {
@@ -79,10 +157,13 @@ export const nombreCarro = (c = S.carro) => (!c ? '' : c.apodo || [c.marca, c.mo
 export const nombreProto = () => (S.elm?.protoCarro ? PROTOCOLOS[S.elm.protoCarro][0] : '');
 
 export async function leerCodigos() {
-  const { elm, obd } = S;
-  const c = await elm.tarea(() => obd.codigos(), 3);
-  const m = await elm.tarea(() => obd.monitores(), 3);
-  S.codigos = { ...c, mon: m, cuando: Date.now() };
+  try {
+    await conEnlace(async (elm, obd) => {
+      const c = await elm.tarea(() => obd.codigos(), 3);
+      S.codigos = { ...c, mon: await elm.tarea(() => obd.monitores(), 3), cuando: Date.now() };
+    });
+    S.errorCodigos = null;
+  } catch (e) { S.errorCodigos = mensajeDe(e); S.emitir('codigos'); throw e; }
   S.emitir('codigos');
   return S.codigos;
 }
@@ -120,16 +201,18 @@ export const vivo = {
   valores: {}, historia: new Map(), extra: new Map(), nulas: new Set(), quien: new Map(), activo: false, ritmo: 0, grabando: null,
   /** Una pantalla avisa qué señales necesita; al irse llama a la función que regresa. */
   pedir(quien, ids) { this.quien.set(quien, new Set(ids)); return () => this.quien.delete(quien); },
-  arrancar() { if (this.activo) return; this.activo = true; this._ciclo(S.elm); },
-  parar() { this.activo = false; this.valores = {}; this.nulas.clear(); this.historia.clear(); },
+  arrancar() { this._ciclo(S.elm); },
+  parar(conservar = false) { this.activo = false; this.valores = {}; S.emitir('valores', {}); if (!conservar) { this.nulas.clear(); this.historia.clear(); } },
   async _ciclo(elm) {
     let n = 0, t0 = performance.now(), lect = 0, mudo = 0;
     // Apagaron el carro: mejor sin datos que con datos viejos.
     const callado = async () => {
-      if (++mudo <= 5) return;
+      if (++mudo === 3) { registrar('Silencio en vivo, se restablece el adaptador'); anexar(elm, 12); await elm.tarea(() => elm.restablecer(), 0).catch(() => {}); }
+      if (mudo <= 5) return;
       if (mudo === 6) { this.valores = {}; S.emitir('valores', {}); avisar('El carro dejó de contestar. Revisa que la llave siga en ON.', 'aviso'); }
       await new Promise((r) => setTimeout(r, 1500));
     };
+    this.activo = true;
     while (this.activo && S.elm === elm && !elm.cerrado) {
       const ids = new Set();
       for (const s of this.quien.values()) for (const i of s) { const c = CALCULADAS[i]; if (c) c.usa.forEach((x) => ids.add(x)); else ids.add(i); }
@@ -141,7 +224,7 @@ export const vivo = {
       if (!pids.size && !extras.length) {
         n++;
         if (!ids.size) await new Promise((r) => setTimeout(r, 300));
-        if (n % 12 === 0) S.volt = await elm.tarea(() => elm.voltaje(), 0).catch(() => S.volt);
+        if (n % 6 === 0) S.volt = await elm.tarea(() => elm.voltaje(), 0).catch(() => S.volt);
         this._avisar();
         await new Promise((r) => setTimeout(r, 30));
         continue;
@@ -162,16 +245,15 @@ export const vivo = {
         if (n % 40 === 20) S.volt = await elm.tarea(() => elm.voltaje(), 0);
       } catch (e) {
         if (elm.cerrado) break;
-        if (e.id === 'tiempo') { avisar('El adaptador se quedó callado. Reintentando.', 'aviso'); await elm.crudo('ATI', 2000).catch(() => {}); }
         await callado();
         await new Promise((r) => setTimeout(r, 300));
       }
       n++;
       const t = performance.now();
-      if (t - t0 > 1500) { this.ritmo = lect / ((t - t0) / 1000); t0 = t; lect = 0; S.emitir('ritmo', this.ritmo); }
+      if (t - t0 > 1500) { this.ritmo = lect / ((t - t0) / 1000); t0 = t; lect = 0; S.emitir('ritmo', this.ritmo); latir(!S.demo); }
       await new Promise((r) => setTimeout(r, 0));
     }
-    this.activo = false;
+    if (S.elm === elm) this.activo = false;
   },
   _avisar() {
     const t = Date.now(), v = this.valores;

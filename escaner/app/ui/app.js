@@ -33,10 +33,10 @@ export function sinConexion(z, texto) {
 const volt = h('span.volt');
 function pintaCab() {
   const [a, b] = ruta.split('/');
-  const nivel = conectado() ? 'bien' : S.estado === 'desconectado' ? '' : 'aviso';
-  const est = conectado() ? (S.demo ? 'Demostración' : 'Conectado') : S.estado === 'desconectado' ? 'Sin conexión' : S.estado === 'sin-carro' ? 'El carro no contesta' : 'Conectando';
+  const nivel = S.reconectando ? 'aviso' : conectado() ? 'bien' : S.estado === 'desconectado' ? '' : 'aviso';
+  const est = S.reconectando ? 'Reconectando…' : conectado() ? (S.demo ? 'Demostración' : 'Conectado') : S.estado === 'desconectado' ? 'Sin conexión' : S.estado === 'sin-carro' ? 'El carro no contesta' : 'Conectando';
   vaciar(cab, b ? h('button.redondo', { 'aria-label': 'Atrás', alTocar: () => history.back() }, icono('atras')) : null,
-    h('div.titulo', h('h1', b ? tituloMas(b) : a === 'inicio' ? (S.carro && conectado() ? nombreCarro() : 'Sonda') : RUTAS[a][0]), h('div.sub', a === 'inicio' || !conectado() ? est : `${nombreCarro()}${S.demo ? ', simulado' : ''}`)), conectado() ? volt : null, h('span.foco', { clase: nivel, title: est }));
+    h('div.titulo', h('h1', b ? tituloMas(b) : a === 'inicio' ? (S.carro && conectado() ? nombreCarro() : 'Sonda') : RUTAS[a][0]), h('div.sub', a === 'inicio' || !conectado() || S.reconectando ? est : `${nombreCarro()}${S.demo ? ', simulado' : ''}`)), conectado() ? volt : null, h('span.foco', { clase: nivel, title: est }));
   volt.textContent = S.volt == null ? '' : `${num(S.volt, 1)} V`;
 }
 function pintaNav() {

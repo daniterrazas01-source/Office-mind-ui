@@ -43,18 +43,25 @@ export class Elm {
     this.bitacora = [];
     this.alBitacora = null;
     this.ultimoTiempo = 0;
+    this.pausa = 0;       // Respiro entre comandos, en ms: los clones se ahogan sin él.
+    this.fin = 0;
+    this.enVivo = true;
+    this.listo = false;   // Ya está configurado (sin eco, con encabezados).
+    this.sucio = false;   // Una respuesta no llegó: puede aparecer tarde y cruzarse con la siguiente.
+    this.perdido = false; // Se reinició solo y olvidó su configuración.
+    this.mudos = 0; this.reinicios = 0;
     transporte.alRecibir = (s) => this.#recibir(s);
-    transporte.alCerrar = () => this.#cerrar();
+    transporte.alCerrar = (motivo) => this.#cerrar(motivo);
   }
 
-  #cerrar() {
+  #cerrar(motivo) {
     if (this.cerrado) return;
     this.cerrado = true;
     this.pend?.no(new ErrorElm('cerrado'));
     for (const f of this.fila.splice(0)) f.no(new ErrorElm('cerrado'));
-    this.alCerrar?.();
+    this.alCerrar?.(motivo);
   }
-  cerrar() { this.#cerrar(); this.t.cerrar(); }
+  cerrar(motivo) { this.#cerrar(motivo); this.t.cerrar(); }
 
   #recibir(s) {
     // Algunos clones meten nulos y basura entre caracteres.
@@ -84,6 +91,7 @@ export class Elm {
     const f = this.fila.shift();
     if (!f) return;
     this.ocupado = true;
+    this.enVivo = f.prioridad === 0;
     try { f.si(await f.fn()); } catch (e) { f.no(e); }
     this.ocupado = false;
     this.#sigue();
@@ -93,19 +101,62 @@ export class Elm {
   // ── Nivel bajo ────────────────────────────────────────────────────────
   async crudo(cmd, ms = 3000) {
     if (this.cerrado) throw new ErrorElm('cerrado');
+    if (this.sucio) await this.#resincronizar();
+    // Lo que ahoga a los clones es la lectura en vivo sin fin; una lectura suelta aguanta más prisa.
+    const falta = (this.enVivo ? this.pausa : this.pausa / 4) - (performance.now() - this.fin);
+    if (falta > 0) await espera(falta);
+    let r;
+    try { r = await this.#mandar(cmd + '\r', ms); } catch (e) {
+      if (e.id === 'tiempo') { this.sucio = true; this.mudos++; this.#anotar(cmd, '(no contestó)'); }
+      throw e;
+    }
+    const lineas = r.replace(/\r\n?/g, '\n').split('\n').map((l) => l.trim()).filter(Boolean);
+    // Si ya se le había quitado el eco y volvió, o si se presenta sin que nadie le pregunte, es que se reinició solo.
+    const eco = lineas.some((l) => l.toUpperCase() === cmd.toUpperCase());
+    if (this.listo && !/^AT(Z|I|WS|@)/.test(cmd) && (eco || /ELM ?327|LV ?RESET/i.test(r))) { this.perdido = true; this.reinicios++; }
+    const limpio = lineas.filter((l) => l.toUpperCase() !== cmd.toUpperCase()).join('\n');
+    this.#anotar(cmd, limpio);
+    return limpio;
+  }
+  async #mandar(texto, ms) {
     this.buf = '';
     const t0 = Date.now();
     let reloj;
-    const r = await new Promise((si, no) => {
-      this.pend = { si, no };
-      reloj = setTimeout(() => { this.pend = null; no(new ErrorElm('tiempo')); }, ms);
-      Promise.resolve(this.t.escribir(cmd + '\r')).catch(() => { this.pend = null; no(new ErrorElm('cerrado')); });
-    }).finally(() => clearTimeout(reloj));
-    this.ultimoTiempo = Date.now() - t0;
-    // Quita el eco si el adaptador todavía lo trae encendido.
-    const limpio = r.replace(/\r\n?/g, '\n').split('\n').map((l) => l.trim()).filter((l) => l && l.toUpperCase() !== cmd.toUpperCase()).join('\n');
-    this.#anotar(cmd, limpio);
-    return limpio;
+    try {
+      return await new Promise((si, no) => {
+        this.pend = { si, no };
+        reloj = setTimeout(() => { this.pend = null; no(new ErrorElm('tiempo')); }, ms);
+        Promise.resolve(this.t.escribir(texto)).catch(() => { this.pend = null; no(new ErrorElm('cerrado')); });
+      });
+    } finally { clearTimeout(reloj); this.ultimoTiempo = Date.now() - t0; this.fin = performance.now(); }
+  }
+  /** Después de un silencio: interrumpe lo que esté haciendo y espera a que vuelva a tomar el paso. */
+  async #resincronizar() {
+    await this.#mandar(' ', 700).catch((e) => { if (e.id === 'cerrado') throw e; });
+    await espera(80);
+    for (let i = 0; i < 3; i++) {
+      const r = await this.#mandar('ATI\r', 1200).catch((e) => { if (e.id === 'cerrado') throw e; return ''; });
+      if (/ELM|STN|OBD|v ?\d/i.test(r)) { this.sucio = false; this.#anotar('(retomar el paso)', 'OK'); return; }
+      await espera(120);
+    }
+    this.cerrar('El escáner dejó de contestar.');
+    throw new ErrorElm('cerrado');
+  }
+  /** Lo deja como recién configurado, sin buscar otra vez el protocolo. */
+  async restablecer() {
+    this.listo = false; this.perdido = false;
+    for (const c of ['ATD', 'ATE0', 'ATL0', 'ATS0', 'ATH1', 'ATAT1']) await this.at(c);
+    if (this.cap.largo) await this.at('ATAL');
+    this.estado = {}; this.redAct = null;
+    if (this.protoCarro) { this.#protocolo(this.protoCarro); await this.at(`ATSP${this.protoCarro}`); }
+    this.listo = true;
+  }
+  /** Después de reconectar: mismo carro, mismo protocolo. Dice si el carro contesta. */
+  async reanudar(proto) {
+    this.protoCarro = proto;
+    await this.restablecer();
+    for (let i = 0; i < 2; i++) if (/41 ?00/i.test(await this.crudo('0100', 6000).catch((e) => { if (e.id === 'cerrado') throw e; return ''; }))) return true;
+    return false;
   }
   #anotar(cmd, r) {
     const x = { t: Date.now(), cmd, r, ms: this.ultimoTiempo };
@@ -139,6 +190,8 @@ export class Elm {
     const sti = await this.crudo('STI');
     this.stn = /^STN/i.test(sti) ? sti.split('\n')[0] : null;
     this.cap.largo = await this.at('ATAL');
+    this.pausa = this.stn ? 0 : 25;
+    this.listo = true;
     avisar('Adaptador listo');
     return { version: this.version, stn: this.stn };
   }
@@ -158,7 +211,7 @@ export class Elm {
     };
     avisar('Buscando el protocolo del carro');
     let ok = false;
-    try { ok = await probar(0, 14000); } catch (e) { if (e.id !== 'tiempo') throw e; await this.crudo('ATZ', 4000).catch(() => {}); for (const c of ['ATE0', 'ATL0', 'ATS0', 'ATH1', 'ATAT1']) await this.at(c); }
+    try { ok = await probar(0, 14000); } catch (e) { if (e.id !== 'tiempo') throw e; await this.restablecer(); }
     if (!ok) for (const p of [6, 7, 8, 9, 5, 3, 4, 2, 1]) {
       avisar(`Probando ${PROTOCOLOS[p][0]}`);
       try { if ((ok = await probar(p, p > 2 && p < 6 ? 9000 : 4000))) break; } catch (e) { if (e.id !== 'tiempo') throw e; }
@@ -199,20 +252,20 @@ export class Elm {
     ['ATCF7E8', 'cf', 'Filtro CAN', '1.0'], ['ATCM7F8', 'cm', 'Máscara CAN', '1.0'],
     ['ATCRA7E8', 'cra', 'Filtro por módulo', '1.3'], ['ATFCSH7E0', 'fcsh', 'Control de flujo: dirección', '1.1'],
     ['ATFCSD300000', 'fcsd', 'Control de flujo: datos', '1.1'], ['ATFCSM1', 'fcsm', 'Control de flujo manual', '1.1'],
-    ['ATFCSM0', 'fcsm0', null, '1.1'], ['ATCEA40', 'cea', 'Subdirecciones (Toyota, BMW)', '1.4'],
-    ['ATCEA', 'cea0', null, '1.4'], ['ATCP18', 'cp', 'CAN de 29 bits', '1.0'], ['ATST32', 'st', 'Ajuste de espera', '1.0'],
+    ['ATFCSM0', 'fcsm0', null, '1.1'], ['ATCEA', 'cea0', null, '1.4'],
+    ['ATCEA40', 'cea', 'Subdirecciones (Toyota, BMW)', '1.4'], ['ATCP18', 'cp', 'CAN de 29 bits', '1.0'], ['ATST32', 'st', 'Ajuste de espera', '1.0'],
   ];
   async examinar() {
     if (this.cap.lista) return this.cap;
     const lista = [];
     for (const [cmd, id, nombre, desde] of Elm.PRUEBAS) {
-      const ok = await this.at(cmd).catch(() => false);
+      // Hay clones que entran a subdirecciones pero no saben salir: con esos ni se intenta.
+      const ok = id === 'cea' && !this.cap.cea0 ? false : await this.at(cmd).catch((e) => { if (e.id === 'cerrado') throw e; return false; });
       this.cap[id] = ok;
       if (nombre) lista.push({ cmd, nombre, desde, ok });
     }
     this.cap.lista = lista;
-    this.estado = {};
-    await this.#abrirFiltro();
+    await this.restablecer();
     this.cap.flujo = this.cap.fcsh && this.cap.fcsd && this.cap.fcsm;
     const dice = parseFloat((/v?(\d+\.\d+)/i.exec(this.version) || [])[1]);
     const falla = lista.filter((x) => !x.ok && dice >= parseFloat(x.desde));
@@ -258,11 +311,13 @@ export class Elm {
   async pedir(datos, op = {}) {
     const bytes = typeof datos === 'string' ? aBytes(datos) : datos;
     revisar(bytes, op.permisoBorrar);
+    if (this.perdido) await this.restablecer();
     const ext = op.sub != null;
     const ms = op.ms || 200;
 
     if (!this.esCan) {
       const r = await this.crudo(aHex(bytes), 9000);
+      if (this.perdido && !op.otra) return this.pedir(datos, { ...op, otra: true });
       const e = errorDe(r);
       const m = armar(tramas(r, 0));
       if (!m.length) throw new ErrorElm(e || 'sin-datos');
@@ -299,7 +354,8 @@ export class Elm {
     const cola = op.cuantas && this.cap.cuantas !== false ? hex(op.cuantas, 1) : '';
     let msgs = [], err = null;
     for (let intento = 0; intento < 3; intento++) {
-      const r = await this.crudo(aHex(bytes) + cola, ms * 6 + 6000);
+      const r = await this.crudo(aHex(bytes) + cola, ms * 6 + 2500);
+      if (this.perdido && !op.otra) return this.pedir(datos, { ...op, otra: true });
       err = errorDe(r);
       msgs = this.#mios(armar(tramas(r, this.bits), ext), bytes[0], op);
       if (err === 'no-entiende' && cola) { this.cap.cuantas = false; return this.pedir(datos, op); }

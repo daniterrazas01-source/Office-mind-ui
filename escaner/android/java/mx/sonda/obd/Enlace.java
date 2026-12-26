@@ -68,30 +68,34 @@ abstract class Enlace {
                     byte[] b = new byte[1024];
                     try {
                         for (int n; (n = en.read(b)) >= 0;) if (n > 0) oyente.dato(new String(b, 0, n, "ISO-8859-1"));
-                    } catch (IOException e) { /* se cortó */ }
-                    cerrar("Se perdió la conexión con el escáner.");
+                        cerrar("Se perdió la conexión con el escáner.|fin de datos");
+                    } catch (IOException e) { cerrar("Se perdió la conexión con el escáner.|" + e.getMessage()); }
                 }
             }, "enlace").start();
         }
         @Override void escribir(String s) {
-            try { sal.write(s.getBytes("ISO-8859-1")); sal.flush(); } catch (Exception e) { cerrar("Se perdió la conexión con el escáner."); }
+            try { sal.write(s.getBytes("ISO-8859-1")); sal.flush(); } catch (Exception e) { cerrar("Se perdió la conexión con el escáner.|al escribir: " + e.getMessage()); }
         }
     }
 
     // ── Bluetooth clásico (los ELM327 mini) ───────────────────────────
     private static final class Clasico extends Flujo {
         static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
+        /** La forma de conectar que funcionó la última vez: al reconectar se empieza por ella. */
+        private static volatile int buena = 0;
         final BluetoothAdapter a; final BluetoothDevice d; volatile BluetoothSocket s;
         Clasico(BluetoothAdapter a, BluetoothDevice d, Oyente o) { super(o); this.a = a; this.d = d; }
         @Override void conectar() throws IOException {
             a.cancelDiscovery();
             IOException ultimo = null;
             // Muchos clones no publican bien su servicio: por eso el tercer intento va directo al canal 1.
-            for (int i = 0; i < 3 && vivo(); i++) {
+            for (int k = 0; k < 3 && vivo(); k++) {
+                int i = (buena + k) % 3;
                 try {
                     s = i == 0 ? d.createInsecureRfcommSocketToServiceRecord(SPP) : i == 1 ? d.createRfcommSocketToServiceRecord(SPP) : (BluetoothSocket) d.getClass().getMethod("createRfcommSocket", int.class).invoke(d, 1);
                     s.connect();
                     en = s.getInputStream(); sal = s.getOutputStream();
+                    buena = i;
                     return;
                 } catch (IOException e) { ultimo = e; callar(s); } catch (Exception e) { ultimo = new IOException(e); }
                 try { Thread.sleep(300); } catch (InterruptedException e) { break; }
@@ -137,7 +141,7 @@ abstract class Enlace {
         @Override void abrir() {
             g = d.connectGatt(c, false, new BluetoothGattCallback() {
                 @Override public void onConnectionStateChange(BluetoothGatt x, int st, int e) {
-                    if (e == BluetoothProfile.STATE_CONNECTED) { if (!x.requestMtu(185)) x.discoverServices(); } else if (e == BluetoothProfile.STATE_DISCONNECTED) cerrar(listo ? "Se perdió la conexión con el escáner." : "El escáner BLE no aceptó la conexión.");
+                    if (e == BluetoothProfile.STATE_CONNECTED) { if (!x.requestMtu(185)) x.discoverServices(); } else if (e == BluetoothProfile.STATE_DISCONNECTED) cerrar(listo ? "Se perdió la conexión con el escáner.|BLE estado " + st : "El escáner BLE no aceptó la conexión.");
                 }
                 @Override public void onMtuChanged(BluetoothGatt x, int mtu, int st) { if (st == BluetoothGatt.GATT_SUCCESS) trozo = Math.max(20, mtu - 3); x.discoverServices(); }
                 @Override public void onServicesDiscovered(BluetoothGatt x, int st) { if (!elegir(x)) cerrar("Este dispositivo BLE no parece un escáner OBD2."); }

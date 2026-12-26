@@ -1,5 +1,5 @@
 import { h, vaciar, confirmar, avisar, hoja, icono } from './base.js';
-import { S, conectado } from './sesion.js';
+import { S, conectado, esperarEnlace } from './sesion.js';
 import { Modulos, NOMBRE_RED } from '../motor/modulos.js';
 import { mensajeDe } from '../motor/elm.js';
 import { renglonDtc } from './codigo.js';
@@ -26,7 +26,7 @@ export function modulos(z) {
   const correr = async (completo) => {
     corriendo = true; S.modulos = null; vaciar(l); av.hidden = false; pinta();
     try {
-      S.modulos = await mod().escanear({ senales: S.senales, completo, seguir: () => corriendo && !!S.elm, avance: (a) => { barra.style.transform = `scaleX(${a.hechos / a.total})`; txt.textContent = a.nombre ? `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ''; }, hallado: (m, fase) => { const f = fila(m, fase === 'encontrado'), v = l.querySelector(`[data-m="${m.cab + (m.sub ?? '') + (m.red ?? '')}"]`); if (v) v.replaceWith(f); else l.append(f); } });
+      S.modulos = await mod().escanear({ senales: S.senales, completo, esperarElm: S.demo ? null : esperarEnlace, seguir: () => corriendo && !!S.elm, avance: (a) => { barra.style.transform = `scaleX(${a.hechos / a.total})`; txt.textContent = a.nombre ? `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ''; }, hallado: (m, fase) => { const f = fila(m, fase === 'encontrado'), v = l.querySelector(`[data-m="${m.cab + (m.sub ?? '') + (m.red ?? '')}"]`); if (v) v.replaceWith(f); else l.append(f); } });
       S.emitir('modulos');
       if (!S.modulos.length) avisar('Ningún módulo contestó. Pon la llave en ON.', 'aviso');
     } catch (e) { avisar(mensajeDe(e), 'grave'); }

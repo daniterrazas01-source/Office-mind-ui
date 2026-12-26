@@ -1,6 +1,6 @@
 // Revisión completa: junta todo lo que el carro puede decir, lo interpreta y lo guarda.
 import { h, hoja, icono, num, fecha, avisar, bdGuardar, bdTodos, bdBorrar, AJUSTES, convertir, confirmar } from './base.js';
-import { S, vivo, leerCodigos, nombreCarro, nombreProto } from './sesion.js';
+import { S, vivo, leerCodigos, nombreCarro, nombreProto, conEnlace, esperarEnlace } from './sesion.js';
 import { Modulos } from '../motor/modulos.js';
 import { diagnosticar, resumen } from '../motor/diagnostico.js';
 import { explicar } from '../motor/dtc.js';
@@ -15,30 +15,30 @@ export async function revisar() {
   const x = hoja('Revisión completa', paso, h('div.avance', barra), det, h('button.boton', { alTocar: () => { seguir = false; x.cerrar(); } }, 'Cancelar'));
   const vig = new MutationObserver(() => { if (!paso.isConnected) { seguir = false; vig.disconnect(); } }); vig.observe(document.body, { childList: true });
   const va = (f, t, d = ' ') => { barra.style.transform = `scaleX(${f})`; paso.textContent = t; det.textContent = d; };
-  const { elm, obd } = S;
   const soltar = vivo.pedir('revision', ['rpm', 'velocidad', 'refrigerante', 'iat', 'map', 'baro', 'ajc1', 'ajl1', 'ajc2', 'ajl2', 'volt_ecu', 'encendido', 'calent', 'km_borrado', 'km_mil', 'nivel', 'maf', 'carga']);
   try {
     va(0.03, 'Leyendo códigos del motor');
     const codigos = await leerCodigos();
     if (!seguir) return;
     va(0.1, 'Buscando la foto del momento de la falla');
-    const cuadro = codigos.guardados.length ? await elm.tarea(() => obd.cuadroCongelado(), 3).catch(() => null) : null;
+    const cuadro = codigos.guardados.length ? await conEnlace((elm, obd) => elm.tarea(() => obd.cuadroCongelado(), 3)).catch(() => null) : null;
     S.cuadro = cuadro;
     va(0.16, 'Leyendo las pruebas internas');
-    const pruebas = await elm.tarea(() => obd.pruebas(), 3).catch(() => []);
+    const pruebas = await conEnlace((elm, obd) => elm.tarea(() => obd.pruebas(), 3)).catch(() => []);
     if (!seguir) return;
     va(0.24, 'Midiendo voltaje y sensores');
-    const voltaje = await elm.tarea(() => elm.voltaje(), 3).catch(() => null);
+    const voltaje = await conEnlace((elm) => elm.tarea(() => elm.voltaje(), 3)).catch(() => null);
     const t0 = Date.now(); while (Date.now() - t0 < 5000 && vivo.valores.ajl1 === undefined && seguir) await new Promise((r) => setTimeout(r, 150));
     const v = { ...vivo.valores };
+    soltar(); // Ya se midió: que los datos en vivo no se atraviesen en el escaneo.
     let modulos = [], notaModulos = null;
     try {
-      modulos = await new Modulos(elm, S.carro.grupo || 'generico').escanear({ senales: S.senales, seguir: () => seguir, avance: (a) => va(0.28 + 0.68 * (a.hechos / a.total), 'Preguntando a cada módulo', a.nombre ? `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ' ') });
+      modulos = await new Modulos(S.elm, S.carro.grupo || 'generico').escanear({ esperarElm: S.demo ? null : esperarEnlace, senales: S.senales, seguir: () => seguir, avance: (a) => va(0.28 + 0.68 * (a.hechos / a.total), 'Preguntando a cada módulo', a.nombre ? `${a.hechos} de ${a.total}: ${a.nombre.replace('?', '')}` : ' ') });
       S.modulos = modulos; S.emitir('modulos');
     } catch (e) { if (e.id !== 'viejo') throw e; notaModulos = mensajeDe(e); }
     if (!seguir) return;
     const hallazgos = diagnosticar({ v, codigos, pruebas, mon: codigos.mon, voltaje, modulos, norteAmerica: S.carro.norteamerica });
-    const r = { id: Date.now(), nombre: nombreCarro(), carro: { ...S.carro }, demo: !!S.demo, proto: nombreProto(), adaptador: elm.stn || elm.version, voltaje, codigos, cuadro, pruebas, modulos, notaModulos, hallazgos, valores: v };
+    const r = { id: Date.now(), nombre: nombreCarro(), carro: { ...S.carro }, demo: !!S.demo, proto: nombreProto(), adaptador: S.elm?.stn || S.elm?.version, voltaje, codigos, cuadro, pruebas, modulos, notaModulos, hallazgos, valores: v };
     r.resumen = resumen({ hallazgos, codigos, modulos });
     const antes = (await bdTodos('revisiones').catch(() => [])).filter((y) => y.carro.id === r.carro.id && !!y.demo === r.demo).sort((a, b) => b.id - a.id)[0];
     if (antes) r.cambios = comparar(antes, r);

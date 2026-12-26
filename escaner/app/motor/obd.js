@@ -4,6 +4,8 @@ import { aCodigo } from './dtc.js';
 import { aTexto, aHex, hex } from './isotp.js';
 import { ErrorElm } from './elm.js';
 
+// En datos en vivo cualquier tropiezo del bus es un hueco, no un error.
+const callar = (e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; };
 const vacio = (e) => { if (['sin-datos', 'no-entiende', 'can', 'bus', 'buffer'].includes(e.id)) return []; throw e; };
 
 export class Obd {
@@ -30,24 +32,50 @@ export class Obd {
     return this.pids;
   }
 
-  /** Lee varios PID de un jalón (CAN acepta hasta 6 por mensaje). Devuelve Map pid → bytes. */
+  /**
+   * Lee varios PID. Devuelve Map pid → bytes.
+   * Le habla directo a la computadora que tiene cada dato: si contestan dos a la vez, los clones se ahogan.
+   * En un clon junta solo los que caben en un cuadro (2 o 3); en un STN, hasta 6.
+   */
   async leer(lista) {
     const sal = new Map();
-    if (this.elm.esCan && this.multi !== false && lista.length > 1) {
-      for (let i = 0; i < lista.length; i += 6) {
-        const tanda = lista.slice(i, i + 6);
-        let ok = false;
-        try {
-          for (const m of await this.elm.pedir([1, ...tanda], { ms: 120 })) if (m.bytes[0] === 0x41 && m.completa) ok = this.#repartir(m.bytes.slice(1), sal, tanda) || ok;
-        } catch (e) { if (['cerrado', 'tiempo'].includes(e.id)) throw e; }
-        if (ok) { this.multi = true; continue; }
-        if (this.multi !== true) { this.multi = false; for (const p of lista.slice(i)) await this.#uno(p, sal); break; }
-        for (const p of tanda) await this.#uno(p, sal);
-      }
-      return sal;
-    }
-    for (const p of lista) await this.#uno(p, sal);
+    if (!this.elm.esCan) { for (const p of lista) await this.#uno(p, sal); return sal; }
+    const por = new Map();
+    for (const p of lista) { const e = (this.directo !== false && this.pids.get(p)) || ''; (por.get(e) || por.set(e, []).get(e)).push(p); }
+    for (const [ecu, ps] of por) for (const t of this.#tandas(ps)) await this.#tanda(ecu, t, sal);
     return sal;
+  }
+  #tandas(ps) {
+    if (this.multi === false) return ps.map((p) => [p]);
+    const r = [];
+    let act = [], n = 0;
+    for (const p of [...ps].sort((a, b) => (largoDe(a) ?? 9) - (largoDe(b) ?? 9))) {
+      const l = largoDe(p);
+      if (!l) { r.push([p]); continue; }
+      if (act.length && (this.elm.stn ? act.length === 6 : n + 1 + l > 6)) { r.push(act); act = []; n = 0; }
+      act.push(p); n += 1 + l;
+    }
+    if (act.length) r.push(act);
+    return r;
+  }
+  async #tanda(ecu, tanda, sal) {
+    const cab = ecu ? (ecu.length === 3 ? hex(parseInt(ecu, 16) - 8, 3) : `18DA${ecu.slice(6)}F1`) : null;
+    if (!cab && tanda.length === 1) return this.#uno(tanda[0], sal);
+    // Si la respuesta cabe en un cuadro se le dice que espere solo una: contesta al instante en vez de agotar el tiempo.
+    const uno = 1 + tanda.reduce((a, p) => a + 1 + (largoDe(p) ?? 9), 0) <= 7;
+    const antes = sal.size;
+    try {
+      for (const m of await this.elm.pedir([1, ...tanda], { ms: 120, cab, cuantas: uno && cab && this.contar !== false ? 1 : 0 })) if (m.bytes[0] === 0x41 && m.completa) this.#repartir(m.bytes.slice(1), sal, tanda);
+    } catch (e) { callar(e); }
+    const n = sal.size - antes;
+    if (n && cab) this.directo = true;
+    if (tanda.length > 1) {
+      if (n === tanda.length) { this.multi = true; return; }
+      if (n || this.multi === undefined) { if (this.multi === undefined) this.multi = false; for (const p of tanda) if (!sal.has(p)) await this.#tanda(ecu, [p], sal); }
+      return;
+    }
+    // Algunos carros solo aceptan la pregunta general.
+    if (!n && cab && this.directo === undefined) { await this.#uno(tanda[0], sal); if (sal.size > antes) this.directo = false; }
   }
   #repartir(b, sal, pedidos) {
     let hay = false;
@@ -61,9 +89,9 @@ export class Obd {
   }
   async #uno(p, sal) {
     try {
-      for (const m of await this.elm.pedir([1, p], { ms: 100, cuantas: this.elm.esCan && (this.pids.size ? [...(this.porEcu?.values() || [])].filter((s) => s.has(p)).length || 1 : 0) }))
+      for (const m of await this.elm.pedir([1, p], { ms: 100, cuantas: this.elm.esCan && this.contar !== false && (largoDe(p) ?? 9) <= 5 && (this.pids.size ? [...(this.porEcu?.values() || [])].filter((s) => s.has(p)).length || 1 : 0) }))
         if (m.bytes[0] === 0x41 && m.bytes[1] === p && !sal.has(p)) sal.set(p, m.bytes.slice(2));
-    } catch (e) { vacio(e); }
+    } catch (e) { callar(e); }
   }
 
   /** Señales listas para pantalla: { id: valor }. */
@@ -76,6 +104,8 @@ export class Obd {
   async codigos() {
     const pedir = async (s) => {
       const r = await this.elm.pedir([s], { ms: 400 }).catch(vacio);
+      // En CAN toda computadora contesta aunque no tenga códigos. Silencio no es lo mismo que "sin fallas".
+      if (s === 3 && this.elm.esCan && !r.some((m) => m.bytes[0] === 0x43)) throw new ErrorElm('sin-datos', 'La computadora del motor no contestó la lectura de códigos. Pon la llave en ON e intenta de nuevo.');
       const lista = [];
       for (const m of r) {
         if (m.bytes[0] !== s + 0x40) continue;

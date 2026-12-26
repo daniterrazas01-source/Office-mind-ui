@@ -19,6 +19,7 @@ async function conectar(id, op) {
   const sim = new ElmSimulado(new Carro(CARROS[id]), op);
   const elm = new Elm(sim);
   await elm.iniciar();
+  elm.pausa = 0; // Aquí se prueba la lógica; el respiro para los clones se prueba en clones.test.mjs
   await elm.conectarCarro();
   return { sim, elm, obd: new Obd(elm) };
 }

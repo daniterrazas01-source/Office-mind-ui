@@ -35,6 +35,17 @@ escaner/android/armar.sh                 # arma escaner/sonda.apk (requisitos al
 `android/pruebas.keystore` es una llave de pruebas a la vista, para que una actualización se instale encima de la
 anterior. No sirve para publicar en Play Store.
 
+## Clones y cortes de Bluetooth
+
+Lo que se aprendió con un ELM327 mini en un Kia Forte 2018 (la revisión terminaba, los datos en vivo no se sostenían).
+`test/clones.test.mjs` reproduce cada maña:
+
+- En vivo se le habla directo a la computadora que tiene el dato, y en un clon solo se juntan los PID que caben en un cuadro.
+- Hay un respiro entre comandos. Si aun así se corta leyendo en vivo, ese escáner queda marcado y va más despacio.
+- Una respuesta que no llega obliga a retomar el paso antes de seguir; si el chip se reinicia solo, se reconfigura.
+- Un corte de Bluetooth se reconecta solo y retoma el escaneo donde iba. *Más › Registro de conexión* guarda los últimos
+  comandos antes de cada corte.
+
 ## Reglas
 
 - **Solo lectura.** `seguridad.js` rechaza todo servicio que escriba, codifique, mueva actuadores o reprograme. Si algún

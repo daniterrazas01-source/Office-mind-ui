@@ -1,5 +1,5 @@
 import { h, vaciar, icono, hoja, num, fecha, convertir, avisar, confirmar, AJUSTES, guardarAjustes, bdTodos, bdBorrar, leer } from './base.js';
-import { S, vivo, viaje, conectado, leerCodigos, disponibles, senal, nombreProto } from './sesion.js';
+import { S, vivo, viaje, conectado, leerCodigos, disponibles, senal, nombreProto, nivelSuave, olvidarRitmo } from './sesion.js';
 import { mensajeDe } from '../motor/elm.js';
 import { NRC, aBytes, aTexto, aHex, hex, errorDe } from '../motor/isotp.js';
 import { revisar as candado, AT_PROHIBIDOS } from '../motor/seguridad.js';
@@ -7,11 +7,12 @@ import { carriles } from './medidores.js';
 import { compartir } from './nativo.js';
 import { ir, sinConexion, aplicarTema } from './app.js';
 import { verRevision } from './revision.js';
+import { registro, textoRegistro, VERSION } from './registro.js';
 
 const MENU = [
   ['Diagnóstico', [['monitores', 'Listo para verificar', 'Monitores de emisiones que ya pasaron'], ['pruebas', 'Pruebas internas', 'Fallas de encendido por cilindro, catalizador y EVAP'], ['bateria', 'Batería y alternador', 'Prueba guiada en tres pasos'], ['vehiculo', 'Datos del vehículo', 'VIN, calibraciones, norma y combustible']]],
   ['Manejo', [['viaje', 'Computadora de viaje', 'Distancia, rendimiento y costo'], ['aceleracion', 'Prueba de aceleración', '0 a 100 km/h y cuarto de milla'], ['grabaciones', 'Grabaciones', 'Gráficas guardadas, exportar a Excel'], ['historial', 'Historial de revisiones', 'Todos los carros que has escaneado']]],
-  ['Herramientas', [['adaptador', 'Probar el escáner', 'Qué tanto puede tu adaptador'], ['explorar', 'Explorar un módulo', 'Busca datos que nadie ha documentado'], ['terminal', 'Terminal', 'Comandos directos, solo lectura']]],
+  ['Herramientas', [['adaptador', 'Probar el escáner', 'Qué tanto puede tu adaptador'], ['explorar', 'Explorar un módulo', 'Busca datos que nadie ha documentado'], ['registro', 'Registro de conexión', 'Qué pasó en cada corte, para mandarlo a revisar'], ['terminal', 'Terminal', 'Comandos directos, solo lectura']]],
   ['Aplicación', [['ajustes', 'Ajustes', 'Tema, unidades, alertas, datos del taller'], ['acerca', 'Acerca de', 'Qué hace, qué no, y créditos']]],
 ];
 const REQ = new Set(['monitores', 'pruebas', 'bateria', 'vehiculo', 'aceleracion', 'adaptador', 'explorar', 'terminal']);
@@ -189,6 +190,13 @@ const PANT = {
     return () => { corre = false; };
   },
 
+  registro(z) {
+    const l = registro(), n = nivelSuave();
+    z.append(h('div.acciones', h('button.boton.principal', { alTocar: () => compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, icono('compartir', 20), 'Compartir registro'), n ? h('button.boton', { alTocar: () => { olvidarRitmo(); avisar('La próxima conexión irá a la velocidad normal'); ir('mas/registro', true); } }, 'Volver a la velocidad normal') : null),
+      n ? h('p', `Este escáner se corta si va rápido, así que la app lo lee más despacio (nivel ${n} de 2).`) : null,
+      h('div.consola', { estilo: 'max-height:none' }, l.slice(-150).reverse().filter((x) => x[0] !== ' ').join('\n') || 'Todavía no hay nada.'));
+  },
+
   terminal(z) {
     const con = h('div.consola', { role: 'log' }), i = h('input.entrada', { placeholder: '010C, ATRV, 22F190…', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Comando' });
     const linea = (c, r) => { con.append(h('b', `> ${c}\n`), `${r}\n`); con.scrollTop = 1e6; };
@@ -222,7 +230,7 @@ const PANT = {
   },
 
   acerca(z) {
-    z.append(h('h1', 'Sonda'), h('p', 'Lee el motor y los módulos de los carros con un escáner ELM327 o STN. Todo se queda en tu teléfono: no hay cuentas ni internet de por medio.'),
+    z.append(h('h1', `Sonda ${VERSION}`), h('p', 'Lee el motor y los módulos de los carros con un escáner ELM327 o STN. Todo se queda en tu teléfono: no hay cuentas ni internet de por medio.'),
       h('div.nota.info', h('h3', 'Lo que no hace, a propósito'), h('p', 'No programa llaves, no codifica ni reprograma módulos, no mueve actuadores. Con un adaptador clon, una escritura cortada a la mitad puede dejar un módulo inservible.')),
       h('div', h('h2', 'Créditos'), h('ul', { estilo: 'padding-left:20px;margin-top:8px' }, h('li', 'Señales por modelo: OBDb y sus colaboradores (github.com/OBDb), licencia CC BY-SA 4.0. Se tradujeron los nombres y se agruparon por marca.'), h('li', 'Códigos genéricos: OBDex, CC0.'), h('li', 'Códigos por marca: dtc-database de Waleed Judah, licencia MIT.'), h('li', 'Direcciones de módulos: opendbc de comma.ai, licencia MIT.'), h('li', 'Tipografía: Barlow, de Jeremy Tribby, licencia OFL.'))),
       h('p.suave.chico', 'Los nombres traducidos por reglas pueden sonar raros; por eso siempre se muestra el original. Los datos de cada marca los confirmaron dueños de carros reales, no los fabricantes.'));

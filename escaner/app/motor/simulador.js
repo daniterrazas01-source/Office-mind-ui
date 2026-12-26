@@ -88,10 +88,18 @@ export class Carro {
     return null;
   }
 
+  /** La computadora de la transmisión también contesta OBD2 y repite algunos datos del motor. */
+  caja(b) {
+    const m = this.estado(), P = [0x01, 0x04, 0x05, 0x0c, 0x0d, 0x11, 0x1c, 0x1f, 0x21, 0x2f, 0x42], r = [];
+    for (const p of b.slice(1)) { if (p % 0x20 === 0) { const x = mascara(P, p); if (p <= 0x40 && x.some(Boolean)) r.push(p, ...x); } else if (P.includes(p)) r.push(p, ...pid(p, m, this)); }
+    return r.length ? [0x41, ...r] : null;
+  }
+
   /** Cualquier módulo: UDS o KWP. */
   uds(mod, b) {
     const no = (n) => [0x7f, b[0], n];
     const s = b[0];
+    if (mod.obd === 'caja') return s === 1 ? this.caja(b) : s === 3 || s === 7 || s === 0x0a ? [s + 0x40, 0] : no(0x11);
     if (mod.obd && s <= 0x0a) return this.obd(b);
     if (s === 0x3e) return mod.kwp ? no(0x12) : [0x7e, 0];
     if (s === 0x10) return [0x50, b[1], 0, 0x32, 1, 0xf4];
@@ -114,7 +122,14 @@ export class Carro {
 
 // ── El adaptador ──────────────────────────────────────────────────────
 export class ElmSimulado {
-  /** opciones: { clon: true → sin ATFCSH/ATCEA/ATCRA, retardo: ms, dice: 'ELM327 v1.5' } */
+  /**
+   * opciones: { clon: true → sin ATFCSH/ATCEA/ATCRA, retardo: ms, dice: 'ELM327 v1.5' }
+   * Mañas de los clones reales:
+   *   ahoga: ms que se queda mudo cuando dos computadoras le mandan mensajes largos a la vez
+   *   aguante: comandos seguidos sin respiro (menos de 15 ms entre uno y otro) antes de tirar el Bluetooth
+   *   reinicia: cada cuántas peticiones al carro se reinicia solo y olvida su configuración
+   *   ceaPegado: acepta ATCEAxx pero no ATCEA, así que se queda en subdirecciones
+   */
   constructor(carro, op = {}) {
     this.carro = carro;
     this.op = { retardo: 0, clon: false, dice: 'ELM327 v1.5', ...op };
@@ -123,11 +138,22 @@ export class ElmSimulado {
   }
   reset() { this.s = { eco: true, esp: true, enc: false, caf: true, cfc: true, sh: null, cp: '18', cra: null, cf: null, cm: null, fcsh: null, fcsd: null, fcsm: 0, cea: null, proto: 0, st: 50 }; this.espera = null; }
   escribir(txt) {
+    if (this.cerrado) return;
+    // Un carácter suelto interrumpe lo que esté haciendo, como en el ELM327 de verdad.
+    if (!/\r/.test(txt)) { if (this.mudo) { clearTimeout(this.mudo); this.mudo = null; setTimeout(() => !this.cerrado && this.alRecibir?.('STOPPED\r\r>'), 5); } return; }
     const cmd = txt.replace(/[\r\n\s]/g, '').toUpperCase();
+    if (this.op.aguante) {
+      const t = performance.now();
+      this.racha = t - (this.libre || 0) < 15 ? (this.racha || 0) + 1 : 0;
+      if (this.racha > this.op.aguante) { this.cerrado = true; this.cortes = (this.cortes || 0) + 1; setTimeout(() => this.alCerrar?.(), 5); return; }
+    }
+    if (this.mudo) return;
+    if (this.op.reinicia && !/^(AT|ST)/.test(cmd) && (this.cuenta = (this.cuenta || 0) + 1) % this.op.reinicia === 0) { this.reset(); setTimeout(() => this.alRecibir?.(`\r\r${this.op.dice}\r\r>`), 10); return; }
     const eco = this.s.eco ? cmd + '\r' : '';
     const r = this.responder(cmd);
     const pausa = this.op.retardo * (/^AT|^ST/.test(cmd) ? 0.5 : 1);
-    const mandar = () => { if (!this.cerrado) this.alRecibir?.(`${eco}${r}\r\r>`); };
+    const mandar = () => { this.mudo = null; if (this.cerrado) return; this.libre = performance.now(); this.alRecibir?.(`${eco}${r}\r\r>`); };
+    if (this.op.ahoga && this.choque) { this.choque = false; this.mudo = setTimeout(mandar, this.op.ahoga); return; }
     if (pausa) setTimeout(mandar, pausa); else queueMicrotask(mandar);
   }
   cerrar() { this.cerrado = true; }
@@ -157,8 +183,8 @@ export class ElmSimulado {
       if ((m = /^FCSH([0-9A-F]+)$/.exec(a))) { if (clon) return '?'; s.fcsh = m[1]; return 'OK'; }
       if ((m = /^FCSD([0-9A-F]+)$/.exec(a))) { if (clon) return '?'; s.fcsd = m[1]; return 'OK'; }
       if ((m = /^FCSM([012])$/.exec(a))) { if (clon) return '?'; if (m[1] === '1' && !(s.fcsh && s.fcsd)) return '?'; s.fcsm = +m[1]; return 'OK'; }
-      if ((m = /^CEA([0-9A-F]{2})?$/.exec(a))) { if (clon) return '?'; s.cea = m[1] ? parseInt(m[1], 16) : null; return 'OK'; }
-      if (/^(L[01]|AT[012]|AL|NL|AR|M[01]|D|WS|KW[01])$/.test(a)) { if (a === 'AL' && clon) return '?'; if (a === 'AR') { s.cf = null; s.cm = null; } return 'OK'; }
+      if ((m = /^CEA([0-9A-F]{2})?$/.exec(a))) { if (clon) return '?'; if (this.op.ceaPegado && !m[1]) return '?'; s.cea = m[1] ? parseInt(m[1], 16) : null; return 'OK'; }
+      if (/^(L[01]|AT[012]|AL|NL|AR|M[01]|D|WS|KW[01])$/.test(a)) { if (a === 'D') { const { proto, activo } = s; this.reset(); Object.assign(this.s, { proto, activo }); } if (a === 'AL' && clon) return '?'; if (a === 'AR') { s.cf = null; s.cm = null; } return 'OK'; }
       return '?';
     }
     if (!/^[0-9A-F]+$/.test(c)) return '?';
@@ -194,6 +220,7 @@ export class ElmSimulado {
       datos = f.slice(1, 1 + (f[0] & 15));
     }
     const sal = [];
+    let largos = 0;
     for (const m of car.modulos) {
       if ((m.red || null) !== (s.red || null)) continue;
       const func = cab === '7DF' || cab === '18DB33F1';
@@ -208,6 +235,7 @@ export class ElmSimulado {
       const ext = m.sub != null ? [m.subRx ?? m.sub] : [];
       const max = 7 - ext.length;
       if (r.length <= max) { sal.push(this.linea(m.rx, [...ext, r.length, ...r, ...Array(max - r.length).fill(m.relleno ?? 0)])); continue; }
+      largos++;
       const cuadros = [[...ext, 0x10 | (r.length >> 8), r.length & 255, ...r.slice(0, max - 1)]];
       for (let i = max - 1, k = 1; i < r.length; i += max, k++) { const p = r.slice(i, i + max); cuadros.push([...ext, 0x20 | (k & 15), ...p, ...Array(max - p.length).fill(m.relleno ?? 0)]); }
       sal.push(this.linea(m.rx, cuadros[0]));
@@ -219,6 +247,7 @@ export class ElmSimulado {
       if ((s.fcsm === 0 && solo) || ((puesto || puesto29) && largoFc)) sal.push(...cuadros.slice(1).map((b) => this.linea(m.rx, b)));
       else this.espera = { cab, ecu: m.rx, resto: cuadros.slice(1) };
     }
+    this.choque = largos > 1;
     return pre + (sal.length ? sal.join('\r') : 'NO DATA');
   }
   pasa(rx) {
@@ -246,5 +275,7 @@ export const CARROS = {
     { cab: '7E0', rx: '7E8', obd: true, dtc: [] }, { cab: '7E1', rx: '7E9', dtc: [] }, { cab: '740', rx: '760', kwp: true, dtc: [['C1130', 0, 0x60]] }, { cab: '752', rx: '772', kwp: true, dtc: [] }, { cab: '743', rx: '763', kwp: true, dtc: [] }, { cab: '745', rx: '765', kwp: true, dtc: [['B2562', 0, 0x60]] }] },
   cherokee: { nombre: 'Jeep Grand Cherokee 2016', modelo: 'Jeep Grand Cherokee', vin: '1C4RJFAG0GC123456', cal: '68259000AB', bits: 29, mil: false, falla: null, codigos: [], pendientes: ['P0456'], modulos: [
     { cab: '18DA10F1', rx: '18DAF110', bits: 29, obd: true, dtc: [['P0456', 0, 0x04]] }, { cab: '18DA18F1', rx: '18DAF118', bits: 29, dtc: [] }, { cab: '18DA28F1', rx: '18DAF128', bits: 29, protegido: true, dtc: [['C1041', 0, 0x08]] }, { cab: '18DA40F1', rx: '18DAF140', bits: 29, dtc: [['B1638', 0x15, 0x2f]], parte: '68277380AG' }, { cab: '18DA60F1', rx: '18DAF160', bits: 29, dtc: [] }, { cab: '18DAC0F1', rx: '18DAF1C0', bits: 29, dtc: [] }] },
+  forte: { nombre: 'Kia Forte 2018', modelo: 'Kia Forte', vin: '3KPFK4A78JE123456', cal: 'KM5BD16GS', falla: null, codigos: [], pendientes: [], modulos: [
+    { cab: '7E0', rx: '7E8', obd: true, dtc: [] }, { cab: '7E1', rx: '7E9', obd: 'caja', dtc: [] }, { cab: '7D1', rx: '7D9', dtc: [['C1201', 0, 0x08]] }, { cab: '7D2', rx: '7DA', dtc: [] }, { cab: '7D4', rx: '7DC', dtc: [] }, { cab: '7A0', rx: '7A8', dtc: [['B1604', 0, 0x08]] }, { cab: '7C6', rx: '7CE', dtc: [] }, { cab: '7B3', rx: '7BB', dtc: [] }] },
   corsa: { nombre: 'Chevrolet Corsa 2004 (anterior a CAN)', modelo: '', vin: '3G1SF21X74S123456', cal: '', viejo: 5, falla: null, mil: true, codigos: ['P0134', 'P0110', 'P0500', 'P0342'], pendientes: [], modulos: [] },
 };

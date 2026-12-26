@@ -75,7 +75,7 @@ export class Modulos {
     return m ? { ...c, rx: m.ecu } : null;
   }
 
-  async escanear({ senales, completo = false, avance = () => {}, hallado = () => {}, seguir = () => true }) {
+  async escanear({ senales, completo = false, avance = () => {}, hallado = () => {}, seguir = () => true, esperarElm = null }) {
     if (!this.elm.esCan) throw new ErrorElm('viejo', 'Este carro usa un protocolo anterior a CAN. Con este adaptador solo se alcanza la computadora del motor.');
     if (!this.elm.cap.lista) await this.elm.tarea(() => this.elm.examinar(), 3);
     const lista = candidatos(this.grupo, senales, completo);
@@ -83,10 +83,12 @@ export class Modulos {
     const red = this.elm.stn ? RED_EXTRA[this.grupo] : null;
     if (red) lista.push(...lista.filter((c) => c.bits === 11 && c.sub == null && !/^7E/.test(c.cab)).map((c) => ({ ...c, red })));
     const vistos = new Set(), sal = [];
+    let cortes = 0;
     try {
       for (let i = 0; i < lista.length; i++) {
         if (!seguir()) break;
         const c = lista[i];
+        try {
         avance({ hechos: i, total: lista.length, nombre: c.nombre });
         if (c.sub != null && this.elm.cap.cea === false) continue;
         const m = await this.elm.tarea(() => this.presente(c), 2).catch((e) => { if (c.red && e.id === 'no-entiende') return null; throw e; });
@@ -97,6 +99,13 @@ export class Modulos {
         Object.assign(m, await this.elm.tarea(() => this.codigos(m), 2));
         sal.push(m);
         hallado(m, 'leido');
+        } catch (e) {
+          // Se cortó a la mitad: se espera la reconexión y se sigue en el mismo módulo.
+          const otro = e.id === 'cerrado' && esperarElm && ++cortes <= 5 ? await esperarElm() : null;
+          if (!otro) throw e;
+          this.elm = otro; vistos.clear(); for (const x of sal) vistos.add(x.rx + (x.sub ?? ''));
+          i--;
+        }
       }
     } finally {
       if (!this.elm.cerrado) await this.elm.tarea(() => this.elm.aCasa(), 2).catch(() => {});

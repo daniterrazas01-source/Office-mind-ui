@@ -42,7 +42,7 @@ export function abrir(tipo, dir) {
     let abierto = false;
     quitar.push(eventos.al('dato', (s) => t.alRecibir?.(s)));
     quitar.push(eventos.al('conectado', () => { abierto = true; si(t); }));
-    quitar.push(eventos.al('cerrado', (motivo) => { quitar.forEach((f) => f()); if (abierto) t.alCerrar?.(motivo); else no(new Error(motivo || 'No se pudo conectar con el adaptador.')); }));
+    quitar.push(eventos.al('cerrado', (motivo) => { quitar.forEach((f) => f()); if (abierto) t.alCerrar?.(motivo); else no(new Error((motivo || 'No se pudo conectar con el adaptador.').split('|')[0])); }));
     N.conectar(tipo, dir);
   });
 }
