@@ -204,6 +204,21 @@ El **Taller 2** (`taller 2`, piso `s`, `tallerDos()`) es una sala de la Estrella
 - **Los rieles** (`rieles()`, `porRiel()`): uno por droide, de su color, de su alcoba a la plataforma de enfrente de la compuerta; otro le da la vuelta al holograma y es por donde pasean los que están libres (máximo dos a la vez). Nunca se salen de ellos.
 - **El holograma** trae abajo un foquito por droide, prendido el que anda trabajando. De noche se apaga y los libres duermen.
 
+#### Su turno de noche
+
+Con la oficina cerrada, los droides del Taller 2 que estén libres le dan mantenimiento cada quien a su zona (`turnoDeNoche()`; zonas y tareas en `src/mantenimiento.js`):
+
+| Quién | Qué cuida |
+|---|---|
+| BB-9E y K-2SO | Servidores y Cómputo |
+| C-3PO | De la Oficina Calleros para arriba: Cerebro Delta, Sala de Juntas, Descanso, el pasillo, Internet, Escritorio y Biblioteca |
+| D-O | Oficina Terrazas, Centro de Pensado y Almacén |
+| BB-9F | Edición de Video y Higgsfield |
+| R3-A2 | Renderizado, Diseño y el lounge |
+| Chopper | Diseño 3D |
+
+Algo empieza a fallar (sale un aviso amarillo; si es un foco, parpadea), el droide va, lo repara con su herramienta (soldar, cambiar un foco, escanear, limpiar, sacudir, enchufarse o apretar) y queda con palomita verde. Cuando cambia un foco se prende el cuarto un momento para probarlo. Cada seis cosas regresa a su alcoba a cargar batería. Traen su propia luz: no prenden los cuartos, y entre cuartos de su zona van caminando. **Es puro ambiente**: solo avanza mientras la oficina se ve, no toca nada de verdad ni gasta tokens. Si una sesión pide agentes y le toca a uno, suelta todo y se va con ella (`dejarTurno()`). Al abrir la oficina todos regresan al taller. En su ficha sale cuántos arreglos lleva esa noche en ese aparato (`oficina.turno`).
+
 La memoria de a quién le tocó cada droide y cuántos encargos lleva es por aparato (`localStorage` `oficina.droides`). Las pruebas están en `test/droides.test.mjs`.
 
 ### Vistas de los monitos (botón «Vista»)

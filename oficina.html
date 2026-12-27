@@ -364,24 +364,25 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=101';
-import { estadoDemo } from './src/demo.js?v=101';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=101';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=101';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=101';
-import { nombreDeSesion } from './src/nombres.js?v=101';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=101';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=101';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=101';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=101';
-import { deLaTableta } from './src/dragtree.js?v=101';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=101';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=101';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=101';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=101';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=101';
-import { fuentes } from './src/lecturas.js?v=101';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=101';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=102';
+import { estadoDemo } from './src/demo.js?v=102';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=102';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=102';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=102';
+import { nombreDeSesion } from './src/nombres.js?v=102';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=102';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=102';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=102';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=102';
+import { deLaTableta } from './src/dragtree.js?v=102';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=102';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=102';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=102';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=102';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=102';
+import { fuentes } from './src/lecturas.js?v=102';
+import { zonaDe, escogerTarea, AL_ACABAR } from './src/mantenimiento.js?v=102';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=102';
 (() => {
 'use strict';
 
@@ -391,7 +392,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '101';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '102';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -3357,7 +3358,7 @@ function crearAstros(){
   });
 }
 function descansaDroide(a){                                              // suelta todo lo del encargo y se queda con su puro nombre
-  Object.assign(a, { droide: true, rol: 'droide', vel: 1.15, estadoTxt: 'droide', modelo: null, esfuerzo: null, ultra: false, ultraPedido: false, ayuda: '', ayudaId: '', aCargo: '', encargo: '', agenteId: '', nombreAgente: '', actividadCruda: '', areaPedida: '', plan: '',
+  Object.assign(a, { droide: true, turno: null, rol: 'droide', vel: 1.15, estadoTxt: 'droide', modelo: null, esfuerzo: null, ultra: false, ultraPedido: false, ayuda: '', ayudaId: '', aCargo: '', encargo: '', agenteId: '', nombreAgente: '', actividadCruda: '', areaPedida: '', plan: '',
     persona: '', dispositivo: '', proyecto: '', ts: 0, zzz: false, paseo: null, quiereTubo: false, enTubo: false, quiereLavar: false, quiereCama: false, quiereImprimir: false, firma: '', gafete: '', textoPendiente: '' });
   const el = a.elNombre; el.classList.remove('gaf', 'ultra', 'pronto', 'trabaja'); el.style.removeProperty('--ml'); el.style.removeProperty('--n'); el.style.setProperty('--c', DROIDES[a.astro].color);
   el.innerHTML = '<span class="nom"></span>'; el.firstChild.textContent = a.nombre = DROIDES[a.astro].nombre; a.medirNombre = true;
@@ -3387,7 +3388,7 @@ function darDroides(lista, ahora){
     const a = agentes.get('droide-' + c), hoja = HOJA_DROIDES[c] || (HOJA_DROIDES[c] = { n: 0, t: 0 });
     if (!v || v.c !== c) hoja.n++;
     hoja.t = ahora;
-    if (a.droide){ a.droide = false; a.gafete = ''; a.vel = 1.15; a.llega = primeraLectura || ACOMODA; }
+    if (a.droide){ if (a.turno){ dejarTurno(a); a.areaDestino = null; } a.droide = false; a.gafete = ''; a.vel = 1.15; a.llega = primeraLectura || ACOMODA; }
     r.nombreAgente = r.nombre === 'Agente' ? '' : r.nombre; r.id = a.id; r.nombre = a.nombre; a.agenteId = id;
   }
   if (cambio) guardarDroides();
@@ -3396,15 +3397,119 @@ let revisaAstros = 0;
 function pasearDroides(){                                                // los libres, de vez en cuando, dan una vuelta alrededor del holograma
   const seg = performance.now() / 1000; if (seg - revisaAstros < 0.5) return; revisaAstros = seg;
   const libres = ASTROS.filter(a => a.droide), abre = abierta(Date.now()), fuera = libres.filter(a => !enAlcoba(a));
+  if (!abre) return turnoDeNoche(libres, seg);
+  if (NOCTURNO.noche){ NOCTURNO.noche = false; for (const a of libres){ dejarTurno(a); if (!enAlcoba(a)) llevarDroide(a, a.casaDroide, 'Se acabó mi turno'); } }
   for (const a of libres){
     if (a.fase !== 'trabajando') continue;
-    if (!enAlcoba(a)){ if (!a.vuelveT) a.vuelveT = seg + 8 + Math.random() * 12; if (seg >= a.vuelveT || !abre){ a.vuelveT = 0; a.saleT = seg + (70 + Math.random() * 120) * PRISA; llevarDroide(a, a.casaDroide); } else if (a.modo === 'texto' && a.vuelveT - seg < 5) a.modo = 'oculta'; continue; }
-    if (!abre || seg < a.saleT || fuera.length >= 2) continue;
+    if (!enAlcoba(a)){ if (!a.vuelveT) a.vuelveT = seg + 8 + Math.random() * 12; if (seg >= a.vuelveT){ a.vuelveT = 0; a.saleT = seg + (70 + Math.random() * 120) * PRISA; llevarDroide(a, a.casaDroide); } else if (a.modo === 'texto' && a.vuelveT - seg < 5) a.modo = 'oculta'; continue; }
+    if (seg < a.saleT || fuera.length >= 2) continue;
     const l = paseoDelHolograma().filter(([x, y]) => !ASTROS.some(q => q.lugar && Math.hypot(q.lugar.x - OX - x, q.lugar.y - PY(y)) < 24)), p = l[Math.floor(Math.random() * l.length)];
     if (!p) continue;
     llevarDroide(a, enTaller(p[0], p[1], p[0] < T2X ? 'der' : p[0] > T2X ? 'izq' : Math.random() < 0.5 ? 'arriba' : 'abajo')); const d = DICE_DROIDE[a.astro] || ['Bip']; a.textoPendiente = d[Math.floor(Math.random() * d.length)]; fuera.push(a);
   }
 }
+/* ---------- El turno de noche ----------
+   Con la oficina cerrada, los droides del Taller 2 que estén libres cuidan cada quien su zona (src/mantenimiento.js): algo empieza a
+   fallar, van, lo reparan con su herramienta y siguen con lo que sigue; de vez en cuando regresan a cargar batería. Es de ambiente: solo
+   avanza mientras la oficina se ve, y si una sesión necesita a uno, suelta todo y se va con ella. */
+const NOCTURNO = { noche: false, desde: 0, n: {} };        // cuántas cosas ha arreglado cada quien esta noche, en este aparato
+const VUELTAS_CON_PILA = 6;
+function cuentaDeNoche(ahora){
+  const d = inicioDelTurno(ahora); if (NOCTURNO.desde === d) return NOCTURNO.n;
+  let v = null; try { v = JSON.parse(localStorage.getItem('oficina.turno') || 'null'); } catch (e) {}
+  NOCTURNO.desde = d; return NOCTURNO.n = v && v.desde === d && v.n || {};
+}
+function dejarTurno(a){ if (a.turno && a.turno.foco) a.turno.foco.arregla = null; a.turno = null; }
+function otraTarea(a, seg, deGolpe){
+  const px = t => [OX + t.en[0] * T + 8, FILA(t.en[1]) * T + 13];
+  const estorba = t => { const [x, y] = px(t); for (const q of agentes.values()) if (q !== a && q.lugar && Math.hypot(q.lugar.x - x, q.lugar.y - y) < 20) return true; return false; };
+  const tarea = escogerTarea(a.astro, { ocupadas: new Set(ASTROS.map(q => q.turno && q.turno.tarea)), antes: a.hizo || [], libre: t => !estorba(t) });
+  dejarTurno(a);
+  if (!tarea){ a.saleT = seg + 20; if (!enAlcoba(a)) llevarDroide(a, a.casaDroide); return; }
+  const inicio = casillaInicio(a), [bx, by, w, h] = tarea.blanco, s = sitio(ALA + tarea.en[0], FILA(tarea.en[1]), tarea.mira, 'mantenimiento');
+  const q = a.turno = { tarea, estado: 'va', desde: seg, hasta: 0, aPie: !enTaller2(a.x, a.y), x: OX + bx, y: PY(by), w, h };
+  if (tarea.hace === 'luz'){ q.foco = LAMPARAS.find(l => Math.hypot(l.x - q.x, l.y - q.y) < 14) || null; if (q.foco) q.foco.arregla = q; }
+  a.hizo = [tarea].concat(a.hizo || []).slice(0, 3); a.llevo = (a.llevo || 0) + 1;
+  liberar(a); a.lugar = s; a.areaDestino = 'mantenimiento'; a.textoPendiente = ''; a.modo = 'oculta';
+  if (deGolpe){ a.x = s.x; a.y = s.y; a.dir = s.dir; a.ruta = []; a.bajo = a.viaja = false; a.fase = 'trabajando'; }
+  else { a.ruta = construirRuta(a, inicio, s); a.fase = a.ruta.length ? 'caminando' : 'trabajando'; }
+}
+function turnoDeNoche(libres, seg){
+  if (!NOCTURNO.noche){                                                    // si se abre (o se regresa) ya de noche, casi todos ya están en eso
+    NOCTURNO.noche = true; const deGolpe = performance.now() < 20000 || Date.now() - volvio < 15000, orden = libres.slice().sort(() => Math.random() - 0.5);
+    orden.forEach((a, i) => { a.llevo = Math.floor(Math.random() * 4); if (deGolpe && i < 5) otraTarea(a, seg, true); else a.saleT = seg + (deGolpe ? 8 + (i - 5) * 14 : 1 + i * 6); });
+  }
+  for (const a of libres){
+    if (a.fase !== 'trabajando') continue;
+    const q = a.turno; if (!q){ if (seg >= a.saleT) otraTarea(a, seg); continue; }
+    if (q.estado === 'va'){ q.estado = 'hace'; q.desde = seg; q.hasta = seg + 11 + Math.random() * 8; q.calla = seg + 5; dice(a, q.tarea.dice); }
+    else if (q.estado === 'hace'){
+      if (seg < q.hasta){ if (seg > q.calla && a.modo === 'texto') a.modo = 'oculta'; continue; }
+      const l = AL_ACABAR[a.astro], n = cuentaDeNoche(Date.now()); q.estado = 'listo'; q.hasta = seg + 4; dice(a, l[Math.floor(Math.random() * l.length)]);
+      n[a.astro] = (n[a.astro] || 0) + 1; if (!DEMO) try { localStorage.setItem('oficina.turno', JSON.stringify({ desde: NOCTURNO.desde, n })); } catch (e) {}
+    } else if (seg >= q.hasta){
+      if (a.llevo < VUELTAS_CON_PILA) otraTarea(a, seg);
+      else { a.llevo = 0; dejarTurno(a); a.saleT = seg + 45 + Math.random() * 45; llevarDroide(a, a.casaDroide, 'A cargar batería'); }
+    }
+  }
+}
+const brilloDelFoco = (q, t) => q.estado === 'listo' ? 1 : q.estado === 'hace' ? 0 : SIN_ANIMAR ? 0.3 : Math.sin(t * 23) + Math.sin(t * 7.3) > 0.5 ? 0.9 : 0.12;   // fallando · desconectado · nuevo
+function dibujarTurnos(t){                                               // encima de la oscuridad: lo que falla, la herramienta y la palomita
+  if (!NOCTURNO.noche) return;
+  const seg = performance.now() / 1000, v = vista; if (SIN_ANIMAR) t = 1.3;
+  for (const a of ASTROS){
+    const q = a.turno; if (!q || q.x < v.x - 60 || q.x > v.x + v.w + 60 || q.y < v.y - 60 || q.y > v.y + v.h + 60) continue;
+    const x = Math.round(q.x), y = Math.round(q.y), { w, h } = q, hace = q.tarea.hace, s = a.semilla * 9;
+    if (hace === 'luz' && !q.foco && HALO){ const b = brilloDelFoco(q, t); if (b > 0){ g.globalAlpha = b * 0.9; g.drawImage(HALO, x - 26, y - 26, 52, 52); g.globalAlpha = 1; } }
+    if (q.estado === 'va'){                                             // el aviso: aquí hace falta alguien
+      const yy = y - Math.min(16, h / 2) - 7;
+      if (Math.floor(t * 2 + s) % 2){ disco(x, yy, 4, K); disco(x, yy, 3, '#ffd34d'); R(x, yy - 2, 1, 3, K); R(x, yy + 2, 1, 1, K); }
+      if (hace === 'soldar' || hace === 'luz') chispas(x, y, (t * 0.45 + s) % 1 < 0.2 ? t : null, s, 0.7);
+      continue;
+    }
+    if (q.estado === 'listo'){ const yy = y - Math.min(16, h / 2) - 7; disco(x, yy, 5, K); disco(x, yy, 4, '#3ca24c'); for (const [i, j] of [[-2, 0], [-1, 1], [0, 0], [1, -1], [2, -2]]) R(x + i, yy + j, 1, 2, '#ffffff'); destellos(x, y, w, h, t, s, '#ffffff'); continue; }
+    HERRAMIENTA[hace](x, y, w, h, t, s, a);
+    const p = Math.max(0, Math.min(1, (seg - q.desde) / (q.hasta - q.desde))), ax = Math.round(a.x), ay = Math.round(a.y) - DROIDES[a.astro].h - 6;   // cuánto lleva
+    if (a.modo !== 'texto'){ R(ax - 8, ay, 17, 4, K); R(ax - 7, ay + 1, 15, 2, '#2f3646'); R(ax - 7, ay + 1, Math.round(15 * p), 2, '#5dff7a'); }
+  }
+}
+function chispas(x, y, t, s, f = 1){
+  if (t === null) return;
+  if (HALO && Math.floor(t * 17 + s) % 3){ g.globalAlpha = 0.75 * f; g.drawImage(HALO, x - 18, y - 18, 36, 36); g.globalAlpha = 1; }
+  for (let i = 0; i < 9; i++){ const u = (t * 1.8 + i / 9 + s) % 1, an = i * 2.4 + Math.floor(t * 1.8 + i / 9 + s) * 1.7, r = u * 11 * f; R(x + Math.cos(an) * r, y + Math.sin(an) * r * 0.6 + u * u * 9, u < 0.5 ? 2 : 1, 1, u < 0.3 ? '#ffffff' : u < 0.65 ? '#ffe066' : '#ff8f3a'); }
+  if (Math.floor(t * 14 + s) % 2) R(x - 1, y - 1, 3, 3, '#ffffff');
+}
+function destellos(x, y, w, h, t, s, c){ for (let i = 0; i < 4; i++){ const u = t * 1.3 + i * 0.6 + s, n = Math.floor(u), f = u - n; if (f > 0.45) continue; const px = Math.round(x + (((n * 37 + i * 53) % 100) / 100 - 0.5) * w), py = Math.round(y + (((n * 71 + i * 29) % 100) / 100 - 0.5) * h); R(px - 1, py, 3, 1, c); R(px, py - 1, 1, 3, c); } }
+const HERRAMIENTA = {
+  soldar: (x, y, w, h, t, s) => chispas(x + Math.round(Math.sin(t * 0.7) * w * 0.2), y, t, s),
+  luz(x, y, w, h, t, s){                                                // saca el foco fundido y pone el nuevo
+    const u = (t * 0.35 + s) % 1, dy = Math.round(Math.abs(u - 0.5) * 14); R(x - 3, y + 2 + dy, 6, 6, K); R(x - 2, y + 3 + dy, 4, 4, u < 0.5 ? '#6b6272' : '#ffe9a0'); R(x - 1, y + 1 + dy, 2, 2, '#9aa3ad');
+    if (u > 0.92 || u < 0.06) chispas(x, y, t, s, 0.5);
+  },
+  escanear(x, y, w, h, t, s, a){                                        // una luz que sube y baja
+    const yy = Math.round(y - h / 2 + (Math.sin(t * 2.2 + s) + 1) / 2 * h), ox = Math.round(a.x), oy = Math.round(a.y) - DROIDES[a.astro].h + 6;
+    g.globalAlpha = 0.13; g.fillStyle = '#7fe7ff'; g.beginPath(); g.moveTo(ox, oy); g.lineTo(x - w / 2, yy); g.lineTo(x + w / 2, yy); g.closePath(); g.fill(); R(x - w / 2, y - h / 2, w, h, '#7fe7ff');
+    g.globalAlpha = 0.95; R(x - w / 2, yy, w, 1, '#c9f7ff'); g.globalAlpha = 0.4; R(x - w / 2, yy - 1, w, 3, '#7fe7ff'); g.globalAlpha = 1;
+  },
+  limpiar(x, y, w, h, t, s){                                            // el trapo va y viene, y deja brillitos
+    const px = Math.round(x + Math.sin(t * 2.4 + s) * (w / 2 - 3)), py = Math.round(y + Math.sin(t * 5.1 + s) * h * 0.25); destellos(x, y, w, h, t, s, '#e8fbff');
+    R(px - 4, py - 3, 8, 6, K); R(px - 3, py - 2, 6, 4, '#f2efe6'); R(px - 3, py - 2, 6, 1, '#ffffff'); R(px - 1, py, 3, 1, '#b9c6da');
+    for (let i = 0; i < 3; i++){ const u = (t * 0.8 + i / 3 + s) % 1; g.globalAlpha = 0.8 * (1 - u); R(px - 4 + i * 4, py - 3 - u * 8, 2, 2, '#bfefff'); } g.globalAlpha = 1;
+  },
+  sacudir(x, y, w, h, t, s){                                            // el plumero, y el polvo que vuela
+    const px = Math.round(x + Math.sin(t * 1.3 + s) * (w / 2 - 3)), py = Math.round(y + Math.sin(t * 9) * 2); R(px, py + 3, 1, 8, '#6b4423'); R(px - 3, py - 4, 7, 8, K); R(px - 2, py - 3, 5, 6, '#ff9f8a'); R(px - 1, py - 3, 1, 6, '#ffd0c2'); R(px + 1, py - 2, 1, 5, '#d97757');
+    for (let i = 0; i < 6; i++){ const u = (t * 0.6 + i / 6 + s) % 1; g.globalAlpha = 0.55 * (1 - u); R(px + (i - 2.5) * 4 * (0.4 + u), py + 2 - u * 12 + u * u * 10, 2, 1, '#d8d2c4'); } g.globalAlpha = 1;
+  },
+  enchufar(x, y, w, h, t, s, a){                                        // se conecta y corren los datos
+    const ox = a.x, oy = a.y - 9; for (let i = 0; i < 9; i++){ const u = (t * 0.9 + i / 9 + s) % 1, d = i % 3 ? u : 1 - u; R(ox + (x - ox) * d, oy + (y - oy) * d, i % 2 ? 1 : 2, 2, i % 3 ? '#7fe7ff' : '#5dff7a'); }
+    for (let i = 0; i < 5; i++) R(x - 7 + i * 3, y - h / 2 - 3, 2, 2, Math.floor(t * 5 + i * 1.7 + s) % 3 ? '#5dff7a' : '#1f5a2a');
+  },
+  ajustar(x, y, w, h, t, s){                                            // la llave aprieta un engrane, a tironcitos
+    const gira = Math.floor(t * 1.6 + s) + Math.min(1, ((t * 1.6 + s) % 1) * 2.4), an = gira * 0.7; for (let i = 0; i < 6; i++) R(x + Math.cos(an + i * Math.PI / 3) * 5 - 1, y + Math.sin(an + i * Math.PI / 3) * 5 - 1, 3, 3, K);
+    disco(x, y, 5, K); for (let i = 0; i < 6; i++) R(x + Math.cos(an + i * Math.PI / 3) * 4.6 - 0.5, y + Math.sin(an + i * Math.PI / 3) * 4.6 - 0.5, 2, 2, '#aab4c6'); disco(x, y, 4, '#aab4c6'); disco(x, y, 1, '#3a4150');
+    const la = an * 0.5 % 1.2 - 0.6; for (let i = 6; i < 14; i++) R(x + Math.cos(la + 0.6) * i, y + Math.sin(la + 0.6) * i, 2, 2, i < 8 ? '#e8edf4' : '#d24040');
+  },
+};
 /* El lápiz para los dibujos de src/droides.js */
 const lapizDroide = (a, t, mas) => { const camina = a.fase === 'caminando' || a.fase === 'saliendo'; return Object.assign({ R, disco, alfa: v => { g.globalAlpha = v; }, K, x: Math.round(a.x), y: Math.round(a.y), dir: a.dir, lado: a.dir === 'izq' ? -1 : a.dir === 'der' ? 1 : 0,
   paso: camina ? Math.floor(a.recorrido / 4) % 4 : 0, camina, giro: a.recorrido, duerme: false, teclea: false, t, s: a.semilla }, mas); };
@@ -3412,23 +3517,25 @@ function dibujarAstro(a, t){
   const q = DROIDES[a.astro], x = Math.round(a.x), y = Math.round(a.y), enLugar = a.fase === 'trabajando' && !!a.lugar, nivel = nivelDe(a), f = a.droide ? 0 : auraDe(a, t);
   const pose = a.droide || !enLugar ? '' : a.lugar.tubo ? 'teclear' : a.lugar.idx >= 0 ? AREAS[a.lugar.area].pose : 'parado', duerme = enLugar && !a.paseo && (a.droide ? enAlcoba(a) && !abierta(Date.now()) : a.zzz);
   if (!a.droide) esfuerzoDetras(a, x, y - q.h, y, q, nivel, t, f);
-  q.pinta(lapizDroide(a, t, { duerme, teclea: pose === 'teclear' && !duerme, y: y - (a.fase === 'aviso' && a.tAviso > AVISO * 0.45 ? 2 : 0) }));
+  q.pinta(lapizDroide(a, t, { duerme, teclea: (pose === 'teclear' || !!a.turno && a.turno.estado === 'hace' && enLugar) && !duerme, y: y - (a.fase === 'aviso' && a.tAviso > AVISO * 0.45 ? 2 : 0) }));
   if (pose === 'leer' && a.dir !== 'arriba') libro(x, y - 19, a.dir, t, a.semilla);
   if (f > 0.5){ if (nivel === 6) bits(x, y - q.h, y, q, t, a.semilla); else if (nivel >= 4) rayitos(x, y - q.h, q, t, a.semilla, nivel === 5 ? 4 : 2, FORMAS[nivel].c); }
   if (a.fase === 'aviso') admiracion(x, y - q.h - 2);
   if (duerme) zetas(x, y - q.h + 2, t, a.semilla);
 }
-const haceDroide = a => !a.droide ? 'Ayudando a ' + (a.ayuda || 'una sesión') : enAlcoba(a) ? (abierta(Date.now()) ? 'Libre, en su alcoba' : 'Apagado hasta las ' + horaBonita(HORARIO.abre)) : a.lugar === a.casaDroide ? 'De regreso a su alcoba' : 'Libre, dando una vuelta';
-function filasDroide(a){ const h = HOJA_DROIDES[a.astro] || { n: 0, t: 0 }; return [['Encargos en este aparato', String(h.n)], ['El último', h.t ? hace(h.t / 1000) : 'todavía ninguno']]; }
+const haceDroide = a => !a.droide ? 'Ayudando a ' + (a.ayuda || 'una sesión') : a.turno ? `Turno de noche · ${a.turno.tarea.cuarto}: ${a.turno.tarea.que.charAt(0).toLowerCase() + a.turno.tarea.que.slice(1)}` : enAlcoba(a) ? (abierta(Date.now()) ? 'Libre, en su alcoba' : 'Cargando batería; al rato sigue su turno') : a.lugar === a.casaDroide ? 'De regreso a su alcoba' : 'Libre, dando una vuelta';
+function filasDroide(a){ const h = HOJA_DROIDES[a.astro] || { n: 0, t: 0 }; return [['Encargos en este aparato', String(h.n)], ['El último', h.t ? hace(h.t / 1000) : 'todavía ninguno']].concat(zonaDe(a.astro) ? [['De noche cuida', zonaDe(a.astro).nombre]] : [], abierta(Date.now()) ? [] : [['Arreglos de esta noche', String(cuentaDeNoche(Date.now())[a.astro] || 0)]]); }
 function panelAstros(cual){
   if (cual && cual.astro){
     const q = DROIDES[cual.astro];
-    return pintarFicha(cual, { id: cual.id, casa: '' }, 'DROIDE AGENTE', q.es, '', `<p style="margin-top:14px">${esc(q.de)}</p>` + filasFicha(filasDroide(cual)) + `<p class="meta">Está libre. Cuando una de tus sesiones use dos agentes o más, puede tocarle a él: ahí su gafete toma el color del modelo.</p>`);
+    return pintarFicha(cual, { id: cual.id, casa: '' }, 'DROIDE AGENTE', q.es, '', `<p style="margin-top:14px">${esc(q.de)}</p>` + filasFicha(filasDroide(cual)) + `<p class="meta" style="margin-top:12px">Cuando una de tus sesiones use dos agentes o más, puede tocarle a él: ahí su gafete toma el color del modelo.</p>`);
   }
   const n = ASTROS.filter(a => !a.droide).length;
   abrirPanel('TALLER 2 · DROIDES AGENTES', `<p>${n ? cuantas(n, 'droide trabajando', 'droides trabajando') + ' y ' + cuantas(ASTROS.length - n, 'libre', 'libres') : 'Los ' + ASTROS.length + ' están libres'}. La mitad de los agentes de tus sesiones salen de aquí: con uno sale un agente normal, con dos uno es droide y con cuatro, dos.</p>`
     + ASTROS.map(a => `<button class="item" data-droide="${esc(a.id)}" style="border-left:4px solid ${DROIDES[a.astro].color}">${esc(a.nombre)}<small>${esc(haceDroide(a) + (a.droide ? '' : [conQueTrabaja(a), a.actividadCruda].filter(Boolean).map(x => ' · ' + x).join('')))}</small></button>`).join('')
-    + '<p class="meta">Solo para las sesiones de Terrazas (la nube, la laptop y la tableta); en las de Calleros todos los agentes son normales. Quien ya empezó un encargo se queda con él hasta acabar. No gastan tokens de más: son los mismos agentes con otra pinta.</p>');
+    + '<h4 style="margin:16px 0 8px">Su turno de noche</h4><p>Con la oficina cerrada, los que estén libres le dan mantenimiento cada quien a su zona. Es de ambiente: solo pasa mientras la estás viendo y no gasta tokens. Si una sesión necesita a uno, suelta todo y se va con ella.</p>'
+    + ASTROS.filter(a => zonaDe(a.astro)).map(a => `<div class="fila"><span>${esc(a.nombre)}</span><span>${esc(zonaDe(a.astro).nombre)}</span></div>`).join('')
+    + '<p class="meta" style="margin-top:14px">Lo de agentes es solo para las sesiones de Terrazas (la nube, la laptop y la tableta); en las de Calleros todos los agentes son normales. Quien ya empezó un encargo se queda con él hasta acabar. No gastan tokens de más: son los mismos agentes con otra pinta.</p>');
   cuerpo.querySelectorAll('[data-droide]').forEach(b => b.addEventListener('click', () => { const a = agentes.get(b.dataset.droide); if (a) fichaAgente(a); }));
 }
 
@@ -4561,7 +4668,7 @@ function dibujarViajes(t){
     if (!a.viaja) continue;
     const x = Math.round(a.x), y = Math.round(a.y), c = (MAPA[Math.floor(a.y / T)] || [])[Math.floor(a.x / T)];
     if (c !== 'u' && !esPiso(a.x, a.y) && !enAncho(a.x, a.y)) continue;
-    const col = a.limpia ? a.limpia.color : MODELOS[a.modelo] ? MODELOS[a.modelo].color : '#d97757';
+    const col = a.limpia ? a.limpia.color : a.astro && !a.modelo ? DROIDES[a.astro].color : MODELOS[a.modelo] ? MODELOS[a.modelo].color : '#d97757';
     g.globalAlpha = 0.3; R(x - 7, y - 6, 14, 12, '#7fe7ff'); g.globalAlpha = 1;
     R(x - 5, y - 4, 10, 8, K); R(x - 4, y - 3, 8, 6, col); R(x - 4, y - 3, 8, 1, '#ffffff'); R(x - 2, y - 1, 1, 2, K_OJO); R(x + 1, y - 1, 1, 2, K_OJO);
     viajero = a;
@@ -5197,7 +5304,7 @@ const pieX = (x, y) => x * T + (PIES.get(y * COLS + x) === 'taller 2' ? 0 : 8); 
 function rutaDeCasillas(a, inicio, lugar){
   const pts = [], c0 = { x: pieX(inicio.x, inicio.y), y: inicio.y * T + 13 };
   if (Math.hypot(c0.x - a.x, c0.y - a.y) > 0.5) pts.push(c0);
-  const celdas = buscarCamino(inicio, { x: lugar.tx, y: lugar.ty }, a.limpia ? a.limpia.tubo : a.astro || lugar.area === 'taller 2' || enTaller2(a.x, a.y) ? true : a.ronda ? !a.enPiso : a.ojos === 'tele' || (a.rol === 'supervisor' || a.rol === 'programado') && (abierta(Date.now()) || a.estadoTxt === 'trabajando'));   // los que nunca se van usan el periférico; de noche solo quien trabaja de verdad
+  const celdas = buscarCamino(inicio, { x: lugar.tx, y: lugar.ty }, a.limpia ? a.limpia.tubo : a.turno && a.turno.aPie ? false : a.astro || lugar.area === 'taller 2' || enTaller2(a.x, a.y) ? true : a.ronda ? !a.enPiso : a.ojos === 'tele' || (a.rol === 'supervisor' || a.rol === 'programado') && (abierta(Date.now()) || a.estadoTxt === 'trabajando'));   // los que nunca se van usan el periférico; de noche solo quien trabaja de verdad
   for (let i = 1; i < celdas.length; i++){
     const p = celdas[i - 1], c = celdas[i], n = celdas[i + 1];
     const salto = Math.abs(c.x - p.x) + Math.abs(c.y - p.y) > 1;       // de una escotilla a la otra: ese tramo va por abajo
@@ -6024,7 +6131,7 @@ function ajustarEscala(){
 /* ---------- Barra de arriba ---------- */
 const $ = id => document.getElementById(id);
 function barra(){
-  PERIFERICO_PRENDIDO = abierta(Date.now()) || VIAJES.length > 0;   // si algo ya iba en camino al cerrar, termina su viaje
+  PERIFERICO_PRENDIDO = abierta(Date.now()) || VIAJES.length > 0 || ASTROS.some(a => a.viaja);   // si algo ya iba en camino al cerrar, termina su viaje
   pintarPantalla();
   revisarEnvios();
   refrescarVivo();
@@ -6598,7 +6705,7 @@ function pintarRetrato(a, t, c = $('fcRetrato')){
     if (a.zzz && !a.astro) zetas(20, 38 - m.h - 2 - Math.max(0, ALTO_PELO[nivelDe(a)] - 6), t, a.semilla);
   } finally { g = antes; }
 }
-const dondeAnda = a => a.bajo ? (a.viaja ? 'Por el periférico' : 'Por el camino secreto') : NOMBRE_AREA[(a.lugar && a.lugar.area) || a.areaDestino] || '';
+const dondeAnda = a => a.turno && !a.bajo ? a.turno.tarea.cuarto : a.bajo ? (a.viaja ? 'Por el periférico' : 'Por el camino secreto') : NOMBRE_AREA[(a.lugar && a.lugar.area) || a.areaDestino] || '';
 const ESTADO_FICHA = { droide: 'Libre', 'por su cuenta': 'Rato libre', trabajando: 'Trabajando', esperando: 'En espera', terminado: 'Terminó', error: 'Con error', inactivo: 'Inactivo' };
 function estadoFicha(a){
   const dice = a.rol === 'programado' ? (a.enTarea || a.encargo ? a.textoPendiente || 'Trabajando' : a.plan || a.textoPendiente) : a.plan || (a.ausente ? 'Sin sesión abierta' : a.textoPendiente);
@@ -7067,6 +7174,7 @@ function dibujar(t){
   sombras();
   sables(t);
   brillosOeste(t);
+  dibujarTurnos(t);
   if (nivelNoche && hayTele()){ g.save(); g.translate(OX, PY(508) - 508); pantallitaVigia(t); g.restore(); }   // a oscuras se ve prendida
   if (zonaEncima){   // marco punteado sobre lo que se puede picar
     const z = zonaEncima, c = Math.floor(t * 4) % 2 ? '#ffe066' : '#fff6c2';
@@ -7304,7 +7412,7 @@ function* armarLuces(){   // por partes, para no trabar la oficina al abrir
     for (const a of LAMPARAS) if (a.luz === l) abanico(q, a, 44, CALIDO, [[0, 0.5], [0.4, 0.25], [1, 0]]);
     l.c = c; if (l.sables) luzDeSables(l); yield;
   }
-  const [halo, h] = lienzoAparte(48, 48); radial(h, 24, 24, 24, '#ffd27a', [[0, 0.6], [0.35, 0.25], [1, 0]]); HALO = halo; LINTERNA = [0, 1, 2].map(() => lienzoAparte(80, 80));
+  const [halo, h] = lienzoAparte(48, 48); radial(h, 24, 24, 24, '#ffd27a', [[0, 0.6], [0.35, 0.25], [1, 0]]); HALO = halo; LINTERNA = Array.from({ length: 10 }, () => lienzoAparte(80, 80));
   capaOscura = osc; sombra = som; sombra.x = s; sombra.sube = 0; sombra.base = -1;
 }
 function prepararLuces(){   // va armando de a poquito; mientras, la oficina se ve sin sombras. Si algo falla, se queda así
@@ -7341,6 +7449,7 @@ function iluminar(ahora, dt){   // quién está en cada cuarto y cómo va su luz
     const duerme = a.fase === 'trabajando' && !a.paseo && (a.zzz || a.lugar && (a.lugar.cama || a.lugar.lavadora != null));
     if (duerme || noche && l.reposo) l.dormidos++; else l.despiertos++;
   }
+  for (const a of ASTROS) if (a.turno && a.turno.estado === 'listo' && a.turno.tarea.hace === 'luz'){ const l = luzEn(a.x, a.y - 2); if (l) l.despiertos++; }   // foco nuevo: se prende el cuarto para probarlo
   const cambioNoche = sombra.base !== nivelNoche;
   for (const r of RECINTOS){
     let cambia = cambioNoche;
@@ -7365,7 +7474,7 @@ function sombras(){
   if (vw <= 0 || vh <= 0) return;
   // Los droides traen su propia luz: se les abre un hueco a la sombra donde andan, y luego se deja como estaba
   const s = sombra.x, huecos = [];
-  for (const q of [rolo, ...LIMPIADORES]){
+  for (const q of [rolo, ...LIMPIADORES, ...ASTROS.filter(a => a.turno)]){
     if (!q || q.bajo || q.x < vx - 40 || q.x > vx + vw + 40 || q.y < vy - 40 || q.y > vy + vh + 50 || (q.limpia && q.fase === 'trabajando' && q.d.estado === 'dormido')) continue;
     const luz = luzEn(q.x, q.y - 2); if (!luz || sombraDe(luz) <= 0.1) continue;
     const bx = Math.round(q.x) - 40, by = Math.round(q.y) - 48, [c, l] = LINTERNA[huecos.length];
@@ -7375,7 +7484,7 @@ function sombras(){
   g.globalAlpha = sombra.sube; g.drawImage(sombra, vx, vy, vw, vh, vx, vy, vw, vh);
   for (const [c, bx, by] of huecos.reverse()){ s.clearRect(bx, by, 80, 80); s.drawImage(c, bx, by); }
   for (const l of LAMPARAS){                                           // los focos prendidos, con su resplandor en la pared
-    const on = (l.luz ? l.luz.nivel : 1) * sombra.sube; if (on <= 0 || l.x < vx - 24 || l.x > vx + vw + 24 || l.y < vy - 24 || l.y > vy + vh + 24) continue;
+    const on = (l.arregla ? Math.max(l.arregla.estado === 'listo' ? 1 : 0, brilloDelFoco(l.arregla, tDibujo)) : l.luz ? l.luz.nivel : 1) * sombra.sube; if (on <= 0 || l.x < vx - 24 || l.x > vx + vw + 24 || l.y < vy - 24 || l.y > vy + vh + 24) continue;
     g.globalAlpha = on * (0.35 + 0.65 * nivelNoche); const de = l.lado === 'izq' ? 22 : l.de || 0, a = l.lado === 'der' ? 26 : l.a || 48, arriba = l.lado === 'frente' ? 19 : 0;   // el resplandor se queda en su pared, no se sube al muro
     g.drawImage(HALO, de, arriba, a - de, 48 - arriba, l.x - 24 + de, l.y - 24 + arriba, a - de, 48 - arriba);
     g.globalAlpha = on; aplique(l, true);
