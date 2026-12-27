@@ -99,6 +99,8 @@ async function correr(paso, seguir) {
   if (S.elm?.esCan && !S.demo) await parte('Red J1850 (GM y Ford hasta 2007)', async () => {
     const r = await S.elm.tarea(() => S.elm.probarJ1850(), 3); // Una sola vez: si lo traba, no hay que insistir.
     for (const k of ['vpw', 'pwm']) di(`${k.toUpperCase()}: ${r[k].replace(/\n/g, ' | ')}`);
+    // Un error al hablar sí prueba que le falta la pieza. Que no haya error no prueba que la tenga.
+    res.push(/FB ?ERROR|BUS ?(ERROR|BUSY)|\?|no contestó/i.test(r.vpw) ? 'No trae la red de los GM de antes de 2008 (J1850): para esos hace falta otro escáner' : 'Red de los GM de antes de 2008 (J1850): no dio error, puede que sí la traiga. Falta probar en uno');
   });
   di(); di(`Lo que sabe hacer: ${JSON.stringify(S.elm?.perfil)}`);
   if (S.obd) di(`Aparte: solos ${[...S.obd.sueltos].map((p) => hex(p)).join(' ') || '-'}, sin dígito ${[...S.obd.sinDigito].map((p) => hex(p)).join(' ') || '-'}, malos ${[...S.obd.malos].map((p) => hex(p)).join(' ') || '-'}`);
@@ -124,7 +126,7 @@ export function pruebaCompleta(z) {
     corre = false; if (activa) { av.hidden = true; botones(); }
   };
   const botones = () => { const u = leer('ultimaPrueba', null); vaciar(bot, h('button.boton.principal', { alTocar: empezar }, u ? 'Hacerla otra vez' : 'Empezar'), u ? h('button.boton', { alTocar: () => mandar(leer('ultimaPrueba').texto) }, 'Compartir informe') : null); };
-  z.append(h('p', 'Prueba todo lo que esta app sabe hacer con tu escáner y este carro, y mide qué tan rápido contesta. Tarda unos dos minutos. Hazla con el motor encendido y el carro parado.'), bot, av, sal);
+  z.append(h('p', 'Prueba todo lo que esta app sabe hacer con tu escáner y este carro, y mide qué tan rápido contesta. Tarda uno o dos minutos. Hazla con el motor encendido y el carro parado.'), bot, av, sal);
   botones();
   return () => { activa = false; };
 }

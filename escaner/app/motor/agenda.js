@@ -29,7 +29,9 @@ export class Agenda {
    */
   siguiente(pids, fuentes, op, ahora) {
     const urge = (k, cada) => { const u = this.ult.get(k); return u === undefined ? Infinity : (ahora - u) / cada; };
-    const l = [...pids].map((p) => ({ p, u: urge(p, periodoDe(p)) })).sort((a, b) => (b.u === a.u ? periodoDe(a.p) - periodoDe(b.p) || a.p - b.p : b.u - a.u));
+    // Donde solo cabe un dato por pregunta (antes de CAN) las RPM pesan más: son lo que se siente trabado.
+    const cadaPid = (p) => periodoDe(p) * (op.juntos === 1 && p !== 0x0c ? 1.7 : 1);
+    const l = [...pids].map((p) => ({ p, u: urge(p, cadaPid(p)) })).sort((a, b) => (b.u === a.u ? periodoDe(a.p) - periodoDe(b.p) || a.p - b.p : b.u - a.u));
     let f = null, uf = -1;
     for (const [k, cada] of fuentes || []) { const u = urge(k, cada); if (u > uf) { f = k; uf = u; } }
     // Un dato de la marca espera a que ya se haya leído lo básico una vez, y pasa cuando le toca.

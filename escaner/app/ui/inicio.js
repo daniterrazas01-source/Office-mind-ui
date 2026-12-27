@@ -13,7 +13,8 @@ export function inicio(z) {
   const caja = h('div.dos');
   z.append(caja);
   const pinta = () => {
-    if (S.estado === 'desconectado') vaciar(caja, suelto());
+    // Cuando la app busca el escáner por su cuenta no tapa la pantalla: se puede ver el historial o elegir otro.
+    if (S.estado === 'desconectado' || (S.estado === 'adaptador' && S.sola)) vaciar(caja, suelto());
     else if (S.estado === 'listo') vaciar(caja, enCarro());
     else vaciar(caja, buscando());
   };
@@ -39,11 +40,11 @@ function suelto() {
   const quita = nativo.eventos.al('permiso', llenar);
   setTimeout(() => { if (!lista.isConnected) quita(); }, 60000);
   return [
-    h('div.centro', conector(), h('h1', { estilo: 'margin-top:14px' }, S.error ? 'No se pudo conectar' : 'Conecta el escáner al carro'),
+    h('div.centro', conector({ latido: S.sola && S.estado === 'adaptador' }), h('h1', { estilo: 'margin-top:14px' }, S.error ? 'No se pudo conectar' : S.sola && S.estado === 'adaptador' ? 'Buscando tu escáner' : 'Conecta el escáner al carro'),
       S.error ? [h('div.nota.grave', { estilo: 'text-align:left' }, h('p', S.error), S.cortado ? h('ul', h('li', 'Cierra Torque por completo (Forzar detención): si abre en segundo plano, le quita la conexión'), h('li', 'Desconecta el escáner del carro 10 segundos y vuélvelo a poner'), h('li', 'Acerca la tableta: estos escáneres tienen poco alcance')) : null), h('button.boton', { estilo: 'margin-top:12px', alTocar: () => nativo.compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, icono('compartir', 20), 'Compartir registro')] : h('p.suave', 'Enchúfalo debajo del volante y pon la llave en ON. Vincúlalo en el Bluetooth del teléfono con el PIN 1234 o 0000.')),
     h('div',
       otraApp(),
-      u && nativo.esApp ? h('button.boton.principal.grande', { alTocar: () => conectar(u.tipo, u.dir, u.nombre) }, icono('bt'), `Conectar con ${u.nombre}`) : null,
+      S.sola && S.estado === 'adaptador' ? h('button.boton.grande', { alTocar: desconectar }, 'Dejar de buscar') : u && nativo.esApp ? h('button.boton.principal.grande', { alTocar: () => conectar(u.tipo, u.dir, u.nombre) }, icono('bt'), `Conectar con ${u.nombre}`) : null,
       nativo.esApp ? [lista, h('div.acciones', h('button.boton', { alTocar: buscar }, icono('buscar', 20), 'Buscar escáner'), h('button.boton', { alTocar: () => nativo.ajustesBt() }, 'Vincular uno nuevo'), h('button.boton', { alTocar: wifi }, 'Es WiFi'))] : null,
       nativo.puede.serial ? h('button.boton.principal.grande', { alTocar: () => conectar('serial', null, 'el escáner') }, icono('bt'), 'Conectar escáner') : null,
       h('button.boton', { clase: nativo.esApp || nativo.puede.serial ? '' : 'principal grande', alTocar: demo }, 'Probar con un carro simulado'),

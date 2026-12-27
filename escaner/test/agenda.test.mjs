@@ -24,6 +24,12 @@ test('Tablero normal con un clon: las RPM salen al menos 10 veces por segundo y 
   assert.ok(r.porSegundo(0x05) >= 0.3 && r.porSegundo(0x05) <= 1.2, `refrigerante ${r.porSegundo(0x05)}`);
   assert.ok(r.primera <= 300, `llenar el tablero tardó ${r.primera} ms`);
 });
+test('Red vieja, un dato por pregunta: las RPM siguen vivas y las demás no se abandonan', () => {
+  const r = correr([0x0c, 0x0d, 0x11, 0x10, 0x04, 0x05, 0x42, 0x2f], { juntos: 1, tarda: 62 });
+  assert.ok(r.porSegundo(0x0c) >= 6, `rpm ${r.porSegundo(0x0c)}`);
+  assert.ok(r.porSegundo(0x0d) >= 2.5, `velocidad ${r.porSegundo(0x0d)}`);
+  assert.ok(r.porSegundo(0x05) >= 0.2 && r.primera <= 600);
+});
 test('La lista con 40 datos: se llena en menos de dos segundos y todos se siguen moviendo', () => {
   const todos = [0x04, 0x05, 0x06, 0x07, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x11, 0x14, 0x15, 0x1f, 0x21, 0x2e, 0x30, 0x31, 0x33, 0x3c, 0x3e, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x49, 0x4a, 0x4c, 0x4d, 0x4e];
   const r = correr(todos, { ms: 60000 });

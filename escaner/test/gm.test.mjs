@@ -132,6 +132,10 @@ test('Códigos de GM: los de red dicen qué módulo falta y los de ABS y 4x4 no 
 test('Numeración de módulos', () => {
   assert.equal(nodo(0x58), 'Bolsas de aire (SDM)'); assert.equal(nodo(0x39), 'Suspensión (módulo 39)'); assert.equal(nodo(0xa6), 'Puertas, asientos y llave (módulo A6)');
 });
+test('VIN: reconoce a todo el grupo', () => {
+  for (const [v, m] of [['5GRGN23U44H123456', 'Hummer'], ['6G2VX12G74L123456', 'Pontiac'], ['2CNDL73F656123456', 'Chevrolet'], ['1GAHG39U941123456', 'Chevrolet'], ['1G8ZH528X1Z123456', 'Saturn'], ['1G3NL52E33C123456', 'Oldsmobile'], ['1GYEK63N74R123456', 'Cadillac'], ['1G4HP52K344123456', 'Buick'], ['1GKEK13Z44J123456', 'GMC'], ['3G1SF21X74S123456', 'Chevrolet'], ['KL1TD52634B123456', 'Chevrolet']]) assert.deepEqual([leerVin(v).grupo, leerVin(v).marca], ['gm', m], v);
+  assert.equal(leerVin('5Y2SL65866Z123456').grupo, 'toyota');
+});
 test('Modelo por VIN: solo cuando no hay duda', () => {
   for (const [v, m] of [['2G1FP22K022123456', 'Chevrolet Camaro'], ['2G1FB1E39C9123456', 'Chevrolet Camaro'], ['1G1FB1RX5G0123456', 'Chevrolet Camaro'], ['1G1FY6S05K4123456', 'Chevrolet Bolt EV'], ['1G1YY22G845123456', 'Chevrolet Corvette'], ['1GCEK19T44E123456', 'Chevrolet Silverado 1500'], ['3GCUKREC0EG123456', 'Chevrolet Silverado 1500'], ['1GCHK23U94F123456', 'Chevrolet Silverado 2500'], ['1GNEK13T54J123456', 'Chevrolet Tahoe'], ['1GNSKBKC1FR123456', 'Chevrolet Tahoe'], ['1GNSKNKD2PR123456', 'Chevrolet Tahoe'], ['1GNSKCKD0MR123456', null], ['1GCGTBE30F1123456', 'Chevrolet Colorado'], ['1GTEK19T33E123456', 'GMC Sierra 1500'], ['1GNDT13S442123456', 'Chevrolet Trailblazer'], ['1GCFG15X641123456', 'Chevrolet Express']])
     assert.equal(modeloGm(v, leerVin(v).año), m, `${v} ${leerVin(v).año}`);

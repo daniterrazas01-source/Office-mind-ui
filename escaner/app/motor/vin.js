@@ -5,7 +5,7 @@ pon('toyota', 'Toyota', 'JT 2T1 2T3 4T1 4T3 4T4 5TD 5TE 5TF 5TB 5YF 3TM 3TY 3MY 
 pon('nissan', 'Nissan', 'JN 1N4 1N6 3N1 3N6 3N8 5N1 VSK SJN 94D MNT MDH LGB VWA'); pon('nissan', 'Infiniti', 'JNK JNR 5N3 3PC');
 pon('vag', 'Volkswagen', '3VW 3VV 1VW 1V2 WVW WVG WV1 WV2 WV3 9BW 8AW AAV LSV LFV XW8 MEX'); pon('vag', 'Audi', 'WAU WA1 WUA TRU'); pon('vag', 'SEAT', 'VSS'); pon('vag', 'Skoda', 'TMB'); pon('vag', 'Porsche', 'WP0 WP1');
 pon('ford', 'Ford', '1F 2F 3F WF0 9BF 8AF MAJ NM0 6FP 1ZV MNC MNB LVS MPB'); pon('ford', 'Lincoln', '1LN 2LM 3LN 3LM 5LM 5LT 5LD 2L'); pon('ford', 'Mercury', '1ME 2ME 3ME 4M2 1MR 2MR');
-pon('gm', 'Chevrolet', '1G1 1GC 1GN 1GB 2G1 2GC 2GN 3G1 3GN 3GC KL1 KL7 KL8 LSG 9BG 8AG MA6 LZW 8LB 93C'); pon('gm', 'GMC', '1GK 1GT 2GK 2GT 3GK 3GT 1GD'); pon('gm', 'Cadillac', '1G6 1GY 2G6 3GY'); pon('gm', 'Buick', '1G4 2G4 3G4 5GA KL4 3G5 LRB'); pon('gm', 'Pontiac', '1G2 2G2 3G2 5Y2 KL2'); pon('gm', 'Saturn', '1G8 5GZ 3GS'); pon('gm', 'Oldsmobile', '1G3 2G3'); pon('gm', 'Hummer', '5GR 5GT 5GN'); pon('gm', 'Opel', 'W0L W0V');
+pon('gm', 'Chevrolet', '1G1 1GC 1GN 1GB 1GA 2G1 2GC 2GN 2GB 2CN 3G1 3GN 3GC 3GB 6G1 6G3 KL1 KL7 KL8 LSG 9BG 8AG MA6 LZW 8LB 93C'); pon('gm', 'GMC', '1GK 1GT 1GJ 1GD 2GK 2GT 2CT 3GK 3GT 3GD'); pon('gm', 'Cadillac', '1G6 1GY 2G6 3GY'); pon('gm', 'Buick', '1G4 2G4 3G4 5GA KL4 3G5 LRB'); pon('gm', 'Pontiac', '1G2 2G2 3G2 3G7 2CK 6G2 KL2'); pon('toyota', 'Pontiac', '5Y2' /* el Vibe es un Toyota Matrix */); pon('gm', 'Saturn', '1G8 5GZ 3GS'); pon('gm', 'Oldsmobile', '1G3 2G3 1GH'); pon('gm', 'Hummer', '5GR 5GT 5GN'); pon('gm', 'Opel', 'W0L W0V');
 pon('chrysler', 'Chrysler', '1C3 2A4 2A8 2C3 2C4 1A4 1A8 3A4 3A8 3C4'); pon('chrysler', 'Dodge', '1B3 1B4 1B7 1D3 1D4 1D5 1D7 1D8 2B3 2B4 2B7 2D3 2D4 2D7 2D8 3B3 3B7 3D3 3D4 3D7 3C3'); pon('chrysler', 'Jeep', '1J4 1J8 1C4 1JC 3C4 ZAC 988'); pon('chrysler', 'Ram', '1C6 2C7 3C6 3C7 1D6'); pon('chrysler', 'Fiat', 'ZFA 9BD 3C3 8AP'); pon('chrysler', 'Alfa Romeo', 'ZAR ZAS'); pon('chrysler', 'Maserati', 'ZAM');
 pon('honda', 'Honda', 'JHM JHL 1HG 2HG 2HK 3HG 5FN 5FP 5J6 19X 3CZ 3HJ MRH LUC LHG 93H SHH SHS 7FA'); pon('honda', 'Acura', 'JH4 19U 19V 5J8 2HN 5FR');
 pon('hyundai', 'Hyundai', 'KMH KM8 KMF 5NP 5NM 5NT MAL TMA 9BH NLH 7YA LBE'); pon('hyundai', 'Kia', 'KNA KND KNC 5XX 5XY 3KP U5Y U6Y 9UW LJD'); pon('hyundai', 'Genesis', 'KMT KMU');
@@ -18,7 +18,7 @@ pon('volvo', 'Volvo', 'YV1 YV4 7JR LYV'); pon('volvo', 'Polestar', 'LPS YSM'); p
 pon('mg', 'MG', 'LSJ SDP'); pon('chinas', 'BYD', 'LGX LC0'); pon('chinas', 'Chery', 'LVV LVT LNN'); pon('chinas', 'JAC', 'LJ1 LJ8 3GA'); pon('chinas', 'GWM / Haval', 'LGW'); pon('chinas', 'Changan', 'LS4 LS5 LS6'); pon('chinas', 'GAC', 'LMG LNA'); pon('chinas', 'Geely', 'LB3 L6T LLV');
 
 export const GRUPOS = {
-  toyota: 'Toyota, Lexus', ford: 'Ford, Lincoln', vag: 'Volkswagen, Audi, SEAT', gm: 'Chevrolet, GMC, Buick', nissan: 'Nissan, Infiniti',
+  toyota: 'Toyota, Lexus', ford: 'Ford, Lincoln', vag: 'Volkswagen, Audi, SEAT', gm: 'Chevrolet, GMC, Cadillac, Buick, Pontiac', nissan: 'Nissan, Infiniti',
   chrysler: 'Chrysler, Dodge, Jeep, Ram, Fiat', honda: 'Honda, Acura', hyundai: 'Hyundai, Kia', mazda: 'Mazda', bmw: 'BMW, MINI', mercedes: 'Mercedes-Benz',
   renault: 'Renault, Dacia', peugeot: 'Peugeot, Citroën', mitsubishi: 'Mitsubishi', suzuki: 'Suzuki', subaru: 'Subaru', volvo: 'Volvo', jaguar: 'Jaguar, Land Rover', mg: 'MG', chinas: 'BYD, Chery, JAC, Haval, Changan',
 };

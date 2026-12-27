@@ -25,14 +25,14 @@ export async function conectar(tipo, dir, nombre, intento = 0, sola = false) {
   if (S.elm) desconectar();
   const yo = ++turno;
   cortes.length = 0;
-  cambia({ estado: 'adaptador', paso: `Conectando con ${nombre || 'el adaptador'}`, error: null, demo: null, reconectando: 0, cortado: false });
+  cambia({ estado: 'adaptador', sola, paso: `Conectando con ${nombre || 'el adaptador'}`, error: null, demo: null, reconectando: 0, cortado: false });
   registrar('Conectar', `${tipo} ${nombre || ''}${intento ? `, vuelta ${intento + 1}` : ''}${sola ? ', sola al abrir' : ''}`);
   try {
     let t;
     if (tipo === 'demo') { const car = new Carro(CARROS[dir]); t = new ElmSimulado(car, { retardo: 28, dice: 'ELM327 v1.5' }); S.demo = dir; } else t = await nativo.abrir(tipo, dir);
     if (yo !== turno) { t.cerrar(); return; }
     const elm = new Elm(t);
-    S.elm = elm; S.dir = { tipo, dir, nombre };
+    S.elm = elm; S.dir = { tipo, dir, nombre }; S.sola = false;
     vigilar(elm);
     const paso = (p) => cambia({ paso: p });
     await elm.tarea(() => elm.iniciar(paso), 9);

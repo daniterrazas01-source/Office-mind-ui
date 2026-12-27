@@ -35,13 +35,14 @@ function tablero(z) {
   let editando = false, quitar = () => {};
   const barra = h('div.paginas'), rej = h('div.tablero'), pie = h('div.acciones', { estilo: 'margin-top:16px' });
   z.append(barra, rej, pie);
+  let hay = new Set();
   const pinta = () => {
     quitar();
     iPag = Math.min(iPag, paginas.length - 1);
     const p = paginas[iPag], ms = [];
     vaciar(barra, paginas.map((x, i) => h('button', { 'aria-pressed': String(i === iPag), alTocar: () => { iPag = i; pinta(); } }, x.nombre)));
     rej.classList.toggle('editando', editando);
-    const hay = new Set(disponibles().map((s) => s.id));
+    hay = new Set(disponibles().map((s) => s.id));
     vaciar(rej, p.w.map((w, i) => { if (!editando && !hay.has(w[0])) return null; const m = medidor(w[0], w[1]); if (w[2]) m.el.classList.add('g'); ms.push(m); if (editando) { m.el.tabIndex = 0; m.el.addEventListener('click', () => editar(p, i)); } return m.el; }));
     if (!rej.children.length) rej.append(h('p.suave', { estilo: 'grid-column:1/-1' }, 'Este carro no da ninguno de los datos de esta página. Edítala para poner otros.'));
     vaciar(pie, editando
@@ -64,7 +65,7 @@ function tablero(z) {
     const x = hoja('Página', h('label.campo', h('span', 'Nombre'), n), h('div.acciones', h('button.boton.principal', { alTocar: () => { p.nombre = n.value.trim() || p.nombre; guardaPag(); x.cerrar(); pinta(); } }, 'Guardar'), h('button.boton', { alTocar: () => { paginas.push({ nombre: `Página ${paginas.length + 1}`, w: [] }); iPag = paginas.length - 1; guardaPag(); x.cerrar(); pinta(); } }, 'Página nueva'), paginas.length > 1 ? h('button.boton.peligro', { alTocar: () => { paginas.splice(iPag, 1); guardaPag(); x.cerrar(); pinta(); } }, 'Quitar página') : null, h('button.boton', { alTocar: () => { paginas = structuredClone(DE_FABRICA); iPag = 0; guardaPag(); x.cerrar(); pinta(); } }, 'Volver a los originales')));
   };
   pinta();
-  const q2 = S.al('carro', pinta), q3 = S.al('disponibles', () => { if (!editando) pinta(); });
+  const q2 = S.al('carro', pinta), q3 = S.al('disponibles', () => { const n = new Set(disponibles().map((s) => s.id)); if (!editando && paginas[iPag].w.some(([id]) => hay.has(id) !== n.has(id))) pinta(); });
   return () => { quitar(); q2(); q3(); };
 }
 

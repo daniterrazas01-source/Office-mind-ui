@@ -55,7 +55,7 @@ export function fijar(id, si = true) {
 }
 
 let corriendo = false;
-const alcanza = (c) => { const t = destino(c); if (!t.bits) return true; if (t.sub != null && S.elm.cap.cea === false) return false; return !t.rx || /^7E[89A-F]$|^18DAF1/.test(t.rx) || S.elm.filtroModo !== null; };
+const alcanza = (c) => { const t = destino(c); if (!t.bits) return true; if (t.sub != null && S.elm.cap.cea === false) return false; return /^7E[89A-F]$|^18DAF1/.test(t.rx || '') || S.elm.filtroModo !== null; };
 /** Pregunta una vez por cada dato conocido y se queda con los que el carro contesta. */
 export async function descubrirMarca({ nivel = 'marca', avance = () => {}, hallado = () => {}, seguir = () => true } = {}) {
   // Primero hay que saber a quién oye este escáner: si no, se dejarían fuera los datos de los demás módulos.

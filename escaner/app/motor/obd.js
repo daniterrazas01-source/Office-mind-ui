@@ -76,7 +76,7 @@ export class Obd {
     const digito = uno && !!cab && this.contar !== false && !tanda.some((p) => this.sinDigito.has(p));
     const antes = sal.size;
     try {
-      for (const m of await this.elm.pedir([1, ...tanda], { ms: 120, tope: 1500, vivo: true, cab, cuantas: digito ? 1 : 0 })) if (m.bytes[0] === 0x41 && m.completa) this.#repartir(m.bytes.slice(1), sal, tanda);
+      for (const m of await this.elm.pedir([1, ...tanda], { ms: 120, tope: 1000, vivo: true, cab, cuantas: digito ? 1 : 0 })) if (m.bytes[0] === 0x41 && m.completa) this.#repartir(m.bytes.slice(1), sal, tanda);
     } catch (e) { if (e.id === 'tiempo') { this.#mudo(tanda, digito); return; } callar(e); }
     const n = sal.size - antes;
     if (n) { const k = tanda.join(); this.buenas.add(k); this.fallas.delete(k); }

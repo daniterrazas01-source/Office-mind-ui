@@ -24,7 +24,8 @@ export function valorDe(s, datos) {
 /** Dirección completa de un comando de OBDb. */
 export function destino(c) {
   if (c.h.length === 6) return { cab: c.h, rx: c.h.slice(2, 4), sub: null, bits: 0 }; // J1850: prioridad, a quién, quién pregunta
-  if (c.h.length === 3) return { cab: c.h, rx: c.r && c.r.length === 3 ? c.r : null, sub: c.e ? parseInt(c.e, 16) : null, bits: 11 };
+  // Las computadoras 7E0-7E7 contestan siempre en 7E8-7EF: así se les oye aunque el escáner no sepa filtrar.
+  if (c.h.length === 3) return { cab: c.h, rx: c.r && c.r.length === 3 ? c.r : /^7E[0-7]$/.test(c.h) ? hex(parseInt(c.h, 16) + 8, 3) : null, sub: c.e ? parseInt(c.e, 16) : null, bits: 11 };
   const pri = c.p || '18';
   return { cab: pri + c.h.padStart(4, '0') + (c.t || 'F1'), rx: c.r ? (c.r.length === 8 ? c.r : c.r.length === 6 ? pri + c.r : `${pri}DAF1${c.r}`) : null, sub: null, bits: 29 };
 }

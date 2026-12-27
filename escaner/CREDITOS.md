@@ -6,6 +6,7 @@
 | `app/datos/dtc.json`: códigos genéricos | [OBDex](https://github.com/foerbsnavi/OBDex) | CC0 1.0 | Títulos traducidos por reglas |
 | `app/datos/dtc_marca.json`: códigos por marca | [dtc-database](https://github.com/Wal33D/dtc-database), © 2024 Waleed Judah | MIT | Solo los que no son genéricos; títulos traducidos por reglas |
 | Parte de las direcciones de `app/motor/modulos.js` | [opendbc](https://github.com/commaai/opendbc), © 2020 comma.ai | MIT | |
+| `app/datos/senales/gm_clase2.json`, códigos C de GM y `app/motor/gm.js` | Escritos aquí (`herramientas/gm.mjs`). Los números y escalas se verificaron contra [PcmHammer](https://github.com/LegacyNsfw/PcmHacks), la numeración de módulos contra ese mismo proyecto y [opendash](https://github.com/PabloSoage/opendash), y los códigos contra varias listas públicas de servicio | Son datos técnicos, no se copió código ni textos | |
 | `app/fuentes/` | [Barlow](https://github.com/jpt/barlow), Jeremy Tribby | OFL 1.1 | |
 
 OBDb pide que quien vaya a **lanzar un producto** con sus datos les avise antes: obdb@clutch.engineering.

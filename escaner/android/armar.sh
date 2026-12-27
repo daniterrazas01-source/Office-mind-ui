@@ -9,6 +9,9 @@ cd "$AQUI"
 callado() { "$@" 2> >(grep -vE 'Picked up|^warning|^Note:|^[0-9]+ warning' >&2); }
 T="${TMPDIR:-/tmp}/sonda-apk"; rm -rf "$T"; mkdir -p "$T/clases" "$T/assets"
 V=14-robolectric-10818077
+# La versión se escribe en tres lugares: que no se desacomoden.
+COD=$(sed -n 's/.*android:versionCode="\([0-9]*\)".*/\1/p' AndroidManifest.xml); NOM=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
+grep -q "\"codigo\": $COD," ../version.json && grep -q "\"version\": \"$NOM\"" ../version.json && grep -q "VERSION = '$NOM'" ../app/ui/registro.js || { echo "La versión no coincide entre AndroidManifest.xml, version.json y app/ui/registro.js"; exit 1; }
 JAR="${ANDROID_JAR:-$HOME/.cache/sonda/android-all-$V.jar}"
 [ -f "$JAR" ] || { mkdir -p "$(dirname "$JAR")"; curl -fL --retry 4 -o "$JAR.tmp" "https://repo.maven.apache.org/maven2/org/robolectric/android-all/$V/android-all-$V.jar"; mv "$JAR.tmp" "$JAR"; }
 cp -r ../app "$T/assets/app"

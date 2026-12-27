@@ -1,0 +1,17 @@
+androidx.test.runner.lifecycle.Stage|public enum Stage { PRE_ON_CREATE, CREATED, STARTED, RESUMED, PAUSED, STOPPED, RESTARTED, DESTROYED }
+androidx.test.runner.lifecycle.ApplicationStage|public enum ApplicationStage { PRE_ON_CREATE, CREATED }
+androidx.test.runner.lifecycle.ActivityLifecycleCallback|public interface ActivityLifecycleCallback { void onActivityLifecycleChanged(android.app.Activity a, Stage s); }
+androidx.test.runner.lifecycle.ActivityLifecycleMonitor|public interface ActivityLifecycleMonitor { }
+androidx.test.runner.lifecycle.ApplicationLifecycleMonitor|public interface ApplicationLifecycleMonitor { }
+androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry|public class ActivityLifecycleMonitorRegistry { public static void registerInstance(ActivityLifecycleMonitor m) { } }
+androidx.test.runner.lifecycle.ApplicationLifecycleMonitorRegistry|public class ApplicationLifecycleMonitorRegistry { public static void registerInstance(ApplicationLifecycleMonitor m) { } }
+androidx.test.internal.runner.lifecycle.ActivityLifecycleMonitorImpl|public class ActivityLifecycleMonitorImpl implements androidx.test.runner.lifecycle.ActivityLifecycleMonitor { public void signalLifecycleChange(androidx.test.runner.lifecycle.Stage s, android.app.Activity a) { } }
+androidx.test.internal.runner.lifecycle.ApplicationLifecycleMonitorImpl|public class ApplicationLifecycleMonitorImpl implements androidx.test.runner.lifecycle.ApplicationLifecycleMonitor { public void signalLifecycleChange(android.app.Application a, androidx.test.runner.lifecycle.ApplicationStage s) { } }
+androidx.test.runner.intent.IntentMonitor|public interface IntentMonitor { }
+androidx.test.runner.intent.IntentMonitorRegistry|public class IntentMonitorRegistry { public static void registerInstance(IntentMonitor m) { } }
+androidx.test.runner.intent.IntentStubber|public interface IntentStubber { android.app.Instrumentation.ActivityResult getActivityResultForIntent(android.content.Intent i); }
+androidx.test.runner.intent.IntentStubberRegistry|public class IntentStubberRegistry { public static boolean isLoaded() { return false; } public static IntentStubber getInstance() { return null; } }
+androidx.test.internal.runner.intent.IntentMonitorImpl|public class IntentMonitorImpl implements androidx.test.runner.intent.IntentMonitor { public void signalIntent(android.content.Intent i) { } }
+androidx.test.platform.app.InstrumentationRegistry|public class InstrumentationRegistry { static android.app.Instrumentation i; public static void registerInstance(android.app.Instrumentation x, android.os.Bundle b) { i = x; } public static android.app.Instrumentation getInstrumentation() { return i; } }
+androidx.test.internal.platform.os.ControlledLooper|public interface ControlledLooper { void drainMainThreadUntilIdle(); void simulateWindowFocus(android.view.View v); }
+androidx.test.internal.platform.ThreadChecker|public interface ThreadChecker { void checkMainThread(); void checkNotMainThread(); }
