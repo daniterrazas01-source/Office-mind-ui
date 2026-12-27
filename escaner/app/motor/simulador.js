@@ -95,13 +95,26 @@ export class Carro {
     return r.length ? [0x41, ...r] : null;
   }
 
+  /** Un módulo de GM en la red vieja (Clase 2, J1850 VPW). Cada elemento es un mensaje. */
+  clase2(mod, b) {
+    const dtc = mod.dtc || [], no = (n) => [[0x7f, ...b, n]];
+    if (mod.cab === '6C10F1' && b[0] <= 0x0a && b[0] !== 4) { const r = this.obd(b); return r ? [r] : []; }
+    if (b[0] === 0x19 && b.length === 4) return mod.mudo19 ? no(0x11) : [...dtc.map(([c, , st = 0x12]) => [0x59, ...cod(c), st]), [0x59, 0, 0, 0xff]];
+    if (b[0] === 0x14) { mod.dtc = []; return [[0x54]]; }
+    if (b[0] === 0x3c && b[1] >= 1 && b[1] <= 3) { const v = '\0' + (mod.vin || this.vin); return [[0x7c, b[1], ...txt(v.slice((b[1] - 1) * 6, b[1] * 6))]]; }
+    if (b[0] === 0x3c && b[1] === 0x0a && mod.cab === '6C10F1') return [[0x7c, 0x0a, 0x00, 0xc0, 0x8d, 0x8c]];
+    if (b[0] === 0x22 && b.length === 4 && b[3] === 1) { const d = mod.dids?.[hex(b[1]) + hex(b[2])]; return d ? [[0x62, b[1], b[2], ...d(this.estado())]] : no(0x31); }
+    return no(0x11);
+  }
+
   /** Cualquier módulo: UDS o KWP. */
   uds(mod, b) {
     const no = (n) => [0x7f, b[0], n];
     const s = b[0];
     if (mod.obd === 'caja') return s === 1 ? this.caja(b) : s === 3 || s === 7 || s === 0x0a ? [s + 0x40, 0] : no(0x11);
     if (mod.obd && s <= 0x0a) return this.obd(b);
-    if (s === 0x3e) return mod.kwp ? no(0x12) : [0x7e, 0];
+    if (s === 0x3e) return mod.kwp || (mod.gm && b.length > 1) ? no(0x12) : [0x7e, 0];
+    if (s === 0x1a && mod.gm) { const x = { 0x90: txt(this.vin), 0xb0: mod.nodo ? [mod.nodo] : null, 0xcb: mod.parte ? [(mod.parte >> 24) & 255, (mod.parte >> 16) & 255, (mod.parte >> 8) & 255, mod.parte & 255] : null, 0x99: [0x20, 0x12, 0x03, 0x15] }[b[1]]; return x ? [0x5a, b[1], ...x] : no(0x31); }
     if (s === 0x10) return [0x50, b[1], 0, 0x32, 1, 0xf4];
     if (s === 0x22) {
       const d = hex(b[1]) + hex(b[2]);
@@ -131,6 +144,12 @@ export class ElmSimulado {
    *   duerme: ms de silencio antes de tirar el Bluetooth
    *   sordo: contesta OK a ATCF/ATCM pero deja de oír al carro (visto en un ELM327 mini "v2.1")
    *   traba: además, cada tantos ATCM se cuelga y se cae el Bluetooth
+   *   mudo4: 'digito' → se traga las preguntas de 4 bytes o más con número de respuestas (010D05041); 'siempre' → todas
+   *   mudoPid: dato que lo deja mudo cada vez que se le pide
+   *   craNulo: contesta OK a ATCRA pero no le hace caso
+   *   craSuma: ATCRA agrega esa dirección a las que ya oye
+   *   cfSolo: ATCF sí funciona si no se le manda ATCM después
+   *   libre: de fábrica oye a todos los módulos
    *   trabaCon: comando que lo cuelga siempre
    *   sinCra: no conoce ATCRA
    *   ceaPegado: acepta ATCEAxx pero no ATCEA, así que se queda en subdirecciones
@@ -154,11 +173,16 @@ export class ElmSimulado {
       if (this.racha > this.op.aguante) { this.cerrado = true; this.cortes = (this.cortes || 0) + 1; setTimeout(() => this.alCerrar?.(), 5); return; }
     }
     if (this.mudo) return;
+    // Se la traga: ni contesta ni avisa. Lo siguiente que se le mande sale mal una vez.
+    if (/^[0-9A-F]+$/.test(cmd) && ((this.op.mudo4 && cmd.length >= 8 && (this.op.mudo4 === 'siempre' || cmd.length % 2)) || (this.op.mudoPid && /^01/.test(cmd) && aBytes(cmd.length % 2 ? cmd.slice(0, -1) : cmd).slice(1).includes(this.op.mudoPid)))) { this.tragado = true; this.tragadas = (this.tragadas || 0) + 1; return; }
+    if (this.tragado) { this.tragado = false; setTimeout(() => !this.cerrado && this.alRecibir?.('?\r\r>'), 5); return; }
     if ((this.op.trabaCon && cmd.startsWith(this.op.trabaCon)) || (this.op.traba && /^ATCM/.test(cmd) && (this.nCm = (this.nCm || 0) + 1) % this.op.traba === 0)) { this.cerrado = true; setTimeout(() => this.alCerrar?.('se trabó'), 300); return; }
     if (this.op.reinicia && !/^(AT|ST)/.test(cmd) && (this.cuenta = (this.cuenta || 0) + 1) % this.op.reinicia === 0) { this.reset(); setTimeout(() => this.alRecibir?.(`\r\r${this.op.dice}\r\r>`), 10); return; }
     const eco = this.s.eco ? cmd + '\r' : '';
     const r = this.responder(cmd);
-    const pausa = this.op.retardo * (/^AT|^ST/.test(cmd) ? 0.5 : 1);
+    let pausa = this.op.retardo * (/^AT|^ST/.test(cmd) ? 0.5 : 1);
+    // Si nadie contesta, el ELM327 espera todo su tiempo (ATST) antes de decir NO DATA.
+    if (pausa && /NO DATA$/.test(r)) pausa += this.s.st * 4;
     const mandar = () => { this.mudo = null; if (this.cerrado) return; this.libre = performance.now(); this.alRecibir?.(`${eco}${r}\r\r>`); };
     if (this.op.ahoga && this.choque) { this.choque = false; this.mudo = setTimeout(mandar, this.op.ahoga); return; }
     if (pausa) setTimeout(mandar, pausa); else queueMicrotask(mandar);
@@ -183,7 +207,10 @@ export class ElmSimulado {
       if ((m = /^CP([0-9A-F]{2})$/.exec(a))) { s.cp = m[1]; return 'OK'; }
       if ((m = /^CAF([01])$/.exec(a))) { s.caf = m[1] === '1'; return 'OK'; }
       if ((m = /^CFC([01])$/.exec(a))) { s.cfc = m[1] === '1'; return 'OK'; }
+      if (this.op.cfSolo && (m = /^CF([0-9A-F]{3})$/.exec(a))) { s.cf = parseInt(m[1], 16); s.cm = 0x7f8; return 'OK'; }
       if (this.op.sordo && /^C[FM][0-9A-F]{3,8}$/.test(a)) { s.sordo = true; return 'OK'; }
+      if (this.op.craNulo && /^CRA/.test(a)) return 'OK';
+      if (this.op.craSuma && (m = /^CRA([0-9A-F]{3})?$/.exec(a))) { s.suma = m[1] ? parseInt(m[1], 16) : null; return 'OK'; }
       if ((m = /^CF([0-9A-F]{3}|[0-9A-F]{8})$/.exec(a))) { s.cf = parseInt(m[1], 16); return 'OK'; }
       if ((m = /^CM([0-9A-F]{3}|[0-9A-F]{8})$/.exec(a))) { s.cm = parseInt(m[1], 16); return 'OK'; }
       if ((m = /^CRA([0-9A-FX]{3}|[0-9A-FX]{8})?$/.exec(a))) { if (this.op.sinCra ?? clon) return '?'; s.cf = m[1] ? parseInt(m[1], 16) : null; s.cm = m[1] ? 0x1fffffff : null; return 'OK'; }
@@ -209,7 +236,11 @@ export class ElmSimulado {
     if (car.viejo) {
       if (s.proto && s.proto !== car.viejo) return 'BUS INIT: ...ERROR';
       if (!s.proto) { s.activo = car.viejo; s.auto = true; pre = 'SEARCHING...\r'; }
-      const b = aBytes(c.length % 2 ? c.slice(0, -1) : c), r = car.obd(b);
+      const b = aBytes(c.length % 2 ? c.slice(0, -1) : c), tope = c.length % 2 ? parseInt(c.slice(-1), 16) : 99;
+      // Hablarle a un solo módulo (6C xx F1): la red vieja de GM.
+      const uno = car.viejo === 2 && /^6C..F1$/.test(s.sh || '') ? s.sh : null, mod = uno && car.modulos.find((m) => m.cab === uno);
+      if (uno) { const sale = mod ? car.clase2(mod, b).slice(0, tope).map((x) => { const l = [0x6c, 0xf1, parseInt(uno.slice(2, 4), 16), ...x]; return aHex([...l, l.reduce((a, y) => a + y, 0) & 255]); }) : []; return pre + (sale.join('\r') || 'NO DATA'); }
+      const r = car.obd(b);
       if (!r) return pre + 'NO DATA';
       const cab = [0x48, 0x6b, 0x10], fin = (x) => { const l = [...cab, ...x]; return aHex([...l, l.reduce((a, y) => a + y, 0) & 255]); };
       if (b[0] === 9 && b[1] === 2) { const d = [0, 0, 0, ...r.slice(3)], l = []; for (let i = 0; i < 5; i++) l.push(fin([0x49, 2, i + 1, ...d.slice(i * 4, i * 4 + 4)])); return pre + l.join('\r'); }
@@ -219,7 +250,7 @@ export class ElmSimulado {
     const nativo = { 11: 6, 29: 7 }[car.bits];
     if (!s.proto) { s.activo = nativo; s.auto = true; pre = 'SEARCHING...\r'; }
     const bits = { 6: 11, 7: 29 }[s.activo];
-    if (!bits) return 'CAN ERROR';
+    if (!bits) return s.activo <= 2 ? 'NO DATA' : 'CAN ERROR';
     const cab = bits === 11 ? (s.sh?.length === 3 ? s.sh : '7DF') : (s.sh?.length === 6 ? s.cp + s.sh : '18DB33F1');
     let datos;
     if (s.caf) { let h = c; if (h.length % 2) h = h.slice(0, -1); datos = aBytes(h); if (datos.length > 7) return '?'; } else {
@@ -261,6 +292,7 @@ export class ElmSimulado {
   pasa(rx) {
     const s = this.s, n = parseInt(rx, 16);
     if (s.sordo) return false;
+    if (this.op.libre || (s.suma && s.suma === n)) return true;
     if (s.cf == null || s.cm == null) return rx.length === 3 ? n >= 0x7e8 && n <= 0x7ef : /^18DAF1/.test(rx);
     return (n & s.cm) === (s.cf & s.cm);
   }
@@ -268,6 +300,15 @@ export class ElmSimulado {
 
 // ── Cochera de demostración ───────────────────────────────────────────
 export const CARROS = {
+  silverado04: { nombre: 'Chevrolet Silverado 2004 (red J1850)', modelo: 'Chevrolet Silverado 1500', vin: '1GCEK19T44E123456', cal: '12587603', viejo: 2, falla: null, mil: true, codigos: ['P0327'], pendientes: [], modulos: [
+    { cab: '6C10F1', rx: '10', dtc: [['P0327', 0, 0x92]], dids: { 1940: (m) => b8(m.ect - 8 + 40), '115C': (m) => b8((180 + m.rpm / 14 + 110.3) / 4.326), '119F': () => [107], '199A': (m) => b8(Math.max(1, Math.min(4, Math.ceil(m.v / 22)))), '11A6': (m) => b8(m.carga > 80 ? 24 : 0), 1205: () => [0, 0], 1206: () => [0, 3], 1103: () => [0x20], 1105: () => [0] } },
+    { cab: '6C1AF1', rx: '1A', dtc: [['C0327', 0, 0x92]] }, { cab: '6C28F1', rx: '28', dtc: [['C0265', 0, 0x92], ['U1064', 0, 0x10]] }, { cab: '6C40F1', rx: '40', dtc: [] }, { cab: '6C58F1', rx: '58', dtc: [['B0022', 0, 0x10]] }, { cab: '6C60F1', rx: '60', dtc: [] }, { cab: '6C80F1', rx: '80', dtc: [], vin: '1GCEK14T04Z999999' }, { cab: '6CA0F1', rx: 'A0', dtc: [['U1161', 0, 0x12]] }, { cab: '6CC0F1', rx: 'C0', mudo19: true }] },
+  camaro: { nombre: 'Chevrolet Camaro 2012', modelo: 'Chevrolet Camaro', vin: '2G1FB1E39C9123456', cal: '12653993', mil: false, falla: null, codigos: [], pendientes: ['P0171'], permanentes: [], modulos: [
+    { cab: '7E0', rx: '7E8', obd: true, dtc: [], dids: { '115C': (m) => b8((30 + m.rpm / 90 + 21.6) * 5 / 3), '119F': () => [61], '11A6': () => [0], 1141: () => [142] } }, { cab: '7E2', rx: '7EA', dtc: [['P0741', 0, 0x08]], dids: { 1940: (m) => b8(m.ect - 6 + 40), 1941: (m) => b16(m.rpm * 4) } },
+    { cab: '241', rx: '641', rx5: '541', gm: true, nodo: 0x40, parte: 22854052, dtc: [['B3055', 3, 0x10]], dids: { 5005: () => [58] } }, { cab: '242', rx: '642', rx5: '542', gm: true, nodo: 0x30, dtc: [] }, { cab: '243', rx: '643', rx5: '543', gm: true, nodo: 0x28, parte: 22951234, dtc: [['C0050', 0x0f, 0x92]] }, { cab: '244', rx: '644', rx5: '544', gm: true, nodo: 0x80, dtc: [] },
+    { cab: '247', rx: '647', rx5: '547', gm: true, nodo: 0x58, dtc: [] }, { cab: '24C', rx: '64C', rx5: '54C', gm: true, nodo: 0x60, dtc: [] }, { cab: '25B', rx: '65B', rx5: '55B', gm: true, nodo: 0x99, dtc: [['B0193', 2, 0x12]] }] },
+  tahoe: { nombre: 'Chevrolet Tahoe 2023', modelo: 'Chevrolet Tahoe', vin: '1GNSKNKD2PR123456', cal: '12705534', mil: false, falla: null, codigos: [], pendientes: [], modulos: [
+    { cab: '7E0', rx: '7E8', obd: true, dtc: [] }, { cab: '14DA11F1', rx: '142AF111', bits: 29, dtc: [], dids: { 1940: () => [120] } }, { cab: '14DA18F1', rx: '142AF118', bits: 29, dtc: [] }, { cab: '14DA28F1', rx: '142AF128', bits: 29, dtc: [['C0561', 0x71, 0x08]] }, { cab: '14DA40F1', rx: '14DAF140', bits: 29, dtc: [['B1325', 3, 0x08]] }, { cab: '14DA58F1', rx: '14DAF158', bits: 29, dtc: [] }, { cab: '14DA60F1', rx: '14DAF160', bits: 29, dtc: [] }] },
   corolla: { nombre: 'Toyota Corolla 2015', modelo: 'Toyota Corolla', vin: '2T1BURHE0FC123456', cal: '30212000', mil: true, falla: 'cat', codigos: ['P0420'], pendientes: ['P0420'], permanentes: ['P0420'], modulos: [
     { cab: '7E0', rx: '7E8', obd: true, dtc: [['P0420', 0, 0xaf]], dids: { 2121: (m) => b16(m.rpm) } }, { cab: '7E1', rx: '7E9', dtc: [], dids: { 2182: (m) => [...b16((m.ect - 6 + 40) * 256), ...b16((m.ect - 4 + 40) * 256)] } },
     { cab: '7B0', rx: '7B8', corto: true, kwp: false, parte: '89541-02D60', dtc: [['C1201', 0, 0x08]], dids: { 1025: () => [30] } }, { cab: '780', rx: '788', dtc: [['B1650', 0x13, 0x2f]], parte: '89170-02B80' }, { cab: '7A1', rx: '7A9', dtc: [] }, { cab: '7C0', rx: '7C8', dtc: [] }, { cab: '7C4', rx: '7CC', dtc: [['B1412', 0x11, 0x2f]] },

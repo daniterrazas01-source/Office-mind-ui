@@ -53,7 +53,7 @@ function suelto() {
 function buscando() {
   const mal = S.estado === 'sin-carro';
   return [h('div', conector({ alim: S.estado !== 'adaptador', latido: !mal }), h('h1', { estilo: 'text-align:center;margin-top:14px' }, mal ? 'El carro no contesta' : S.paso || 'Conectando'),
-    mal ? h('div.nota.aviso', h('p', S.error), h('ul', h('li', 'Llave en ON o motor encendido'), h('li', 'El escáner hasta el fondo del conector'), h('li', S.volt != null && S.volt < 6 ? 'No le llega corriente al escáner: revisa el fusible del encendedor' : `Al escáner le llegan ${num(S.volt, 1)} V`))) : null),
+    mal ? h('div.nota.aviso', h('p', S.error), h('ul', h('li', 'Llave en ON o motor encendido'), h('li', 'El escáner hasta el fondo del conector'), h('li', S.volt != null && S.volt < 6 ? 'No le llega corriente al escáner: revisa el fusible del encendedor' : `Al escáner le llegan ${num(S.volt, 1)} V`), S.elm && !S.elm.stn ? h('li', 'Si es Chevrolet, GMC, Cadillac, Buick, Pontiac o Ford de antes de 2008: usan una red vieja (J1850) que muchos escáneres azules chicos no traen, aunque digan que sí') : null)) : null),
   h('div', h('div.acciones', mal ? h('button.boton.principal', { alTocar: () => otraVez() }, 'Intentar de nuevo') : null, h('button.boton', { alTocar: desconectar }, mal ? 'Desconectar' : 'Cancelar')))];
 }
 function enCarro() {
@@ -112,17 +112,18 @@ export function fichaCarro() {
   const c = S.carro;
   const g = h('select', h('option', { value: '' }, 'Elige la marca'), Object.entries(GRUPOS).map(([k, n]) => h('option', { value: k, selected: c.grupo === k }, n)));
   const m = h('select');
+  const cil = h('input', { type: 'number', valor: c.cilindrada || '', step: '0.1', min: 0.6, max: 9, inputmode: 'decimal', placeholder: 'Por ejemplo: 2.0' });
   const año = h('input', { type: 'number', valor: c.año || '', min: 1996, max: 2030, inputmode: 'numeric' }), ap = h('input', { valor: c.apodo || '', placeholder: 'Por ejemplo: camioneta de Juan' });
   const modelos = async () => {
     vaciar(m, h('option', { value: '' }, 'No sé, o no aparece'));
     if (!g.value) return;
-    const d = g.value === c.grupo && S.senales ? S.senales : await pedirDatos(`senales/${g.value}.json`);
+    const d = g.value === c.grupo && S.senales?.modelos.length ? S.senales : await pedirDatos(`senales/${g.value}.json`);
     const l = d.modelos.filter((x) => !c.marca || g.value !== c.grupo || x.toLowerCase().startsWith(c.marca.toLowerCase()));
     m.append(...(l.length ? l : [...d.modelos]).sort().map((x) => h('option', { value: x, selected: x === c.modelo }, x)));
   };
   g.addEventListener('change', modelos);
   modelos();
   const x = hoja('Datos del carro', c.vin ? h('p', `VIN ${c.vin}${c.pais ? `, hecho en ${c.pais}` : ''}`) : h('p.suave', 'El carro no dio su VIN, así que hay que elegir la marca a mano.'),
-    h('label.campo', h('span', 'Marca'), g), h('label.campo', h('span', 'Modelo'), m), h('div.par', { estilo: 'margin-top:14px' }, h('label.campo', h('span', 'Año'), año), h('label.campo', h('span', 'Nombre para reconocerlo'), ap)),
-    h('button.boton.principal', { alTocar: async () => { const nuevo = g.value || null; await elegirCarro({ grupo: nuevo, modelo: m.value || null, año: +año.value || null, apodo: ap.value.trim() || null, marca: nuevo === c.grupo ? c.marca : (m.value.split(' ')[0] || GRUPOS[nuevo]?.split(',')[0] || null) }); x.cerrar(); avisar('Datos guardados', 'info'); } }, 'Guardar'));
+    h('label.campo', h('span', 'Marca'), g), h('label.campo', h('span', 'Modelo'), m), h('div.par', { estilo: 'margin-top:14px' }, h('label.campo', h('span', 'Año'), año), h('label.campo', h('span', 'Cilindrada en litros'), cil)), h('label.campo', h('span', 'Nombre para reconocerlo'), ap),
+    h('button.boton.principal', { alTocar: async () => { const nuevo = g.value || null; await elegirCarro({ grupo: nuevo, modelo: m.value || null, año: +año.value || null, cilindrada: +cil.value || null, apodo: ap.value.trim() || null, marca: nuevo === c.grupo ? c.marca : (m.value.split(' ')[0] || GRUPOS[nuevo]?.split(',')[0] || null) }); x.cerrar(); avisar('Datos guardados', 'info'); } }, 'Guardar'));
 }

@@ -1,17 +1,34 @@
 import { h, vaciar, confirmar, avisar, hoja, icono } from './base.js';
-import { S, conectado, escanearModulos } from './sesion.js';
+import { S, conectado, escanearModulos, otrasFormas, hayModulos } from './sesion.js';
 import { notaSordos } from './revision.js';
 import { Modulos, NOMBRE_RED } from '../motor/modulos.js';
-import { mensajeDe } from '../motor/elm.js';
+import { mensajeDe, FORMAS_RARAS } from '../motor/elm.js';
 import { renglonDtc } from './codigo.js';
 import { sinConexion } from './app.js';
 import { fichaCarro } from './inicio.js';
 import { GRUPOS } from '../motor/vin.js';
 
 let corriendo = false;
+/** Aviso de los módulos que el escáner no pudo oír, con lo que todavía se puede intentar. */
+export function notaFaltan(alTerminar) {
+  if (!S.modSordos) return null;
+  const quedan = S.elm && !S.elm.stn && FORMAS_RARAS.some((f) => S.elm.perfil['forma.' + f] === undefined);
+  const barra = h('i'), av = h('div.avance', { hidden: true, estilo: 'margin-top:12px' }, barra);
+  const probar = async (e) => {
+    const b = e.currentTarget; b.disabled = true; b.textContent = 'Probando'; av.hidden = false;
+    try {
+      const si = await otrasFormas((a) => { barra.style.transform = `scaleX(${a.hechos / a.total})`; });
+      avisar(si ? '¡Encontré una forma! Vuelvo a escanear.' : 'Ninguna forma funcionó con este escáner.', si ? 'info' : 'aviso');
+      alTerminar(si);
+    } catch (x) { avisar(mensajeDe(x), 'grave'); alTerminar(false); }
+  };
+  return h('div.nota.aviso', { estilo: 'margin-top:16px' }, h('h3', 'Faltan módulos por revisar'), h('p', notaSordos(S.modSordos)),
+    quedan ? [h('p', { estilo: 'margin-top:8px' }, 'Hay otras formas de intentar oírlos. Al carro no le hacen nada, pero pueden trabar el escáner. Si pasa, desconéctalo del carro 5 segundos y vuélvelo a conectar.'), av, h('button.boton', { estilo: 'margin-top:12px', alTocar: probar }, 'Probar otras formas')]
+      : h('p', { estilo: 'margin-top:8px' }, 'Ya se probaron todas las formas conocidas con este escáner. Para esos módulos hace falta otro adaptador.'));
+}
 export function modulos(z) {
   if (!conectado()) return sinConexion(z, 'Aquí se leen los códigos de ABS, bolsas de aire, transmisión, carrocería y todos los módulos que contesten.');
-  if (!S.elm.esCan) { z.append(h('div.vacia', h('p', 'Este carro usa un protocolo anterior a CAN. Con este escáner solo se alcanza la computadora del motor.'))); return () => {}; }
+  if (!hayModulos()) { const vpw = S.elm.esClase2 && !S.carro.grupo; z.append(h('div.vacia', h('p', vpw ? 'Este carro usa la red J1850. Si es Chevrolet, GMC, Cadillac, Buick o Pontiac, elige la marca y se pueden leer todos sus módulos.' : 'Este carro usa un protocolo anterior a CAN. Con este escáner solo se alcanza la computadora del motor.'), vpw ? h('button.boton.principal', { alTocar: fichaCarro }, 'Elegir marca') : null)); const q = S.al('carro', () => { if (z.isConnected && hayModulos()) { vaciar(z); q(); modulos(z); } }); return () => q(); }
   const barra = h('i'), txt = h('p.suave.chico', { estilo: 'margin-top:6px' }), av = h('div', { hidden: !corriendo }, h('div.avance', barra), txt), l = h('div.lista'), bot = h('div.acciones'), nota = h('div');
   z.append(h('p', S.carro.grupo ? `Se usan las direcciones de ${GRUPOS[S.carro.grupo]}.` : 'Sin marca elegida solo se prueban las direcciones comunes.'), bot, av, l, nota);
   const mod = () => new Modulos(S.elm, S.carro.grupo || 'generico');
@@ -22,7 +39,7 @@ export function modulos(z) {
   const pinta = () => {
     vaciar(bot, corriendo ? h('button.boton', { alTocar: () => { corriendo = false; } }, 'Detener') : [h('button.boton.principal', { alTocar: () => correr(false) }, S.modulos ? 'Escanear de nuevo' : 'Escanear módulos'), h('button.boton', { alTocar: () => correr(true) }, 'Barrido completo'), S.carro.grupo ? null : h('button.boton', { alTocar: fichaCarro }, 'Elegir marca'), S.modulos?.some((m) => m.codigos.length) ? h('button.boton.peligro', { alTocar: () => borrar(S.modulos.filter((m) => m.codigos.length)) }, icono('borrar', 20), 'Borrar todos') : null]);
     if (!corriendo) { av.hidden = true; vaciar(l, [...(S.modulos || [])].sort((a, b) => b.codigos.length - a.codigos.length).map((m) => fila(m))); }
-    vaciar(nota, !corriendo && S.modulos && S.modSordos ? h('div.nota.aviso', { estilo: 'margin-top:16px' }, h('h3', 'Faltan módulos por revisar'), h('p', notaSordos(S.modSordos))) : null, !corriendo && S.modulos ? h('p.suave.chico', { estilo: 'margin-top:14px' }, `Contestaron ${S.modulos.length} módulos. ${S.elm.cap.cea === false ? 'Tu escáner es un clon que no puede entrar a subdirecciones, así que algunos módulos de Toyota y BMW no aparecen. ' : ''}${S.elm.stn ? '' : S.carro.grupo === 'ford' ? 'Ford tiene otra red en los pines 3 y 11 (puertas, clima, audio) que este escáner no alcanza.' : S.carro.grupo === 'gm' ? 'GM tiene otra red de un solo cable en el pin 1 que este escáner no alcanza.' : ''}`) : !corriendo ? h('p.suave', { estilo: 'margin-top:14px' }, 'El escaneo normal prueba las direcciones conocidas de la marca. El barrido completo prueba todas; tarda varios minutos y sirve cuando falta un módulo.') : null);
+    vaciar(nota, !corriendo && S.modulos ? notaFaltan((si) => { if (z.isConnected) { if (si) correr(false); else pinta(); } }) : null, !corriendo && S.modulos ? h('p.suave.chico', { estilo: 'margin-top:14px' }, `Contestaron ${S.modulos.length} módulos. ${S.elm.cap.cea === false ? 'Tu escáner es un clon que no puede entrar a subdirecciones, así que algunos módulos de Toyota y BMW no aparecen. ' : ''}${S.elm.stn || !S.elm.esCan ? '' : S.carro.grupo === 'ford' ? 'Ford tiene otra red en los pines 3 y 11 (puertas, clima, audio) que este escáner no alcanza.' : S.carro.grupo === 'gm' ? 'GM tiene otra red de un solo cable en el pin 1 que este escáner no alcanza.' : ''}`) : !corriendo ? h('p.suave', { estilo: 'margin-top:14px' }, 'El escaneo normal prueba las direcciones conocidas de la marca. El barrido completo prueba todas; tarda varios minutos y sirve cuando falta un módulo.') : null);
   };
   const correr = async (completo) => {
     corriendo = true; S.modulos = null; vaciar(l); av.hidden = false; pinta();

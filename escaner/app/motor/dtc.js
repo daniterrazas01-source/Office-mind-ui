@@ -1,5 +1,6 @@
 // Lectura y explicación de códigos de falla.
 import { hex } from './isotp.js';
+import { codigoDeRed } from './gm.js';
 
 export const aCodigo = (a, b) => 'PCBU'[a >> 6] + ((a >> 4) & 3) + hex(a & 15, 1) + hex(b);
 
@@ -60,6 +61,17 @@ export function deGm(tramas) {
   return r;
 }
 
+/** GM hasta 2007 (Clase 2), un mensaje por código: 59 hh ll st. La lista termina en 00 00. */
+export function deClase2(msgs) {
+  const r = [];
+  for (const { bytes: b } of msgs) {
+    if (b[0] !== 0x59 || (!b[1] && !b[2])) continue;
+    const codigo = aCodigo(b[1], b[2]), st = b[3] ?? 0x10;
+    if (!r.some((x) => x.codigo === codigo)) r.push({ codigo, sub: null, tipo: null, activo: !!(st & 0x02), pendiente: !!(st & 0x40) && !(st & 0x12), confirmado: !!(st & 0x12), mil: !!(st & 0x80) });
+  }
+  return r;
+}
+
 // ── Textos ────────────────────────────────────────────────────────────
 let base = null, marcas = null;
 export async function cargar(leer) { [base, marcas] = await Promise.all([leer('dtc.json'), leer('dtc_marca.json')]); }
@@ -70,10 +82,12 @@ const AREA = { 0: 'Control de aire y combustible', 1: 'Medición de aire y combu
 export function explicar(codigo, grupo) {
   const sistema = SISTEMA[codigo[0]] || 'Código propio de la marca';
   const area = codigo[0] === 'P' ? AREA[codigo[2]] : null;
+  const propio = grupo && (marcas?.[grupo]?.[codigo] || (grupo === 'gm' && codigoDeRed(codigo)));
+  if (propio) return { codigo, titulo: propio[0], original: propio[1], piezas: [], relacionados: [], sistema, area, generico: false };
+  // En las bolsas de aire de GM el mismo número cambió de significado hacia 2007: mejor no afirmar cuál.
+  if (grupo === 'gm' && /^B00/.test(codigo)) return { codigo, titulo: 'Circuito de bolsas de aire o cinturones', original: null, nota: 'En GM el circuito exacto de este código depende del año del carro. Búscalo con marca, modelo y año antes de tocar algo.', piezas: [], relacionados: [], sistema, area, generico: false };
   const g = base?.codigos[codigo];
   if (g) return { codigo, titulo: g[0], original: g[1], mil: !!(g[2] & 1), limp: !!(g[2] & 2), emisiones: !!(g[2] & 4), piezas: g[3].map((i) => base.comps[i]), relacionados: g[4], sistema, area, generico: true };
-  const propio = grupo && marcas?.[grupo]?.[codigo];
-  if (propio) return { codigo, titulo: propio[0], original: propio[1], piezas: [], relacionados: [], sistema, area, generico: false };
   // Sin marca: si solo una lo define, sirve de pista.
   const otras = marcas ? Object.entries(marcas).filter(([, t]) => t[codigo]) : [];
   return { codigo, titulo: 'Código propio de la marca', original: null, pistas: otras.map(([m, t]) => [m, t[codigo][0]]), piezas: [], relacionados: [], sistema, area, generico: false };

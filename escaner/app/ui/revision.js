@@ -51,7 +51,7 @@ export async function revisar() {
 const todos = (r) => new Map([...r.codigos.guardados, ...r.codigos.pendientes].map((c) => [c.codigo, 'Motor']).concat(r.modulos.flatMap((m) => m.codigos.map((c) => [c.codigo, m.nombre]))));
 function comparar(a, b) { const x = todos(a), y = todos(b); return { desde: a.id, nuevos: [...y.keys()].filter((k) => !x.has(k)), idos: [...x.keys()].filter((k) => !y.has(k)) }; }
 
-export const notaSordos = (n) => `Tu escáner no puede oír a ${n} direcciones donde suelen estar ABS, bolsas de aire, carrocería y otros. No quiere decir que estén bien: quedaron sin revisar. Es un límite de los adaptadores clon.`;
+export const notaSordos = (n) => `Tu escáner no oyó a ninguno de los módulos más comunes de la marca fuera del motor y la transmisión: ${n} direcciones quedaron sin revisar (ABS, bolsas de aire, carrocería y otros). No quiere decir que estén bien.`;
 
 /**
  * La versión 1.0 podía guardar "Sin fallas detectadas" cuando el escáner en realidad no había oído al carro.

@@ -23,6 +23,7 @@ export function valorDe(s, datos) {
 
 /** Dirección completa de un comando de OBDb. */
 export function destino(c) {
+  if (c.h.length === 6) return { cab: c.h, rx: c.h.slice(2, 4), sub: null, bits: 0 }; // J1850: prioridad, a quién, quién pregunta
   if (c.h.length === 3) return { cab: c.h, rx: c.r && c.r.length === 3 ? c.r : null, sub: c.e ? parseInt(c.e, 16) : null, bits: 11 };
   const pri = c.p || '18';
   return { cab: pri + c.h.padStart(4, '0') + (c.t || 'F1'), rx: c.r ? (c.r.length === 8 ? c.r : c.r.length === 6 ? pri + c.r : `${pri}DAF1${c.r}`) : null, sub: null, bits: 29 };
@@ -49,9 +50,10 @@ export class Senales {
     const t = destino(c);
     if (t.sub != null && this.elm.cap.cea === false) throw new ErrorElm('no-entiende');
     const pet = aBytes(c.c);
-    const op = { cab: t.cab, sub: t.sub, ms: 180 };
-    if (t.rx) op.rx = t.rx; else { op.filtro = t.bits === 11 ? ['700', '700'] : ['18DAF100', '1FFFFF00']; if (t.bits === 11) op.rxProbable = hex(parseInt(t.cab, 16) + 8, 3); }
-    const r = await this.elm.pedir(pet, op);
+    const op = { cab: t.cab, sub: t.sub, ms: 120 };
+    if (t.rx) op.rx = t.rx; else { op.filtro = t.bits === 11 ? ['700', '700'] : (t.cab.startsWith('14') ? ['1400F100', '1F00FF00'] : ['18DAF100', '1FFFFF00']); if (t.bits === 29) op.rxProbable = `${t.cab.slice(0, 4)}F1${t.cab.slice(4, 6)}`; if (t.bits === 11) op.rxProbable = hex(parseInt(t.cab, 16) + 8, 3); }
+    // En la red vieja de GM hay que decir cuántas veces se quiere el dato.
+    const r = await this.elm.pedir(t.bits ? pet : [...pet, 1], op);
     const m = r.find((x) => x.bytes[0] === pet[0] + 0x40);
     if (!m) throw new ErrorElm('rechazo');
     const datos = m.bytes.slice(pet.length);
@@ -59,13 +61,14 @@ export class Senales {
   }
 
   /** Pregunta por cada dato una vez y se queda con los que el carro sí contesta. */
-  async descubrir(lista, { avance = () => {}, hallado = () => {}, seguir = () => true }) {
+  async descubrir(lista, { avance = () => {}, hallado = () => {}, seguir = () => true, esperarElm = null }) {
     const sinRespuesta = new Map();
-    let hechos = 0;
+    let cortes = 0;
     try {
-      for (const c of lista) {
+      for (let i = 0; i < lista.length; i++) {
+        const c = lista[i];
         if (!seguir()) break;
-        avance({ hechos: hechos++, total: lista.length });
+        avance({ hechos: i, total: lista.length });
         const dir = `${c.p || ''}${c.h}/${c.e || ''}`;
         // Tres silencios seguidos: ese módulo no existe en este carro.
         if ((sinRespuesta.get(dir) || 0) >= 3) continue;
@@ -74,7 +77,15 @@ export class Senales {
           sinRespuesta.set(dir, 0);
           hallado(c, r);
         } catch (e) {
-          if (['cerrado', 'tiempo'].includes(e.id)) throw e;
+          if (e.id === 'cerrado') {
+            // Se cortó a la mitad: se sigue en la misma consulta cuando vuelva. Si la misma lo tira dos veces, se salta.
+            const otro = esperarElm && ++cortes <= 5 ? await esperarElm() : null;
+            if (!otro) throw e;
+            this.elm = otro;
+            if (this.tiro === c) continue;
+            this.tiro = c; i--;
+            continue;
+          }
           if (e.id === 'rechazo') sinRespuesta.set(dir, 0); else sinRespuesta.set(dir, (sinRespuesta.get(dir) || 0) + 1);
         }
       }

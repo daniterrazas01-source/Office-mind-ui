@@ -8,14 +8,16 @@ import { compartir } from './nativo.js';
 import { ir, sinConexion, aplicarTema } from './app.js';
 import { verRevision } from './revision.js';
 import { registro, textoRegistro, VERSION } from './registro.js';
+import { pruebaCompleta } from './prueba.js';
+import { guardarRespaldo, restaurar, buscarVersion } from './datos.js';
 
 const MENU = [
   ['Diagnóstico', [['monitores', 'Listo para verificar', 'Monitores de emisiones que ya pasaron'], ['pruebas', 'Pruebas internas', 'Fallas de encendido por cilindro, catalizador y EVAP'], ['bateria', 'Batería y alternador', 'Prueba guiada en tres pasos'], ['vehiculo', 'Datos del vehículo', 'VIN, calibraciones, norma y combustible']]],
   ['Manejo', [['viaje', 'Computadora de viaje', 'Distancia, rendimiento y costo'], ['aceleracion', 'Prueba de aceleración', '0 a 100 km/h y cuarto de milla'], ['grabaciones', 'Grabaciones', 'Gráficas guardadas, exportar a Excel'], ['historial', 'Historial de revisiones', 'Todos los carros que has escaneado']]],
-  ['Herramientas', [['adaptador', 'Probar el escáner', 'Qué tanto puede tu adaptador'], ['explorar', 'Explorar un módulo', 'Busca datos que nadie ha documentado'], ['registro', 'Registro de conexión', 'Qué pasó en cada corte, para mandarlo a revisar'], ['terminal', 'Terminal', 'Comandos directos, solo lectura']]],
+  ['Herramientas', [['prueba', 'Prueba completa', 'Prueba todo en dos minutos y arma un informe para compartir'], ['adaptador', 'Probar el escáner', 'Qué tanto puede tu adaptador'], ['explorar', 'Explorar un módulo', 'Busca datos que nadie ha documentado'], ['registro', 'Registro de conexión', 'Qué pasó en cada corte, para mandarlo a revisar'], ['terminal', 'Terminal', 'Comandos directos, solo lectura']]],
   ['Aplicación', [['ajustes', 'Ajustes', 'Tema, unidades, alertas, datos del taller'], ['acerca', 'Acerca de', 'Qué hace, qué no, y créditos']]],
 ];
-const REQ = new Set(['monitores', 'pruebas', 'bateria', 'vehiculo', 'aceleracion', 'adaptador', 'explorar', 'terminal']);
+const REQ = new Set(['monitores', 'pruebas', 'bateria', 'vehiculo', 'aceleracion', 'adaptador', 'explorar', 'terminal', 'prueba']);
 export const tituloMas = (k) => MENU.flatMap((g) => g[1]).find((x) => x[0] === k)?.[1];
 
 export function mas(z, cual) {
@@ -26,6 +28,7 @@ const tarea = (f, p = 3) => S.elm.tarea(f, p);
 const fallo = (z) => (e) => vaciar(z, h('div.nota.aviso', h('p', mensajeDe(e))));
 
 const PANT = {
+  prueba: pruebaCompleta,
   monitores(z) {
     const c = h('div', h('p', 'Leyendo…')); z.append(c);
     const pinta = () => {
@@ -166,9 +169,10 @@ const PANT = {
   },
 
   explorar(z) {
-    if (!S.elm.esCan) { z.append(h('p', 'Solo funciona en carros con red CAN.')); return; }
-    const ms = S.modulos?.length ? S.modulos : [S.elm.bits === 11 ? { nombre: 'Motor', cab: '7E0', rx: '7E8', bits: 11 } : { nombre: 'Motor', cab: '18DA10F1', rx: '18DAF110', bits: 29 }];
-    const sm = h('select', ms.map((m, i) => h('option', { value: i }, m.nombre))), sr = h('select', ['F1', '10', '11', '20', '02', '01', '03', '04', '16', '19', '1E', '22', '30', '40', 'DD', 'D1', 'DE'].map((p) => h('option', { value: p }, `${p}00 a ${p}FF${p === 'F1' ? ' (identificación)' : ''}`))), tab = h('table'), t = h('p.suave', ' ');
+    const vieja = S.elm.esClase2 && S.carro.grupo === 'gm';
+    if (!S.elm.esCan && !vieja) { z.append(h('p', 'Solo funciona en carros con red CAN y en GM anteriores a CAN.')); return; }
+    const ms = S.modulos?.length ? S.modulos : vieja ? [{ nombre: 'Motor (PCM)', cab: '6C10F1', rx: '10', bits: 0 }] : [S.elm.bits === 11 ? { nombre: 'Motor', cab: '7E0', rx: '7E8', bits: 11 } : { nombre: 'Motor', cab: '18DA10F1', rx: '18DAF110', bits: 29 }];
+    const sm = h('select', ms.map((m, i) => h('option', { value: i }, m.nombre))), sr = h('select', [...(vieja ? ['11', '12', '19', '13', '10', '14', '16'] : []), 'F1', '10', '11', '20', '02', '01', '03', '04', '12', '13', '16', '19', '1E', '22', '24', '30', '40', '80', 'DD', 'D1', 'DE'].filter((x, i, a) => a.indexOf(x) === i).map((p) => h('option', { value: p }, `${p}00 a ${p}FF${p === 'F1' ? ' (identificación)' : ''}`))), tab = h('table'), t = h('p.suave', ' ');
     let corre = false; const vistos = new Map();
     const b = h('button.boton.principal', { alTocar: async () => {
       if (corre) { corre = false; return; }
@@ -177,7 +181,7 @@ const PANT = {
       try {
         for (let i = 0; i < 256 && corre && conectado(); i++) {
           t.textContent = `${i + 1} de 256, ${vistos.size} contestaron`;
-          const r = await tarea(() => S.elm.pedir([0x22, p, i], { cab: m.cab, rx: m.rx, sub: m.sub, red: m.red, ms: 80 }), 1).catch((e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; return null; });
+          const r = await tarea(() => S.elm.pedir(vieja ? [0x22, p, i, 1] : [0x22, p, i], { cab: m.cab, rx: m.rx, sub: m.sub, red: m.red, ms: 80 }), 1).catch((e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; return null; });
           if (!r) { if (++mudo > 12 && !vistos.size) { t.textContent = 'Este módulo no acepta este tipo de lectura.'; break; } continue; } mudo = 0;
           const x = r.find((y) => y.bytes[0] === 0x62); if (!x) continue;
           const d = x.bytes.slice(3), tx = aTexto(d); vistos.set(i, d);
@@ -204,7 +208,7 @@ const PANT = {
     const f = h('form', { estilo: 'display:flex;gap:10px', alEnviar: async (e) => {
       e.preventDefault(); const c = i.value.replace(/\s/g, '').toUpperCase(); if (!c) return; i.value = '';
       try {
-        if (/^(AT|ST)/.test(c)) { if (AT_PROHIBIDOS.test(c)) throw new Error('Ese comando cambia el adaptador de forma permanente o manda datos sin control. No está permitido.'); } else if (!/^[0-9A-F]+$/.test(c)) throw new Error('Escribe un comando AT o números hexadecimales.'); else candado(aBytes(c));
+        if (/^(AT|ST)/.test(c)) { if (AT_PROHIBIDOS.test(c)) throw new Error('Ese comando cambia el adaptador de forma permanente o manda datos sin control. No está permitido.'); } else if (!/^[0-9A-F]+$/.test(c)) throw new Error('Escribe un comando AT o números hexadecimales.'); else candado(aBytes(c), false, S.elm.esClase2);
         const r = await tarea(async () => { const x = await S.elm.crudo(c, 12000); if (/^(AT|ST)/.test(c)) S.elm.estado = {}; return x; }, 5);
         const n = /7F ?([0-9A-F]{2}) ?([0-9A-F]{2})/.exec(r); linea(c, r + (n && NRC[parseInt(n[2], 16)] ? `\n(${NRC[parseInt(n[2], 16)]})` : errorDe(r) === 'no-entiende' ? '\n(el adaptador no entiende este comando)' : ''));
       } catch (e2) { linea(c, mensajeDe(e2)); }
@@ -225,13 +229,13 @@ const PANT = {
     };
     pintaA();
     z.append(h('div.dos', h('div', h('label.campo', h('span', 'Tema'), sel('tema', [['auto', 'Automático'], ['cabina', 'Cabina, oscuro'], ['sol', 'Sol, claro']], aplicarTema)), h('label.campo', h('span', 'Unidades'), sel('unidades', [['metrico', 'Métricas: km, °C, kPa'], ['ingles', 'Inglesas: millas, °F, psi']])),
-      h('div.par', { estilo: 'margin-top:18px' }, h('label.campo', h('span', 'Gasolina, precio por litro'), ent('gasolina', 'number', { step: '0.01', inputmode: 'decimal' })), h('label.campo', h('span', 'Cilindrada en litros'), ent('cilindrada', 'number', { step: '0.1', inputmode: 'decimal' }))), h('p.suave.chico', 'La cilindrada solo se usa en carros sin sensor MAF, para estimar el consumo.'),
+      h('div.par', { estilo: 'margin-top:18px' }, h('label.campo', h('span', 'Gasolina, precio por litro'), ent('gasolina', 'number', { step: '0.01', inputmode: 'decimal' })), h('label.campo', h('span', 'Cilindrada en litros'), ent('cilindrada', 'number', { step: '0.1', inputmode: 'decimal' }))), h('p.suave.chico', 'La cilindrada solo se usa en carros sin sensor MAF, para estimar el consumo. En los datos de cada carro puedes poner la suya.'), cas('sola', 'Conectarse sola al abrir la app'),
       h('label.campo', h('span', 'Nombre del taller, para los reportes'), ent('taller')), h('label.campo', h('span', 'Teléfono, para los reportes'), ent('telefono', 'tel'))),
-    h('div', h('h2', 'Alertas mientras manejas'), al, h('button.boton', { alTocar: nueva }, icono('agregar', 20), 'Agregar alerta'), cas('voz', 'Decir la alerta en voz alta'), cas('vibrar', 'Vibrar'), h('button.boton.liga', { alTocar: async () => { if (await confirmar('Borrar todos los datos', 'Se borran carros, revisiones, grabaciones y ajustes de este teléfono.', 'Borrar todo', true)) { localStorage.clear(); indexedDB.deleteDatabase('sonda'); location.reload(); } } }, 'Borrar todos los datos de la app'))));
+    h('div', h('h2', 'Alertas mientras manejas'), al, h('button.boton', { alTocar: nueva }, icono('agregar', 20), 'Agregar alerta'), cas('voz', 'Decir la alerta en voz alta'), cas('vibrar', 'Vibrar'), h('h2', { estilo: 'margin-top:26px' }, 'Tus datos'), h('p.suave', 'Carros, revisiones, grabaciones, tableros y ajustes. Guarda un respaldo en Drive o en tu correo de vez en cuando: si pierdes la tableta o desinstalas la app, es la única forma de recuperarlos.'), h('div.acciones', h('button.boton', { alTocar: guardarRespaldo }, icono('compartir', 20), 'Guardar respaldo'), h('button.boton', { alTocar: restaurar }, 'Restaurar')), h('button.boton.liga', { alTocar: async () => { if (await confirmar('Borrar todos los datos', 'Se borran carros, revisiones, grabaciones y ajustes de este teléfono.', 'Borrar todo', true)) { localStorage.clear(); indexedDB.deleteDatabase('sonda'); location.reload(); } } }, 'Borrar todos los datos de la app'))));
   },
 
   acerca(z) {
-    z.append(h('h1', `Sonda ${VERSION}`), h('p', 'Lee el motor y los módulos de los carros con un escáner ELM327 o STN. Todo se queda en tu teléfono: no hay cuentas ni internet de por medio.'),
+    z.append(h('h1', `Sonda ${VERSION}`), h('p', 'Lee el motor y los módulos de los carros con un escáner ELM327 o STN. Todo se queda en tu equipo: no hay cuentas. Solo sale a internet si tú tocas "Buscar versión nueva" o "Buscar en internet".'), h('button.boton', { alTocar: buscarVersion }, 'Buscar versión nueva'),
       h('div.nota.info', h('h3', 'Lo que no hace, a propósito'), h('p', 'No programa llaves, no codifica ni reprograma módulos, no mueve actuadores. Con un adaptador clon, una escritura cortada a la mitad puede dejar un módulo inservible.')),
       h('div', h('h2', 'Créditos'), h('ul', { estilo: 'padding-left:20px;margin-top:8px' }, h('li', 'Señales por modelo: OBDb y sus colaboradores (github.com/OBDb), licencia CC BY-SA 4.0. Se tradujeron los nombres y se agruparon por marca.'), h('li', 'Códigos genéricos: OBDex, CC0.'), h('li', 'Códigos por marca: dtc-database de Waleed Judah, licencia MIT.'), h('li', 'Direcciones de módulos: opendbc de comma.ai, licencia MIT.'), h('li', 'Tipografía: Barlow, de Jeremy Tribby, licencia OFL.'))),
       h('p.suave.chico', 'Los nombres traducidos por reglas pueden sonar raros; por eso siempre se muestra el original. Los datos de cada marca los confirmaron dueños de carros reales, no los fabricantes.'));

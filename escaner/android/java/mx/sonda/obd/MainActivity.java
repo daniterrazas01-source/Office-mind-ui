@@ -45,10 +45,17 @@ import org.json.JSONObject;
 /** Una sola pantalla: la app web que viene dentro del APK, más un puente hacia el Bluetooth. */
 @SuppressLint("MissingPermission")
 public class MainActivity extends Activity {
+    /** Dónde preguntar por versiones nuevas: primero la rama donde se trabaja y luego la principal, por si aquella ya no existe. */
+    private static final String CASA = "https://raw.githubusercontent.com/daniterrazas01-source/Office-mind-ui/";
+    private static final String[] VERSIONES = { CASA + "claude/magical-goodall-qerkqw/escaner/version.json", CASA + "HEAD/escaner/version.json" };
     private static final String ORIGEN = "https://app.sonda.invalid/";
-    private static final int PIDE_BT = 1, PIDE_ARCHIVO = 2;
+    private static final int PIDE_BT = 1, PIDE_ARCHIVO = 2, PIDE_AVISOS = 3;
+    private static volatile MainActivity actual;
+    /** Botón "Desconectar" de la notificación. */
+    static void soltar() { MainActivity a = actual; if (a != null) a.emitir("soltar", "true"); }
 
-    private WebView web, impresora;
+    private Visor web;
+    private WebView impresora;
     private volatile Enlace enlace;
     private TextToSpeech voz;
     private ValueCallback<Uri[]> archivo;
@@ -61,13 +68,14 @@ public class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        actual = this;
         abrio = veces++ == 0 ? "arranque normal" : motivo;
         motivo = "Android recreó la pantalla";
         IntentFilter f = new IntentFilter(BluetoothDevice.ACTION_ACL_CONNECTED);
         f.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
         f.addAction(BluetoothAdapter.ACTION_STATE_CHANGED);
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(antena, f, Context.RECEIVER_EXPORTED); else registerReceiver(antena, f);
-        web = new WebView(this);
+        web = new Visor(this);
         web.setBackgroundColor(0xFF121D52);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
@@ -75,6 +83,7 @@ public class MainActivity extends Activity {
         web.getSettings().setAllowContentAccess(false);
         web.getSettings().setTextZoom(100);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false); // Que Android no cierre el visor por estar detrás.
         web.setWebViewClient(new Cliente());
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> f, FileChooserParams p) {
@@ -93,6 +102,8 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy() {
         buscar(false);
         unregisterReceiver(antena);
+        if (actual == this) actual = null;
+        Servicio.mantener(this, false);
         Enlace e = enlace; enlace = null;
         if (e != null) e.cerrar(null);
         if (voz != null) voz.shutdown();
@@ -126,6 +137,16 @@ public class MainActivity extends Activity {
         }
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) { return !q.getUrl().toString().startsWith(ORIGEN); }
         @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) { motivo = "el visor web se cerró, " + (d.didCrash() ? "tronó" : "faltó memoria"); recreate(); return true; }
+    }
+    /**
+     * Con un escáner conectado, la página se sigue creyendo a la vista aunque esté abierta otra app o apagada la pantalla.
+     * Si no, el navegador le frena los relojes (y a los 5 minutos la congela) y la lectura se corta.
+     */
+    private final class Visor extends WebView {
+        private int real = View.VISIBLE;
+        Visor(Context c) { super(c); }
+        @Override protected void onWindowVisibilityChanged(int v) { real = v; alDia(); }
+        void alDia() { super.onWindowVisibilityChanged(mantenido ? View.VISIBLE : real); }
     }
     private void emitir(final String tipo, final String json) {
         web.post(new Runnable() { @Override public void run() { web.evaluateJavascript("window.__sonda&&__sonda('" + tipo + "'," + json + ")", null); } });
@@ -161,8 +182,9 @@ public class MainActivity extends Activity {
     }
     private void pedirPermiso() { requestPermissions(permisos(), PIDE_BT); }
     @Override public void onRequestPermissionsResult(int q, String[] p, int[] r) {
+        if (q != PIDE_BT) return;
         emitir("permiso", String.valueOf(permitido()));
-        if (q != PIDE_BT || !buscando) return;
+        if (!buscando) return;
         buscando = false;
         // Solo se reintenta si lo aceptó: volver a pedirlo aquí sería un ciclo sin fin.
         for (String x : permisos()) if (checkSelfPermission(x) != PackageManager.PERMISSION_GRANTED) { emitir("busqueda", "false"); return; }
@@ -219,6 +241,17 @@ public class MainActivity extends Activity {
             return l.toString();
         }
         @JavascriptInterface public void buscarBt(final boolean si) { enPantalla(new Runnable() { @Override public void run() { buscar(si); } }); }
+        @JavascriptInterface public int codigoVersion() {
+            try { return (int) getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode(); } catch (PackageManager.NameNotFoundException e) { throw new AssertionError(e); }
+        }
+        /** Lo único que la app baja de internet, y solo si el usuario toca el botón. La dirección es fija. */
+        @JavascriptInterface public void pedirVersion() {
+            new Thread(new Runnable() { @Override public void run() {
+                String r = null;
+                for (int k = 0; k < VERSIONES.length && r == null; k++) r = leerVersion(VERSIONES[k]);
+                emitir("version", r == null ? "null" : r);
+            } }).start();
+        }
         @JavascriptInterface public String porQueAbrio() { return abrio + ", Android " + Build.VERSION.RELEASE + ", " + Build.MODEL; }
         @JavascriptInterface public String otrasApps() {
             JSONArray l = new JSONArray();
@@ -249,7 +282,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void desconectar() { Enlace e = enlace; enlace = null; if (e != null) e.cerrar(null); }
         @JavascriptInterface public void escribir(String s) { Enlace e = enlace; if (e != null) e.escribir(s); }
 
-        @JavascriptInterface public void despierta(final boolean si) { enPantalla(new Runnable() { @Override public void run() { if (si) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); } }); }
+        @JavascriptInterface public void despierta(final boolean si) { enPantalla(new Runnable() { @Override public void run() { if (si) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); mantener(si); } }); }
         @JavascriptInterface public void colorBarra(final String c, final boolean claro) {
             enPantalla(new Runnable() { @Override public void run() {
                 int x = Color.parseColor(c);
@@ -282,6 +315,32 @@ public class MainActivity extends Activity {
                 });
                 impresora.loadDataWithBaseURL(null, html, "text/html", "utf-8", null);
             } });
+        }
+    }
+    private static String leerVersion(String u) {
+        java.net.HttpURLConnection c = null;
+        try {
+            c = (java.net.HttpURLConnection) new java.net.URL(u).openConnection();
+            c.setConnectTimeout(8000); c.setReadTimeout(8000); c.setUseCaches(false);
+            if (c.getResponseCode() != 200) return null;
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+            byte[] b = new byte[4096];
+            InputStream s = c.getInputStream();
+            for (int n; (n = s.read(b)) > 0 && o.size() < 65536;) o.write(b, 0, n);
+            return new JSONObject(o.toString("UTF-8")).toString();
+        } catch (IOException e) { return null; /* sin internet */ } catch (JSONException e) { return null; /* no era lo esperado */ } finally { if (c != null) c.disconnect(); }
+    }
+    private boolean mantenido;
+    private void mantener(boolean si) {
+        if (si == mantenido) return;
+        mantenido = si;
+        web.alDia();
+        Servicio.mantener(this, si);
+        // La notificación es opcional: se pide una sola vez, la primera que hay algo conectado.
+        android.content.SharedPreferences p = getPreferences(MODE_PRIVATE);
+        if (si && Build.VERSION.SDK_INT >= 33 && !p.getBoolean("avisos", false) && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            p.edit().putBoolean("avisos", true).apply();
+            requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, PIDE_AVISOS);
         }
     }
     private void enPantalla(Runnable r) { runOnUiThread(r); }

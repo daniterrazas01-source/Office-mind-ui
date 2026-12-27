@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { traducirFalla, traducirSenal } from './traducir.mjs';
+import { clase2, CODIGOS } from './gm.mjs';
 
 const [, , fObdex, dMarca, dObdb] = process.argv;
 const SAL = new URL('../app/datos/', import.meta.url).pathname;
@@ -35,6 +36,8 @@ for (const f of fs.readdirSync(origen)) {
     (marca[g] ||= {})[m[1]] ||= [traducirFalla(m[2]), m[2]];
   }
 }
+// Los de GM van aunque el código exista en la lista general: ahí significa otra cosa.
+Object.assign((marca.gm ||= {}), CODIGOS);
 console.log('dtc_marca.json', Object.values(marca).reduce((a, x) => a + Object.keys(x).length, 0), escribir('dtc_marca.json', marca));
 
 // ── Señales por marca y modelo ────────────────────────────────────────
@@ -112,5 +115,6 @@ for (const [g, G] of Object.entries(datos)) {
   indice[g] = { modelos: G.modelos.length, cmds: cmds.length, ok: cmds.filter((c) => c.ok).length, senales: cmds.reduce((a, c) => a + c.s.length, 0) };
 }
 escribir('senales/indice.json', indice);
+console.log('gm_clase2', clase2().cmds.length, escribir('senales/gm_clase2.json', clase2()));
 console.log('sin grupo:', sinGrupo.join(' '));
 console.log('unidades:', Object.keys(UNI).length);

@@ -1,14 +1,14 @@
 // Arranque y navegación.
 import { h, vaciar, icono, num, AJUSTES, pedirDatos, cerrarHoja, cerrarHojas, avisar, hoja, leer } from './base.js';
-import { S, nombreCarro, conectado, conectar, vivo } from './sesion.js';
+import { S, nombreCarro, conectado, conectar, desconectar, vivo } from './sesion.js';
 import { cargar } from '../motor/dtc.js';
 import { inicio, demo } from './inicio.js';
 import { enVivo } from './vivo.js';
 import { codigos } from './codigos.js';
 import { modulos } from './modulos.js';
 import { mas, tituloMas } from './mas.js';
-import { cargarTorque } from './propias.js';
-import { colorBarra, eventos, compartir } from './nativo.js';
+import { cargarTorque, cargarMarca } from './propias.js';
+import { colorBarra, eventos, compartir, esApp, permisoBt } from './nativo.js';
 import { seReinicio, textoRegistro } from './registro.js';
 import { otraApp } from './inicio.js';
 import { unir, sanear } from './revision.js';
@@ -57,13 +57,14 @@ export function aplicarTema() {
 globalThis.__atras = () => { if (cerrarHoja()) return true; if (ruta !== 'inicio') { ruta.includes('/') ? ir('mas') : ir('inicio'); return true; } return false; };
 addEventListener('popstate', (e) => { if (cerrarHoja()) { history.pushState(ruta, ''); return; } ir(e.state || 'inicio', true); });
 eventos.al('error', (t) => avisar(t, 'grave'));
+eventos.al('soltar', () => desconectar()); // botón de la notificación
 addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarHoja(); });
 
 aplicarTema();
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', aplicarTema);
 document.getElementById('app').append(cab, pag, nav);
 S.al('estado', () => { if (S.estado === 'desconectado') cerrarHojas(); pintaCab(); pintaNav(); });
-S.al('carro', () => { cargarTorque(); pintaCab(); });
+S.al('carro', () => { cargarTorque(); cargarMarca(); pintaCab(); });
 S.al('codigos', pintaNav); S.al('ritmo', () => { const e = cab.querySelector('.sub'); if (e && ruta === 'inicio' && conectado() && !S.reconectando) e.textContent = `${S.demo ? 'Demostración' : 'Conectado'}, ${num(vivo.ritmo)} lecturas por segundo`; }); S.al('modulos', pintaNav);
 let u = 0; S.al('valores', () => { if (Date.now() - u > 1000) { u = Date.now(); volt.textContent = S.volt == null ? '' : `${num(S.volt, 1)} V`; } });
 cargar(pedirDatos).catch(() => {});
@@ -71,8 +72,15 @@ sanear().then(() => S.emitir('estado')).catch(() => {});
 cargarTorque();
 history.replaceState('inicio', '');
 ir('inicio');
-S.al('cortes', () => hoja('El escáner se sigue cortando', h('p', 'Ya se cortó tres veces seguidas. La app lo sigue intentando sola.'), otraApp(), h('p', 'Mándame el registro: ahí dice qué lo está cortando.'), h('button.boton.principal', { alTocar: () => compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, 'Compartir registro')));
+// Trabado de verdad: solo revive si se desconecta del carro. Se dice cómo, y la app se conecta sola en cuanto vuelve.
+let guia = null;
+S.al('estado', () => {
+  if (S.reconectando >= 2 && !guia) guia = hoja('El escáner se trabó', h('p', 'Ya no contesta por Bluetooth. Casi siempre revive así:'), h('ol', { estilo: 'padding-left:22px' }, h('li', 'Desconéctalo del carro'), h('li', 'Cuenta hasta 5'), h('li', 'Vuélvelo a conectar')), h('p.suave', 'Deja la app abierta: en cuanto vuelva se conecta sola y sigue donde iba.'), otraApp(), h('button.boton', { alTocar: () => desconectar() }, 'Dejar de intentar'));
+  if (!S.reconectando && guia) { const g = guia; guia = null; g.cerrar(); }
+});
+S.al('cortes', () => !guia && hoja('El escáner se sigue cortando', h('p', 'Ya se cortó tres veces seguidas. La app lo sigue intentando sola.'), otraApp(), h('p', 'Mándame el registro: ahí dice qué lo está cortando.'), h('button.boton.principal', { alTocar: () => compartir('Registro Sonda.txt', 'text/plain', textoRegistro()) }, 'Compartir registro')));
 const antes = leer('ultimo', null);
-if (seReinicio && antes?.dir) conectar(antes.tipo, antes.dir, antes.nombre);
 const d = new URLSearchParams(location.search).get('demo');
 if (d) conectar('demo', d, d);
+// Como Torque: al abrir se conecta con el último escáner, sin tocar nada.
+else if (antes?.dir && (seReinicio || (AJUSTES.sola && esApp && permisoBt()))) conectar(antes.tipo, antes.dir, antes.nombre, 0, !seReinicio);

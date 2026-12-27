@@ -5,11 +5,20 @@ import { aTexto, aHex, hex } from './isotp.js';
 import { ErrorElm } from './elm.js';
 
 // En datos en vivo cualquier tropiezo del bus es un hueco, no un error.
-const callar = (e) => { if (['cerrado', 'tiempo'].includes(e.id)) throw e; };
-const vacio = (e) => { if (['sin-datos', 'no-entiende', 'can', 'bus', 'buffer'].includes(e.id)) return []; throw e; };
+const callar = (e) => { if (e.id === 'cerrado') throw e; };
+// Un silencio en una lectura no debe tumbar a las demás: si el adaptador de veras murió, el conductor cierra el enlace.
+const vacio = (e) => { if (['sin-datos', 'no-entiende', 'can', 'bus', 'buffer', 'tiempo', 'muy-largo'].includes(e.id)) return []; throw e; };
 
 export class Obd {
-  constructor(elm) { this.elm = elm; this.pids = new Map(); this.multi = undefined; this.directo = elm.perfil.directo === false ? false : undefined; this.contar = elm.perfil.contar === false ? false : undefined; }
+  constructor(elm) {
+    this.elm = elm; this.pids = new Map(); this.multi = undefined; this.directo = elm.directo === false ? false : undefined; this.contar = elm.perfil.contar === false ? false : undefined;
+    // Preguntas que dejaron mudo al adaptador en esta conexión: no se repiten.
+    this.sueltos = new Set();   // datos que se piden solos, sin juntarlos con otro
+    this.sinDigito = new Set(); // datos que se piden sin decir cuántas respuestas esperar
+    this.malos = new Set();     // datos que ni solos: ya no se piden
+    this.paresMalos = 0;
+    this.buenas = new Set(); this.fallas = new Map(); // preguntas que ya contestó, y cuántas veces seguidas ha fallado cada una
+  }
 
   /** Qué PID responde cada computadora. */
   async soportados() {
@@ -35,10 +44,11 @@ export class Obd {
   /**
    * Lee varios PID. Devuelve Map pid → bytes.
    * Le habla directo a la computadora que tiene cada dato: si contestan dos a la vez, los clones se ahogan.
-   * En un clon junta solo los que caben en un cuadro (2 o 3); en un STN, hasta 6.
+   * Junta los que el adaptador aguanta (Elm.juntos): 6 en un STN, 2 en un clon.
    */
   async leer(lista) {
     const sal = new Map();
+    lista = lista.filter((p) => !this.malos.has(p));
     if (!this.elm.esCan) { for (const p of lista) await this.#uno(p, sal); return sal; }
     const por = new Map();
     for (const p of lista) { const e = (this.directo !== false && this.pids.get(p)) || ''; (por.get(e) || por.set(e, []).get(e)).push(p); }
@@ -46,13 +56,13 @@ export class Obd {
     return sal;
   }
   #tandas(ps) {
-    if (this.multi === false) return ps.map((p) => [p]);
+    const tope = this.multi === false ? 1 : this.elm.juntos;
     const r = [];
     let act = [], n = 0;
     for (const p of [...ps].sort((a, b) => (largoDe(a) ?? 9) - (largoDe(b) ?? 9))) {
       const l = largoDe(p);
-      if (!l) { r.push([p]); continue; }
-      if (act.length && (this.elm.stn ? act.length === 6 : n + 1 + l > 6)) { r.push(act); act = []; n = 0; }
+      if (!l || tope === 1 || this.sueltos.has(p)) { r.push([p]); continue; }
+      if (act.length && (act.length >= tope || (!this.elm.stn && n + 1 + l > 6))) { r.push(act); act = []; n = 0; }
       act.push(p); n += 1 + l;
     }
     if (act.length) r.push(act);
@@ -63,11 +73,13 @@ export class Obd {
     if (!cab && tanda.length === 1) return this.#uno(tanda[0], sal);
     // Si la respuesta cabe en un cuadro se le dice que espere solo una: contesta al instante en vez de agotar el tiempo.
     const uno = 1 + tanda.reduce((a, p) => a + 1 + (largoDe(p) ?? 9), 0) <= 7;
+    const digito = uno && !!cab && this.contar !== false && !tanda.some((p) => this.sinDigito.has(p));
     const antes = sal.size;
     try {
-      for (const m of await this.elm.pedir([1, ...tanda], { ms: 120, cab, cuantas: uno && cab && this.contar !== false ? 1 : 0 })) if (m.bytes[0] === 0x41 && m.completa) this.#repartir(m.bytes.slice(1), sal, tanda);
-    } catch (e) { callar(e); }
+      for (const m of await this.elm.pedir([1, ...tanda], { ms: 120, tope: 1500, vivo: true, cab, cuantas: digito ? 1 : 0 })) if (m.bytes[0] === 0x41 && m.completa) this.#repartir(m.bytes.slice(1), sal, tanda);
+    } catch (e) { if (e.id === 'tiempo') { this.#mudo(tanda, digito); return; } callar(e); }
     const n = sal.size - antes;
+    if (n) { const k = tanda.join(); this.buenas.add(k); this.fallas.delete(k); }
     if (n && cab) this.directo = true;
     if (tanda.length > 1) {
       if (n === tanda.length) { this.multi = true; return; }
@@ -76,6 +88,16 @@ export class Obd {
     }
     // Algunos carros solo aceptan la pregunta general.
     if (!n && cab && this.directo === undefined) { await this.#uno(tanda[0], sal); if (sal.size > antes) this.directo = false; }
+  }
+  /** Se quedó mudo con esta pregunta. Se aprende y se sigue con lo demás: repetirla lo termina tirando. */
+  #mudo(tanda, digito) {
+    // Si a esta misma pregunta ya había contestado, fue un tropiezo del Bluetooth: solo cuenta si se repite.
+    const k = tanda.join(), n = (this.fallas.get(k) || 0) + 1;
+    this.fallas.set(k, n);
+    if (this.buenas.has(k) && n < 3) return;
+    if (tanda.length > 2) this.elm.descartar('trio');
+    else if (tanda.length === 2) { tanda.forEach((p) => this.sueltos.add(p)); if (++this.paresMalos >= 3) this.elm.descartar('par'); } else if (digito) this.sinDigito.add(tanda[0]);
+    else this.malos.add(tanda[0]);
   }
   #repartir(b, sal, pedidos) {
     let hay = false;
@@ -88,10 +110,12 @@ export class Obd {
     return hay;
   }
   async #uno(p, sal) {
+    const cabe = this.elm.esCan ? this.contar !== false && (largoDe(p) ?? 9) <= 5 : (largoDe(p) ?? 9) <= 4;
+    const n = cabe && !this.sinDigito.has(p) && this.pids.size ? [...(this.porEcu?.values() || [])].filter((s) => s.has(p)).length || 1 : 0;
     try {
-      for (const m of await this.elm.pedir([1, p], { ms: 100, cuantas: this.elm.esCan && this.contar !== false && (largoDe(p) ?? 9) <= 5 && (this.pids.size ? [...(this.porEcu?.values() || [])].filter((s) => s.has(p)).length || 1 : 0) }))
-        if (m.bytes[0] === 0x41 && m.bytes[1] === p && !sal.has(p)) sal.set(p, m.bytes.slice(2));
-    } catch (e) { callar(e); }
+      for (const m of await this.elm.pedir([1, p], { ms: 100, tope: this.elm.esCan ? 1500 : undefined, cuantas: n }))
+        if (m.bytes[0] === 0x41 && m.bytes[1] === p && !sal.has(p)) { sal.set(p, m.bytes.slice(2)); this.buenas.add(String(p)); this.fallas.delete(String(p)); }
+    } catch (e) { if (e.id === 'tiempo' && this.elm.esCan) this.#mudo([p], n > 0); else callar(e); }
   }
 
   /** Señales listas para pantalla: { id: valor }. */
@@ -155,12 +179,23 @@ export class Obd {
   }
   async vin() {
     for (const x of await this.#nueve(2)) { const t = aTexto(x.b).replace(/[^A-Z0-9]/gi, ''); if (t.length >= 17) return t.slice(-17).toUpperCase(); }
+    if (this.elm.esClase2) return this.vinClase2();
     // Varios carros no lo dan por modo 09 pero sí por UDS.
     if (this.elm.esCan) for (const cab of this.elm.bits === 11 ? ['7E0'] : ['18DA10F1']) {
       const r = await this.elm.pedir('22F190', { cab, ms: 400 }).catch(vacio);
       for (const m of r) if (m.bytes[0] === 0x62) { const t = aTexto(m.bytes.slice(3)); if (t.length >= 17) return t.slice(-17).toUpperCase(); }
     }
     return null;
+  }
+  /** GM antes de CAN: cada módulo guarda el VIN en tres bloques; el primero empieza con un cero de relleno. */
+  async vinClase2(dir = '10') {
+    let t = '';
+    for (const n of [1, 2, 3]) {
+      const m = (await this.elm.pedir([0x3c, n], { cab: `6C${dir}F1`, rx: dir, ms: 200 }).catch(vacio)).find((x) => x.bytes[0] === 0x7c && x.bytes[1] === n);
+      if (!m) return null;
+      t += aTexto(m.bytes.slice(2));
+    }
+    return /^[A-HJ-NPR-Z0-9]{17}$/.test(t) ? t : null;
   }
   async informacion() {
     const cal = (await this.#nueve(4)).map((x) => { const l = []; for (let i = 0; i < x.b.length; i += 16) { const t = aTexto(x.b.slice(i, i + 16)); if (t) l.push(t); } return { ecu: x.ecu, ids: l }; });

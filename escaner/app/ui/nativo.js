@@ -18,6 +18,8 @@ export const ajustesApp = (p) => N?.ajustesApp?.(p);
 export const porQueAbrio = () => (N?.porQueAbrio ? N.porQueAbrio() : 'navegador');
 export const ajustesBt = () => N?.ajustesBt();
 export const despierta = (si) => (N ? N.despierta(si) : si ? navigator.wakeLock?.request('screen').catch(() => {}) : null);
+export const versionApp = () => (N?.codigoVersion ? N.codigoVersion() : 0);
+export const pedirVersion = () => N?.pedirVersion?.();
 export const colorBarra = (c, claro) => N?.colorBarra(c, claro);
 export const vibrar = (ms) => (N ? N.vibrar(ms) : navigator.vibrate?.(ms));
 export const hablar = (t) => { if (N) return N.hablar(t); if ('speechSynthesis' in globalThis) { const u = new SpeechSynthesisUtterance(t); u.lang = 'es-MX'; speechSynthesis.speak(u); } };

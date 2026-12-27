@@ -71,7 +71,7 @@ export const bdGuardar = (t, o) => op(t, 'readwrite', (s) => s.put(o));
 export const bdTodos = (t) => op(t, 'readonly', (s) => s.getAll());
 export const bdBorrar = (t, id) => op(t, 'readwrite', (s) => s.delete(id));
 
-export const AJUSTES = { tema: 'auto', unidades: 'metrico', gasolina: 24, cilindrada: 2.0, peso: 1400, taller: '', telefono: '', voz: true, vibrar: true, alertas: [{ s: 'refrigerante', op: '>', v: 108 }, { s: 'volt_ecu', op: '>', v: 15.2 }], ...leer('ajustes', {}) };
+export const AJUSTES = { tema: 'auto', sola: true, unidades: 'metrico', gasolina: 24, cilindrada: 2.0, peso: 1400, taller: '', telefono: '', voz: true, vibrar: true, alertas: [{ s: 'refrigerante', op: '>', v: 108 }, { s: 'volt_ecu', op: '>', v: 15.2 }], ...leer('ajustes', {}) };
 export const guardarAjustes = (x) => { Object.assign(AJUSTES, x); guardar('ajustes', AJUSTES); };
 
 /** Convierte a la unidad elegida. */

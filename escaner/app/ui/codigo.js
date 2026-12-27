@@ -14,10 +14,11 @@ export function renglonDtc(c, grupo = S.carro?.grupo) {
   return h('button', { alTocar: () => fichaDtc(c, grupo) }, h('span.dtc', { clase: c.pendiente ? 'aviso' : c.activo || c.mil ? 'grave' : '' }, c.codigo), h('span.t', h('b', x.titulo), h('span', sub)), icono('adelante', 18));
 }
 export function fichaDtc(c, grupo = S.carro?.grupo, cuadro = null) {
-  const x = explicar(c.codigo, grupo), g = guiaDe(c.codigo);
+  const x = explicar(c.codigo, grupo), g = guiaDe(c.codigo, grupo);
   const f = cuadro || (S.cuadro?.codigo === c.codigo ? S.cuadro : null);
   hoja(c.codigo + (c.sub ? `-${c.sub.toString(16).toUpperCase().padStart(2, '0')}` : ''),
     h('div', h('h1', x.titulo), h('p.suave', { estilo: 'margin-top:4px' }, [x.area || x.sistema, c.tipo && `tipo de falla: ${c.tipo}`].filter(Boolean).join(', '))),
+    x.nota ? h('div.nota.info', h('p', x.nota)) : null,
     x.pistas?.length ? h('div.nota.info', h('h3', 'En otras marcas significa'), h('ul', x.pistas.slice(0, 5).map(([m, t]) => h('li', `${GRUPOS[m]}: ${t}`)))) : null,
     g ? [h('p', g.que),
       g.manejar ? h('div.nota', { clase: { si: 'bien', poco: 'aviso', no: 'grave' }[g.manejar] }, h('h3', MANEJAR[g.manejar]), g.nota ? h('p', g.nota) : null) : null,

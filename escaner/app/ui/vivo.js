@@ -3,7 +3,7 @@ import { h, vaciar, icono, hoja, num, convertir, guardar, leer, avisar, bdGuarda
 import { S, vivo, disponibles, senal, nombreCarro, conectado } from './sesion.js';
 import { medidor, carriles } from './medidores.js';
 import { sinConexion } from './app.js';
-import { senalesPropias } from './propias.js';
+import { senalesPropias, fijar } from './propias.js';
 
 const DE_FABRICA = [
   { nombre: 'Manejo', w: [['rpm', 'aguja', 1], ['velocidad', 'aguja'], ['refrigerante', 'aguja'], ['volt_ecu', 'aguja'], ['carga', 'aguja'], ['tps', 'barra'], ['rinde', 'numero'], ['caballos', 'numero'], ['nivel', 'barra']] },
@@ -64,13 +64,13 @@ function tablero(z) {
     const x = hoja('Página', h('label.campo', h('span', 'Nombre'), n), h('div.acciones', h('button.boton.principal', { alTocar: () => { p.nombre = n.value.trim() || p.nombre; guardaPag(); x.cerrar(); pinta(); } }, 'Guardar'), h('button.boton', { alTocar: () => { paginas.push({ nombre: `Página ${paginas.length + 1}`, w: [] }); iPag = paginas.length - 1; guardaPag(); x.cerrar(); pinta(); } }, 'Página nueva'), paginas.length > 1 ? h('button.boton.peligro', { alTocar: () => { paginas.splice(iPag, 1); guardaPag(); x.cerrar(); pinta(); } }, 'Quitar página') : null, h('button.boton', { alTocar: () => { paginas = structuredClone(DE_FABRICA); iPag = 0; guardaPag(); x.cerrar(); pinta(); } }, 'Volver a los originales')));
   };
   pinta();
-  const q2 = S.al('carro', pinta);
-  return () => { quitar(); q2(); };
+  const q2 = S.al('carro', pinta), q3 = S.al('disponibles', () => { if (!editando) pinta(); });
+  return () => { quitar(); q2(); q3(); };
 }
 
 export function elegirSenal(alElegir, marcadas = null) {
   const b = h('input.entrada', { type: 'search', placeholder: 'Buscar dato', 'aria-label': 'Buscar dato' }), l = h('div.lista');
-  const pinta = () => { const q = b.value.toLowerCase(); vaciar(l, disponibles().filter((s) => s.nombre.toLowerCase().includes(q)).map((s) => h('button', { alTocar: () => { alElegir(s.id); if (marcadas) pinta(); else x.cerrar(); } }, h('span.t', h('b', s.nombre), h('span', s.calculada ? 'Calculado por la app' : s.unidad || 'Sin unidad')), marcadas?.().includes(s.id) ? icono('bien') : null))); };
+  const pinta = () => { const q = b.value.toLowerCase(); const mas = [...vivo.halladas.values()].filter((s) => !s.texto && !vivo.extra.has(s.id)); vaciar(l, [...disponibles(), ...mas].filter((s) => s.nombre.toLowerCase().includes(q) || s.original?.toLowerCase().includes(q)).map((s) => h('button', { alTocar: () => { if (s.marca) fijar(s.id); alElegir(s.id); if (marcadas) pinta(); else x.cerrar(); } }, h('span.t', h('b', s.nombre), h('span', s.calculada ? 'Calculado por la app' : s.marca ? `Propio de la marca, ${s.modulo.toLowerCase()}${s.unidad ? ', ' + s.unidad : ''}` : s.unidad || 'Sin unidad')), marcadas?.().includes(s.id) ? icono('bien') : null))); };
   b.addEventListener('input', pinta);
   const x = hoja('Elegir dato', b, l);
   pinta();
@@ -84,12 +84,12 @@ function lista(z) {
   const arma = () => {
     const q = b.value.toLowerCase(), ds = disponibles().filter((s) => s.nombre.toLowerCase().includes(q));
     filas.clear();
-    vaciar(l, ds.map((s) => { const v = h('span', '—'); filas.set(s.id, [v, s]); return h('button', { alTocar: () => detalle(s) }, h('span.t', h('b', s.nombre), s.calculada ? h('span', 'Calculado por la app') : null), h('span.v', v, ' ', h('small', convertir(0, s.unidad)[1]))); }));
+    vaciar(l, ds.map((s) => { const v = h('span', '—'); filas.set(s.id, [v, s]); return h('button', { alTocar: () => detalle(s) }, h('span.t', h('b', s.nombre), s.calculada ? h('span', 'Calculado por la app') : s.marca ? h('span', `Propio de la marca, ${s.modulo.toLowerCase()}`) : null), h('span.v', v, ' ', h('small', convertir(0, s.unidad)[1]))); }));
     soltar(); soltar = vivo.pedir('lista', ds.map((s) => s.id));
   };
   b.addEventListener('input', arma); arma();
   const pinta = (v) => { for (const [id, [e, s]] of filas) if (v[id] !== undefined) e.textContent = num(convertir(v[id], s.unidad)[0], s.dec); };
-  const q = [S.al('valores', pinta), S.al('ritmo', (n) => { r.textContent = `${filas.size} datos disponibles, ${num(n, 0)} lecturas por segundo`; })];
+  const q = [S.al('valores', pinta), S.al('disponibles', () => { arma(); pinta(vivo.valores); }), S.al('ritmo', (n) => { r.textContent = `${filas.size} datos disponibles, ${num(n, 0)} lecturas por segundo, RPM ${num(vivo.rpmHz, 0)} veces por segundo`; })];
   pinta(vivo.valores);
   return () => { soltar(); q.forEach((f) => f()); };
 }

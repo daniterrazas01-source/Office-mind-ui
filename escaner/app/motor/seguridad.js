@@ -14,9 +14,11 @@ export const BORRADO = { 0x04: 'borrar códigos del motor', 0x14: 'borrar códig
 
 export class Prohibido extends Error {}
 
-export function revisar(bytes, permisoBorrar = false) {
+/** clase2: la red vieja de GM (J1850 VPW), donde 3C lee un bloque de identificación. En las demás redes ese número no es lectura. */
+export function revisar(bytes, permisoBorrar = false, clase2 = false) {
   const s = bytes[0];
   if (s in LECTURA) return true;
+  if (clase2 && s === 0x3c && bytes.length === 2) return true;
   if (s === 0x10 && bytes.length === 2 && (bytes[1] === 0x01 || bytes[1] === 0x81)) return true;
   if (s in BORRADO) {
     if (permisoBorrar) return true;
