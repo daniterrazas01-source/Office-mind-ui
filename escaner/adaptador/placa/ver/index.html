@@ -53,8 +53,14 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px
 <div class="dos"><div class="vista" id="vista" tabindex="0" aria-label="Dibujo; se puede mover con el dedo"><p style="padding:20px">Cargando el circuito…</p></div><div id="info" aria-live="polite"></div></div></section>
 <section class="banda ojo"><p>Este diseño pasó todas las revisiones por computadora, pero nadie lo ha armado todavía. Antes de conectarlo a un carro, pídele a alguien que sepa de electrónica que lo revise.</p></section>
 <section class="banda"><h2>Empieza con 5 cables, sin placa</h2><div>
-<p style="max-width:70ch">Así compruebas en tu carro que todo funciona antes de mandar hacer la placa. Solo necesitas el ESP32, el módulo CAN y el cable OBD. La corriente la pone una batería portátil por el USB, así que aquí no se tocan los 12 V del carro.</p>
+<p style="max-width:70ch">Así compruebas en tu carro que todo funciona antes de mandar hacer la placa. Solo necesitas el ESP32, el módulo CAN (sin su resistencia de 120 ohms) y el cable OBD. La corriente la pone una batería portátil por el USB, así que aquí no se tocan los 12 V del carro.</p>
 <div class="scroll"><table><thead><tr><th>De</th><th>A</th><th>Qué es</th></tr></thead><tbody id="cinco"></tbody></table></div>
+<h3>Mete el programa al ESP32</h3><ol>
+<li>Descarga el <a href="https://github.com/daniterrazas01-source/Office-mind-ui/raw/claude/magical-goodall-qerkqw/escaner/adaptador/programa/sonda-adaptador.bin">programa del chip</a> en una computadora.</li>
+<li>Conecta el ESP32 por USB y abre en Chrome <a href="https://espressif.github.io/esptool-js/">la página de Espressif</a>, la marca que hace el chip.</li>
+<li>Toca Connect y elige el puerto. Si no conecta, deja apretado el botón BOOT del ESP32.</li>
+<li>En Flash Address escribe <b>0x0</b>, elige el archivo y toca Program.</li>
+<li>Reinicia el ESP32. En la tableta aparece como <b>SONDA OBD</b>, y en Sonda, Más, Probar el escáner te dice si oye al carro.</li></ol>
 <p style="max-width:70ch">Con esto ya lee el carro completo por su red principal. No mide batería, sensores externos ni nitro: eso llega con la placa.</p></div></section>
 <section class="banda mesa"><h2>A dónde va cada cable</h2><div class="par"><div><h3>Enchufe del carro</h3><table><thead><tr><th>Pin</th><th>Tornillo</th><th>Qué es</th></tr></thead><tbody id="obd"></tbody></table></div>
 <div><h3>Conector de sensores (GX16)</h3><table><thead><tr><th>Pin</th><th>Placa</th><th>Qué se conecta</th></tr></thead><tbody id="gx"></tbody></table></div></div></section>
