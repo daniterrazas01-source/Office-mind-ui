@@ -1,13 +1,13 @@
 {
-  "codigo": 6,
-  "version": "1.4.1",
+  "codigo": 7,
+  "version": "1.5",
   "apk": "https://github.com/daniterrazas01-source/Office-mind-ui/raw/claude/magical-goodall-qerkqw/escaner/sonda.apk",
   "notas": [
+    "Reconoce el adaptador hecho en casa y dice si quedó bien armado",
+    "Las grabaciones se pueden exportar para abrirlas en VCM Scanner",
     "Corregido: en GM de 2008 en adelante el knock marcaba 2.5 veces más del real",
     "Los datos en vivo cambian al instante",
     "Chevrolet, GMC, Cadillac, Buick y Pontiac del 2000 en adelante: módulos, códigos y datos propios",
-    "La conexión no se cae al abrir otra app o apagar la pantalla",
-    "Se conecta sola al abrir",
-    "Prueba completa con un botón y respaldo de tus datos"
+    "La conexión no se cae al abrir otra app o apagar la pantalla"
   ]
 }

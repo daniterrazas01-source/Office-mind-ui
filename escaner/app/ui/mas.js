@@ -10,6 +10,7 @@ import { verRevision } from './revision.js';
 import { registro, textoRegistro, VERSION } from './registro.js';
 import { pruebaCompleta } from './prueba.js';
 import { guardarRespaldo, restaurar, buscarVersion } from './datos.js';
+import { Registro } from '../motor/registro.js';
 
 const MENU = [
   ['Diagnóstico', [['monitores', 'Listo para verificar', 'Monitores de emisiones que ya pasaron'], ['pruebas', 'Pruebas internas', 'Fallas de encendido por cilindro, catalizador y EVAP'], ['bateria', 'Batería y alternador', 'Prueba guiada en tres pasos'], ['vehiculo', 'Datos del vehículo', 'VIN, calibraciones, norma y combustible']]],
@@ -18,6 +19,26 @@ const MENU = [
   ['Aplicación', [['ajustes', 'Ajustes', 'Tema, unidades, alertas, datos del taller'], ['acerca', 'Acerca de', 'Qué hace, qué no, y créditos']]],
 ];
 const REQ = new Set(['monitores', 'pruebas', 'bateria', 'vehiculo', 'aceleracion', 'adaptador', 'explorar', 'terminal', 'prueba']);
+/** Una grabación en el formato que abre el VCM Scanner de HP Tuners. */
+export function paraVcm(r) {
+  const reg = new Registro(r.senales, { inicio: r.id });
+  for (const m of r.muestras) r.senales.forEach((s, i) => reg.agrega(i, m[0] / 1000, m[i + 1]));
+  return reg.csvVcm();
+}
+/** Lo que contesta la autoprueba del adaptador propio, en palabras: [cómo salió, qué, detalle]. */
+export function leerAutoprueba(t) {
+  const n = (re) => { const m = re.exec(t); return m ? +m[1] : null; }, v = n(/BATERIA ([\d.]+)/), c5 = n(/CAN 500: (\d+)/), c2 = n(/CAN 250: (\d+)/), r = [];
+  if (v == null && c5 == null) return null;
+  r.push(v > 3 ? [v >= 11.5 && v <= 16.5 ? 'bien' : 'aviso', 'Corriente del carro', `${v} V${v < 11.5 ? ': baja, revisa la batería' : ''}`] : ['aviso', 'Corriente del carro', 'No la mide. Es normal si está conectado por USB o si es la prueba de 5 cables.']);
+  const ruido = /hay ruido/.test(t);
+  r.push(c5 || c2 ? ['bien', 'Red del carro', `La oye: ${Math.max(c5, c2)} mensajes`] : ruido ? ['grave', 'Red del carro', 'Hay señal pero no se entiende. Casi siempre es CANH y CANL cruzados.'] : ['aviso', 'Red del carro', 'Está en silencio. Pon la llave en ON; si sigue igual, revisa CANH, CANL, CTX y CRX.']);
+  const lector = /LECTOR SI/.test(t);
+  r.push(lector ? ['bien', 'Lector de sensores', 'Contesta'] : ['aviso', 'Lector de sensores', 'No contesta. Si ya lo pusiste, revisa SDA, SCL y su corriente.']);
+  if (lector) for (const m of t.matchAll(/A(\d) (-?\d+) mV/g)) r.push(['', `Sensor ${m[1]}`, `${num(+m[2] / 1000, 2)} V`]);
+  r.push(['', 'Nitro', /NITRO 1/.test(t) ? 'Abierto en este momento' : 'Cerrado']);
+  if (/NO CUPIERON/.test(t)) r.push(['aviso', 'Memoria del adaptador', 'Se le juntaron datos. Apágalo y préndelo.']);
+  return r;
+}
 export const tituloMas = (k) => MENU.flatMap((g) => g[1]).find((x) => x[0] === k)?.[1];
 
 export function mas(z, cual) {
@@ -141,7 +162,7 @@ const PANT = {
     const ver = (r) => {
       const c = carriles(r.senales.map((s) => s.id), { alto: 120, alMarcar: () => dib() }), dat = Object.fromEntries(r.senales.map((s, i) => [s.id, r.muestras.map((m) => [m[0], m[i + 1]])]));
       const dib = () => c.pinta((id) => dat[id], [0, r.dura]);
-      const x = hoja(r.nombre, h('p.suave', `${fecha(r.id)}. Toca para leer un momento.`), c.el, h('div.acciones', h('button.boton.principal', { alTocar: () => compartir(`Grabacion ${new Date(r.id).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.csv`, 'text/csv', '\ufeff' + [['Segundos', ...r.senales.map((s) => `${s.nombre} (${s.unidad})`)].map((t) => `"${t}"`).join(','), ...r.muestras.map((m) => [m[0] / 1000, ...m.slice(1).map((v) => (v == null ? '' : Math.round(v * 1000) / 1000))].join(','))].join('\r\n')) }, 'Exportar a Excel'), h('button.boton', { alTocar: async () => { await bdBorrar('registros', r.id); x.cerrar(); pinta(); } }, 'Borrar')));
+      const x = hoja(r.nombre, h('p.suave', `${fecha(r.id)}. Toca para leer un momento.`), c.el, h('div.acciones', h('button.boton.principal', { alTocar: () => compartir(`Grabacion ${new Date(r.id).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.csv`, 'text/csv', '\ufeff' + [['Segundos', ...r.senales.map((s) => `${s.nombre} (${s.unidad})`)].map((t) => `"${t}"`).join(','), ...r.muestras.map((m) => [m[0] / 1000, ...m.slice(1).map((v) => (v == null ? '' : Math.round(v * 1000) / 1000))].join(','))].join('\r\n')) }, 'Exportar a Excel'), h('button.boton', { alTocar: () => compartir(`VCM ${new Date(r.id).toISOString().slice(0, 16).replace(/[:T]/g, '-')}.csv`, 'text/csv', paraVcm(r)) }, 'Para VCM Scanner'), h('button.boton', { alTocar: async () => { await bdBorrar('registros', r.id); x.cerrar(); pinta(); } }, 'Borrar')));
       requestAnimationFrame(dib);
     };
     pinta();
@@ -157,12 +178,21 @@ const PANT = {
   },
 
   adaptador(z) {
+    const autoprueba = () => {
+      const d = h('div', { estilo: 'margin-top:20px' }), b = h('button.boton', { alTocar: async () => {
+        b.disabled = true; b.textContent = 'Revisando…';
+        const l = await tarea(() => S.elm.crudo('SDT', 8000)).then(leerAutoprueba).catch(() => null); b.disabled = false; b.textContent = 'Revisar otra vez';
+        vaciar(d, h('h2', 'Cómo quedó armado'), l ? h('table', l.map(([n, t, x]) => h('tr', h('td', t), h('td', { clase: n }, x)))) : h('p', 'No contestó. Desconéctalo, vuelve a conectarlo e inténtalo de nuevo.'), b);
+      } }, 'Revisar cómo quedó armado');
+      d.append(b); return d;
+    };
     const c = h('div', h('p', 'Probando qué comandos entiende…')); z.append(c);
     tarea(async () => { const e = S.elm; e.cap.lista = null; await e.examinar(); const t = []; for (let i = 0; i < 6; i++) { await e.pedir([1, 0x0c], { ms: 100 }).catch(() => {}); t.push(e.ultimoTiempo); } return t.sort((a, b) => a - b)[3]; }).then((ms) => {
-      const k = S.elm.cap, T = { profesional: ['bien', 'Adaptador profesional', 'Entiende todo lo que esta app le pide. En Ford, Mazda y GM también busca módulos en su segunda red.'], completo: ['bien', 'Buen adaptador', 'Entiende todos los comandos que hacen falta para leer módulos.'], intermedio: ['aviso', 'Clon con limitaciones', 'Sirve para lo que hace esta app. Los módulos fuera del motor se leen con un método alterno, más lento, y no entra a subdirecciones de Toyota y BMW.'], basico: ['grave', 'Clon muy limitado', 'Lee bien motor y transmisión, pero no puede oír a los demás módulos (ABS, bolsas de aire, carrocería). Para esos hace falta otro adaptador.'] }[k.nivel];
+      const k = S.elm.cap, T = { profesional: ['bien', S.elm.propio ? 'Tu adaptador Sonda' : 'Adaptador profesional', S.elm.propio ? 'Entiende todo lo que esta app le pide y es el más rápido para grabar. Lee la red principal del carro (CAN).' : 'Entiende todo lo que esta app le pide. En Ford, Mazda y GM también busca módulos en su segunda red.'], completo: ['bien', 'Buen adaptador', 'Entiende todos los comandos que hacen falta para leer módulos.'], intermedio: ['aviso', 'Clon con limitaciones', 'Sirve para lo que hace esta app. Los módulos fuera del motor se leen con un método alterno, más lento, y no entra a subdirecciones de Toyota y BMW.'], basico: ['grave', 'Clon muy limitado', 'Lee bien motor y transmisión, pero no puede oír a los demás módulos (ABS, bolsas de aire, carrocería). Para esos hace falta otro adaptador.'] }[k.nivel];
       vaciar(c, h('div.veredicto', { clase: T[0] }, h('div.sello', icono(T[0] === 'bien' ? 'bien' : 'aviso', 30)), h('div', h('h1', T[1]), h('p.suave', T[2]))),
-        h('table', { estilo: 'margin-top:18px' }, h('tr', h('td', 'Dice ser'), h('td', S.elm.stn ? `${S.elm.version}, chip ${S.elm.stn}` : S.elm.version)), h('tr', h('td', 'Tarda en contestar'), h('td', `${num(ms)} ms por pregunta`)), k.lista.map((p) => h('tr', h('td', p.nombre), h('td', { clase: p.ok ? 'bien' : 'aviso' }, p.ok ? 'Sí' : 'No lo entiende')))),
-        k.dice >= 2 && !S.elm.stn ? h('p.suave', { estilo: 'margin-top:14px' }, 'Los que dicen "v2.1" casi siempre son clones: el chip original de esa versión es raro y caro.') : null,
+        h('table', { estilo: 'margin-top:18px' }, h('tr', h('td', 'Dice ser'), h('td', S.elm.propio || (S.elm.stn ? `${S.elm.version}, chip ${S.elm.stn}` : S.elm.version))), h('tr', h('td', 'Tarda en contestar'), h('td', `${num(ms)} ms por pregunta`)), k.lista.map((p) => h('tr', h('td', p.nombre), h('td', { clase: p.ok ? 'bien' : 'aviso' }, p.ok ? 'Sí' : 'No lo entiende')))),
+        S.elm.propio ? autoprueba() : null,
+        k.dice >= 2 && !S.elm.stn && !S.elm.propio ? h('p.suave', { estilo: 'margin-top:14px' }, 'Los que dicen "v2.1" casi siempre son clones: el chip original de esa versión es raro y caro.') : null,
         S.demo ? null : h('button.boton', { estilo: 'margin:16px 10px 0 0', alTocar: () => { const { tipo, dir, nombre } = S.dir; olvidarEscaner(); ir('inicio'); conectar(tipo, dir, nombre); } }, 'Volver a conocer este escáner'),
         h('button.boton', { estilo: 'margin-top:16px', alTocar: () => compartir('Prueba de escaner.txt', 'text/plain', [`${S.elm.version} ${S.elm.stn || ''}`, `Nivel: ${k.nivel}`, `${ms} ms`, ...k.lista.map((p) => `${p.cmd} ${p.ok ? 'OK' : '?'}`), JSON.stringify(S.elm.perfil), '', ...S.elm.bitacora.slice(-120).map((b) => `${b.cmd} -> ${b.r.replace(/\n/g, ' | ')}`)].join('\n')) }, icono('compartir', 20), 'Compartir resultado'));
     }).catch(fallo(c));
