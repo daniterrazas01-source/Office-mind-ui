@@ -52,8 +52,15 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px
 <section class="banda mesa" aria-label="Placa y diagrama"><div class="fila" id="vistas"></div>
 <div class="dos"><div class="vista" id="vista" tabindex="0" aria-label="Dibujo; se puede mover con el dedo"><p style="padding:20px">Cargando el circuito…</p></div><div id="info" aria-live="polite"></div></div></section>
 <section class="banda ojo"><p>Este diseño pasó todas las revisiones por computadora, pero nadie lo ha armado todavía. Antes de conectarlo a un carro, pídele a alguien que sepa de electrónica que lo revise.</p></section>
-<section class="banda"><h2>Empieza con 5 cables, sin placa</h2><div>
+<section class="banda"><h2>Empieza con una protoboard, sin placa</h2><div>
 <p style="max-width:70ch">Así compruebas en tu carro que todo funciona antes de mandar hacer la placa. Solo necesitas el ESP32, el módulo CAN (sin su resistencia de 120 ohms) y el cable OBD. La corriente la pone una batería portátil por el USB, así que aquí no se tocan los 12 V del carro.</p>
+<figure style="margin:18px 0"><div class="scroll" id="proto"></div><figcaption style="color:var(--sub);max-width:70ch">Los hoyitos de una misma columna están unidos por dentro, de cinco en cinco. Por eso el cable entra en la misma columna que la pata.</figcaption></figure>
+<ol><li>Clava el ESP32 en las filas <b>b</b> y <b>j</b>, con el USB hacia la izquierda y la pata 3V3 en la columna 1. Queda libre la fila <b>a</b>, justo del lado que se usa.</li>
+<li>Clava el módulo CAN en la fila <b>j</b>, de la columna 22 a la 27, con el cuerpo hacia afuera. Su 3V3 va en la 22.</li>
+<li>Pon los 4 cablecitos: a1 con f22, a2 con f23, a7 con f24 y a5 con f25.</li>
+<li>Del enchufe OBD usa solo tres cables. Los colores cambian según la marca: busca con el multímetro cuál es cada pin.</li>
+<li>El pin 5 va en h23, el 6 en h26 y el 14 en h27. Trenza entre sí el 6 y el 14, y ponles estaño en la punta para que entren firmes.</li>
+<li>Los demás cables aíslalos uno por uno <b>antes</b> de enchufarlo. El 16 trae 12 V siempre, aunque el carro esté apagado.</li><li>Primero dale corriente por el USB y luego enchúfalo al carro. Si la batería portátil se apaga sola, usa una laptop: algunas se cortan cuando algo gasta muy poco.</li></ol>
 <div class="scroll"><table><thead><tr><th>De</th><th>A</th><th>Qué es</th></tr></thead><tbody id="cinco"></tbody></table></div>
 <h3>Mete el programa al ESP32</h3><ol>
 <li>Descarga el <a href="https://github.com/daniterrazas01-source/Office-mind-ui/raw/claude/magical-goodall-qerkqw/escaner/adaptador/programa/sonda-adaptador.bin">programa del chip</a> en una computadora.</li>
@@ -150,6 +157,21 @@ document.addEventListener('click',(e)=>{const b=e.target.closest('[data-vista],[
  else{const s=d.red?{red:d.red}:{pieza:d.pieza};sel=JSON.stringify(s)===JSON.stringify(sel)&&!b.closest('#info')?null:s;if(b.closest('#compras,#info')===null&&!b.closest('#vista'))$('#vista').scrollIntoView({block:'center'})}
  pinta()});
 const fila=(a)=>`<tr>${a.map((x)=>`<td>${x}</td>`).join('')}</tr>`;
+// ── Protoboard ── columnas y filas reales: así cada cable cae donde está la pata
+{const P=18,X=(k)=>70+k*P,F={j:0,i:1,h:2,g:3,f:4,e:7,d:8,c:9,b:10,a:11},Y=(f)=>150+F[f]*P,N=30,esp=['3V3','GND','D15','D2','D4','RX2','TX2','D5','D18','D19','D21','RX0','TX0','D22','D23'],can=['3V3','GND','CTX','CRX','CANH','CANL'];
+let g=`<rect x="58" y="128" width="${N*P+24}" height="244" rx="8" fill="#f4f2f3" stroke="#bdb7ba"/><rect x="58" y="${Y('f')+P*1.1}" width="${N*P+24}" height="${P*.8}" fill="#dcd7da"/>`;
+for(const f in F){for(let k=1;k<=N;k++)g+=`<rect x="${X(k)-3}" y="${Y(f)-3}" width="6" height="6" rx="1" fill="#5d5659"/>`;g+=`<text x="${X(N)+16}" y="${Y(f)+5}" font-size="13" fill="#5d5659">${f}</text>`}
+for(const k of [1,2,5,7,10,15,20,22,23,24,25,26,27,30])g+=`<text x="${X(k)-(k<8||k>21&&k<26?9:0)}" y="388" font-size="12" text-anchor="middle" fill="var(--sub)">${k}</text>`;
+g+=`<rect x="${X(1)-16}" y="${Y('j')-12}" width="${P*14+44}" height="${P*10+24}" rx="5" fill="#17181b" opacity=".95"/><rect x="${X(1)-28}" y="${Y('g')-2}" width="30" height="52" rx="4" fill="#c9ccd0"/><rect x="${X(9)}" y="${Y('h')-8}" width="104" height="${P*6+16}" rx="4" fill="#b9bcc1"/><text x="${X(4.5)}" y="${Y('g')+42}" fill="#fff" font-size="22" font-weight="600" text-anchor="middle">ESP32</text>`;
+for(let k=1;k<=15;k++)g+=`<circle cx="${X(k)}" cy="${Y('j')}" r="4" fill="#d9a92e"/><circle cx="${X(k)}" cy="${Y('b')}" r="4" fill="#d9a92e"/>`;
+esp.forEach((t,i)=>{if([0,1,4,6].includes(i))g+=`<text transform="translate(${X(i+1)+4} ${Y('b')-9}) rotate(-90)" font-size="13" font-weight="600" fill="#fff">${t}</text>`});
+g+=`<rect x="${X(22)-20}" y="52" width="${P*5+40}" height="${Y('j')-42}" rx="5" fill="#2456a6"/><text x="${X(24.5)}" y="78" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">Módulo CAN</text>`;
+can.forEach((t,i)=>{g+=`<circle cx="${X(22+i)}" cy="${Y('j')}" r="4" fill="#d9a92e"/><text transform="translate(${X(22+i)+4} ${Y('j')-9}) rotate(-90)" font-size="13" fill="#fff">${t}</text>`});
+const hilo=(d,col)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+[[1,22,'#d92b20',462],[2,23,'#222',446],[5,25,'#8a3fc4',430],[7,24,'#1f7ae0',414]].forEach(([a,b,col,y],i)=>{const s=X(b);g+=hilo(`M${X(a)} ${Y('a')}V${y}H${s}V${Y('f')}`,col)});
+const fin=690;[[23,'#222','5  tierra',20],[26,'#e0a400','6  CAN alta',Y('g')+7],[27,'#22934c','14  CAN baja',Y('h')-7]].forEach(([k,col,t,y])=>{g+=k===23?hilo(`M${X(k)} ${Y('h')}H${X(21)-6}V20H${fin}`,col):hilo(`M${X(k)} ${Y('h')}V${y}H${fin}`,col);g+=`<text x="${fin+10}" y="${y+5}" font-size="15" font-weight="600" fill="var(--ink)">${t}</text>`});
+g+=`<text x="${fin+10}" y="110" font-size="14" fill="var(--sub)">al enchufe OBD</text><path d="M42 ${Y('g')+24}H6" stroke="#8b8f96" stroke-width="7" stroke-linecap="round"/><text x="4" y="${Y('g')-10}" font-size="13" fill="var(--sub)">USB</text>`;
+$('#proto').innerHTML=`<svg viewBox="0 0 810 480" style="display:block;width:100%;max-width:900px;min-width:660px;height:auto" role="img" aria-label="Protoboard con el ESP32, el módulo CAN, cuatro cablecitos y tres cables al enchufe OBD">${g}</svg>`}
 $('#cinco').innerHTML=[['ESP32, <b>3V3</b>','Módulo CAN, <b>3V3</b>','Corriente del módulo'],['ESP32, <b>GND</b>','Módulo CAN, <b>GND</b>, y pin <b>5</b> del enchufe OBD','Tierra'],['ESP32, <b>TX2</b>','Módulo CAN, <b>CTX</b>','Lo que se le pregunta al carro'],['ESP32, <b>D4</b>','Módulo CAN, <b>CRX</b>','Lo que contesta el carro'],['Módulo CAN, <b>CANH</b> y <b>CANL</b>','Pines <b>6</b> y <b>14</b> del enchufe OBD','La red del carro, trenzados entre sí']].map(fila).join('');
 $('#obd').innerHTML=[['<b>16</b>','16','Corriente, 12 V'],['<b>4</b> y <b>5</b>','4+5','Tierra; los dos al mismo tornillo'],['<b>6</b>','6','CAN alta'],['<b>14</b>','14','CAN baja'],['Los demás','ninguno','Se cortan y se aíslan por separado']].map(fila).join('');
 $('#gx').innerHTML=[['<b>1</b>','5V','Corriente para los sensores'],['<b>2</b>','GND','Tierra de los sensores'],['<b>3</b> a <b>6</b>','A1 a A4','Señal de cada sensor: presión de la botella, mezcla (wideband), combustible u otro de 0 a 5 V'],['<b>7</b>','N+','Cable de 12 V de la válvula de nitro'],['<b>8</b>','N-','El otro cable de la válvula']].map(fila).join('');
