@@ -367,25 +367,25 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=103';
-import { estadoDemo } from './src/demo.js?v=103';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=103';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=103';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=103';
-import { nombreDeSesion } from './src/nombres.js?v=103';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=103';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=103';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=103';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=103';
-import { deLaTableta } from './src/dragtree.js?v=103';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=103';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=103';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=103';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=103';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=103';
-import { fuentes } from './src/lecturas.js?v=103';
-import { zonaDe, escogerTarea, AL_ACABAR, AL_DESPERTAR } from './src/mantenimiento.js?v=103';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=103';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=104';
+import { estadoDemo } from './src/demo.js?v=104';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=104';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=104';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=104';
+import { nombreDeSesion } from './src/nombres.js?v=104';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=104';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=104';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=104';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=104';
+import { deLaTableta } from './src/dragtree.js?v=104';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=104';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=104';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=104';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=104';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=104';
+import { fuentes } from './src/lecturas.js?v=104';
+import { zonaDe, escogerTarea, AL_ACABAR, AL_DESPERTAR } from './src/mantenimiento.js?v=104';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=104';
 (() => {
 'use strict';
 
@@ -395,7 +395,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '103';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '104';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -7100,7 +7100,12 @@ function panelHorario(aviso){
     <div class="fila"><span>Abre</span><span><input type="time" id="horAbre" value="${esc(HORARIO.abre)}" style="font:inherit;background:#1c1622;color:#e9dfcf;border:1px solid #4a3d5c;padding:4px 6px"></span></div>
     <div class="fila"><span>Cierra</span><span><input type="time" id="horCierra" value="${esc(HORARIO.cierra)}" style="font:inherit;background:#1c1622;color:#e9dfcf;border:1px solid #4a3d5c;padding:4px 6px"></span></div>
     <div class="botones"><button class="boton principal" id="horGuardar">Guardar horario</button><button class="boton" id="horNoche">Ver cómo se ve de noche</button></div>
-    <p class="meta" id="horAviso" style="margin-top:10px">${esc(aviso || (EN_CLAUDE && !DEMO ? 'El horario se guarda para todos los que abren esta vista.' : 'En la página web el horario se guarda en este aparato.'))}</p>`);
+    <p class="meta" id="horAviso" style="margin-top:10px">${esc(aviso || (EN_CLAUDE && !DEMO ? 'El horario se guarda para todos los que abren esta vista.' : 'En la página web el horario se guarda en este aparato.'))}</p>
+    <h4 style="margin:20px 0 8px">Alarma del Taller 2</h4>
+    <p>Cuando entras de noche suena la alarma en el cuarto de los droides y salen a trabajar. Este botón rojo aparece abajo mientras suena y te lleva a verlos.</p>
+    <button class="item" id="opcionAlarma" role="switch"></button>`);
+  const opcion = () => { const b = $('opcionAlarma'); b.setAttribute('aria-checked', String(BOTON_ALARMA)); b.style.boxShadow = BOTON_ALARMA ? 'inset 4px 0 0 #ff5b4a' : ''; b.innerHTML = `${BOTON_ALARMA ? '✓ ' : ''}Botón «Alarma en el Taller 2»: ${BOTON_ALARMA ? 'prendido' : 'apagado'}<small>Toca para ${BOTON_ALARMA ? 'apagarlo' : 'prenderlo'}. Se guarda en este aparato.</small>`; };
+  opcion(); $('opcionAlarma').addEventListener('click', () => { ponerBotonAlarma(!BOTON_ALARMA); opcion(); });
   $('horGuardar').addEventListener('click', () => {
     const ok = ponerHorario({ abre: $('horAbre').value, cierra: $('horCierra').value }, true);
     panelHorario(ok ? 'Guardado.' : 'Pon dos horas distintas.');
@@ -7117,9 +7122,13 @@ const irAFila = (fila, x) => (regresando = performance.now() + 1200, escenario.s
 document.querySelectorAll('.pisos button').forEach(b => b.addEventListener('click', () => irAFila(FILA(+b.dataset.fila), b.dataset.x == null ? null : +b.dataset.x * T)));
 $('bajar').addEventListener('click', () => irAFila(FILA(21)));
 $('alarma').addEventListener('click', () => { $('alarma').classList.add('oculto'); irAFila(FILA(89), OX + T2X); });
+/* El botón de la alarma se prende o se apaga en el menú del horario, en cada aparato. Si no se ha escogido: en el teléfono no sale; en tablet y compu sí. */
+let BOTON_ALARMA = Math.min(screen.width, screen.height) >= 600;
+try { const v = localStorage.getItem('oficina.botonAlarma'); if (v) BOTON_ALARMA = v === 'si'; } catch (e) {}
+function ponerBotonAlarma(si){ BOTON_ALARMA = si; try { localStorage.setItem('oficina.botonAlarma', si ? 'si' : 'no'); } catch (e) {} }
 function avisoDeAlarma(){                              // mientras suena, y si no se está viendo el cuarto de los droides, un botón lleva para allá
   const v = vista, x = OX + T2X, y = PY(1520), seVe = x > v.x && x < v.x + v.w && y > v.y && y < v.y + v.h;
-  $('alarma').classList.toggle('oculto', !suenaAlarma() || seVe);
+  $('alarma').classList.toggle('oculto', !BOTON_ALARMA || !suenaAlarma() || seVe);
 }
 /* ---------- De lado solo donde hay algo ----------
    Arriba solo está el cuerpo de en medio: ahí la vista no se va a los lados (con zoom, solo dentro del cuerpo).
