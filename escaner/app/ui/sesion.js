@@ -39,7 +39,7 @@ export async function conectar(tipo, dir, nombre, intento = 0, sola = false) {
     conPerfil(elm);
     if (S.demo) elm.pausa = 0; else cuidar(elm);
     S.volt = await elm.tarea(() => elm.voltaje(), 9).catch(() => null);
-    registrar('Adaptador', `${t.modo || ''}, ${elm.version} ${elm.stn || ''} ${S.volt ?? '?'} V`);
+    registrar('Adaptador', `${t.modo || ''}, ${elm.version} ${elm.stn || elm.propio || ''} ${S.volt ?? '?'} V`);
     if (tipo !== 'demo') guardar('ultimo', S.dir);
     nativo.despierta(true);
     await conectarCarro();
@@ -82,8 +82,8 @@ export function olvidarEscaner() { const t = leer('perfiles', {}); if (S.elm) de
 const RITMO = [{ pausa: 25, min: 0 }, { pausa: 40, min: 20 }, { pausa: 100, min: 60, multi: false }];
 const suavidad = () => Math.min(RITMO.length - 1, leer('suave2', {})[S.dir?.dir] || 0);
 export const nivelSuave = suavidad;
-const cuidar = (elm) => { if (!elm.stn) elm.pausa = RITMO[suavidad()].pausa; };
-const cuidarObd = (obd) => { if (!S.demo && !S.elm?.stn && RITMO[suavidad()].multi === false) obd.multi = false; return obd; };
+const cuidar = (elm) => { if (!elm.fuerte) elm.pausa = RITMO[suavidad()].pausa; };
+const cuidarObd = (obd) => { if (!S.demo && !S.elm?.fuerte && RITMO[suavidad()].multi === false) obd.multi = false; return obd; };
 function ponerSuave(n) { const s = leer('suave2', {}); n = Math.max(0, Math.min(RITMO.length - 1, n)); if (n === (s[S.dir.dir] || 0)) return; s[S.dir.dir] = n; guardar('suave2', s); registrar('Ritmo de este escáner', `nivel ${n}`); }
 export const olvidarRitmo = () => guardar('suave2', {});
 
@@ -98,7 +98,7 @@ function vigilar(elm) {
     // Todavía se estaba conectando: lo pendiente truena con 'cerrado' y conectar() decide si reintenta.
     if (!S.demo && (S.estado === 'adaptador' || S.estado === 'carro')) return;
     if (S.demo || S.estado !== 'listo') { S.elm = null; if (S.estado !== 'desconectado') cambia({ estado: 'desconectado', obd: null, error: (motivo || '').split('|')[0] || 'Se perdió la conexión con el adaptador.' }); nativo.despierta(false); return; }
-    if (enVivo && !elm.stn && !elm.mudos) ponerSuave(suavidad() + 1);
+    if (enVivo && !elm.fuerte && !elm.mudos) ponerSuave(suavidad() + 1);
     cortes.push(Date.now());
     reconectar();
   };
@@ -312,7 +312,7 @@ export const vivo = {
         // Si hay un escaneo en marcha y nadie mira datos, la línea ya está ocupada: no hay que atravesarse.
         if (!mirando && performance.now() - elm.finOtro < 500) { vida = Date.now(); await espera(150); continue; }
         if (++n % 120 === 0) S.volt = await elm.tarea(() => elm.voltaje(), 0);
-        const que = this.agenda.siguiente(pids, fuentes, { juntos: !elm.esCan || obd.multi === false ? 1 : elm.juntos, cuadro: !elm.stn, ecuDe: (p) => obd.pids.get(p), solo: (p) => obd.sueltos.has(p) }, performance.now());
+        const que = this.agenda.siguiente(pids, fuentes, { juntos: !elm.esCan || obd.multi === false ? 1 : elm.juntos, cuadro: !elm.fuerte, ecuDe: (p) => obd.pids.get(p), solo: (p) => obd.sueltos.has(p) }, performance.now());
         if (!que) { S.volt = await elm.tarea(() => elm.voltaje(), 0); this._avisar(new Set()); await espera(200); continue; }
         const nuevos = new Set();
         if (que.fuente) {

@@ -12,7 +12,7 @@ let corriendo = false;
 /** Aviso de los módulos que el escáner no pudo oír, con lo que todavía se puede intentar. */
 export function notaFaltan(alTerminar) {
   if (!S.modSordos) return null;
-  const quedan = S.elm && !S.elm.stn && FORMAS_RARAS.some((f) => S.elm.perfil['forma.' + f] === undefined);
+  const quedan = S.elm && !S.elm.fuerte && FORMAS_RARAS.some((f) => S.elm.perfil['forma.' + f] === undefined);
   const barra = h('i'), av = h('div.avance', { hidden: true, estilo: 'margin-top:12px' }, barra);
   const probar = async (e) => {
     const b = e.currentTarget; b.disabled = true; b.textContent = 'Probando'; av.hidden = false;

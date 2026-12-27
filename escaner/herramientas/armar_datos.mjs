@@ -89,7 +89,8 @@ for (const repo of fs.readdirSync(dObdb).sort()) {
 //  119F: PcmHacks usa x/2.55 (con x a secas pasaría de 100 %). 125D: es un contador sin escala, no grados.
 //  20AD-20B1: traen los mismos números que el cilindro 1 (20AC), que va en milésimas.
 const mil = { m: 10, d: 10000, x: 65.535 };
-const CORRIGE = { gm: { '2211A6': { m: 22.5, d: 256, x: 22.42 }, '2212D9': { m: 45, d: 256, x: 44.83 }, '22119F': { d: 2.55, x: 100 }, '22125D': { u: null, a: -128, i: -128, x: 127 }, '2220AD': mil, '2220AE': mil, '2220AF': mil, '2220B0': mil, '2220B1': mil } };
+//  12C3, 12C4: les dicen ciclo de trabajo, pero vienen en milisegundos: es cuánto dura abierto el inyector.
+const CORRIGE = { gm: { '2212C3': { nombre: ['Pulso de inyectores, banco 1', 'Injector pulse width, bank 1'] }, '2212C4': { nombre: ['Pulso de inyectores, banco 2', 'Injector pulse width, bank 2'] }, '2211A6': { m: 22.5, d: 256, x: 22.42 }, '2212D9': { m: 45, d: 256, x: 44.83 }, '22119F': { d: 2.55, x: 100 }, '22125D': { u: null, a: -128, i: -128, x: 127 }, '2220AD': mil, '2220AE': mil, '2220AF': mil, '2220B0': mil, '2220B1': mil } };
 const UNI = {};
 const indice = {};
 for (const [g, G] of Object.entries(datos)) {
@@ -100,12 +101,12 @@ for (const [g, G] of Object.entries(datos)) {
     const [pri, hdr, rax, eax, cmd, cola] = k.split('|');
     const sig = [...e.sig.values()].map(({ s }) => {
       const x = s.fmt; UNI[x.unit] = 1;
-      if (!iNom.has(s.name)) { iNom.set(s.name, nom.length); nom.push([traducirSenal(s.name), s.name]); }
-      const r = { n: iNom.get(s.name), b: x.bix || 0, l: x.len };
+      const bien = CORRIGE[g]?.[cmd], [mio, suyo] = bien?.nombre || [null, s.name];
+      if (!iNom.has(suyo)) { iNom.set(suyo, nom.length); nom.push([mio ?? traducirSenal(suyo), suyo]); }
+      const r = { n: iNom.get(suyo), b: x.bix || 0, l: x.len };
       if (x.unit && x.unit !== 'scalar' && x.unit !== 'unknown') r.u = x.unit;
       for (const [de, a] of [['mul', 'm'], ['div', 'd'], ['add', 'a'], ['min', 'i'], ['max', 'x'], ['nullmin', 'ni'], ['nullmax', 'nx']]) if (x[de] != null && !(a === 'i' && x[de] === 0)) r[a] = x[de];
-      const bien = CORRIGE[g]?.[cmd];
-      if (bien) { Object.assign(r, bien); if (r.u === null) delete r.u; }
+      if (bien) { const { nombre, ...cambia } = bien; Object.assign(r, cambia); if (r.u === null) delete r.u; }
       if (x.sign) r.s = 1;
       if (x.blsb) r.e = 1;
       if (x.map) r.t = Object.fromEntries(Object.entries(x.map).map(([v, o]) => [v, o.description || o.value]));

@@ -38,7 +38,7 @@ export async function revisar() {
     } catch (e) { if (e.id !== 'viejo') throw e; notaModulos = mensajeDe(e); }
     if (!seguir) return;
     const hallazgos = diagnosticar({ v, codigos, pruebas, mon: codigos.mon, voltaje, modulos, norteAmerica: S.carro.norteamerica });
-    const r = { id: Date.now(), version: VERSION, nombre: nombreCarro(), carro: { ...S.carro }, demo: !!S.demo, proto: nombreProto(), adaptador: S.elm?.stn || S.elm?.version, voltaje, codigos, cuadro, pruebas, modulos, notaModulos, hallazgos, valores: v };
+    const r = { id: Date.now(), version: VERSION, nombre: nombreCarro(), carro: { ...S.carro }, demo: !!S.demo, proto: nombreProto(), adaptador: S.elm?.stn || S.elm?.propio || S.elm?.version, voltaje, codigos, cuadro, pruebas, modulos, notaModulos, hallazgos, valores: v };
     r.resumen = resumen({ hallazgos, codigos, modulos, sordos, leyo: v.rpm != null || !!codigos.mon });
     const antes = (await bdTodos('revisiones').catch(() => [])).filter((y) => !y.invalida && y.carro.id === r.carro.id && !!y.demo === r.demo).sort((a, b) => b.id - a.id)[0];
     if (antes) r.cambios = comparar(antes, r);

@@ -9,6 +9,8 @@ export const LECTURA = {
   0x12: 'cuadro congelado (KWP)', 0x13: 'códigos (KWP)', 0x17: 'estado de códigos (KWP)', 0x18: 'códigos por estado (KWP)',
   0x19: 'códigos (UDS)', 0x1a: 'identificación (KWP)', 0x21: 'dato local', 0x22: 'dato por identificador',
   0x3e: 'presencia', 0xa9: 'códigos (GM)',
+  // Le piden a la computadora que junte varios datos y los mande sola. Es una lista en su memoria: se olvida al apagar.
+  0x2c: 'armar paquete de datos', 0xaa: 'recibir paquetes de datos (GM)',
 };
 export const BORRADO = { 0x04: 'borrar códigos del motor', 0x14: 'borrar códigos del módulo' };
 

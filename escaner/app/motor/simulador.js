@@ -45,9 +45,9 @@ const copiar = (x) => (Array.isArray(x) ? x.map(copiar) : x && typeof x === 'obj
 export class Carro {
   constructor(def) {
     Object.assign(this, { bits: 11, codigos: [], pendientes: [], permanentes: [], mil: false }, copiar(def));
-    this.t0 = Date.now() - 95000; this.velocidad = 1;
+    this.ahora = () => Date.now(); this.t0 = this.ahora() - 95000; this.velocidad = 1;
   }
-  estado() { const t = ((Date.now() - this.t0) / 1000) * this.velocidad; return { ...motor(t, this.falla), t }; }
+  estado() { const t = ((this.ahora() - this.t0) / 1000) * this.velocidad; return { ...motor(t, this.falla), t }; }
 
   /** Computadora del motor: modos OBD2. */
   obd(b) {

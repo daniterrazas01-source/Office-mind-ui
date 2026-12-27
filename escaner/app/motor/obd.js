@@ -62,7 +62,7 @@ export class Obd {
     for (const p of [...ps].sort((a, b) => (largoDe(a) ?? 9) - (largoDe(b) ?? 9))) {
       const l = largoDe(p);
       if (!l || tope === 1 || this.sueltos.has(p)) { r.push([p]); continue; }
-      if (act.length && (act.length >= tope || (!this.elm.stn && n + 1 + l > 6))) { r.push(act); act = []; n = 0; }
+      if (act.length && (act.length >= tope || (!this.elm.fuerte && n + 1 + l > 6))) { r.push(act); act = []; n = 0; }
       act.push(p); n += 1 + l;
     }
     if (act.length) r.push(act);

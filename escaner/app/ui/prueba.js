@@ -23,7 +23,7 @@ async function correr(paso, seguir) {
   };
   const uno = (f) => conEnlace((elm, obd) => elm.tarea(() => f(elm, obd), 3));
   di(`Prueba completa, Sonda ${VERSION}, ${new Date().toISOString().slice(0, 16)}`);
-  di(`${nombreCarro()}, ${nombreProto()}, ${S.elm.version} ${S.elm.stn || ''}, ${S.volt ?? '?'} V`);
+  di(`${nombreCarro()}, ${nombreProto()}, ${S.elm.version} ${S.elm.stn || S.elm.propio || ''}, ${S.volt ?? '?'} V`);
 
   await parte('Lo que entrega el carro', async () => {
     for (const [e, s] of S.obd.porEcu) di(`${e}: ${[...s].map((p) => hex(p)).join(' ')}`);
@@ -33,7 +33,7 @@ async function correr(paso, seguir) {
     const par = [0x0c, 0x0d].filter((p) => S.obd.pids.has(p));
     if (!par.length) { di('Sin RPM ni velocidad'); return; }
     let mejor = 0;
-    for (const pausa of S.elm.stn ? [0] : [25, 10, 0]) {
+    for (const pausa of S.elm.fuerte ? [0] : [25, 10, 0]) {
       if (!seguir()) return;
       const t = [], antes = S.elm.mudos, p0 = performance.now();
       // De corrido y sin soltar el turno: si no, los datos en vivo se meten en medio y la medida sale mal.
