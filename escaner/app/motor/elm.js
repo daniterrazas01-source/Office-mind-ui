@@ -268,7 +268,8 @@ export class Elm {
 
   async voltaje() {
     const m = /(\d+\.?\d*)/.exec(await this.crudo('ATRV'));
-    return m ? parseFloat(m[1]) : null;
+    const v = m ? parseFloat(m[1]) : 0;
+    return v > 3 ? v : null; // menos que eso no es una batería: el adaptador está alimentado por USB o no la mide
   }
 
   /** Encuentra el protocolo del carro. previo: el que funcionó la última vez con este escáner; se prueba primero porque buscar tarda. */

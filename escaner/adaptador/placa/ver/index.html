@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>El adaptador por dentro</title>
+<meta name="claude:search" content="Placa y diagrama eléctrico de un adaptador OBD2 hecho en casa con ESP32. Se toca una pista, un cable o una pieza y se ilumina en la placa y en el diagrama, con su explicación. Trae la prueba con 5 cables, la tabla de conexiones y la lista de compras. Es como un visor de circuitos tipo KiCad, en español sencillo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161416);--mesa:light-dark(#e4e2e3,#262326);--ink:light-dark(#1b1719,#f2eef0);--sub:light-dark(#5e575a,#b3aaae);--raya:light-dark(#d2cdcf,#413b3f);--rojo:#b01e2e;--boton:light-dark(#b01e2e,#e0485a);--luz:light-dark(#0068d6,#ffd93b);
+--c12:light-dark(#c0271a,#ff7a66);--c5:light-dark(#b85a00,#ffa44d);--ctierra:light-dark(#5b5558,#a79ea2);--ccan:light-dark(#0b5cad,#6db4ff);--cbus:light-dark(#0b7a80,#4fd0d4);--csen:light-dark(#6a3bb5,#b99bff);--cnit:light-dark(#b3207f,#ff86cc);--cfoco:light-dark(#7a5b00,#e3c14a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Saira Condensed",Saira,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:14px}h3{font-size:18px;margin:22px 0 6px}
+.banda{padding:clamp(22px,3vw,44px) max(4vw,16px)}.banda>*{max-width:1240px;margin-inline:auto}
+header p{max-width:66ch;margin:10px auto 0;color:var(--sub)}
+.mesa{background:var(--mesa);padding-block:18px 24px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+button{font:600 15px/1.2 Saira,sans-serif;min-height:44px;padding:8px 14px;border:1.5px solid var(--raya);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+.hueco{flex:1}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.vista{overflow:auto;max-height:78vh;border-radius:12px;background:var(--bg);-webkit-overflow-scrolling:touch}
+.vista svg{display:block;height:auto;user-select:none;-webkit-user-select:none}
+#info{background:var(--bg);border-radius:12px;padding:16px 18px;position:sticky;top:12px;max-height:78vh;overflow:auto}
+#info h3{margin:0 0 2px;font:700 23px/1.1 "Saira Condensed",sans-serif}#info p{margin:6px 0}#info .v{color:var(--sub)}
+#info ul{list-style:none;margin:10px 0 0;padding:0}#info li{border-top:1px solid var(--raya)}
+#info li button{width:100%;border:0;border-radius:0;background:none;text-align:left;font-weight:500;display:flex;gap:10px;justify-content:space-between;padding-inline:2px}
+#info li b{white-space:nowrap}#info li span{color:var(--sub);text-align:right}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--raya);vertical-align:top}th{font-weight:600;color:var(--sub)}td.n,th.n{text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.par{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 48px}
+.lista>:first-child{grid-row:span 4}.scroll{overflow-x:auto}a{color:var(--boton)}ol{padding-left:1.3em;max-width:70ch}li{margin-block:6px}
+.ojo{background:var(--rojo);color:#fff}.ojo p{max-width:72ch;font-size:18px;margin-block:0}
+.total{font-weight:600}
+/* placa */
+.cobre{stroke:#d8505f;fill:none;stroke-linecap:round;stroke-linejoin:round}.relleno{fill:#c22b3b;fill-rule:evenodd}.pata{fill:#e9dcc3}.agujero{fill:#2b1216}
+.seda{stroke:#fff;fill:none;stroke-linecap:round}.setext{fill:#fff;font-family:"Saira Condensed",sans-serif;font-weight:500}
+.toque{stroke:transparent;fill:none;stroke-width:1.5;stroke-linecap:round;pointer-events:stroke;cursor:pointer}.toca{cursor:pointer}
+.apaga .cobre,.apaga .relleno,.apaga .pata{opacity:.38}
+.on.cobre{stroke:#ffe14d!important;opacity:1!important}.on.relleno{fill:#e7b92c!important;opacity:.85!important}.on.pata{fill:#ffe14d!important;opacity:1!important}.otra{stroke:#ffe14d;fill:none;stroke-dasharray:1.1 .9;stroke-linecap:butt}
+.marco{fill:none;stroke:#ffe14d;stroke-width:.6}
+/* diagrama */
+.d{font-family:Saira,sans-serif}.d .c{fill:var(--bg);stroke:var(--ink);stroke-width:2}.d .s{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.d .w{fill:none;stroke-width:2.6;stroke-linejoin:round}.d .t1{font-weight:600;font-size:17px;fill:var(--ink)}.d .t2{font-size:14px;fill:var(--sub)}.d .p{font-size:14px;fill:var(--ink)}
+.d .on.w{stroke-width:7;stroke:var(--luz)!important}.d .on .s,.d .on .c{stroke:var(--luz);stroke-width:4}.d.apaga .w:not(.on){opacity:.35}.d.apaga .pz:not(.on){opacity:.55}
+.d .toque{stroke-width:16;pointer-events:stroke}
+.dos.ancho{grid-template-columns:minmax(0,1fr)}.dos.ancho #info{position:static}
+@media(max-width:900px){.dos{grid-template-columns:minmax(0,1fr)}#info{position:static;max-height:none}}
+@media(max-width:600px){table{font-size:14px}}
+</style></head><body>
+<header class="banda"><h1>El adaptador por dentro</h1>
+<p>Toca una pista, un cable o una pieza: se ilumina en la placa y en el diagrama, y te dice qué hace. Cambia de vista y lo que elegiste sigue marcado.</p></header>
+<section class="banda mesa" aria-label="Placa y diagrama"><div class="fila" id="vistas"></div>
+<div class="dos"><div class="vista" id="vista" tabindex="0" aria-label="Dibujo; se puede mover con el dedo"><p style="padding:20px">Cargando el circuito…</p></div><div id="info" aria-live="polite"></div></div></section>
+<section class="banda ojo"><p>Este diseño pasó todas las revisiones por computadora, pero nadie lo ha armado todavía. Antes de conectarlo a un carro, pídele a alguien que sepa de electrónica que lo revise.</p></section>
+<section class="banda"><h2>Empieza con 5 cables, sin placa</h2><div>
+<p style="max-width:70ch">Así compruebas en tu carro que todo funciona antes de mandar hacer la placa. Solo necesitas el ESP32, el módulo CAN y el cable OBD. La corriente la pone una batería portátil por el USB, así que aquí no se tocan los 12 V del carro.</p>
+<div class="scroll"><table><thead><tr><th>De</th><th>A</th><th>Qué es</th></tr></thead><tbody id="cinco"></tbody></table></div>
+<p style="max-width:70ch">Con esto ya lee el carro completo por su red principal. No mide batería, sensores externos ni nitro: eso llega con la placa.</p></div></section>
+<section class="banda mesa"><h2>A dónde va cada cable</h2><div class="par"><div><h3>Enchufe del carro</h3><table><thead><tr><th>Pin</th><th>Tornillo</th><th>Qué es</th></tr></thead><tbody id="obd"></tbody></table></div>
+<div><h3>Conector de sensores (GX16)</h3><table><thead><tr><th>Pin</th><th>Placa</th><th>Qué se conecta</th></tr></thead><tbody id="gx"></tbody></table></div></div></section>
+<section class="banda"><h2>Qué comprar</h2><div class="par lista" id="compras"></div></section>
+<section class="banda mesa"><h2>Cómo pedir la placa</h2><div><ol>
+<li>Descarga los <a href="https://github.com/daniterrazas01-source/Office-mind-ui/raw/claude/magical-goodall-qerkqw/escaner/adaptador/placa/fabricar/sonda-placa-gerbers.zip">archivos de fabricación</a>. Es un zip; no lo abras.</li>
+<li>Súbelo a una fábrica de placas, por ejemplo <a href="https://jlcpcb.com">jlcpcb.com</a>. Ella lee sola la medida: 90 × 70 mm, 2 caras.</li>
+<li>Deja todo como viene. Lo único que puedes cambiar sin problema es el color.</li>
+<li>Anuncian 5 placas de este tamaño desde 2 dólares. El envío a México lo dice la página antes de pagar.</li></ol></div></section>
+<script>{
+const $=(s)=>document.querySelector(s),esc=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>`&#${c.charCodeAt()};`);
+let D,vista='armada',zoom=1,modulos=true,sel=null;
+const color=(r)=>/^12V/.test(r)||r==='BATERIA'?'--c12':r==='5V'||r==='3V3'?'--c5':r==='GND'?'--ctierra':/^C(AN|TX|RX)/.test(r)?'--ccan':/^S(DA|CL)/.test(r)?'--cbus':/^[AM]\d/.test(r)?'--csen':/^N/.test(r)?'--cnit':/^(F_|D\dA)/.test(r)?'--cfoco':'--sub';
+const nombreRed=(r)=>({'12V_CARRO':'12 V del carro','12V_F':'12 V con fusible','12V':'12 V al convertidor','5V':'5 V','3V3':'3.3 V',GND:'Tierra',CANH:'CAN alta',CANL:'CAN baja',CTX:'Lo que manda el ESP32',CRX:'Lo que oye el ESP32',SDA:'Datos del lector (SDA)',SCL:'Reloj del lector (SCL)',BATERIA:'Medición de batería',NITRO:'Aviso de nitro','N+':'Nitro +','N-':'Nitro −',NA:'Nitro, ya limitado',F_BT:'Foco azul',F_CARRO:'Foco verde',F_NITRO:'Foco naranja'})[r]||(/^A\d/.test(r)?`Sensor ${r[1]}, de 0 a 5 V`:/^M\d/.test(r)?`Sensor ${r[1]}, ya bajado`:/^X/.test(r)?`Pin D${r.slice(1)}, libre`:/^D\dA/.test(r)?'Hacia el foco':r);
+const refDe=(r)=>r==='U1A'||r==='U1B'?'U1':r;
+const on=(red)=>sel?.red===red?' on':'';
+// ── Placa ──
+const BANDAS={'220':['#c22','#c22','#111','#111','#7a4a1e'],'10 k':['#7a4a1e','#111','#111','#c22','#7a4a1e'],'15 k':['#7a4a1e','#2a7d3a','#111','#c22','#7a4a1e'],'68 k':['#2456c8','#888','#111','#c22','#7a4a1e'],'2.2 k':['#c22','#c22','#111','#7a4a1e','#7a4a1e']};
+function letra(l){const[c,t,x,y,h,g,al,w]=l,m=c?'scale(-1 1)':'';return`<text class="setext" transform="translate(${x} ${y}) ${m} rotate(${-g})" font-size="${h*1.38}" dy=".36em" text-anchor="${['start','middle','end'][al+1]}">${esc(t)}</text>`}
+function raya([c,w,k,p]){const s=`class="seda" stroke-width="${w}"`;return k===0?`<path ${s} d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}"/>`:k===1?`<circle ${s} cx="${p[0]}" cy="${p[1]}" r="${p[2]}"/>`:k===2?(()=>{const[ax,ay,bx,by,cx,cy]=p,d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by)),q=(x,y)=>x*x+y*y,ux=(q(ax,ay)*(by-cy)+q(bx,by)*(cy-ay)+q(cx,cy)*(ay-by))/d,uy=(q(ax,ay)*(cx-bx)+q(bx,by)*(ax-cx)+q(cx,cy)*(bx-ax))/d,r=Math.hypot(ax-ux,ay-uy),z=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax),gr=((Math.atan2(cy-uy,cx-ux)-Math.atan2(ay-uy,ax-ux))*(z>0?1:-1)+4*Math.PI)%(2*Math.PI);return`<path ${s} d="M${ax} ${ay}A${r} ${r} 0 ${gr>Math.PI?1:0} ${z>0?1:0} ${cx} ${cy}"/>`})():`<polygon fill="#fff" points="${p.join(' ')}"/>`}
+function pieza(ref){
+ const P=D.placa.patas.filter((p)=>p[0]===ref),v=D.piezas[refDe(ref)]?.valor||'',a=P[0],b=P.at(-1);if(!a)return'';
+ const h=a[4]===b[4],n=P.length,cx=P.reduce((s,p)=>s+p[3],0)/n,cy=P.reduce((s,p)=>s+p[4],0)/n,g=Math.atan2(b[4]-a[4],b[3]-a[3])*57.2958,L=Math.hypot(b[3]-a[3],b[4]-a[4]);
+ const eje=(s)=>`<g transform="translate(${cx} ${cy}) rotate(${g})"><path d="M${-L/2} 0H${L/2}" stroke="#c9ccd0" stroke-width=".7"/>${s}</g>`;
+ if(/^R/.test(ref)){const B=BANDAS[v]||[];return eje(`<rect x="-3.15" y="-1.15" width="6.3" height="2.3" rx=".9" fill="#7fb6d6"/>`+B.map((c,i)=>`<rect x="${[-2.5,-1.5,-.5,.5,1.9][i]}" y="-1.15" width=".6" height="2.3" fill="${c}"/>`).join(''))}
+ if(/^D[123]$/.test(ref)){const w=ref==='D1'?7.4:ref==='D2'?5.2:3.9,r=ref==='D1'?1.8:ref==='D2'?1.35:.95;return eje(`<rect x="${-w/2}" y="${-r}" width="${w}" height="${2*r}" rx=".3" fill="${ref==='D3'?'#c9713a':'#1d1c1f'}"/><rect x="${-w/2+.6}" y="${-r}" width=".9" height="${2*r}" fill="${ref==='D3'?'#111':'#d7d7d9'}"/>`)}
+ if(/^D[4-7]$/.test(ref)){const c={D4:'#ff3b30',D5:'#2f7bff',D6:'#28c257',D7:'#ff9416'}[ref];return`<circle cx="${cx}" cy="${cy}" r="1.9" fill="${c}" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="1.5" fill="${c}"/><circle cx="${cx-.5}" cy="${cy-.5}" r=".45" fill="#fff" opacity=".8"/>`}
+ if(ref==='C1')return`<circle cx="${cx}" cy="${cy}" r="4" fill="#23304f"/><circle cx="${cx}" cy="${cy}" r="3.3" fill="#c6c9ce"/><path d="M${cx-1.6} ${cy-1.6}l3.2 3.2m0-3.2l-3.2 3.2" stroke="#8b8f96" stroke-width=".25"/><path d="M${cx-3.9} ${cy-1.4}a4 4 0 0 0 0 2.8" stroke="#fff" stroke-width=".7" fill="none"/>`;
+ if(/^C/.test(ref))return`<ellipse cx="${cx}" cy="${cy}" rx="2.1" ry=".95" fill="#d98a35"/>`;
+ if(ref==='F1')return`<rect x="${cx-4.6}" y="${cy-1.6}" width="9.2" height="3.2" rx="1.6" fill="#e8b824"/>`;
+ if(ref==='Q1')return`<rect x="${cx-3.2}" y="${cy-2.3}" width="6.4" height="4.6" rx=".3" fill="#1b1b1e"/><circle cx="${a[3]-2}" cy="${a[4]-.4}" r=".5" fill="#777"/><text x="${cx-.3}" y="${cy-.2}" font-size="1.6" fill="#ccc" text-anchor="middle">PC817</text>`;
+ if(ref==='J1')return`<rect x="78.6" y="7.2" width="10.1" height="21" rx=".5" fill="#1f6fae"/>`+P.map((p)=>`<circle cx="${p[3]}" cy="${p[4]}" r="1.8" fill="#d3d6d9"/><path d="M${p[3]-1.3} ${p[4]}h2.6" stroke="#666" stroke-width=".5"/>`).join('');
+ if(ref==='J2')return P.map((p,i)=>`<path d="M${p[3]} ${p[4]}h3.4" stroke="${['#e02b20','#222','#f4d03f','#2f7bff','#fff','#ff9416','#d02ba0','#8a5a2b'][i]}" stroke-width="1.3" stroke-linecap="round"/>`).join('');
+ if(ref==='U4')return P.map((p,i)=>`<path d="M${p[3]} ${p[4]}V19.6" stroke="${['#e02b20','#222','#222','#ff9416'][i]}" stroke-width="1" stroke-linecap="round"/>`).join('');
+ if(/^(U|J3)/.test(ref)&&ref!=='J3')return`<rect x="${a[3]-1.27}" y="${a[4]-1.27}" width="${b[3]-a[3]+2.54}" height="2.54" fill="#1b1b1e"/>`+P.map((p)=>`<rect x="${p[3]-.4}" y="${p[4]-.4}" width=".8" height=".8" fill="#6b6b70"/>`).join('');
+ return''}
+const modulo=(r,x,y,w,h,c,t,extra='')=>`<g class="toca" data-pieza="${r}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".8" fill="${c}"/>${extra}<text class="setext" x="${x+w/2}" y="${y+h-1.6}" font-size="1.9" text-anchor="middle">${t}</text></g>`;
+function placa(abajo){const p=D.placa,c=abajo?1:0,k=vista==='armada',ap=sel?' class="apaga"':'';let s='';
+ s+=`<rect width="${p.ancho}" height="${p.alto}" rx="2.5" fill="#97172a"/><g${ap}>`;
+ s+=p.relleno[c].map((d)=>`<path class="relleno toca${on('GND')}" data-red="GND" d="${d}"/>`).join('');
+ s+=p.pistas.filter((t)=>t[1]===c).map((t)=>`<path class="cobre${on(t[0])}" stroke-width="${t[6]}" d="M${t[2]} ${t[3]}L${t[4]} ${t[5]}"/>`).join('');
+ s+=p.pasos.map((t)=>`<circle class="pata${on(t[0])}" cx="${t[1]}" cy="${t[2]}" r=".38"/>`).join('');
+ s+=p.patas.map((q)=>{const[r,n,red,x,y,w,h,f]=q,cl=`class="pata toca${red?on(red):''}" ${red?`data-red="${red}"`:`data-pieza="${refDe(r)}"`}`;return f?`<rect ${cl} x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}"/>`:`<circle ${cl} cx="${x}" cy="${y}" r="${w/2}"/>`}).join('')+'</g>';
+ s+=p.pistas.filter((t)=>t[1]!==c&&sel?.red===t[0]).map((t)=>`<path class="otra" stroke-width="${t[6]}" d="M${t[2]} ${t[3]}L${t[4]} ${t[5]}"/>`).join('');
+ s+=`<g pointer-events="none">`+p.patas.map((q)=>`<circle class="agujero" cx="${q[3]}" cy="${q[4]}" r="${q[8]/2}"/>`).join('')+p.pasos.map((t)=>`<circle class="agujero" cx="${t[1]}" cy="${t[2]}" r=".2"/>`).join('')+p.agujeros.map((a)=>`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]/2}" fill="var(--bg)"/>`).join('');
+ s+=p.rayas.filter((r)=>r[0]===c).map(raya).join('')+p.letras.filter((l)=>l[0]===c).map(letra).join('')+'</g>';
+ s+=p.pistas.filter((t)=>t[1]===c).map((t)=>`<path class="toque" data-red="${t[0]}" d="M${t[2]} ${t[3]}L${t[4]} ${t[5]}"/>`).join('');
+ if(k){const refs=[...new Set(p.patas.map((q)=>q[0]))].sort((a,b)=>/^U/.test(a)-/^U/.test(b));s+=refs.map((r)=>`<g class="toca" data-pieza="${refDe(r)}">${pieza(r)}</g>`).join('');
+  s+=modulo('U4',53.8,1.6,22.2,17.2,'#1c4a8f','Convertidor','<rect x="62" y="5" width="7" height="7" rx="1" fill="#55565b"/><circle cx="58" cy="9" r="1.7" fill="#d9a92e"/>');
+  if(modulos)s+=modulo('U3',31,49.2,28,17,'#4b2f86','Lector ADS1115','<rect x="43.4" y="56" width="3.2" height="3.2" fill="#17171a"/>')+modulo('U2',63,48.6,22,14.6,'#22242b','Módulo CAN','<rect x="71.5" y="53" width="5" height="4" fill="#0d0d0f"/>')+modulo('U1',1,2.9,51.9,28.4,'#17181b','',`<rect x="31" y="8" width="16" height="18" rx=".6" fill="#b9bcc1"/><path d="M48.6 9v3h2.6v-3m0 4.4h-2.6v3h2.6m-2.6 1.4v3h2.6v3" stroke="#d9a92e" stroke-width=".55" fill="none"/><rect x="-.6" y="13" width="6.4" height="8" rx=".8" fill="#c9ccd0"/><text class="setext" x="18.5" y="18.2" font-size="3.4" text-anchor="middle">ESP32</text>`)}
+ if(sel?.pieza){const q=p.patas.filter((r)=>refDe(r[0])===sel.pieza);if(q.length){const X=q.map((r)=>r[3]),Y=q.map((r)=>r[4]);const x=Math.min(...X)-2.2,y=Math.min(...Y)-2.2;s+=`<rect class="marco" x="${x}" y="${y}" width="${Math.max(...X)-x+2.2}" height="${Math.max(...Y)-y+2.2}" rx="1.4" pointer-events="none"/>`}}
+ return`<svg viewBox="-1.5 -1.5 ${p.ancho+3} ${p.alto+3}" style="width:${100*zoom}%;min-width:${340*zoom}px" role="img" aria-label="Placa vista por ${abajo?'abajo':'arriba'}">${abajo?`<g transform="translate(${p.ancho} 0) scale(-1 1)">${s}</g>`:s}</svg>`}
+// ── Diagrama ──
+function simbolo(ref,[tipo,x,y,eje,v]){const z=D.piezas[ref],g=eje==='h'?(v?180:0):(v?-90:90),h=eje==='h';let s='';
+ if(tipo==='resistencia')s='<path class="s" d="M-25 0h7l3-7 6 14 6-14 6 14 6-14 6 14 3-7h7"/>';
+ if(tipo==='capacitor')s='<path class="s" d="M-25 0h21M-4-11v22M4-11v22M4 0h21"/>';
+ if(tipo==='electrolitico')s='<path class="s" d="M-25 0h21M-4-11v22M4-11q5 11 0 22M6 0h19M-14-10v7m-3.5-3.500h7"/>';
+ if(tipo==='fusible')s='<path class="s" d="M-25 0h50M-16-8h32v16h-32zM-20 13l8 0 24-26"/>';
+ if(tipo==='diodo'||tipo==='supresor'||tipo==='foco')s=`<path class="s" d="M-25 0h16M9 0h16M9-10v20L-9 0z"/><path class="s" d="M-9-10v20${tipo==='supresor'?'M-9-10l-4-4M-9 10l4 4':''}"/>${tipo==='foco'?'<path class="s" d="M-2-13l-6-7m6 0h-6v5M7-13l-6-7m6 0h-6v5" stroke-width="1.4"/>':''}`;
+ const nom={resistencia:z.valor,capacitor:'100n',electrolitico:'100µ',fusible:'PTC 500 mA',supresor:'P6KE24A',diodo:z.valor,foco:{D4:'rojo',D5:'azul',D6:'verde',D7:'naranja'}[ref]}[tipo];
+ const txt=tipo==='foco'?`<text class="t2" x="${x+56}" y="${y+5}">${nom}</text>`:h?`<text class="t2" x="${x}" y="${y+(ref[0]==='R'&&y<360?-10:tipo==='fusible'?34:26)}" text-anchor="middle">${esc(nom)}</text>`:`<text class="t2" x="${tipo==='electrolitico'?x+16:tipo==='supresor'?x-18:x+16}" y="${y+5}"${tipo==='supresor'?' text-anchor="end"':''}>${esc(nom)}</text>`;
+ // diodos: pata 1 es la de la raya
+ return`<g class="pz toca${sel?.pieza===ref?' on':''}" data-pieza="${ref}"><rect x="${x-28}" y="${y-28}" width="56" height="56" fill="transparent"${h?` transform="translate(0 8) scale(1)" height="30"`:''}/><g transform="translate(${x} ${y}) rotate(${g})${tipo==='foco'?' scale(1 -1)':''}">${s}</g>${txt}</g>`}
+function bandera([red,x,y,hacia]){const c=`var(${color(red)})`,r={d:0,i:180,a:-90,b:90}[hacia];
+ if(red==='GND')return`<g data-red="GND" class="toca"><path class="w${on(red)}" style="stroke:${c}" d="M${x} ${y}${{d:'h12',i:'h-12',a:'v-10',b:'v10'}[hacia]}"/><path class="w${on(red)}" style="stroke:${c}" transform="translate(${x} ${y}) rotate(${r})" d="M12-10v20M17-6v12M22-2v4"/></g>`;
+ const t=red==='5V'?'5 V':'3.3 V',a=hacia==='a',tx=a?x:x-12-22;return`<g data-red="${red}" class="toca"><path class="w${on(red)}" style="stroke:${c}" d="M${x} ${y}${a?'v-12':'h-12'}"/><rect x="${tx-22}" y="${a?y-32:y-10}" width="44" height="20" rx="5" style="fill:${c}"/><text x="${tx}" y="${a?y-17:y+5}" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--bg)">${t}</text></g>`}
+function diagrama(){const d=D.diagrama;let s='';
+ s+=`<rect x="985" y="825" width="485" height="138" rx="10" fill="none" stroke="var(--cnit)" stroke-width="1.6" stroke-dasharray="7 6"/><text class="t2" x="1238" y="984" text-anchor="middle" style="fill:var(--cnit)">El nitro va aislado: no comparte ningún cable con lo demás</text>`;
+ s+=d.cables.map(([r,p])=>`<polyline class="w${on(r)}" style="stroke:var(${color(r)})" points="${p.map((q)=>q.join()).join(' ')}"/>`).join('');
+ s+=d.uniones.map(([r,[x,y]])=>`<circle cx="${x}" cy="${y}" r="4.6" style="fill:${sel?.red===r?'var(--luz)':`var(${color(r)})`}"/>`).join('')+d.marcas.map(bandera).join('');
+ s+=d.cables.map(([r,p])=>`<polyline class="toque" data-red="${r}" points="${p.map((q)=>q.join()).join(' ')}"/>`).join('');
+ s+=Object.entries(d.cajas).map(([r,[x,y,w,h,t,sub]])=>{const alto=h>300,ty=r==='U1'?582:r==='U2'?500:r==='U4'?80:r==='J1'?300:r==='J2'?560:r==='U3'?600:r==='J3'?y+22:y+h/2-2,cx=x+w/2;const una=r==='J1'?['Cable','del carro']:r==='J2'?['Sensores','y nitro']:null;
+  return`<g class="pz toca${sel?.pieza===r?' on':''}" data-pieza="${r}"><rect class="c" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${una?`<text class="t1" x="${cx}" y="${ty}" text-anchor="middle">${una[0]}</text><text class="t1" x="${cx}" y="${ty+20}" text-anchor="middle">${una[1]}</text>`:`<text class="t1" x="${cx}" y="${ty}" text-anchor="middle">${t}</text><text class="t2" x="${cx}" y="${ty+18}" text-anchor="middle">${sub}</text>`}</g>`}).join('');
+ s+=d.pines.filter((p)=>p[4]&&p[5]).map(([r,n,x,y,l,t])=>{const pos={i:`x="${x+8}" y="${y+5}"`,d:`x="${x-8}" y="${y+5}" text-anchor="end"`,a:`x="${x}" y="${y+18}" text-anchor="middle"`,b:r[0]==='U'&&r[1]==='1'?`transform="translate(${x+5} ${y-7}) rotate(-90)"`:`x="${x}" y="${y-8}" text-anchor="middle"`}[l];return`<text class="p" ${pos} pointer-events="none">${esc(t)}</text>`}).join('');
+ s+=Object.entries(d.dos).map(([r,v])=>simbolo(r,v)).join('');
+ return`<svg class="d${sel?' apaga':''}" viewBox="0 40 ${d.ancho} ${d.alto-35}" style="width:${100*zoom}%;min-width:${980*zoom}px" role="img" aria-label="Diagrama eléctrico del adaptador">${s}</svg>`}
+// ── Texto de lo elegido ──
+function info(){const p=D.placa.patas;let h='';
+ if(!sel)h='<h3>Toca algo</h3><p>Por ejemplo, empieza por el cable del carro y sigue la corriente hasta el ESP32.</p><ul>'+[['pieza','J1'],['red','12V_CARRO'],['red','CANH'],['pieza','U2'],['pieza','Q1']].map(([k,v])=>`<li><button data-${k}="${v}"><b>${esc(k==='red'?nombreRed(v):D.piezas[v].nombre)}</b></button></li>`).join('')+'</ul>';
+ else if(sel.red){const r=sel.red;h=`<h3>${esc(nombreRed(r))}</h3><p>${esc(D.redes[r])}</p><ul>`+Object.entries(D.piezas).flatMap(([ref,z])=>{const q=z.patas.filter((x)=>x[2]===r);return q.length?[[ref,z.nombre,q.map((x)=>x[3]).filter(Boolean).join(', ')]]:[]}).map(([ref,n,t])=>`<li><button data-pieza="${ref}"><b>${esc(n)}</b><span>${esc(t)}</span></button></li>`).join('')+'</ul>'}
+ else{const z=D.piezas[sel.pieza];h=`<h3>${esc(z.nombre)}</h3><p class="v">${esc(z.valor)}</p><p>${esc(z.que)}</p><p><b>Al armar:</b> ${esc(z.ojo)}</p><ul>`+[...new Map(z.patas.filter((q)=>q[2]).map((q)=>[q[2],q])).values()].map((q)=>`<li><button data-red="${esc(q[2])}"><b>${esc(q[3]||nombreRed(q[2]))}</b><span>${q[3]?esc(nombreRed(q[2])):''}</span></button></li>`).join('')+'</ul>'}
+ $('#info').innerHTML=h}
+function pinta(){const v=$('#vista'),x=v.scrollLeft,y=v.scrollTop;$('.dos').classList.toggle('ancho',vista==='diagrama');v.innerHTML=vista==='diagrama'?diagrama():placa(vista==='abajo');v.scrollLeft=x;v.scrollTop=y;info();botones()}
+function botones(){$('#vistas').innerHTML=[['armada','Armada'],['arriba','Pistas de arriba'],['abajo','Pistas de abajo'],['diagrama','Diagrama']].map(([k,t])=>`<button data-vista="${k}" aria-pressed="${vista===k}">${t}</button>`).join('')+'<span class="hueco"></span>'+(vista==='armada'?`<button data-mod aria-pressed="false">${modulos?'Quitar los módulos':'Poner los módulos'}</button>`:'')+(sel?'<button data-limpia>Quitar lo marcado</button>':'')+'<button data-zoom="-1" aria-label="Alejar">−</button><button data-zoom="1" aria-label="Acercar">+</button>'}
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-vista],[data-mod],[data-zoom],[data-limpia],[data-red],[data-pieza]');if(!b)return;const d=b.dataset;
+ if(d.vista){vista=d.vista;zoom=1}else if('mod'in d)modulos=!modulos;else if(d.zoom){zoom=Math.min(4,Math.max(1,zoom*(d.zoom>0?1.4:1/1.4)))}else if('limpia'in d)sel=null;
+ else{const s=d.red?{red:d.red}:{pieza:d.pieza};sel=JSON.stringify(s)===JSON.stringify(sel)&&!b.closest('#info')?null:s;if(b.closest('#compras,#info')===null&&!b.closest('#vista'))$('#vista').scrollIntoView({block:'center'})}
+ pinta()});
+const fila=(a)=>`<tr>${a.map((x)=>`<td>${x}</td>`).join('')}</tr>`;
+$('#cinco').innerHTML=[['ESP32, <b>3V3</b>','Módulo CAN, <b>3V3</b>','Corriente del módulo'],['ESP32, <b>GND</b>','Módulo CAN, <b>GND</b>, y pin <b>5</b> del enchufe OBD','Tierra'],['ESP32, <b>TX2</b>','Módulo CAN, <b>CTX</b>','Lo que se le pregunta al carro'],['ESP32, <b>D4</b>','Módulo CAN, <b>CRX</b>','Lo que contesta el carro'],['Módulo CAN, <b>CANH</b> y <b>CANL</b>','Pines <b>6</b> y <b>14</b> del enchufe OBD','La red del carro, trenzados entre sí']].map(fila).join('');
+$('#obd').innerHTML=[['<b>16</b>','16','Corriente, 12 V'],['<b>4</b> y <b>5</b>','4+5','Tierra; los dos al mismo tornillo'],['<b>6</b>','6','CAN alta'],['<b>14</b>','14','CAN baja'],['Los demás','ninguno','Se cortan y se aíslan por separado']].map(fila).join('');
+$('#gx').innerHTML=[['<b>1</b>','5V','Corriente para los sensores'],['<b>2</b>','GND','Tierra de los sensores'],['<b>3</b> a <b>6</b>','A1 a A4','Señal de cada sensor: presión de la botella, mezcla (wideband), combustible u otro de 0 a 5 V'],['<b>7</b>','N+','Cable de 12 V de la válvula de nitro'],['<b>8</b>','N-','El otro cable de la válvula']].map(fila).join('');
+fetch('datos.json').then((r)=>{if(!r.ok)throw 0;return r.json()}).then((j)=>{D=j;
+ const G={base:'Lo básico: lee el carro',sensores:'Para los 4 sensores',nitro:'Para el nitro'};let todo=0;
+ $('#compras').innerHTML=Object.entries(G).map(([k,t])=>{const c=j.compras.filter((x)=>x[5]===k),s=c.reduce((a,x)=>a+x[3],0);todo+=s;return`<div><h3>${t}</h3><table><tbody>${c.map(([n,a,b,p,o])=>`<tr><td class="cant">${n}</td><td><b>${esc(a)}</b><br>${esc(b)}</td><td class="n">${o==='visto'?'':'~'}$${p}</td></tr>`).join('')}<tr class="total"><td></td><td>Suma</td><td class="n">~$${s}</td></tr></tbody></table></div>`}).join('')+`<div><h3>En total, unos $${Math.round(todo/10)*10} pesos</h3><p>Falta sumarle la placa, que se manda hacer, y los envíos. Los precios con ~ son un cálculo mío; los demás los vi publicados en tiendas de México en diciembre de 2026.</p><p>Los sensores de presión y de mezcla se compran aparte. Si el tuner ya usa unos con salida de 0 a 5 V, sirven esos.</p><p>Herramienta: cautín, soldadura, multímetro y pinzas de corte.</p></div>`;
+ pinta()}).catch(()=>{$('#vista').innerHTML='<p style="padding:20px">No se pudo cargar el circuito. Vuelve a abrir la página.</p>'});
+}</script></body></html>

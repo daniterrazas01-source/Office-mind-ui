@@ -28,7 +28,7 @@ PIEZAS = {
   'C1': ('Capacitor de entrada', '100 µF, 35 V', 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', 59.2, 30.6, 180, {1: '12V', 2: 'GND'}, None),
   'C2': ('Filtro de la batería', '100 nF (104)', 'Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm', 36.4, 21.0, 0, {1: 'BATERIA', 2: 'GND'}, None),
   'Q1': ('Aislador del nitro', 'PC817', 'Package_DIP:DIP-4_W7.62mm', 79.0, 65.4, 180, {1: 'NA', 2: 'N-', 3: 'GND', 4: 'NITRO'}, None),
-  'R9': ('Batería, en serie', '68 k', R, 76.5, 24.0, 180, {1: '12V_CARRO', 2: 'BATERIA'}, None), 'R10': ('Batería, a tierra', '10 k', R, 44.0, 17.4, 180, {1: 'GND', 2: 'BATERIA'}, None),
+  'R9': ('Batería, en serie', '68 k', R, 75.3, 24.0, 180, {1: '12V_CARRO', 2: 'BATERIA'}, None), 'R10': ('Batería, a tierra', '10 k', R, 44.0, 17.4, 180, {1: 'GND', 2: 'BATERIA'}, None),
   'R11': ('Límite del nitro', '2.2 k', R, 82.3, 56.2, 180, {1: 'N+', 2: 'NA'}, None),
 }
 for i in range(4):

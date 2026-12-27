@@ -71,7 +71,7 @@ for ref, (nombre, valor, huella, x, y, giro, pines, letreros) in PIEZAS.items():
     p = next(p for p in puestas[ref].Pads() if p.GetNumber() == str(i + 1)).GetPosition(); px, py = k.ToMM(p.x) - 100, k.ToMM(p.y) - 100
     if ref == 'U1A': texto(t, px, py + 1.6, .9, 90, centro=None)
     elif ref == 'U1B': texto(t, px, py - 1.6, .9, 90, centro=False)
-    elif ref in ('U2', 'U3'): texto(t, px, py + 1.6, .9, 90, centro=None)
+    elif ref in ('U2', 'U3'): texto(t, px, py + (1.6 if ref == 'U3' else 1.35), .9 if ref == 'U3' else .8, 90, centro=None)
     elif ref == 'U4': texto(t, px, py - 1.5, .9, 90, centro=False)
     elif ref == 'J2': texto(t, px - 1.35, py, .8, 0, centro=None)
     elif ref == 'J1': texto(t, px - 6.5, py, 1.0, 90)
@@ -82,14 +82,17 @@ xm = (x0 + x1) / 2; texto('CONVERTIDOR MP1584', xm, 7.0, 1.2); texto('pegado con
 texto('para crecer: va vacío', 20.5, 12.9, .9); texto('ESP32 DevKit V1', 18.6, 16.6, 1.6); texto('compara los letreros antes de enchufar', 18.6, 19.4, .9); texto('< USB', 5.5, 22.6, 1.0)
 texto('SONDA OBD', 14.5, 61.8, 2.2, grosor=.35); texto('adaptador 1.0', 14.5, 65.0, 1.2)
 texto('NITRO', 86.4, 57.6, 1.0); texto('aislado', 86.4, 59.3, .8)
-texto('100uF 35V', 57.45, 35.7, .9); texto('100n', 60.0, 48.2, .8); texto('100n', 37.65, 22.9, .8)
+texto('100uF 35V', 54.6, 36.0, .9); texto('100n', 60.0, 48.2, .8); texto('100n', 37.65, 22.9, .8)
 # Guía de cables, en la cara de atrás
-for i, t in enumerate(('CABLE DEL CARRO', '16 = 12 V', '4 y 5 = tierra', '6 = CAN alta', '14 = CAN baja')): texto(t, 86, 6.5 + i * 2.2 + (.4 if i else 0), 1.1 if i else 1.3, capa=k.B_SilkS, centro=False)
+for i, t in enumerate(('CABLE DEL CARRO', '16 = 12 V', '4 y 5 = tierra', '6 = CAN alta', '14 = CAN baja')): texto(t, 80.5, 6.5 + i * 2.2 + (.4 if i else 0), 1.1 if i else 1.3, capa=k.B_SilkS, centro=False)
 for i, t in enumerate(('CONECTOR DE SENSORES', '1 = 5 V', '2 = tierra', '3 a 6 = A1 a A4', '7 = nitro +', '8 = nitro -')): texto(t, 50, 56.2 + i * 2.0 + (.4 if i else 0), 1.1 if i else 1.3, capa=k.B_SilkS, centro=False)
-CORTOS = {'F1': 'PTC 500mA', 'D1': 'P6KE24A', 'D2': '1N5819', 'D3': '4148', 'Q1': 'PC817', 'R9': '68k', 'R10': '10k', 'R11': '2.2k', **{f'R{i}': '10k' for i in range(1, 5)}, **{f'R{i}': '15k' for i in range(5, 9)}, **{f'R{i}': '220' for i in range(12, 16)}}
+CORTOS = {'F1': 'PTC', 'D1': 'P6KE24A', 'D2': '1N5819', 'D3': '4148', 'Q1': 'PC817', 'R9': '68k', 'R10': '10k', 'R11': '2.2k', **{f'R{i}': '10k' for i in range(1, 5)}, **{f'R{i}': '15k' for i in range(5, 9)}, **{f'R{i}': '220' for i in range(12, 16)}}
+CORRE = {'D1': (-1.0, .9), 'D2': (.75, .8), 'D3': (.4, .8)} # para no pisar la raya que marca el lado del diodo
 for ref, t in CORTOS.items():
-  c = cajas[ref]; vertical = c[3] - c[1] > c[2] - c[0]
-  texto(t, (c[0] + c[2]) / 2, (c[1] + c[3]) / 2, .9, 90 if vertical else 0)
+  c = cajas[ref]; vertical = c[3] - c[1] > c[2] - c[0]; dx, h = CORRE.get(ref, (0, .9))
+  texto(t, (c[0] + c[2]) / 2 + dx, (c[1] + c[3]) / 2, h, 90 if vertical else 0)
+for g in puestas['D2'].GraphicalItems():
+  if g.GetLayer() == k.F_SilkS and hasattr(g, 'GetText') and g.GetText() == 'K': g.SetPosition(mm(63.7, 27.8)); g.SetPos0(k.VECTOR2I(k.FromMM(-1.9), 0))
 
 if not jar: k.SaveBoard(f'{trabajo}/sonda.kicad_pcb', b); sys.exit(1 if avisos else 0)
 assert not avisos, 'primero hay que acomodar'
@@ -148,3 +151,49 @@ rep = open(f'{trabajo}/revision.txt').read(); faltan = b.GetConnectivity().GetUn
 tipos = {}
 for t in re.findall(r'^\[(\w+)\]', rep, re.M): tipos[t] = tipos.get(t, 0) + 1
 print('sin conectar:', faltan, '· pasos de tierra:', cosidos, '· avisos de KiCad:', tipos)
+assert not faltan and not [t for t in tipos if not t.startswith(('silk', 'lib_', 'text'))], 'la revisión encontró algo'
+
+# ── Archivos para mandarla a fabricar ──
+sal = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fabricar'); os.makedirs(sal, exist_ok=True); ger = f'{trabajo}/gerbers'; os.makedirs(ger, exist_ok=True)
+for f in os.listdir(ger): os.remove(f'{ger}/{f}')
+tab = f'{trabajo}/sonda.kicad_pcb'; cli = lambda *a: subprocess.run(['kicad-cli', 'pcb', 'export', *a, tab], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+cli('gerbers', '-l', 'F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts', '-o', ger + '/'); cli('drill', '--format', 'excellon', '-o', ger + '/')
+with zipfile.ZipFile(f'{sal}/sonda-placa-gerbers.zip', 'w', zipfile.ZIP_DEFLATED) as z:
+  for f in sorted(os.listdir(ger)): z.write(f'{ger}/{f}', f)
+import shutil; shutil.copy(tab, f'{sal}/sonda.kicad_pcb')
+
+# ── Datos para verla en la página ──
+v2 = lambda p: [round(k.ToMM(p.x) - 100, 2), round(k.ToMM(p.y) - 100, 2)]
+capa = lambda l: 0 if l in (k.F_Cu, k.F_SilkS) else 1
+sale = dict(ancho=A, alto=H, pistas=[], pasos=[], patas=[], relleno=[[], []], rayas=[], letras=[], agujeros=[])
+for t in b.GetTracks():
+  n = t.GetNetname()
+  if t.Type() == k.PCB_VIA_T: sale['pasos'].append([n, *v2(t.GetPosition())])
+  else: sale['pistas'].append([n, capa(t.GetLayer()), *v2(t.GetStart()), *v2(t.GetEnd()), k.ToMM(t.GetWidth())])
+def dibujo(g):
+  if g.GetLayer() not in (k.F_SilkS, k.B_SilkS): return
+  if hasattr(g, 'GetText'):
+    j = g.GetHorizJustify(); sale['letras'].append([capa(g.GetLayer()), g.GetText(), *v2(g.GetTextPos() if hasattr(g, 'GetTextPos') else g.GetPosition()), round(k.ToMM(g.GetTextSize().y), 2), round((g.GetDrawRotation() if hasattr(g, 'GetDrawRotation') else g.GetTextAngle()).AsDegrees()), {k.GR_TEXT_H_ALIGN_LEFT: -1, k.GR_TEXT_H_ALIGN_RIGHT: 1}.get(j, 0), round(k.ToMM(g.GetTextThickness()), 2)]); return
+  w = k.ToMM(g.GetWidth()); s = g.GetShape(); c = capa(g.GetLayer())
+  if s == k.SHAPE_T_SEGMENT: sale['rayas'].append([c, w, 0, v2(g.GetStart()) + v2(g.GetEnd())])
+  elif s == k.SHAPE_T_CIRCLE: sale['rayas'].append([c, w, 1, v2(g.GetCenter()) + [round(k.ToMM(g.GetRadius()), 2)]])
+  elif s == k.SHAPE_T_ARC: sale['rayas'].append([c, w, 2, v2(g.GetStart()) + v2(g.GetArcMid()) + v2(g.GetEnd())])
+  elif s == k.SHAPE_T_POLY: o = g.GetPolyShape().Outline(0); sale['rayas'].append([c, w, 3, sum((v2(o.CPoint(i)) for i in range(o.PointCount())), [])])
+for g in b.GetDrawings(): dibujo(g)
+for f in b.GetFootprints():
+  for g in f.GraphicalItems(): dibujo(g)
+  for p in f.Pads():
+    if p.GetAttribute() == k.PAD_ATTRIB_NPTH: sale['agujeros'].append([*v2(p.GetPosition()), k.ToMM(p.GetDrillSize().x)]); continue
+    s = p.GetBoundingBox(); sale['patas'].append([f.GetReference(), int(p.GetNumber()), p.GetNetname(), *v2(p.GetPosition()), round(k.ToMM(s.GetWidth()), 2), round(k.ToMM(s.GetHeight()), 2), 1 if p.GetShape() in (k.PAD_SHAPE_RECT, k.PAD_SHAPE_ROUNDRECT) else 0, k.ToMM(p.GetDrillSize().x)])
+for z in b.Zones():
+  if z.GetIsRuleArea(): continue
+  for i, c in enumerate((k.F_Cu, k.B_Cu)):
+    if not z.IsOnLayer(c): continue
+    ps = k.SHAPE_POLY_SET(z.GetFilledPolysList(c)); ps.Simplify(k.SHAPE_POLY_SET.PM_FAST)
+    for n in range(ps.OutlineCount()):
+      cs = [ps.Outline(n)] + [ps.Hole(n, h) for h in range(ps.HoleCount(n))]; d = ''
+      for q in cs:
+        pts = [v2(q.CPoint(i2)) for i2 in range(q.PointCount())]; d += 'M' + 'L'.join(f'{x:g} {y:g}' for x, y in pts) + 'Z'
+      sale['relleno'][i].append(d)
+json.dump(sale, open(f'{trabajo}/placa.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print('placa.json', os.path.getsize(f'{trabajo}/placa.json') // 1024, 'KB ·', len(sale['pistas']), 'tramos,', len(sale['patas']), 'patas,', len(sale['letras']), 'letreros')
