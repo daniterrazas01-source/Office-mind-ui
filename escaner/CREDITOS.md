@@ -2,7 +2,7 @@
 
 | Qué | De dónde | Licencia | Qué se cambió |
 |---|---|---|---|
-| `app/datos/senales/*.json`: datos propios de cada marca y modelo | [OBDb](https://github.com/OBDb) y sus colaboradores | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | Se agruparon por marca, se quitaron repetidos y se tradujeron los nombres. Estos archivos conservan la misma licencia. |
+| `app/datos/senales/*.json`: datos propios de cada marca y modelo | [OBDb](https://github.com/OBDb) y sus colaboradores | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | Se agruparon por marca, se quitaron repetidos y se tradujeron los nombres. En General Motors se corrigieron las fórmulas de knock, vida del aceite e inyectores (el porqué está en `herramientas/armar_datos.mjs`). Estos archivos conservan la misma licencia. |
 | `app/datos/dtc.json`: códigos genéricos | [OBDex](https://github.com/foerbsnavi/OBDex) | CC0 1.0 | Títulos traducidos por reglas |
 | `app/datos/dtc_marca.json`: códigos por marca | [dtc-database](https://github.com/Wal33D/dtc-database), © 2024 Waleed Judah | MIT | Solo los que no son genéricos; títulos traducidos por reglas |
 | Parte de las direcciones de `app/motor/modulos.js` | [opendbc](https://github.com/commaai/opendbc), © 2020 comma.ai | MIT | |

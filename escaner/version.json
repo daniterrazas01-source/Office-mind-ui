@@ -1,8 +1,9 @@
 {
-  "codigo": 5,
-  "version": "1.4",
+  "codigo": 6,
+  "version": "1.4.1",
   "apk": "https://github.com/daniterrazas01-source/Office-mind-ui/raw/claude/magical-goodall-qerkqw/escaner/sonda.apk",
   "notas": [
+    "Corregido: en GM de 2008 en adelante el knock marcaba 2.5 veces más del real",
     "Los datos en vivo cambian al instante",
     "Chevrolet, GMC, Cadillac, Buick y Pontiac del 2000 en adelante: módulos, códigos y datos propios",
     "La conexión no se cae al abrir otra app o apagar la pantalla",

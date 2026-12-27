@@ -2,7 +2,7 @@
 import { leer, guardar, Emisor } from './base.js';
 import { eventos, porQueAbrio } from './nativo.js';
 
-export const VERSION = '1.4';
+export const VERSION = '1.4.1';
 const l = leer('registro', []);
 export function registrar(que, detalle = '') {
   l.push(`${new Date().toISOString().slice(0, 19).replace('T', ' ')} ${que}${detalle ? ': ' + detalle : ''}`);

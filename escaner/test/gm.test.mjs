@@ -140,3 +140,15 @@ test('Modelo por VIN: solo cuando no hay duda', () => {
   for (const [v, m] of [['2G1FP22K022123456', 'Chevrolet Camaro'], ['2G1FB1E39C9123456', 'Chevrolet Camaro'], ['1G1FB1RX5G0123456', 'Chevrolet Camaro'], ['1G1FY6S05K4123456', 'Chevrolet Bolt EV'], ['1G1YY22G845123456', 'Chevrolet Corvette'], ['1GCEK19T44E123456', 'Chevrolet Silverado 1500'], ['3GCUKREC0EG123456', 'Chevrolet Silverado 1500'], ['1GCHK23U94F123456', 'Chevrolet Silverado 2500'], ['1GNEK13T54J123456', 'Chevrolet Tahoe'], ['1GNSKBKC1FR123456', 'Chevrolet Tahoe'], ['1GNSKNKD2PR123456', 'Chevrolet Tahoe'], ['1GNSKCKD0MR123456', null], ['1GCGTBE30F1123456', 'Chevrolet Colorado'], ['1GTEK19T33E123456', 'GMC Sierra 1500'], ['1GNDT13S442123456', 'Chevrolet Trailblazer'], ['1GCFG15X641123456', 'Chevrolet Express']])
     assert.equal(modeloGm(v, leerVin(v).año), m, `${v} ${leerVin(v).año}`);
 });
+
+test('El knock de GM usa la escala correcta: 100 crudo son 8.8 grados, no 22', async () => {
+  const { valorDe } = await import('../app/motor/senales.js');
+  const lee = (h, c, ...b) => { const s = datos('senales/gm.json').cmds.find((x) => x.h === h && x.c === c).s[0]; return [valorDe(s, b), s.u]; };
+  for (const h of ['7E0', 'DA11']) {
+    assert.deepEqual(lee(h, '2211A6', 100), [8.7891, 'degrees']);
+    assert.deepEqual(lee(h, '2212D9', 50), [8.7891, 'degrees'], 'el total coincide con el otro en el mismo carro');
+    assert.deepEqual(lee(h, '22119F', 255), [100, 'percent']);
+    assert.deepEqual(lee(h, '22125D', 128), [0, undefined]);
+  }
+  assert.equal(lee('DA11', '2220AC', 0x06, 0xcd)[0], lee('DA11', '2220AD', 0x06, 0xcd)[0], 'los cilindros van en la misma escala');
+});

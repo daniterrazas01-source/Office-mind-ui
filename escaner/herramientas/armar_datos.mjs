@@ -83,6 +83,13 @@ for (const repo of fs.readdirSync(dObdb).sort()) {
     }
   }
 }
+// Fórmulas de OBDb que no cuadran con otras fuentes ni con las respuestas grabadas de carros reales.
+//  11A6: PcmHacks (dos archivos) usa 22.5/256; con 22/100 un carro real habría marcado 22° en vez de 8.8°.
+//  12D9: su número crudo es la mitad del de 11A6 en el mismo carro, así que le toca 45/256 (deducido, no publicado).
+//  119F: PcmHacks usa x/2.55 (con x a secas pasaría de 100 %). 125D: es un contador sin escala, no grados.
+//  20AD-20B1: traen los mismos números que el cilindro 1 (20AC), que va en milésimas.
+const mil = { m: 10, d: 10000, x: 65.535 };
+const CORRIGE = { gm: { '2211A6': { m: 22.5, d: 256, x: 22.42 }, '2212D9': { m: 45, d: 256, x: 44.83 }, '22119F': { d: 2.55, x: 100 }, '22125D': { u: null, a: -128, i: -128, x: 127 }, '2220AD': mil, '2220AE': mil, '2220AF': mil, '2220B0': mil, '2220B1': mil } };
 const UNI = {};
 const indice = {};
 for (const [g, G] of Object.entries(datos)) {
@@ -97,6 +104,8 @@ for (const [g, G] of Object.entries(datos)) {
       const r = { n: iNom.get(s.name), b: x.bix || 0, l: x.len };
       if (x.unit && x.unit !== 'scalar' && x.unit !== 'unknown') r.u = x.unit;
       for (const [de, a] of [['mul', 'm'], ['div', 'd'], ['add', 'a'], ['min', 'i'], ['max', 'x'], ['nullmin', 'ni'], ['nullmax', 'nx']]) if (x[de] != null && !(a === 'i' && x[de] === 0)) r[a] = x[de];
+      const bien = CORRIGE[g]?.[cmd];
+      if (bien) { Object.assign(r, bien); if (r.u === null) delete r.u; }
       if (x.sign) r.s = 1;
       if (x.blsb) r.e = 1;
       if (x.map) r.t = Object.fromEntries(Object.entries(x.map).map(([v, o]) => [v, o.description || o.value]));
