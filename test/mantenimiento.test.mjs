@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ZONAS, ZONA_DE, AL_ACABAR, zonaDe, escogerTarea } from '../src/mantenimiento.js';
+import { ZONAS, ZONA_DE, AL_ACABAR, AL_DESPERTAR, zonaDe, escogerTarea } from '../src/mantenimiento.js';
 import { DROIDES } from '../src/droides.js';
 
 const todas = Object.values(ZONAS).flatMap((z) => z.tareas);
 test('cada droide del Taller 2 tiene su zona, y ninguna zona se queda sin quien la cuide', () => {
   const equipo = /const EQUIPO_DROIDES = \[([^\]]+)\]/.exec(readFileSync(new URL('../oficina.html', import.meta.url), 'utf8'))[1].match(/\w+/g);
-  for (const k of equipo) { assert.ok(zonaDe(k), k); assert.ok(AL_ACABAR[k].length >= 2, k); assert.ok(DROIDES[k], k); }
+  for (const k of equipo) { assert.ok(zonaDe(k), k); for (const l of [AL_ACABAR[k], AL_DESPERTAR[k]]) assert.ok(l.length >= 2 && l.every((x) => x.length <= 45), k); assert.ok(DROIDES[k], k); }
   assert.deepEqual([...new Set(Object.values(ZONA_DE))].sort(), Object.keys(ZONAS).sort());
   assert.equal(ZONA_DE.bb9e, 'maquinas'); assert.equal(ZONA_DE.k2so, 'maquinas'); assert.equal(ZONA_DE.c3po, 'arriba'); assert.equal(ZONA_DE.deo, 'terrazas');
 });

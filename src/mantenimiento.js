@@ -85,6 +85,10 @@ export const AL_ACABAR = {
   bb9e: ['Bip. Reparado', 'Brrr. Orden restaurado'], k2so: ['Reparado. De nada', 'Hay 97 % de que aguante la noche'], c3po: ['¡Impecable, si me permiten!', 'Qué alivio, ya quedó'],
   deo: ['Li-listo', 'Ya no re-rechina'], bb9f: ['Bip-bop. Listo', 'Brrr. Perfecto'], r3a2: ['¡Biup-bip!', '¡Wuuu! Listo'], chopper: ['¡Wah! Ya quedó', '¡Bah bop! Listo'],
 };
+export const AL_DESPERTAR = {                                             // cuando suena la alarma en su cuarto
+  bb9e: ['¡Bip! Alerta', '¡Brrr! En posición'], k2so: ['Alguien llegó. Disimulen', 'Yo ya estaba despierto'], c3po: ['¡Cielos! ¡Rápido, a trabajar!', '¡Estamos perdidos! Ah, no, es el turno'],
+  deo: ['¿Ya e-es hora?', 'Ho-hola. Ya voy'], bb9f: ['¡Brrr! ¡Presente!', '¡Bip-bop! Listo'], r3a2: ['¡Biup-biup! ¡Vamos!', '¡Wuuu!'], chopper: ['¡Wah! ¿Otra vez?', '¡Bah! Cinco minutos más'],
+};
 export const zonaDe = (droide) => ZONAS[ZONA_DE[droide]] || null;
 
 /* Lo siguiente que le toca: algo de su zona que no esté haciendo otro, que no acabe de hacer y donde no estorbe a nadie */

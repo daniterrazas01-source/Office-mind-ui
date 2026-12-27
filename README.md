@@ -217,6 +217,8 @@ Con la oficina cerrada, los droides del Taller 2 que estén libres le dan manten
 | R3-A2 | Renderizado, Diseño y el lounge |
 | Chopper | Diseño 3D |
 
+**Se despiertan cuando alguien entra.** De noche los encuentras dormidos en su alcoba: suena la alarma en el Taller 2 (luz roja que da vueltas y el holograma avisando «LLEGO ALGUIEN · A SUS PUESTOS», `tocarAlarma()`, `dibujarAlarma()`), se despiertan uno por uno y salen por su terminal, por el periférico, cada quien a su zona. Si no se está viendo ese cuarto, abajo sale el botón «Alarma en el Taller 2 · Ver». Si se deja de ver la oficina más de dos minutos se regresan a dormir y, al volver, otra vez la alarma. Si la oficina cierra mientras la estás viendo, pasa lo mismo con «TURNO DE NOCHE».
+
 Algo empieza a fallar (sale un aviso amarillo; si es un foco, parpadea), el droide va, lo repara con su herramienta (soldar, cambiar un foco, escanear, limpiar, sacudir, enchufarse o apretar) y queda con palomita verde. Cuando cambia un foco se prende el cuarto un momento para probarlo. Cada seis cosas regresa a su alcoba a cargar batería. Traen su propia luz: no prenden los cuartos, y entre cuartos de su zona van caminando. **Es puro ambiente**: solo avanza mientras la oficina se ve, no toca nada de verdad ni gasta tokens. Si una sesión pide agentes y le toca a uno, suelta todo y se va con ella (`dejarTurno()`). Al abrir la oficina todos regresan al taller. En su ficha sale cuántos arreglos lleva esa noche en ese aparato (`oficina.turno`).
 
 La memoria de a quién le tocó cada droide y cuántos encargos lleva es por aparato (`localStorage` `oficina.droides`). Las pruebas están en `test/droides.test.mjs`.
