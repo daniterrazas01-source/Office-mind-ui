@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.mjs",
+    "revisar": "node tools/revisar.mjs",
+    "comparar": "node tools/comparar.mjs",
     "oficina": "node collector/recolector.mjs --servir",
     "demo": "node collector/recolector.mjs --servir --demo"
   }

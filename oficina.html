@@ -367,25 +367,25 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=104';
-import { estadoDemo } from './src/demo.js?v=104';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=104';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=104';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=104';
-import { nombreDeSesion } from './src/nombres.js?v=104';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=104';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=104';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=104';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=104';
-import { deLaTableta } from './src/dragtree.js?v=104';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=104';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=104';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=104';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=104';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=104';
-import { fuentes } from './src/lecturas.js?v=104';
-import { zonaDe, escogerTarea, AL_ACABAR, AL_DESPERTAR } from './src/mantenimiento.js?v=104';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=104';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=105';
+import { estadoDemo } from './src/demo.js?v=105';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=105';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=105';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=105';
+import { nombreDeSesion } from './src/nombres.js?v=105';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=105';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=105';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=105';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=105';
+import { deLaTableta } from './src/dragtree.js?v=105';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=105';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=105';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=105';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=105';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=105';
+import { fuentes } from './src/lecturas.js?v=105';
+import { zonaDe, escogerTarea, AL_ACABAR, AL_DESPERTAR } from './src/mantenimiento.js?v=105';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=105';
 (() => {
 'use strict';
 
@@ -395,7 +395,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '104';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '105';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -7573,7 +7573,9 @@ function bucle(ms){
 
 /* ?depurar: deja ver por dentro desde la consola (para pruebas) */
 const DEPURAR = new URLSearchParams(location.search).has('depurar'), TIEMPOS = [];
-if (DEPURAR) window.oficinaDepurar = { droide: () => rolo, limpiadores: () => LIMPIADORES, astros: () => ASTROS, droideDe: () => DROIDE_DE, cicloCompacta, pendientesLimpieza, soltarMiga, limpio: () => LIMPIO, migas: () => MIGAS, basuraAhora, SITIOS, panelDroide, RECINTOS, luzEn, lamparas: () => LAMPARAS, sombraDe, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k] };
+if (DEPURAR) window.oficinaDepurar = { droide: () => rolo, limpiadores: () => LIMPIADORES, astros: () => ASTROS, droideDe: () => DROIDE_DE, cicloCompacta, pendientesLimpieza, soltarMiga, limpio: () => LIMPIO, migas: () => MIGAS, basuraAhora, SITIOS, panelDroide, RECINTOS, luzEn, lamparas: () => LAMPARAS, sombraDe, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k],
+  // para las revisiones de test/navegador
+  fallas: () => [...FALLAS], LUGARES, OCUPA, AREAS, ESTACIONES, ENTRADA, FILA, ALA, T, caminable, buscarCamino, trabajandoEn, ocupadoLugar, enDiseno, suenaAlarma, enAlcoba, haceDroide, fichaAgente, vista: () => vista, escala: () => escala };
 
 /* ---------- Arranque ---------- */
 construirMuebles();

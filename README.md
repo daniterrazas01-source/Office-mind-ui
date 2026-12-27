@@ -16,7 +16,7 @@ Solo muestra; no edita nada.
 | **Página web / app** (la que se usa) | https://daniterrazas01-source.github.io/Office-mind-ui/ | Lo que publican la laptop de Calleros y la tableta, igual que la oficina anterior. Se instala como app: en Chrome, menú ⋮ → *Instalar app* (iPhone: Compartir → *Agregar a inicio*). |
 | **En la compu** | `iniciar_oficina.bat`, o `node collector/recolector.mjs --servir` y abrir `http://localhost:8765/oficina.html` | Las sesiones de Claude Code de esa computadora. |
 
-Datos de ejemplo: agrega `?demo` (o `#demo`) al final de la dirección. Pruebas: `npm test`. Solo necesita Node 18 o más nuevo.
+Datos de ejemplo: agrega `?demo` (o `#demo`) al final de la dirección. Pruebas: `npm test` (solo necesita Node 18 o más nuevo) y `npm run revisar`, la revisión completa (ver «Revisar antes de publicar»).
 
 Para volver a publicar: la página web sale de la rama `gh-pages`; el Artifact se arma con `node tools/armar_artefacto.mjs`.
 
@@ -358,6 +358,23 @@ El Artifact muestra solas las sesiones de Claude Code en la nube y las de Remote
 
 ## Subir una versión nueva
 
+### Revisar antes de publicar
+
+`npm run revisar` (menos de un minuto; usa Playwright) hace todo esto y termina con «Todo bien» o «NO PUBLICAR»:
+
+| Revisión | Qué cuida |
+|---|---|
+| `test/*.test.mjs` | Las piezas sueltas de `src/` |
+| `test/navegador/basico` | A todos los lugares se puede llegar; cada quien está en el cuarto de lo que hace; una sesión llega, pide agentes y se va; con el cuarto lleno todos caben |
+| `test/navegador/senal` | Mala señal, regresar de otra app y abrir con lo último que se supo: nadie desaparece |
+| `test/navegador/noche` | Quién duerme y en qué cama, la alarma y el turno de los droides, cerrar y abrir |
+| `test/navegador/revoltijo` | Sesiones y agentes al azar: nadie trabaja escondido, ninguna pantalla prendida sin nadie, nadie atorado, ningún dibujo que falle |
+| `test/navegador/pantallas` | Menús, fichas y vistas en teléfono, tablet y compu; la copia de un solo archivo |
+| `test/navegador/actualizacion` | Pasar de una versión a la siguiente |
+| `tools/comparar.mjs` | **Qué cuartos cambiaron** contra lo último guardado, de día y de noche, con fotos de antes y después en `dist/comparar/` |
+
+La oficina se abre con datos de mentira y un reloj propio (`test/navegador/_oficina.mjs`), así minutos enteros se prueban en segundos y siempre igual. `node tools/publicar.mjs` revisa todo y solo si pasa lo sube y espera a que GitHub lo publique.
+
 Antes de publicar cualquier cambio de `oficina.html`, `src/` o `config/`: `node tools/version.mjs`. Sube el número en `sw.js`,
 en los `import` y en `VERSION` (la prueba `version.test.mjs` revisa que digan lo mismo).
 
@@ -365,8 +382,8 @@ Por qué: GitHub deja que el navegador reuse un archivo hasta 10 minutos. Sin el
 un archivo viejo de `src/` y la oficina se quedaba en «Conectando…», con los letreros pero sin dibujo. Con `?v=` cada versión
 pide sus propios archivos y no se mezclan.
 
-- `src/lecturas.js`: cada dirección de datos va por su cuenta; una lenta o caída no detiene la entrada. Las noticias se piden cada minuto.
+- `src/lecturas.js`: cada dirección de datos va por su cuenta; una lenta o caída no detiene la entrada. Las noticias se piden cada 5 minutos.
 - Si una parte de la oficina falla (un droide, las luces…), lo demás se sigue viendo y conectando.
 - Si de plano no arranca, vuelve a bajar todo sola una vez; si ni así, arriba sale «Toca aquí para reintentar».
-- Con mala señal, a los 2.5 s abre lo guardado; sin internet también abre.
+- Abre siempre con lo guardado, con mala señal o sin internet; la versión nueva se baja por detrás y se estrena sola.
 - En la ficha del globo («Conexión de la oficina») dice qué versión estás viendo.
