@@ -16,7 +16,7 @@ class Reloj {
 }
 
 /** Una computadora del carro, que habla ISO-TP de verdad: pide permiso, parte los mensajes y se cansa de esperar. */
-class Computadora {
+export class Computadora {
   constructor(red, m) { this.red = red; this.m = m; this.paquetes = new Map(); this.horario = []; this.ext = m.sub != null ? [m.subRx ?? m.sub] : []; }
   /** b: datos de la trama, ya sin la subdirección. */
   llega(b, general) {
