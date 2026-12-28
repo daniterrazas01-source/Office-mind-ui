@@ -171,7 +171,7 @@ La **compactadora** (`dibujarCompactadora()`, `cicloCompacta()`) es una sola par
 - **Patrulla** pasillos y cuartos (menos el Cuarto de Agentes), pita (notitas ♪) y escanea; a veces revisa sus refacciones en la mesa.
 - **Limpia** tres veces al día: 10:00 a.m., 3:00 p.m. y media hora antes de cerrar (`rondas()`); si nadie tenía la oficina abierta a esa hora, lo hace en cuanto alguien la abra. Aspira la basura y la lleva a la compactadora del Taller 1. Le tocan los avisos de la oficina con más de 4 días y los envíos sueltos con más de 3 (`basura()`); los resúmenes viejos del Almacén, las noticias pasadas y las terminales son de R2-D2 y MSE-6 (abajo). **Nunca tira** lo que menciona un proyecto protegido (de inicio Drag Tree, Calleros y Cerebro Delta; se cambian en su panel). A quién va dirigido un envío (`para`, `de`) no cuenta como mención: antes, como casi todo resumen lleva un envío a «calleros» o «cerebro delta», que también son cuartos, todo salía protegido y el Almacén nunca se vaciaba.
 - Lo que tira va a la **papelera** (colección `papelera`, con los datos completos): se puede **rescatar** 7 días desde su panel (y ya no lo vuelve a tirar, `perdonados`); después la compactadora lo borra para siempre en su siguiente ronda.
-- **Se recarga** en su base cuando baja de 25 % de batería; a la **1:00 p.m.** pasa 10 minutos en la máquina de reparación; **de noche hiberna** en su base (lente apagada, zZ).
+- **Su batería es de verdad** (ver «La batería de los droides»): cuando baja de 25 % se va a su base y carga hasta llenarse; a la **1:00 p.m.** pasa 10 minutos en la máquina de reparación; **de noche hiberna** en su base (lente apagada, zZ). Si otro droide se queda sin pila a medio camino, va y le pasa de la suya.
 
 Su panel (tocar a BB-8, su base, la compactadora o la máquina) muestra qué hace, lo que va a recoger, «Mandarlo a limpiar ahora», los proyectos protegidos y la papelera. Su configuración va en el documento `oficina/droide` (`protegidos`, `ultimaLimpieza`, `perdonados`, `bitacora`). En la página web (sin base) lo que recoge solo se esconde en ese aparato; se tira de verdad cuando la oficina se abre en Claude. `?depurar` deja ver por dentro desde la consola (`window.oficinaDepurar`).
 
@@ -192,6 +192,16 @@ Viven en el **Taller 1**, apagados en un **rack** con una bahía para cada uno (
 - **Es por aparato**: la memoria está en `localStorage` (`oficina.limpieza`). La página web no puede borrar de `monitos.json` (rama `datos`), que guarda los últimos 30 resúmenes de cada monito.
 
 Sus reglas puras están en `src/limpieza.js` (con pruebas). Su panel (tocar al droide, el rack o la tarima) dice qué le falta, cuánto trabajo es, sus últimas vueltas y trae «Mandarlo a una vuelta ahora».
+
+### La batería de los droides
+
+Las reglas están en `src/bateria.js` (con pruebas); la página solo mueve y dibuja (sección «La batería de los droides» de `oficina.html`).
+
+- **Baja con lo que hacen** (`GASTA`: andar, llevar cosas, soldar…) y **sube solo donde cargan**: BB-8 en su base, R2-D2 y MSE-6 en su rack, los del Taller 2 en su alcoba. Rápido hasta 80 % y despacio al final. Cada droide tiene su batería (`BATERIA`): cuánto dura, en cuánto carga y su carácter (Chopper es terco, C-3PO se va antes, MSE-6 a veces sale sin que le alcance).
+- **Se organizan por ella:** los de limpieza no salen si no les alcanza para ir y regresar (van aprendiendo cuánto gastan en una vuelta); a una sesión se manda primero a los que traen buena pila; el que ayuda a una sesión no la deja, se enchufa ahí mismo.
+- **Sin pila** se apagan donde estén y BB-8 va a pasarles corriente; si no puede llegar, a los 100 segundos prenden con la reserva.
+- **Sigue corriendo con la oficina cerrada** (`mientrasNoSeVe`), se guarda en cada aparato (`oficina.baterias`) y no gasta tokens. De un día a otro amanecen llenos.
+- Se ve en el gafete cuando andan fuera, en su panel y en «Baterías · Droides» (tocar la batería de cualquiera).
 
 ### Taller 2: los droides agentes
 
@@ -219,7 +229,7 @@ Con la oficina cerrada, los droides del Taller 2 que estén libres le dan manten
 
 **Se despiertan cuando alguien entra.** De noche los encuentras dormidos en su alcoba: suena la alarma en el Taller 2 (luz roja que da vueltas y el holograma avisando «LLEGO ALGUIEN · A SUS PUESTOS», `tocarAlarma()`, `dibujarAlarma()`), se despiertan uno por uno y salen por su terminal, por el periférico, cada quien a su zona. Si no se está viendo ese cuarto, abajo puede salir el botón «Alarma en el Taller 2 · Ver»: se prende o se apaga en el menú del horario, en cada aparato (`oficina.botonAlarma`; si no se ha escogido, en el teléfono no sale y en tablet y compu sí). Si se deja de ver la oficina más de dos minutos se regresan a dormir y, al volver, otra vez la alarma. Si la oficina cierra mientras la estás viendo, pasa lo mismo con «TURNO DE NOCHE».
 
-Algo empieza a fallar (sale un aviso amarillo; si es un foco, parpadea), el droide va, lo repara con su herramienta (soldar, cambiar un foco, escanear, limpiar, sacudir, enchufarse o apretar) y queda con palomita verde. Cuando cambia un foco se prende el cuarto un momento para probarlo. Cada seis cosas regresa a su alcoba a cargar batería. Traen su propia luz: no prenden los cuartos, y entre cuartos de su zona van caminando. **Es puro ambiente**: solo avanza mientras la oficina se ve, no toca nada de verdad ni gasta tokens. Si una sesión pide agentes y le toca a uno, suelta todo y se va con ella (`dejarTurno()`). Al abrir la oficina todos regresan al taller. En su ficha sale cuántos arreglos lleva esa noche en ese aparato (`oficina.turno`).
+Algo empieza a fallar (sale un aviso amarillo; si es un foco, parpadea), el droide va, lo repara con su herramienta (soldar, cambiar un foco, escanear, limpiar, sacudir, enchufarse o apretar) y queda con palomita verde. Cuando cambia un foco se prende el cuarto un momento para probarlo. Cuando le baja la pila regresa a su alcoba a cargarla y luego vuelve a su turno. Traen su propia luz: no prenden los cuartos, y entre cuartos de su zona van caminando. **Es puro ambiente**: solo avanza mientras la oficina se ve, no toca nada de verdad ni gasta tokens. Si una sesión pide agentes y le toca a uno, suelta todo y se va con ella (`dejarTurno()`). Al abrir la oficina todos regresan al taller. En su ficha sale cuántos arreglos lleva esa noche en ese aparato (`oficina.turno`).
 
 La memoria de a quién le tocó cada droide y cuántos encargos lleva es por aparato (`localStorage` `oficina.droides`). Las pruebas están en `test/droides.test.mjs`.
 
@@ -368,6 +378,7 @@ El Artifact muestra solas las sesiones de Claude Code en la nube y las de Remote
 | `test/navegador/basico` | A todos los lugares se puede llegar; cada quien está en el cuarto de lo que hace; una sesión llega, pide agentes y se va; con el cuarto lleno todos caben |
 | `test/navegador/senal` | Mala señal, regresar de otra app y abrir con lo último que se supo: nadie desaparece |
 | `test/navegador/noche` | Quién duerme y en qué cama, la alarma y el turno de los droides, cerrar y abrir |
+| `test/navegador/bateria`, `bateria-casos` | La batería de los droides: se mueve, se guarda, van a cargar, se ayudan y aguanta una memoria dañada |
 | `test/navegador/revoltijo` | Sesiones y agentes al azar: nadie trabaja escondido, ninguna pantalla prendida sin nadie, nadie atorado, ningún dibujo que falle |
 | `test/navegador/pantallas` | Menús, fichas y vistas en teléfono, tablet y compu; la copia de un solo archivo |
 | `test/navegador/actualizacion` | Pasar de una versión a la siguiente |
