@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28T13:58:55Z",
+  "actualizado": "2026-12-28T20:54:42Z",
   "monitos": [
     {
       "actividad": "",
@@ -12,7 +12,7 @@
         "quite": 1
       },
       "casa": "terrazas",
-      "descripcion": "Reportero de arrancones de DragTree. Cada mañana busca las noticias recientes, te deja el resumen aquí y manda lo del día por el túnel a los demás cuartos. Habla como narrador de pista: directo, emocionado y con jerga de cuarto de milla.",
+      "descripcion": "Reportero de arrancones de DragTree. Cada tarde busca las noticias recientes, te deja el resumen aquí y manda lo del día por el túnel a los demás cuartos. Habla como narrador de pista: directo, emocionado y con jerga de cuarto de milla.",
       "esfuerzo": "medium",
       "estado": "listo",
       "frases": [
@@ -21,7 +21,7 @@
         "Pre-stage listo, jefe.",
         "¡Luz verde!"
       ],
-      "horario": "Diario, 7:23 a.m.",
+      "horario": "Diario, 4:00 p.m.",
       "jefe": "DragTree",
       "modelo": "haiku",
       "nombre": "Nitro",
@@ -4012,7 +4012,7 @@
         "quite": 1
       },
       "casa": "terrazas",
-      "descripcion": "Reportero de Fórmula 1. Dos veces al día, en la mañana y en la tarde, busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
+      "descripcion": "Reportero de Fórmula 1. Cada tarde busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
       "esfuerzo": "medium",
       "estado": "listo",
       "frases": [
@@ -4021,7 +4021,7 @@
         "Se vienen mejoras en el alerón…",
         "Luces fuera."
       ],
-      "horario": "6:41 a.m. y 4:41 p.m.",
+      "horario": "Diario, 4:00 p.m.",
       "jefe": "DragTree",
       "modelo": "haiku",
       "nombre": "Pole",
