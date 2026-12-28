@@ -71,6 +71,7 @@ export function aplicarReglas(config = {}, datos = {}, ahora = Date.now()) {
     // `clave` fija el id del monito (los supervisores elegidos en la página usan el id de su sesión)
     const fijo = { id: sup.clave || idSupervisor(sup), nombre: sup.nombre, rol: 'supervisor' };
     if (sup.aspecto) fijo.aspecto = sup.aspecto;
+    if (sup.hilos) fijo.hilos = sup.hilos;                       // los hilos de ese proyecto lo tienen de jefe (src/deltrack.js)
     if (sesion) {
       agentes.push({ ...sesion, ...fijo, sesion_id: sesion.id, sesion_nombre: sesion.titulo || sesion.nombre, sesiones_extra: suyas.length - 1 });
     } else {

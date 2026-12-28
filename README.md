@@ -79,6 +79,12 @@ El monito vive en la **Oficina Calleros**, con o sin sesión abierta. **Supervis
 
 Una sesión borrada que siga saliendo se esconde poniendo su id en `ocultas` (`config/oficina.json`).
 
+### DelTrack: el coordinador de un proyecto y sus hilos
+
+**DelTrack** es un supervisor (★, nunca se va) que representa al coordinador del proyecto DelTrack. No tiene sesión que avise: lo que hace sale de sus **hilos** y del reloj, así que no gasta tokens. Con hilos trabajando coordina desde la Oficina Terrazas y va diciendo en qué anda cada uno; sin hilos la frecuenta (seis de cada diez ratos) y el resto pasea por el Centro de Pensado, el Escritorio, la Sala de Juntas o Descanso. No vive ahí: el de casa es DragTree.
+
+Cada hilo es un monito visitante con el nombre de su tarea, y en su ficha su jefe es DelTrack. El aviso (`relevo/oficina_aviso.py`) lo marca con `proyecto: "DelTrack"` cuando le llega un mensaje del proyecto o cuando el hilo lo dice con `--tema … --proyecto DelTrack`. Los de Drag Tree siguen siendo de DragTree. Para otro proyecto: su nombre en `CON_JEFE` (el aviso) y un supervisor con `"hilos"` en `config/oficina.json`. Las reglas están en `src/deltrack.js`.
+
 ### Follow: seguir a un monito
 
 **Su equipo, en organigrama.** Al tocar un monito, su ficha trae arriba a su jefe (si tiene), en medio a él y abajo a los que trabajan para él: los agentes que está usando, sus ayudantes y, si supervisa, sus sesiones con los suyos (`src/organigrama.js`, `jefeDe()`, `pintarEquipo()`). Cada tarjeta lleva su retrato vivo y lo que hace, y abre la ficha de ese monito. Se rearma solo conforme entran y salen.

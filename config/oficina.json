@@ -20,6 +20,16 @@
       "dispositivo": "tableta-android",
       "equipo": "Terrazas — Laptop",
       "persona": "Alberto Terrazas"
+    },
+    {
+      "nombre": "DelTrack",
+      "id": "ses-deltrack",
+      "hilos": "DelTrack",
+      "modelo": "opus",
+      "aspecto": "bufanda",
+      "dispositivo": "nube",
+      "equipo": "Proyecto DelTrack",
+      "persona": "Terrazas"
     }
   ]
 }

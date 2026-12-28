@@ -54,7 +54,8 @@ def config():
         "url": (os.environ.get("OFICINA_RELEVO_URL") or c.get("url") or "").rstrip("/"),
         "llave": os.environ.get("OFICINA_RELEVO_LLAVE") or c.get("llave") or "",
         "equipo": os.environ.get("OFICINA_EQUIPO") or c.get("equipo") or "",
-        "dispositivo": os.environ.get("OFICINA_DISPOSITIVO") or c.get("dispositivo") or ("nube" if os.environ.get("CLAUDE_CODE_REMOTE_SDK_URL") else "laptop"),
+        "dispositivo": os.environ.get("OFICINA_DISPOSITIVO") or c.get("dispositivo") or (
+            "nube" if os.environ.get("CLAUDE_CODE_REMOTE_SDK_URL") or os.environ.get("CLAUDE_CODE_REMOTE") == "true" else "laptop"),  # los hilos de un proyecto solo traen la segunda
     }
 
 
@@ -161,6 +162,28 @@ PEDIR_TEMA = ("Oficina virtual del usuario: el monito de esta conversación llev
               "trata, corre: python3 ~/.claude/oficina_aviso.py --tema \"TEMA\" (de 2 a 4 palabras en español, p. ej. \"Tarea de "
               "álgebra\"). Sale en una página pública: sin datos personales. Si luego cambia el tema principal, córrelo otra vez. "
               "No hace falta comentarlo.")
+
+
+# Proyectos cuyo coordinador tiene monito jefe en la oficina (config/oficina.json, "hilos"). Solo de estos sale el nombre.
+CON_JEFE = ("DelTrack",)
+PEDIR_PROYECTO = " Si esta conversación es un hilo de un proyecto, agrega al final --proyecto \"NOMBRE DEL PROYECTO\"."
+DESPERTAR = re.compile(r'<wake reason="[^"]*"[^>]*>\s*<project id="chan_\w+" name="([^"]+)"')
+
+
+def proyecto_con_jefe(nombre):
+    return next((p for p in CON_JEFE if p.lower() == str(nombre or "").strip().lower()), None)
+
+
+def archivo_hilo(sesion):
+    return archivo_tema(sesion).replace("oficina_tema_", "oficina_hilo_")
+
+
+def leer_hilo(sesion):
+    try:
+        with open(archivo_hilo(sesion), encoding="utf-8") as f:
+            return proyecto_con_jefe(f.read())
+    except Exception:
+        return None
 
 
 def archivo_tema(sesion):
@@ -376,8 +399,12 @@ def main():
             archivo = {"nombre": nombre, "tipo": "creado" if tool == "Write" else "editado"}
     elif ev == "UserPromptSubmit":
         actividad, g["ultra"] = "Leyendo el mensaje", False
-        if not g.get("primer") and str(d.get("prompt") or "").strip():
-            g["primer"] = corto(sin_saludo(d.get("prompt")), 5, 40)  # por si la sesión no tiene título: sus primeras palabras
+        texto = str(d.get("prompt") or "").strip()
+        despierta = DESPERTAR.search(texto)  # un hilo de proyecto: cada mensaje le llega diciendo de qué proyecto es
+        if despierta and proyecto_con_jefe(despierta.group(1)):
+            g["hilo"] = proyecto_con_jefe(despierta.group(1))
+        if not g.get("primer") and texto and not (texto.startswith("<") or texto.startswith("A message from this project")):
+            g["primer"] = corto(sin_saludo(texto), 5, 40)  # por si la sesión no tiene título: sus primeras palabras
     elif fondo:
         area, actividad, urgente = fondo[0], fondo[1], True
     elif ev in ("Stop", "SessionStart", "SessionEnd") or (ev == "Notification" and d.get("notification_type") == "idle_prompt"):
@@ -411,7 +438,8 @@ def main():
     if c["dispositivo"] == "nube" and not (tema or fija or de_ayudante or g.get("titulo")) and (
             g.get("pedido", 0) < 2 if ev == "UserPromptSubmit" else ev == "PreToolUse" and not g.get("pedido")):
         g["pedido"] = g.get("pedido", 0) + 1
-        print(json.dumps({"hookSpecificOutput": {"hookEventName": ev, "additionalContext": PEDIR_TEMA}}, ensure_ascii=False))
+        pedir = PEDIR_TEMA + (PEDIR_PROYECTO if os.environ.get("CLAUDE_CODE_PROJECTS_SESSION") and not g.get("hilo") else "")
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": ev, "additionalContext": pedir}}, ensure_ascii=False))
 
     if not urgente and time.time() - g.get("enviado", 0) < CADA:
         with open(guarda, "w", encoding="utf-8") as f:
@@ -422,7 +450,11 @@ def main():
     carpeta = os.path.basename(str(d.get("cwd") or "").replace("\\", "/"))
     if carpeta.lower() in ("user", "root", "home", "workspace", "tmp", ""):
         carpeta = ""  # una sesión sin repositorio en la nube: la carpeta no dice nada
-    nombre = g["titulo"] or tema or carpeta or sin_saludo(g.get("primer")) or "Sesión nueva"
+    hilo = None if fija else leer_hilo(d.get("session_id")) or g.get("hilo")
+    # A un hilo la carpeta no le sirve de nombre (todos abren el mismo repositorio); su "proyecto" dice quién es su jefe
+    nombre = g["titulo"] or tema or ("Hilo nuevo" if hilo else carpeta or sin_saludo(g.get("primer")) or "Sesión nueva")
+    if hilo:
+        carpeta = hilo
     if fija:
         nombre = fija["nombre"]
     if fija.get("privado"):
@@ -456,6 +488,11 @@ if __name__ == "__main__":
         if len(sys.argv) > 2 and sys.argv[1] == "--tema":  # lo corre la propia sesión, con el tema de la conversación
             with open(archivo_tema(os.environ.get("CLAUDE_CODE_SESSION_ID")), "w", encoding="utf-8") as f:
                 f.write(sys.argv[2])
+            if "--proyecto" in sys.argv[3:-1]:
+                jefe = proyecto_con_jefe(sys.argv[sys.argv.index("--proyecto", 3) + 1])
+                if jefe:
+                    with open(archivo_hilo(os.environ.get("CLAUDE_CODE_SESSION_ID")), "w", encoding="utf-8") as f:
+                        f.write(jefe)
             print("Tema guardado.")
         elif len(sys.argv) > 2 and sys.argv[1] == "--monito":
             if hasattr(sys.stdout, "reconfigure"):
