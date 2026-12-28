@@ -198,6 +198,10 @@ textarea.campo{min-height:70px;resize:vertical}
 .nota{white-space:pre-wrap;line-height:1.5;background:#17121d;padding:12px;margin-top:10px;word-break:break-word}
 .nota a,a.enlace{color:#c9a6ff;cursor:pointer;text-decoration:underline}
 .tarjeta{background:#2a2234;padding:10px 12px;margin-bottom:8px;border-left:4px solid var(--naranja)}
+.item.bt{display:flex;align-items:center;gap:14px;border-left:4px solid var(--b,#5dff7a)}
+.btPila{flex:none;position:relative;box-sizing:border-box;width:46px;height:22px;margin-right:5px;border:3px solid #c9d0dc;background:linear-gradient(90deg,var(--b,#5dff7a) var(--n,100%),#17131d var(--n,100%)) 2px 2px/calc(100% - 4px) calc(100% - 4px) no-repeat #17131d}
+.btPila::after{content:"";position:absolute;right:-8px;top:4px;width:5px;height:8px;background:#c9d0dc}
+.bt b{display:block}
 .tarjeta b{display:block;margin-bottom:2px}
 .tarjeta div{font-size:13px;color:#d9cdbb;margin-top:3px}
 .tarjeta i{font-style:normal;color:var(--tenue)}
@@ -385,6 +389,7 @@ import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompact
 import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=105';
 import { fuentes } from './src/lecturas.js?v=105';
 import { zonaDe, escogerTarea, AL_ACABAR, AL_DESPERTAR } from './src/mantenimiento.js?v=105';
+import { BATERIA, DICE_BATERIA, BAJA, AHORRO, LLENA, CON_ESTO, SE_ENCHUFA, SE_DESENCHUFA, avanzar, faltaPara, leQueda, enPalabras, colorBateria, pasoConBateria, leAlcanza, tocaCargar, ordenParaTrabajar, mientrasNoSeVe, trasVueltas, aprende, leerGuardado } from './src/bateria.js?v=105';
 import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=105';
 (() => {
 'use strict';
@@ -1483,17 +1488,17 @@ function tallerDeDroides(){
     R(x + 20, 1436, 7, 6, K); R(x + 21, 1437, 5, 5, llama ? (ambar ? '#ffd34d' : '#ff8f3a') : '#5a3a20'); R(x + 22, 1437, 1, 2, llama ? '#ffffff' : '#7a5a38');
     for (const a of LIMPIA){
       const cx = BAHIAS[a.clave], q = LIMPIADORES.find(z => z.limpia === a), d = q && q.d, aqui = !!q && q.fase === 'trabajando' && q.lugar === q.bahia;
-      const n = q ? cosasDe(q) : 0, b = d ? d.bateria : 0;
+      const n = q ? cosasDe(q) : 0, b = q ? q.bateria : 0;
       R(cx - 9, 1444, 19, 8, K); R(cx - 8, 1445, 17, 6, '#101a24'); R(cx - 8, 1445, 3, 6, a.color);
       numerito(cx - 3, 1445, Math.min(999, n), n ? '#ffd34d' : '#5dff7a');                                                    // cuánto trae pendiente
       R(cx - 9, 1453, 19, 33, K); R(cx - 8, 1454, 17, 32, '#171b24'); for (let i = 0; i < 4; i++) R(cx - 8, 1459 + i * 7, 17, 1, '#222836');
       let luz = '#2a4a5a';                                                                                                    // la tira de luz de la bahía
       if (aqui && d.estado === 'despertando') luz = Math.floor(t * 5) % 2 ? '#ffd34d' : '#7a4a16';
-      else if (aqui && d.bateria < 99) luz = Math.floor(t * 1.5) % 2 ? '#5dff7a' : '#2fb36b';
+      else if (aqui && b < LLENA) luz = Math.floor(t * 1.5) % 2 ? '#5dff7a' : '#2fb36b';
       else if (aqui) luz = Math.sin(t * 1.2) > 0 ? '#3fb6d6' : '#2a7f99';
       R(cx - 7, 1454, 15, 1, luz);
       if (aqui && d.estado === 'despertando' && Math.floor(t * 5) % 2){ g.globalAlpha = 0.22; R(cx - 8, 1455, 17, 31, '#ffd34d'); g.globalAlpha = 1; }
-      R(cx + 6, 1462, 2, 20, '#0d1016'); { const h = Math.round(b / 100 * 20); R(cx + 6, 1482 - h, 2, h, b < 25 ? '#ff6b5b' : '#5dff7a'); }   // su pila
+      R(cx + 6, 1462, 2, 20, '#0d1016'); { const h = Math.round(b / 100 * 20); R(cx + 6, 1482 - h, 2, h, colorBateria(b)); if (aqui && b < LLENA && h < 20 && Math.floor(t * 3) % 2) R(cx + 6, 1481 - h, 2, 1, '#ffffff'); }   // su pila
     }
   });
   mueble(92 * T + 15, () => {                                          // la orilla de abajo y los seguros que los agarran mientras duermen
@@ -1524,7 +1529,7 @@ function tallerDeDroides(){
   /* La base de carga de BB-8 y el gabinete que le da corriente, con su pila */
   bloquear(11, 97, 11, 98);
   mueble(98 * T, (t) => {                                              // en el piso, debajo del droide
-    const estado = rolo ? rolo.d.estado : '', aqui = enSitio(SITIOS.base), cx = 200;
+    const aqui = enSitio(SITIOS.base), falta = !!rolo && rolo.bateria < LLENA, estado = rolo ? (falta ? 'cargando' : 'hibernando') : '', cx = 200;
     R(cx - 8, 1575, 16, 10, K); R(cx - 7, 1576, 14, 8, '#3a3f4d');
     let c = '#2a3a33';
     if (aqui && estado === 'cargando') c = Math.floor(t * 3) % 2 ? '#5dff7a' : '#2fb36b';
@@ -1532,12 +1537,12 @@ function tallerDeDroides(){
     R(cx - 6, 1577, 12, 6, c); R(cx - 4, 1578, 8, 4, '#2a2e38');
   });
   mueble(98 * T + 15, (t) => {                                         // el gabinete
-    const aqui = enSitio(SITIOS.base), estado = rolo ? rolo.d.estado : '', b = rolo ? rolo.d.bateria : 0, h = Math.round(b / 100 * 14);
+    const aqui = enSitio(SITIOS.base), b = rolo ? rolo.bateria : 0, estado = b < LLENA ? 'cargando' : 'hibernando', h = Math.round(b / 100 * 14);
     R(177, 1546, 15, 40, K); R(178, 1547, 13, 38, '#4a5568'); R(178, 1547, 13, 1, '#6b7890');
     R(182, 1550, 5, 7, '#ffd34d'); R(184, 1550, 3, 3, '#4a5568'); R(182, 1554, 3, 3, '#4a5568');                // rayo
     R(181, 1560, 3, 3, aqui && estado === 'cargando' ? (Math.floor(t * 3) % 2 ? '#5dff7a' : '#1f5a2a') : aqui ? '#3fb6d6' : '#3a3f4d');
     R(186, 1560, 3, 3, '#3a3f4d');
-    R(182, 1565, 5, 2, K); R(180, 1566, 9, 17, K); R(181, 1567, 7, 15, '#12202c'); R(182, 1582 - h - 1, 5, h, b < 25 ? '#ff6b5b' : '#5dff7a'); for (let i = 1; i < 4; i++) R(182, 1567 + i * 4, 5, 1, '#12202c');   // su pila
+    R(182, 1565, 5, 2, K); R(180, 1566, 9, 17, K); R(181, 1567, 7, 15, '#12202c'); R(182, 1582 - h - 1, 5, h, colorBateria(b)); if (aqui && b < LLENA && h < 14 && Math.floor(t * 3) % 2) R(182, 1580 - h, 5, 1, '#ffffff'); for (let i = 1; i < 4; i++) R(182, 1567 + i * 4, 5, 1, '#12202c');   // su pila
   });
   /* Máquina de reparación: dos postes, una viga y un brazo que suelda; el droide entra por abajo */
   bloquear(17, 96, 19, 96); bloquear(17, 97); bloquear(19, 97);
@@ -1564,9 +1569,9 @@ function tallerDeDroides(){
     }
   });
   planta(20, 99);
-  zonaLectura(178, 1441, 47, 49, () => 'Rack de limpieza: ' + (LIMPIADORES.map(a => a.nombre + ', ' + ESTADO_LIMPIA[a.d.estado].toLowerCase()).join(' · ') || 'vacío'), () => panelLimpieza());
+  zonaLectura(178, 1441, 47, 49, () => 'Rack de limpieza: ' + (LIMPIADORES.map(a => `${a.nombre} ${Math.round(a.bateria)}%, ${ESTADO_LIMPIA[a.d.estado].toLowerCase()}`).join(' · ') || 'vacío'), () => panelLimpieza());
   zonaLectura(177, 1490, 62, 48, () => `Compactadora: ${cosasDeHoy()} cosas hoy · ${PAPELERA.length} en la papelera`, () => panelDroide('papelera'));
-  zonaLectura(176, 1544, 34, 44, () => `Base de carga de ${DROIDE.nombre}: ${rolo ? Math.round(rolo.d.bateria) : 0}%`, () => panelDroide());
+  zonaLectura(176, 1544, 34, 44, () => `Base de carga de ${DROIDE.nombre}: ${rolo ? Math.round(rolo.bateria) + '%' + (enSitio(SITIOS.base) ? '' : ', anda fuera') : ''}`, () => panelDroide());
   zonaLectura(217, 1556, 52, 30, () => `Cubos de hoy: ${LIMPIO.hoy.r2.v + LIMPIO.hoy.mse.v}`, () => panelLimpieza());
   zonaLectura(268, 1510, 56, 60, 'Máquina de reparación de droides', () => panelDroide());
 }
@@ -2829,14 +2834,159 @@ function escucharDroide(db){
   }, () => {});
 }
 
+/* ---------- La batería de los droides ----------
+   Es de verdad (reglas en src/bateria.js): baja con lo que cada quien hace y sube solo donde se carga: BB-8 en su base, R2-D2 y MSE-6 en
+   su rack y los del Taller 2 en su alcoba. Sigue corriendo con la oficina cerrada y se guarda en este aparato. El que ayuda a una sesión
+   nunca la deja por eso: se enchufa ahí mismo. Si uno se queda sin pila a medio camino, BB-8 va y le pasa corriente. */
+const RELOJ_BATERIA = { t: 0, seg: 0, guarda: 0 };
+const claveDroide = a => a.astro || (a.limpia ? a.limpia.clave : 'bb8');
+const droidesTodos = () => [rolo, ...LIMPIADORES, ...ASTROS].filter(Boolean);
+const enSuCarga = a => a.fase === 'trabajando' && !!a.lugar && a.lugar === (a.astro ? a.casaDroide : a.limpia ? a.bahia : SITIOS.base);
+const fraseBateria = (a, cual) => { const l = DICE_BATERIA[claveDroide(a)][cual] || ['Bip']; return l[Math.floor(Math.random() * l.length)]; };
+const variaDe = t => 0.88 + hashTexto(new Date(t).toDateString()) * 0.24;   // no todos los días son iguales
+function oficioDe(a){                                                    // en qué anda ahorita, para saber cuánto gasta
+  if (a.caido) return 'nada';
+  if (a.fase !== 'trabajando') return a.viaja ? 'tubo' : a.d && (a.d.lleva || (a.d.carga || []).length) ? 'lleva' : 'anda';
+  if (!a.droide) return a.cable ? 'enchufado' : 'agente';
+  if (enSuCarga(a)) return 'carga';
+  if (a.astro) return a.turno && a.turno.estado === 'hace' ? 'trabaja' : 'quieto';
+  return a.d.estado === 'reparando' ? 'enchufado' : ['aspirando', 'recogiendo', 'tirando'].includes(a.d.estado) ? 'trabaja' : 'quieto';
+}
+const ocupadoBB8 = () => { const d = rolo.d; return ['aspirando', 'tirando', 'ayudando'].includes(d.estado) || d.ronda.length > 0 || !!d.lleva; };
+const modoBateria = a => !a.droide ? (a.cable ? 'enchufado' : 'agente') : a === rolo ? (['cargando', 'hibernando'].includes(a.d.estado) ? 'base' : 'patrulla') : 'carga';
+function prepararBaterias(){                                             // al abrir: con lo guardado; si no hay, como iría un día normal desde que abrió la oficina
+  const ahora = Date.now(), d = new Date(ahora), abre = aMinutos(HORARIO.abre); d.setHours(Math.floor(abre / 60), abre % 60, 0, 0); if (d.getTime() > ahora) d.setDate(d.getDate() - 1);
+  let v = null; try { v = DEMO ? null : JSON.parse(localStorage.getItem('oficina.baterias') || 'null'); } catch (e) {}
+  const g = leerGuardado(v), sirve = g.t > d.getTime() && g.t <= ahora;  // de una noche a otra todos amanecen llenos
+  for (const a of droidesTodos()){
+    const k = claveDroide(a), q = BATERIA[k], x = g.q[k], de = sirve && x ? x : { n: 100, m: a === rolo ? 'patrulla' : 'carga' };
+    a.gasto = x && x.g || q.vuelta || 0;
+    const r = mientrasNoSeVe(q, de, sirve && x ? g.t : d.getTime(), ahora, abierta, variaDe(ahora)); a.bateria = r.n;
+    if (a === rolo) acomodarBB8(r.m);
+    gafeteBateria(a);
+  }
+  RELOJ_BATERIA.t = ahora;
+}
+function guardarBaterias(ahora){
+  RELOJ_BATERIA.guarda = ahora; if (DEMO) return;
+  const q = {}; for (const a of droidesTodos()) q[claveDroide(a)] = { n: Math.round(a.bateria * 10) / 10, m: modoBateria(a), g: a.gasto ? Math.round(a.gasto * 10) / 10 : undefined };
+  try { localStorage.setItem('oficina.baterias', JSON.stringify({ t: ahora, q })); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && RELOJ_BATERIA.t) aSalvo('las baterías', guardarBaterias, Date.now()); });
+function alcanzarBaterias(desde, ahora){                                 // lo que pasó mientras no se veía la oficina
+  const rato = ahora - desde;
+  for (const a of droidesTodos()){
+    if (a.droide && (a === rolo ? ocupadoBB8() || a.d.estado === 'reparando' : !enSuCarga(a) && (a.limpia || rato < SE_DUERMEN))) continue;   // a media tarea: se quedó como estaba
+    const r = mientrasNoSeVe(BATERIA[claveDroide(a)], { n: a.bateria, m: modoBateria(a) }, desde, ahora, abierta, variaDe(ahora)); a.bateria = r.n;
+    if (!a.droide) a.cable = r.m === 'enchufado'; else if (a === rolo && rato > 60000) acomodarBB8(r.m);
+  }
+}
+function pasarBaterias(){
+  const r = RELOJ_BATERIA, ahora = Date.now(), seg = performance.now() / 1000, desde = r.t, pasa = (ahora - desde) / 1000; if (!desde) return;
+  r.t = ahora; if (pasa <= 0) return;
+  if (pasa > 4) alcanzarBaterias(desde, ahora);
+  else for (const a of droidesTodos()){
+    a.bateria = avanzar(a.bateria, oficioDe(a), pasa, BATERIA[claveDroide(a)]);
+    if (!a.droide){                                                      // ayudando a una sesión: nunca se apaga
+      a.bateria = Math.max(5, a.bateria); a.ahorro = 1;
+      if (a.bateria <= SE_ENCHUFA) a.cable = true; else if (a.bateria >= SE_DESENCHUFA) a.cable = false;
+      continue;
+    }
+    a.ahorro = pasoConBateria(a.bateria);
+    if (a.bateria <= 0 && !a.caido){ if (a === rolo || a.bajo || enSuCarga(a) || enTaller2(a.x, a.y)) a.bateria = 1; else seApaga(a, seg); }
+  }
+  if (seg - r.seg < 1) return; r.seg = seg;
+  for (const a of droidesTodos()){ gafeteBateria(a); if (a.caido && seg - a.caido.desde > 100 && rolo.d.ayuda !== a) levantar(a, 12, ''); }   // nadie pudo ir: prende con la reserva
+  refrescarBaterias();
+  if (ahora - r.guarda > 10000) guardarBaterias(ahora);
+}
+function gafeteBateria(a){                                               // su nombre y, cuando anda fuera, cuánta pila trae (en el rack y en las alcobas se ve ahí mismo)
+  if (!a.droide) return;
+  const v = a !== rolo && enSuCarga(a) ? '' : Math.round(a.bateria) + '%'; if (a.pilaPuesta === v) return;
+  a.pilaPuesta = v;
+  const el = a.elNombre; el.innerHTML = '<span class="nom"></span>'; el.firstChild.textContent = a.nombre;
+  if (v){ const p = document.createElement('i'); p.textContent = v; p.style.color = colorBateria(a.bateria); p.style.marginLeft = '.4em'; el.appendChild(p); }
+  el.style.setProperty('--c', a.astro ? DROIDES[a.astro].color : a.limpia ? a.limpia.color : '#e8731a'); a.medirNombre = true;
+}
+/* Se quedó sin pila a medio camino: se apaga donde esté, y BB-8 deja lo que esté haciendo y va a pasarle de la suya */
+function seApaga(a, seg){ a.caido = { desde: seg }; a.fase = 'caido'; if (a.astro) dejarTurno(a); ponerTexto(a, fraseBateria(a, 'ahorro'), true); }
+function levantar(a, n, texto){
+  a.caido = null; a.bateria = Math.max(a.bateria, n);
+  if (a.astro && a.droide) return llevarDroide(a, a.casaDroide, texto);
+  a.fase = a.ruta.length ? 'caminando' : 'trabajando'; ponerTexto(a, texto, true);   // los de limpieza acaban de llevar lo que traían
+}
+const aQuienAyudar = () => rolo.bateria < BAJA + AHORRO ? null : [...LIMPIADORES, ...ASTROS].find(a => a.caido && !a.caido.lejos) || null;
+function irAyudar(c){
+  const de = casillaInicio(c), libre = (x, y) => caminable(x, y) && !PIES.has(y * COLS + x) && MAPA[y][x] !== 'D', p = puestoParaVer({ tx: de.x, ty: de.y }, caminable, libre, 2);
+  const via = p ? buscarCamino(casillaInicio(rolo), { x: p.tx, y: p.ty }, false) : [];
+  if (!p || via.length === 2 && Math.abs(via[0].x - via[1].x) + Math.abs(via[0].y - via[1].y) > 1){ c.caido.lejos = true; return false; }   // no hay por dónde llegar
+  rolo.d.ayuda = c; droideA(sitio(p.tx, p.ty, p.dir, MAPA[p.ty][p.tx] === 'h' ? 'pasillo' : c.areaDestino), 'ayudando', fraseBateria(rolo, 'ayuda'), 20, null, '¡Biip! Voy por ' + c.nombre);
+  return true;
+}
+function pasarCorriente(dt, seg){
+  const d = rolo.d, c = d.ayuda;
+  if (c && c.caido){ c.bateria += dt * 5; rolo.bateria = Math.max(5, rolo.bateria - dt * 2.5); if (c.bateria < 35) return true; levantar(c, 35, fraseBateria(c, 'gracias')); }
+  d.ayuda = null; d.estado = 'paseando'; d.hasta = seg + 3; return false;
+}
+/* Cómo se lee: en su gafete, en su panel (con cuánto le dura o cuánto le falta) y todas juntas */
+function textoBateria(a){
+  const q = BATERIA[claveDroide(a)], n = a.bateria, o = oficioDe(a);
+  if (a.caido) return 'Se quedó sin pila. ' + (rolo && rolo.d.ayuda === a ? 'BB-8 le va a pasar corriente' : 'Espera a que alguien lo ayude');
+  if (o === 'carga') return n >= LLENA ? 'Llena' : 'Cargando · llena en ' + enPalabras(faltaPara(n, LLENA, q));
+  if (o === 'enchufado') return a.droide ? 'Cargando mientras lo revisan' : 'Enchufado: sigue trabajando mientras carga';
+  if (!a.droide) return 'Ayudando a una sesión; se enchufa en ' + enPalabras(Math.max(0, n - SE_ENCHUFA) / (100 - BAJA) * q.dura * 60 / 0.14);
+  return n < AHORRO ? 'Modo ahorro: va despacito a cargar' : n < BAJA ? 'Baja: ya le toca cargar' : 'Le dura ' + enPalabras(leQueda(n, q, a === rolo ? 'patrulla' : 'anda')) + ' más';
+}
+const estiloBateria = a => `--n:${Math.round(a.bateria)}%;--b:${colorBateria(a.bateria)}`;
+const dentroBateria = (a, nombre) => `<i class="btPila" aria-hidden="true"></i><span><b>${nombre ? esc(a.nombre) + ' · ' : ''}${Math.round(a.bateria)}%</b><small>${esc(textoBateria(a))}</small></span>`;
+const htmlBateria = a => `<button class="item bt" data-pila="${esc(a.id)}" data-todas style="${estiloBateria(a)}" title="Ver la batería de todos">${dentroBateria(a)}</button>`;
+function refrescarBaterias(){
+  if (!panel.classList.contains('abierto')) return;
+  for (const el of cuerpo.querySelectorAll('[data-pila]')){ const a = agentes.get(el.dataset.pila), v = a && estiloBateria(a) + textoBateria(a); if (!a || el.dataset.v === v) continue; el.dataset.v = v; el.style.cssText = estiloBateria(a); el.innerHTML = dentroBateria(a, 'monito' in el.dataset); }
+}
+function panelBaterias(){
+  abrirPanel('BATERÍAS · DROIDES', '<p>Cada droide tiene su batería: baja con lo que hace y sube solo cuando se carga, rápido hasta el 80 % y despacio al final. Si no le alcanza para ir y regresar, no sale.</p>'
+    + droidesTodos().map(a => `<button class="item bt" data-pila="${esc(a.id)}" data-monito="${esc(a.id)}" style="${estiloBateria(a)}">${dentroBateria(a, true)}</button>`).join('')
+    + '<p class="meta" style="margin-top:14px">BB-8 se carga en su base, R2-D2 y MSE-6 en su rack y los del Taller 2 en su alcoba. El que ayuda a una sesión no la deja: se enchufa ahí mismo. Si alguien se queda sin pila a medio camino, BB-8 va y le pasa corriente. Sigue corriendo aunque cierres la oficina, se guarda en este aparato y no gasta tokens.</p>');
+}
+cuerpo.addEventListener('click', e => { if (e.target.closest('[data-todas]')) panelBaterias(); });
+function pilita(x, y, n, t = 0, sube = false){                           // una pila chiquita, centrada en x
+  const w = Math.max(1, Math.round(n / 100 * 9)), c = colorBateria(n), s = sube ? Math.floor(t * 7) % 12 : 0;
+  R(x - 7, y, 13, 7, K); R(x + 6, y + 2, 2, 3, K); R(x - 6, y + 1, 11, 5, '#2a303c'); R(x - 5, y + 2, w, 3, c);
+  if (s > w) { g.globalAlpha = 0.45; R(x - 5 + w, y + 2, Math.min(9, s) - w, 3, c); g.globalAlpha = 1; }
+}
+function cableDe(x0, y0, x1, y1, t){                                     // cuelga un poco, y por él corre la corriente
+  const n = Math.max(5, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 1.4)), en = u => [Math.round(x0 + (x1 - x0) * u), Math.round(y0 + (y1 - y0) * u + Math.sin(u * Math.PI) * 4)];
+  for (const [m, c] of [[1, K], [0, '#e8731a']]) for (let i = 0; i <= n; i++){ const [x, y] = en(i / n); R(x - m, y - m, 1 + 2 * m, 1 + 2 * m, c); }
+  for (let i = 0; i < 3; i++){ const [x, y] = en((t * 0.9 + i / 3) % 1); R(x - 1, y - 1, 2, 2, '#ffffff'); }
+}
+function dibujarBaterias(t){                                             // encima de la oscuridad: quién se está cargando, a quién le falta y quién se apagó
+  const v = vista; if (SIN_ANIMAR) t = 1.3;
+  for (const a of droidesTodos()){
+    if (a.bajo || a.x < v.x - 40 || a.x > v.x + v.w + 40 || a.y < v.y - 20 || a.y > v.y + v.h + 60) continue;
+    const x = Math.round(a.x), y = Math.round(a.y), arriba = cabezaDe(a) - 8, habla = a.modo === 'texto';
+    if (a.caido){
+      for (let i = 0; i < 3; i++){ const u = (t * 0.35 + i / 3) % 1; g.globalAlpha = 0.5 * (1 - u); disco(x + Math.round(Math.sin(i * 2 + t) * 3), arriba + 10 - Math.round(u * 14), 1 + Math.round(u * 2), '#b9b2c4'); } g.globalAlpha = 1;
+      if (!habla) pilita(x, arriba, a.bateria, t, a.bateria > 0);
+    } else if (!a.droide){
+      if (!a.cable || a.fase !== 'trabajando') continue;                 // se enchufó donde trabaja
+      const s = a.dir === 'der' ? -1 : 1, px = x + s * 14; cableDe(px, y - 5, x + s * 5, y - 8, t);
+      R(px - 4, y - 9, 8, 9, K); R(px - 3, y - 8, 6, 7, '#e8e2d3'); R(px - 1, y - 7, 2, 3, '#e8731a'); R(px - 1, y - 3, 2, 1, Math.floor(t * 3) % 2 ? '#5dff7a' : '#1f5a2a'); pilita(px + (s > 0 ? 0 : 1), y - 18, a.bateria, t, true);
+    } else if (enSuCarga(a)){ if (a.astro && a.bateria < LLENA && !habla) pilita(x, arriba, a.bateria, t, true); }
+    else if (a.bateria < BAJA && !habla && Math.floor(t * 2.5) % 3) pilita(x, arriba, a.bateria);
+  }
+  const c = rolo && rolo.d.ayuda; if (!c || !c.caido || rolo.d.estado !== 'ayudando' || rolo.fase !== 'trabajando') return;
+  cableDe(Math.round(rolo.x), Math.round(rolo.y) - 9, Math.round(c.x), Math.round(c.y) - 9, t); chispas(Math.round(c.x), Math.round(c.y) - 10, t, c.semilla, 0.6);
+}
+
 /* ---------- El droide: BB-8, una unidad rodante ----------
    Rueda por toda la oficina como cualquier droide: patrulla, escanea, pita. Tres veces al día (10 a.m., 3 p.m. y
    media hora antes de cerrar) recoge la basura vieja de la Sala de Noticias y del Almacén y la lleva a la
-   compactadora del Taller. Se recarga cuando le baja la batería, a la 1 p.m. pasa a mantenimiento, y de noche
-   hiberna en su base. */
+   compactadora del Taller. Cuando le baja la batería se va a su base a cargar, a la 1 p.m. pasa a mantenimiento, y de noche
+   hiberna ahí mismo. Si otro droide se queda sin pila, va y le pasa de la suya. */
 const minutosDelDia = t => { const d = new Date(t); return d.getHours() * 60 + d.getMinutes(); };
 const FRASES_DROIDE = ['Bip-bup ♪', 'Patrullando la oficina', 'Escaneando… todo en orden', 'Bzzt… ¿y esto?', '♪ biri-bip', 'Revisando los pasillos', 'Bip. Sin basura por aquí', 'Midiendo el polvo… bip', '¡Bip-bip! Hola'];
-const ESTADO_DROIDE = { hibernando: 'Hibernando', cargando: 'Cargando', paseando: 'Patrullando', aspirando: 'Limpiando', tirando: 'Compactando', reparando: 'En mantenimiento' };
+const ESTADO_DROIDE = { hibernando: 'Hibernando', cargando: 'Cargando', paseando: 'Patrullando', aspirando: 'Limpiando', tirando: 'Compactando', reparando: 'En mantenimiento', ayudando: 'Pasándole corriente a otro droide' };
 const VISITA_DROIDE = ['biblioteca', 'escritorio', 'internet', 'sala de juntas', 'descanso', 'calleros', 'cerebro delta', 'centro de pensado', 'noticias', 'terrazas', 'taller'];
 function sitio(tx, ty, dir, area){ return { droide: true, area, idx: -1, tx, ty, x: tx * T + 8, y: ty * T + 13, dir, sentado: false, silla: null }; }
 function crearDroide(){
@@ -2846,40 +2996,47 @@ function crearDroide(){
   SITIOS.almacen = Object.assign(sitio(ALA + 29, FILA(56), 'abajo', 'almacen'), { pila: { x: OX + PILAS.almacen.x, y: PY(PILAS.almacen.y) } });
   rolo = crearAgente(DROIDE.id, { nombre: DROIDE.nombre, aspecto: 'normal' });
   Object.assign(rolo, { droide: true, rol: 'droide', vel: 1.35, estadoTxt: 'droide', modelo: null, nombre: DROIDE.nombre });
-  rolo.d = { estado: abierta(Date.now()) ? 'cargando' : 'hibernando', bateria: 55 + Math.round(hashTexto(new Date().toDateString()) * 40), hasta: 0, quieto: 4,
-             ronda: [], lleva: 0, cuarto: null, mantHoy: '', gafete: '', viaje: 1, llego: 1, forzar: false, aspira: 0, recogio: 0 };
+  rolo.bateria = 100;                                                     // cuánta trae de verdad lo pone prepararBaterias()
+  rolo.d = { estado: abierta(Date.now()) ? 'cargando' : 'hibernando', hasta: 0, quieto: 4, ronda: [], lleva: 0, cuarto: null, mantHoy: '', viaje: 1, llego: 1, forzar: false, aspira: 0, recogio: 0, ayuda: null, lleno: false };
   agentes.set(rolo.id, rolo);
   rolo.lugar = SITIOS.base; rolo.x = SITIOS.base.x; rolo.y = SITIOS.base.y; rolo.dir = 'abajo'; rolo.fase = 'trabajando'; rolo.areaDestino = 'taller';
   rolo.d.hasta = performance.now() / 1000 + 4;
   ponerTexto(rolo, rolo.d.estado === 'cargando' ? 'Cargando batería' : 'Hibernando… zZ', false);
   rolo.textoPendiente = rolo.elTexto.textContent;
-  gafeteDroide();
 }
-function gafeteDroide(){   // el gafete del droide: solo su nombre y su pila
-  const d = rolo.d, b = Math.round(d.bateria), clave = String(b);
-  if (d.gafete === clave) return;
-  d.gafete = clave;
-  const el = rolo.elNombre; el.innerHTML = '<span class="nom"></span>'; el.firstChild.textContent = DROIDE.nombre;
-  const p = document.createElement('i'); p.textContent = b + '%'; p.style.color = b < 25 ? '#ff6b5b' : '#5dff7a'; p.style.marginLeft = '.4em'; el.appendChild(p);
-  el.style.setProperty('--c', '#e8731a');
-  rolo.medirNombre = true;
+/* Al abrir la oficina, o al regresar a ella después de un rato: BB-8 sale donde andaría a esa hora, rodando por ahí o en su base */
+function acomodarBB8(m){
+  const d = rolo.d, base = m === 'base', s = base ? SITIOS.base : destinoDePaseo(), abre = abierta(Date.now());
+  liberar(rolo);
+  Object.assign(rolo, { lugar: s, areaDestino: s.area, x: s.x, y: s.y, dir: s.dir, ruta: [], bajo: false, fase: 'trabajando', textoPendiente: '' });
+  Object.assign(d, { estado: base ? (abre ? 'cargando' : 'hibernando') : 'paseando', cuarto: null, lleno: false, llego: d.viaje, hasta: performance.now() / 1000 + (base ? 1 : entre(3, 8)) });
+  dice(rolo, base ? (abre ? 'Cargando batería' : 'Hibernando… zZ') : FRASES_DROIDE[Math.floor(Math.random() * FRASES_DROIDE.length)], false);
 }
-function droideA(s, estado, texto, quieto, cuarto){   // manda al droide a un sitio; al llegar dice `texto` y se queda `quieto` segundos
+function destinoDePaseo(){
+  const r = Math.random();
+  if (r < 0.15) return SITIOS.banco;
+  if (r < 0.55 && PUNTOS_PASEO.length){ const [tx, ty, dir] = PUNTOS_PASEO[Math.floor(Math.random() * PUNTOS_PASEO.length)]; return sitio(tx, ty, dir, 'pasillo'); }
+  const area = VISITA_DROIDE[Math.floor(Math.random() * VISITA_DROIDE.length)], cands = CANDIDATOS[area] || [], c = cands[Math.floor(Math.random() * Math.min(cands.length, 8))];
+  return c ? sitio(c.tx, c.ty, ['abajo', 'izq', 'der'][Math.floor(Math.random() * 3)], area) : SITIOS.banco;
+}
+function droideA(s, estado, texto, quieto, cuarto, voy){   // manda al droide a un sitio (diciendo `voy`); al llegar dice `texto` y se queda `quieto` segundos
   const d = rolo.d, inicio = casillaInicio(rolo);
   liberar(rolo);
   rolo.lugar = s; rolo.areaDestino = s.area; rolo.textoPendiente = texto;
-  d.estado = estado; d.quieto = quieto; d.cuarto = cuarto || null; d.viaje++; d.gafete = '';
+  d.estado = estado; d.quieto = quieto; d.cuarto = cuarto || null; d.viaje++; d.lleno = false;
   rolo.ruta = construirRuta(rolo, inicio, s);
-  if (rolo.ruta.length){ rolo.fase = 'caminando'; ponerPuntos(rolo); } else { rolo.fase = 'trabajando'; ponerTexto(rolo, texto, true); }
+  if (rolo.ruta.length){ rolo.fase = 'caminando'; if (voy) ponerTexto(rolo, voy, true); else ponerPuntos(rolo); } else { rolo.fase = 'trabajando'; ponerTexto(rolo, texto, true); }
 }
 const quiereLimpiar = ahora => rolo.d.forzar || (abierta(ahora) && tocaLimpiar(ahora, HORARIO, DROIDE_CFG.ultimaLimpieza, basuraAhora().noticias.length + basuraAhora().almacen.length > 0, minutosDelDia));
 function urgente(ahora){
-  const d = rolo.d, ocupado = d.estado === 'aspirando' || d.estado === 'tirando' || d.ronda.length || d.lleva;
-  if (ocupado) return false;
-  if (d.forzar) return true;
+  const d = rolo.d, n = rolo.bateria;
+  if (ocupadoBB8()) return false;
+  if (d.estado !== 'reparando' && aQuienAyudar()) return true;          // alguien se quedó sin pila
+  if (d.forzar) return n >= BAJA || d.estado !== 'cargando';            // sin pila, primero carga
   if (!abierta(ahora)) return d.estado !== 'hibernando';
   if (d.estado === 'hibernando') return true;                           // ya abrió: a despertar
-  if (d.estado === 'paseando') return quiereLimpiar(ahora) || d.bateria < 15 || (enMantenimiento(ahora, minutosDelDia) && d.mantHoy !== new Date(ahora).toDateString());
+  if (d.estado === 'cargando') return n >= CON_ESTO && quiereLimpiar(ahora);
+  if (d.estado === 'paseando') return quiereLimpiar(ahora) && n >= BAJA || n < 15 || (enMantenimiento(ahora, minutosDelDia) && d.mantHoy !== new Date(ahora).toDateString());
   return false;
 }
 function alLlegar(seg){
@@ -2901,13 +3058,14 @@ function alLlegar(seg){
   }
 }
 function siguiente(seg, ahora){
-  const d = rolo.d, b = basuraAhora();
+  const d = rolo.d, b = basuraAhora(), n = rolo.bateria, enBase = enSitio(SITIOS.base);
   while (d.ronda.length){
     const cuarto = d.ronda.shift(), n = b[cuarto].length;
     if (n) return droideA(SITIOS[cuarto], 'aspirando', 'Escaneando la basura…', 4.5, cuarto);
   }
   if (d.lleva) return droideA(SITIOS.tirar, 'tirando', 'A la compactadora…', 5);
-  if (quiereLimpiar(ahora)){
+  const c = aQuienAyudar(); if (c && irAyudar(c)) return;
+  if (quiereLimpiar(ahora) && n >= (enBase && !d.forzar ? CON_ESTO : BAJA)){   // con poca pila no sale a limpiar: primero carga
     d.ronda = ['noticias', 'almacen'].filter(c => b[c].length);
     if (d.ronda.length) return siguiente(seg, ahora);
     d.forzar = false;
@@ -2915,26 +3073,20 @@ function siguiente(seg, ahora){
     rolo.textoPendiente = '¡Todo limpio! ♪'; ponerTexto(rolo, rolo.textoPendiente, true); d.hasta = seg + 4; return;
   }
   if (!abierta(ahora)){
-    if (d.estado === 'hibernando' && enSitio(SITIOS.base)){ d.hasta = seg + 30; return; }
+    if (d.estado === 'hibernando' && enBase){ d.hasta = seg + 30; return; }
     return droideA(SITIOS.base, 'hibernando', 'Hibernando… zZ', 30);
   }
-  if (d.bateria < 25) return droideA(SITIOS.base, 'cargando', 'Cargando batería', 3600);
+  if (d.estado === 'cargando' && enBase){                               // termina de cargar
+    if (n < LLENA){ d.hasta = seg + 5; return; }
+    if (!d.lleno){ d.lleno = true; dice(rolo, fraseBateria(rolo, 'llena')); d.hasta = seg + 3.5; return; }
+  }
+  if (n < BAJA) return droideA(SITIOS.base, 'cargando', 'Cargando batería', 5, null, fraseBateria(rolo, 'baja'));
   const hoy = new Date(ahora).toDateString();
   if (enMantenimiento(ahora, minutosDelDia) && d.mantHoy !== hoy){
     d.mantHoy = hoy;
     return droideA(SITIOS.repara, 'reparando', 'En mantenimiento: ajustando el giroscopio', Math.max(30, (13 * 60 + 10 - minutosDelDia(ahora)) * 60));
   }
-  if (d.estado === 'cargando' && enSitio(SITIOS.base) && d.bateria < 100){ d.hasta = seg + 5; return; }   // termina de cargar
-  const r = Math.random();
-  if (r < 0.15) return droideA(SITIOS.banco, 'paseando', 'Revisando sus refacciones', entre(10, 25));
-  let destino;
-  if (r < 0.55 && PUNTOS_PASEO.length){ const [tx, ty, dir] = PUNTOS_PASEO[Math.floor(Math.random() * PUNTOS_PASEO.length)]; destino = sitio(tx, ty, dir, 'pasillo'); }
-  else {
-    const area = VISITA_DROIDE[Math.floor(Math.random() * VISITA_DROIDE.length)], cands = CANDIDATOS[area] || [];
-    const c = cands[Math.floor(Math.random() * Math.min(cands.length, 8))];
-    if (c) destino = sitio(c.tx, c.ty, ['abajo', 'izq', 'der'][Math.floor(Math.random() * 3)], area);
-  }
-  if (!destino) destino = SITIOS.banco;
+  const destino = destinoDePaseo(); if (destino === SITIOS.banco) return droideA(destino, 'paseando', 'Revisando sus refacciones', entre(10, 25));
   d.nota = seg;
   droideA(destino, 'paseando', FRASES_DROIDE[Math.floor(Math.random() * FRASES_DROIDE.length)], entre(6, 16));
 }
@@ -2942,20 +3094,14 @@ let revisionDroide = 0;
 function droide(dt){
   if (!rolo) return;
   const d = rolo.d, seg = performance.now() / 1000, ahora = Date.now(), enBase = enSitio(SITIOS.base);
-  if (enBase && (d.estado === 'cargando' || d.estado === 'hibernando')) d.bateria = Math.min(100, d.bateria + dt * (d.estado === 'cargando' ? 6 : 2) / 60);
-  else if (d.estado !== 'reparando') d.bateria = Math.max(3, d.bateria - dt * (rolo.fase === 'caminando' ? 1.6 : 0.6) / 60);
   if (seg - revisionDroide > 1){
     revisionDroide = seg;
-    gafeteDroide();
-    if (enBase && d.estado === 'cargando'){
-      if (d.bateria >= 100) d.hasta = 0;
-      const txt = 'Cargando batería ' + Math.floor(d.bateria / 5) * 5 + '%';
-      if (txt !== rolo.textoPendiente){ rolo.textoPendiente = txt; ponerTexto(rolo, txt, false); }
-    }
+    if (enBase && d.estado === 'cargando' && !d.lleno){ if (rolo.bateria >= LLENA) d.hasta = 0; else dice(rolo, 'Cargando: lleno en ' + enPalabras(faltaPara(rolo.bateria, LLENA, BATERIA.bb8)), false); }
     if (urgente(ahora)){ d.hasta = 0; if (rolo.fase === 'caminando') return siguiente(seg, ahora); }
   }
   if (rolo.fase !== 'trabajando') return;
   if (d.llego !== d.viaje){ d.llego = d.viaje; d.hasta = seg + d.quieto; alLlegar(seg); }
+  if (d.estado === 'ayudando' && pasarCorriente(dt, seg)) return;
   if (seg >= d.hasta) siguiente(seg, ahora);
 }
 function dibujarDroide(a, t){
@@ -2989,13 +3135,13 @@ function dibujarDroide(a, t){
   if (a.dir !== 'arriba'){
     const ox = a.dir === 'izq' ? -3 : a.dir === 'der' ? 1 : -1;
     R(hx + ox - 1, hy - 4, 3, 3, K);                                    // el ojo grande, negro
-    R(hx + ox, hy - 4, 1, 1, duerme ? '#26323d' : d.bateria < 15 && Math.floor(t * 2) % 2 ? '#ff5b5b' : '#ffffff');
+    R(hx + ox, hy - 4, 1, 1, duerme ? '#26323d' : a.bateria < BAJA && d.estado !== 'cargando' && Math.floor(t * 2) % 2 ? '#ff5b5b' : '#ffffff');
     if (a.dir !== 'izq') R(hx + ox + 3, hy - 2, 1, 1, K);                // el ojo chico
   }
   R(hx + 1, hy - 10, 1, 5, '#9aa3ad'); R(hx + 1, hy - 11, 1, 1, K);       // antena larga
   R(hx - 1, hy - 8, 1, 3, '#9aa3ad'); R(hx - 1, hy - 8, 1, 1, K);         // antena corta
   if (duerme) zetas(hx, hy - 6, t, a.semilla);
-  if (quieto && d.estado === 'cargando' && a.lugar === SITIOS.base && Math.floor(t * 2) % 2){ R(cx + 7, cy - 10, 2, 3, '#ffd34d'); R(cx + 6, cy - 8, 2, 3, '#ffd34d'); }
+  if (quieto && d.estado === 'cargando' && a.lugar === SITIOS.base && a.bateria < LLENA && Math.floor(t * 2) % 2){ R(cx + 7, cy - 10, 2, 3, '#ffd34d'); R(cx + 6, cy - 8, 2, 3, '#ffd34d'); }
   if (quieto && d.estado === 'paseando' && seg - (d.nota || 0) < 40){                  // pitidos: notitas que suben
     const u = (t * 0.6) % 1; g.globalAlpha = 1 - u;
     const nx = Math.round(hx + 6 + u * 4), ny = Math.round(hy - 8 - u * 10);
@@ -3022,10 +3168,10 @@ function listaBasura(items){
 function panelDroide(foco){
   if (!rolo) return;
   const d = rolo.d, b = basuraAhora(), n = b.noticias.length + b.almacen.length, real = tiraDeVerdad();
-  const filas = [['Qué es', 'Droide rodante de limpieza y mantenimiento'], ['Vive en', 'Taller 1'], ['Ahora', ESTADO_DROIDE[d.estado] || 'Patrullando'], ['Batería', Math.round(d.bateria) + '%'],
+  const filas = [['Qué es', 'Droide rodante de limpieza y mantenimiento'], ['Vive en', 'Taller 1'], ['Ahora', ESTADO_DROIDE[d.estado] || 'Patrullando'], ['Su batería', BATERIA.bb8.es],
     ['Rondas de limpieza', rondas(HORARIO).map(horaDeMin).join(', ')], ['Mantenimiento', '1:00 p.m. (10 minutos)'],
     ['Última limpieza', DROIDE_CFG.ultimaLimpieza ? fechaCorta(DROIDE_CFG.ultimaLimpieza) : 'todavía ninguna']];
-  let html = `<p>${esc(DROIDE.nombre)} rueda por toda la oficina, pita y escanea. En sus rondas recoge los avisos de la oficina de más de 4 días y los envíos sueltos de más de 3, y los lleva a la compactadora del Taller 1. Las terminales, las noticias viejas y el Almacén les tocan a R2-D2 y MSE-6. Lo que habla de un proyecto protegido nunca lo tira. De noche hiberna en su base.</p>` +
+  let html = `<p>${esc(DROIDE.nombre)} rueda por toda la oficina, pita y escanea. En sus rondas recoge los avisos de la oficina de más de 4 días y los envíos sueltos de más de 3, y los lleva a la compactadora del Taller 1. Las terminales, las noticias viejas y el Almacén les tocan a R2-D2 y MSE-6. Lo que habla de un proyecto protegido nunca lo tira. De noche hiberna en su base.</p>` + htmlBateria(rolo) +
     filas.map(([k, v]) => `<div class="fila"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('');
   html += `<h4 style="margin:16px 0 8px">Para recoger ahorita (${n})</h4><p class="meta" style="margin:0 0 6px">Sala de Noticias</p>` + listaBasura(b.noticias) + '<p class="meta" style="margin:10px 0 6px">Almacén</p>' + listaBasura(b.almacen);
   html += `<div class="botones"><button class="boton principal" id="droideLimpia"${n ? '' : ' disabled'}>Mandarlo a limpiar ahora</button></div>`;
@@ -3040,7 +3186,7 @@ function panelDroide(foco){
   if (!real) html += `<p class="meta" style="margin-top:14px">${DEMO ? 'Datos de ejemplo: lo que recoge solo se esconde aquí.' : 'En esta página lo que recoge solo se esconde en este aparato. Se tira de verdad cuando abres la oficina en Claude.'}</p>`;
   if (DROIDE_CFG.bitacora.length) html += '<h4 style="margin:16px 0 8px">Últimas limpiezas</h4>' + DROIDE_CFG.bitacora.slice(0, 6).map(x => `<div class="fila"><span>${esc(fechaCorta(x.cuando))}</span><span>${x.recogio || 0} a la papelera${x.compacto ? ` · ${x.compacto} borrados` : ''}</span></div>`).join('');
   abrirPanel(DROIDE.nombre.toUpperCase() + ' · DROIDE', botonSeguir(rolo) + html); ligarSeguir(rolo);
-  $('droideLimpia').addEventListener('click', () => { d.forzar = true; cerrarPanel(); });
+  $('droideLimpia').addEventListener('click', () => { d.forzar = true; if (rolo.bateria < BAJA) dice(rolo, fraseBateria(rolo, 'falta')); cerrarPanel(); });
   $('droideGuardar').addEventListener('click', () => {
     DROIDE_CFG.protegidos = listaProtegidos($('droideProtegidos').value); olvidarCuentas(); guardarDroide(); panelDroide();
   });
@@ -3053,7 +3199,8 @@ function panelDroide(foco){
 
 /* ---------- Los droides de limpieza: R2-D2 y MSE-6 ----------
    Viven en el rack del Taller 1, apagados. Cuando hay algo que recoger se prende el foco, despiertan, van por lo suyo, cargan
-   a lo más tres cosas, las llevan a la compactadora y se regresan a dormir y a recargarse hasta la siguiente vuelta. Las vueltas se
+   a lo más tres cosas, las llevan a la compactadora y se regresan a dormir y a recargarse hasta la siguiente vuelta. Si la pila no les alcanza para
+   ir y regresar, no salen; cuánto gastan en una vuelta lo van aprendiendo. Las vueltas se
    reparten en la jornada (src/limpieza.js): no acaban de corrido. No gastan tokens: son puro código de esta página.
      R2-D2  se va por el periférico: las terminales, y el piso de Servidores, Cómputo y Cerebro Delta.
      MSE-6  corre por los pasillos: lo viejo de Noticias y del Almacén, y el piso de Dibujo y Diseño y del Centro de Pensado.
@@ -3164,21 +3311,14 @@ function crearLimpiadores(){
     const a = crearAgente(q.id, { nombre: q.nombre, aspecto: 'normal' }), tx = Math.floor(BAHIAS[q.clave] / T);
     a.bahia = Object.assign(sitio(ALA + tx, FILA(92), 'abajo', 'taller'), { x: OX + BAHIAS[q.clave] });
     a.tira = sitio(ALA + q.tira[0], FILA(q.tira[1]), 'arriba', 'taller');
-    Object.assign(a, { droide: true, limpia: q, rol: 'droide', vel: q.vel, estadoTxt: 'droide', modelo: null, nombre: q.nombre, lugar: a.bahia, x: a.bahia.x, y: a.bahia.y, fase: 'trabajando', areaDestino: 'taller' });
-    a.d = { estado: 'dormido', bateria: 100, hasta: 0, proxima: performance.now() / 1000 + (q.tubo ? 6 : 16), salio: 0, paradas: [], items: [], carga: [], de: 0, viaje: 1, llego: 1, forzar: false, ultimo: '', donde: '' };
+    Object.assign(a, { droide: true, limpia: q, rol: 'droide', vel: q.vel, bateria: 100, gasto: BATERIA[q.clave].vuelta, estadoTxt: 'droide', modelo: null, nombre: q.nombre, lugar: a.bahia, x: a.bahia.x, y: a.bahia.y, fase: 'trabajando', areaDestino: 'taller' });
+    a.d = { estado: 'dormido', hasta: 0, proxima: performance.now() / 1000 + (q.tubo ? 6 : 16), salio: 0, paradas: [], items: [], carga: [], de: 0, viaje: 1, llego: 1, forzar: false, ultimo: '', donde: '', conQue: 0, confia: false, tanteo: 0 };
     agentes.set(a.id, a); LIMPIADORES.push(a);
-    calladito(a, 'Zzz…'); gafeteLimpia(a);
+    calladito(a, 'Zzz…');
   }
 }
 function dice(a, texto, pop = true){ if (a.textoPendiente === texto && a.modo === 'texto') return; a.textoPendiente = texto; ponerTexto(a, texto, pop); }
 function calladito(a, texto){ a.textoPendiente = texto; a.modo = 'oculta'; }   // sin globo, para no tapar el rack ni la compactadora (se lee en su panel)
-function gafeteLimpia(a){
-  const en = a.fase === 'trabajando' && a.lugar === a.bahia, pila = Math.round(a.d.bateria) + '%', clave = en ? '' : pila; if (a.d.gafete === clave) return;   // en el rack, su pila se ve en la bahía
-  a.d.gafete = clave;
-  const el = a.elNombre; el.innerHTML = '<span class="nom"></span>'; el.firstChild.textContent = a.limpia.nombre;
-  if (clave){ const p = document.createElement('i'); p.textContent = pila; p.style.color = a.d.bateria < 25 ? '#ff6b5b' : '#5dff7a'; p.style.marginLeft = '.4em'; el.appendChild(p); }
-  el.style.setProperty('--c', a.limpia.color); a.medirNombre = true;
-}
 function mandar(a, s, estado, texto, voy){   // voy = lo que dice en el camino; texto = lo que dice al llegar
   const inicio = casillaInicio(a);
   a.lugar = s; a.areaDestino = s.area; a.textoPendiente = texto; a.d.estado = estado; a.d.viaje++;
@@ -3221,27 +3361,27 @@ function programar(a, seg, ahora){                                      // cuán
   a.d.proxima = Math.max(seg + 3, a.d.salio + cada * 60);
 }
 function pasoLimpia(a, dt, seg, ahora){
-  const d = a.d, enBahia = a.fase === 'trabajando' && a.lugar === a.bahia;
-  if (enBahia) d.bateria = Math.min(100, d.bateria + dt * 20 / 60); else d.bateria = Math.max(4, d.bateria - dt * 5 / 60);
+  const d = a.d, q = BATERIA[a.limpia.clave];
   if (a.fase !== 'trabajando') return;
   if (d.llego !== d.viaje){                                             // acaba de llegar a donde iba
     d.llego = d.viaje;
     if (d.estado === 'yendo'){ d.estado = 'recogiendo'; d.hasta = seg + 4; }
     else if (d.estado === 'llevando') d.hasta = 0;
-    else if (d.estado === 'volviendo'){ d.estado = 'dormido'; d.hasta = 0; calladito(a, 'Zzz…'); }
+    else if (d.estado === 'volviendo'){ d.estado = 'dormido'; d.hasta = 0; a.gasto = aprende(a.gasto, Math.max(0, d.conQue - a.bateria)); calladito(a, 'Zzz…'); }
   }
   if (d.estado === 'dormido'){
     if (seg < d.hasta) return;
     d.hasta = seg + 1;
     const toca = d.forzar || abierta(ahora), n = cosasDe(a);
-    if (toca && n && (seg >= d.proxima || d.forzar) && d.bateria >= (d.forzar ? 10 : 35) && prepararVuelta(a)){
-      d.estado = 'despertando'; d.hasta = seg + 4; calladito(a, 'Despertando: hay trabajo'); return;
+    if (toca && n && (seg >= d.proxima || d.forzar)){
+      const le = leAlcanza(a.bateria, a.gasto); if (!le && d.tanteo !== d.proxima){ d.tanteo = d.proxima; d.confia = a.bateria > AHORRO && Math.random() < (q.confiado || 0); }   // MSE-6 a veces se la juega
+      if ((le || d.confia) && prepararVuelta(a)){ d.estado = 'despertando'; d.hasta = seg + 4; d.conQue = a.bateria; d.confia = !le; calladito(a, 'Despertando: hay trabajo'); return; }
+      if (!le) return calladito(a, 'Cargando: sale en ' + enPalabras(faltaPara(a.bateria, Math.min(LLENA, a.gasto + AHORRO), q)));
     }
-    if (n && seg >= d.proxima && toca && d.bateria < 35) return calladito(a, 'Recargando batería');
     const falta = Math.ceil((d.proxima - seg) / 60);
     calladito(a, !abierta(ahora) ? 'Apagado hasta las ' + horaBonita(HORARIO.abre) : !n ? 'Zzz… no hay basura' : falta > 0 ? `Sale en ${falta} min` : 'Zzz…');
   } else if (d.estado === 'despertando'){
-    if (seg >= d.hasta){ d.salio = seg; d.carga = []; seguirVuelta(a); }
+    if (seg >= d.hasta){ d.salio = seg; d.carga = []; seguirVuelta(a); if (d.confia){ d.confia = false; ponerTexto(a, fraseBateria(a, 'confiado'), true); } }
   } else if (d.estado === 'recogiendo'){
     if (seg < d.hasta) return;
     const it = d.items.shift();
@@ -3263,6 +3403,7 @@ function ponerseAlDia(ahora){
     const suyos = pendientesLimpieza()[clave].slice(); let n = 0; const juntos = [];
     for (let i = 0; i < v && suyos.length; i++) for (const p of vuelta(suyos)) for (const x of p.items){ suyos.splice(suyos.indexOf(x), 1); juntos.push(x); n++; }
     recogerCosas(juntos); apuntarVuelta(clave, n, v, 'mientras no la veías');
+    if (enSuCarga(a)) a.bateria = trasVueltas(Object.assign({}, BATERIA[clave], { vuelta: a.gasto }), a.bateria, v, (ahora - vioLimpieza) / 1000 / v);
   }
   ensuciar(Math.min(40, Math.max(0, (ahora - vioLimpieza) / 60000)) * 60);
 }
@@ -3272,7 +3413,6 @@ function limpiar(dt){
   if (seg - revisionLimpieza > 1){
     revisionLimpieza = seg;
     if (LIMPIO.hoy.dia !== hoyClave()) LIMPIO.hoy = { dia: hoyClave(), r2: { v: 0, n: 0 }, mse: { v: 0, n: 0 } };
-    for (const a of LIMPIADORES) gafeteLimpia(a);
     if (monitosCrudos().length && !primeraLectura){                      // hasta que ya haya datos
       if (vioLimpieza && ahora - vioLimpieza > 90000) ponerseAlDia(ahora);
       vioLimpieza = ahora;
@@ -3298,12 +3438,12 @@ function dibujarEscaner(a, t){                                          // la lu
 }
 function dibujarR2(a, t){
   const d = a.d, duerme = a.fase !== 'caminando' && d.estado === 'dormido', x = Math.round(a.x), y = Math.round(a.y);
-  DROIDES.r2d2.pinta(lapizDroide(a, t, { duerme, teclea: a.fase === 'trabajando' && d.estado === 'recogiendo' }));
+  DROIDES.r2d2.pinta(lapizDroide(a, t, { duerme: duerme || sinLuz(a, t), teclea: a.fase === 'trabajando' && d.estado === 'recogiendo' }));
   if (d.carga.length && d.estado !== 'tirando'){ const h = y + (duerme ? 1 : 0); R(x - 8, h - 25, 17, 3, K); R(x - 7, h - 24, 15, 1, '#d6dde6'); dibujarCarga(d.carga, x, h - 24); }   // la charola, como en la barcaza de Jabba
   if (duerme) zetas(x, y - 21, t, a.semilla);
 }
 function dibujarMSE(a, t){
-  const d = a.d, x = Math.round(a.x), camina = a.fase === 'caminando', duerme = !camina && d.estado === 'dormido', y = Math.round(a.y) - (camina && Math.floor(a.recorrido / 4) % 3 === 0 ? 1 : 0);
+  const d = a.d, x = Math.round(a.x), camina = a.fase === 'caminando', dormido = !camina && d.estado === 'dormido', duerme = dormido || sinLuz(a, t), y = Math.round(a.y) - (camina && Math.floor(a.recorrido / 4) % 3 === 0 ? 1 : 0);
   const lado = a.dir === 'izq' ? -1 : a.dir === 'der' ? 1 : 0, m = lado ? 9 : 7, C = '#525a69', C2 = '#79839a', C3 = '#363c48';
   g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x - m, Math.round(a.y) - 1, m * 2, 2);
   R(x - m, y - 9, m * 2, 8, K); R(x - m + 1, y - 8, m * 2 - 2, 6, C); R(x - m + 1, y - 8, m * 2 - 2, 1, C2);                       // la caja
@@ -3314,7 +3454,7 @@ function dibujarMSE(a, t){
   else R(x - 3, y - 6, 6, 2, C3);
   R(x + 3 * (lado ? -lado : 1), y - 13, 1, 3, '#9aa3ad'); if (!duerme) R(x + 3 * (lado ? -lado : 1), y - 14, 1, 1, Math.floor(t * 4) % 2 ? '#5dff7a' : '#1f5a2a');   // antena
   if (d.carga.length && d.estado !== 'tirando') dibujarCarga(d.carga, x, y - 10);
-  if (duerme) zetas(x, y - 11, t, a.semilla);
+  if (dormido) zetas(x, y - 11, t, a.semilla);
 }
 /* Su panel: qué hace cada uno, qué le falta y qué ha tirado */
 function panelLimpieza(cual){
@@ -3325,7 +3465,7 @@ function panelLimpieza(cual){
     const l = a.limpia, n = pend[l.clave].length, piso = migasDe(l), v = vueltasQueFaltan(n), quedan = minutosParaCerrar(ahora), hoy = LIMPIO.hoy[l.clave], min = v * cadencia(v, quedan || 810);
     const cuentas = porCuarto(pend[l.clave]);
     if (!q) html += `<h4 style="margin:16px 0 8px">${esc(l.nombre)}</h4>`;
-    html += `<p>${esc(l.es)}. ${esc(l.deDonde)}</p>` + [['Limpia', l.zona], ['Ahora', a.d.estado === 'dormido' ? a.textoPendiente.replace('Zzz… ', 'Dormido: ').replace('Zzz…', 'Dormido') : ESTADO_LIMPIA[a.d.estado] + (a.d.carga.length ? ` (${a.d.carga.length} de ${MAX_CARGA})` : '')], ['Batería', Math.round(a.d.bateria) + '%'],
+    html += `<p>${esc(l.es)}. ${esc(l.deDonde)}</p>` + htmlBateria(a) + [['Limpia', l.zona], ['Ahora', a.d.estado === 'dormido' ? a.textoPendiente.replace('Zzz… ', 'Dormido: ').replace('Zzz…', 'Dormido') : ESTADO_LIMPIA[a.d.estado] + (a.d.carga.length ? ` (${a.d.carga.length} de ${MAX_CARGA})` : '')], ['Su batería', BATERIA[l.clave].es], ['Gasta en una vuelta', Math.round(a.gasto) + '%'],
       ['Hoy', cuantas(hoy.v, 'vuelta', 'vueltas') + ' · ' + cuantas(hoy.n, 'cosa', 'cosas')], ['Le falta', n ? `${cuantas(n, 'archivo', 'archivos')} · ${cuantas(v, 'vuelta', 'vueltas')}, unas ${min >= 90 ? Math.round(min / 60) + ' horas' : Math.round(min) + ' minutos'} de trabajo` : 'nada']]
       .map(([k, x]) => `<div class="fila"><span>${esc(k)}</span><span>${esc(x)}</span></div>`).join('');
     html += Object.entries(cuentas).map(([k, c]) => `<div class="fila"><span>${esc(nombre(k))}</span><span>${c}</span></div>`).join('');
@@ -3337,7 +3477,7 @@ function panelLimpieza(cual){
   if (LIMPIO.bitacora.length) html += '<h4 style="margin:16px 0 8px">Últimas vueltas</h4>' + LIMPIO.bitacora.filter(x => !q || x.quien === q.limpia.clave).slice(0, 10).map(x => `<div class="fila"><span>${esc(fechaCorta(x.cuando))}${q ? '' : ' · ' + esc((LIMPIA.find(l => l.clave === x.quien) || { nombre: '' }).nombre)}</span><span>${x.n} · ${esc(x.vueltas > 1 ? x.vueltas + ' vueltas ' : '')}${esc(x.donde || '')}</span></div>`).join('');
   abrirPanel(q ? q.nombre.toUpperCase() + ' · DROIDE' : 'TALLER 1 · DROIDES DE LIMPIEZA', (q ? botonSeguir(q) : '') + html); if (q) ligarSeguir(q);
   $('verPapelera').addEventListener('click', ev => { ev.preventDefault(); panelDroide('papelera'); });
-  cuerpo.querySelectorAll('[data-manda]').forEach(b => b.addEventListener('click', () => { const a = agentes.get(b.dataset.manda); a.d.forzar = true; if (innerWidth <= 760) cerrarPanel(); else { b.disabled = true; b.textContent = 'Ya va'; } }));
+  cuerpo.querySelectorAll('[data-manda]').forEach(b => b.addEventListener('click', () => { const a = agentes.get(b.dataset.manda); a.d.forzar = true; if (innerWidth <= 760) cerrarPanel(); else { b.disabled = true; b.textContent = leAlcanza(a.bateria, a.gasto) ? 'Ya va' : 'Sale en cuanto cargue: ' + enPalabras(faltaPara(a.bateria, Math.min(LLENA, a.gasto + AHORRO), BATERIA[a.limpia.clave])); } }));
 }
 
 /* ---------- Los droides agentes (Taller 2) ----------
@@ -3355,13 +3495,13 @@ function crearAstros(){
   EQUIPO_DROIDES.forEach((clave, i) => {
     if (!DROIDES[clave]) return;
     const q = DROIDES[clave], [cx, cy] = ALCOBAS[i], a = crearAgente('droide-' + clave, { nombre: q.nombre, aspecto: 'normal' });
-    a.casaDroide = enTaller(cx, cy, clave === 'deo' ? 'der' : 'abajo');   // D-O, de lado: así se le ve el cono
+    a.bateria = 100; a.casaDroide = enTaller(cx, cy, clave === 'deo' ? 'der' : 'abajo');   // D-O, de lado: así se le ve el cono
     Object.assign(a, { astro: clave, nombre: q.nombre, lugar: a.casaDroide, dir: a.casaDroide.dir, x: a.casaDroide.x, y: a.casaDroide.y, areaDestino: 'taller 2', saleT: performance.now() / 1000 + 15 + i * 22 + Math.random() * 40, vuelveT: 0 });
     descansaDroide(a); agentes.set(a.id, a); ASTROS.push(a);
   });
 }
 function descansaDroide(a){                                              // suelta todo lo del encargo y se queda con su puro nombre
-  Object.assign(a, { droide: true, turno: null, rol: 'droide', vel: 1.15, estadoTxt: 'droide', modelo: null, esfuerzo: null, ultra: false, ultraPedido: false, ayuda: '', ayudaId: '', aCargo: '', encargo: '', agenteId: '', nombreAgente: '', actividadCruda: '', areaPedida: '', plan: '',
+  Object.assign(a, { droide: true, turno: null, cable: false, pilaPuesta: null, rol: 'droide', vel: 1.15, estadoTxt: 'droide', modelo: null, esfuerzo: null, ultra: false, ultraPedido: false, ayuda: '', ayudaId: '', aCargo: '', encargo: '', agenteId: '', nombreAgente: '', actividadCruda: '', areaPedida: '', plan: '',
     persona: '', dispositivo: '', proyecto: '', ts: 0, zzz: false, paseo: null, quiereTubo: false, enTubo: false, quiereLavar: false, quiereCama: false, quiereImprimir: false, firma: '', gafete: '', textoPendiente: '' });
   const el = a.elNombre; el.classList.remove('gaf', 'ultra', 'pronto', 'trabaja'); el.style.removeProperty('--ml'); el.style.removeProperty('--n'); el.style.setProperty('--c', DROIDES[a.astro].color);
   el.innerHTML = '<span class="nom"></span>'; el.firstChild.textContent = a.nombre = DROIDES[a.astro].nombre; a.medirNombre = true;
@@ -3382,7 +3522,7 @@ function darDroides(lista, ahora){
   const jefe = r => jefes.get(r.ayudaId) || jefes.get('monito-' + r.ayudaId);
   const suyos = lista.filter(r => r.rol === 'ayudante' && r.suelto && r.ayudaId && jefe(r) && esDeTerrazas(jefe(r), esTableta(jefe(r))));
   const antes = new Map(); for (const [id, v] of DROIDE_DE) antes.set(id, v.c);
-  const descansados = EQUIPO_DROIDES.slice().sort((p, q) => ((HOJA_DROIDES[p] || {}).t || 0) - ((HOJA_DROIDES[q] || {}).t || 0));   // primero el que lleva más sin trabajar
+  const descansados = ordenParaTrabajar(EQUIPO_DROIDES, k => (agentes.get('droide-' + k) || { bateria: 0 }).bateria, k => (HOJA_DROIDES[k] || {}).t || 0);   // con buena pila, y de esos el que lleva más sin trabajar
   const van = repartir(suyos.map(llave), antes, descansados); let cambio = false;
   for (const [id, v] of DROIDE_DE) if (!van.has(id) && ahora - v.t > 15 * 60000){ DROIDE_DE.delete(id); cambio = true; }
   for (const r of suyos){
@@ -3391,7 +3531,7 @@ function darDroides(lista, ahora){
     const a = agentes.get('droide-' + c), hoja = HOJA_DROIDES[c] || (HOJA_DROIDES[c] = { n: 0, t: 0 });
     if (!v || v.c !== c) hoja.n++;
     hoja.t = ahora;
-    if (a.droide){ if (a.turno){ dejarTurno(a); a.areaDestino = null; } a.droide = false; a.gafete = ''; a.vel = 1.15; a.llega = primeraLectura || ACOMODA; }
+    if (a.droide){ if (a.caido) levantar(a, 12, ''); if (a.turno){ dejarTurno(a); a.areaDestino = null; } a.droide = false; a.gafete = ''; a.vel = 1.15; a.llega = primeraLectura || ACOMODA; }
     r.nombreAgente = r.nombre === 'Agente' ? '' : r.nombre; r.id = a.id; r.nombre = a.nombre; a.agenteId = id;
   }
   if (cambio) guardarDroides();
@@ -3401,11 +3541,11 @@ function pasearDroides(){                                                // los 
   const seg = performance.now() / 1000; if (seg - revisaAstros < 0.5) return; revisaAstros = seg;
   const libres = ASTROS.filter(a => a.droide), abre = abierta(Date.now()), fuera = libres.filter(a => !enAlcoba(a));
   if (!abre) return turnoDeNoche(libres, seg);
-  if (NOCTURNO.noche){ NOCTURNO.noche = false; for (const a of libres){ dejarTurno(a); if (!enAlcoba(a)) llevarDroide(a, a.casaDroide, 'Se acabó mi turno'); } }
+  if (NOCTURNO.noche){ NOCTURNO.noche = false; for (const a of libres){ dejarTurno(a); if (!enAlcoba(a) && !a.caido) llevarDroide(a, a.casaDroide, 'Se acabó mi turno'); } }
   for (const a of libres){
     if (a.fase !== 'trabajando') continue;
     if (!enAlcoba(a)){ if (!a.vuelveT) a.vuelveT = seg + 8 + Math.random() * 12; if (seg >= a.vuelveT){ a.vuelveT = 0; a.saleT = seg + (70 + Math.random() * 120) * PRISA; llevarDroide(a, a.casaDroide); } else if (a.modo === 'texto' && a.vuelveT - seg < 5) a.modo = 'oculta'; continue; }
-    if (seg < a.saleT || fuera.length >= 2) continue;
+    if (seg < a.saleT || fuera.length >= 2 || a.bateria < CON_ESTO) continue;   // con poca pila no sale a pasear
     const l = paseoDelHolograma().filter(([x, y]) => !ASTROS.some(q => q.lugar && Math.hypot(q.lugar.x - OX - x, q.lugar.y - PY(y)) < 24)), p = l[Math.floor(Math.random() * l.length)];
     if (!p) continue;
     llevarDroide(a, enTaller(p[0], p[1], p[0] < T2X ? 'der' : p[0] > T2X ? 'izq' : Math.random() < 0.5 ? 'arriba' : 'abajo')); const d = DICE_DROIDE[a.astro] || ['Bip']; a.textoPendiente = d[Math.floor(Math.random() * d.length)]; fuera.push(a);
@@ -3413,7 +3553,7 @@ function pasearDroides(){                                                // los 
 }
 /* ---------- El turno de noche ----------
    Con la oficina cerrada, los droides del Taller 2 que estén libres cuidan cada quien su zona (src/mantenimiento.js): algo empieza a
-   fallar, van, lo reparan con su herramienta y siguen con lo que sigue; de vez en cuando regresan a cargar batería. Es de ambiente: solo
+   fallar, van, lo reparan con su herramienta y siguen con lo que sigue; cuando les baja la pila regresan a cargarla. Es de ambiente: solo
    avanza mientras la oficina se ve, y si una sesión necesita a uno, suelta todo y se va con ella.
    Cuando alguien entra de noche (o regresa después de un rato) los encuentra dormidos en su cuarto: suena la alarma, se despiertan uno
    por uno y salen por su terminal, cada quien a su zona. Al cerrar la oficina, lo mismo. */
@@ -3422,14 +3562,13 @@ const SE_DUERMEN = 120000;                              // si no se ve la oficin
 const suenaAlarma = (seg = performance.now() / 1000) => NOCTURNO.alarma && seg >= NOCTURNO.alarma.desde && seg < NOCTURNO.alarma.hasta ? NOCTURNO.alarma : null;
 const yaDesperto = a => !!NOCTURNO.alarma && performance.now() / 1000 > a.saleT - 1.5;
 function aDormir(a){                                    // de golpe, en su alcoba
-  dejarTurno(a); liberar(a); Object.assign(a, { lugar: a.casaDroide, areaDestino: 'taller 2', x: a.casaDroide.x, y: a.casaDroide.y, dir: a.casaDroide.dir, ruta: [], bajo: false, viaja: false, fase: 'trabajando', modo: 'oculta', textoPendiente: '' });
+  dejarTurno(a); liberar(a); Object.assign(a, { caido: null, lugar: a.casaDroide, areaDestino: 'taller 2', x: a.casaDroide.x, y: a.casaDroide.y, dir: a.casaDroide.dir, ruta: [], bajo: false, viaja: false, fase: 'trabajando', modo: 'oculta', textoPendiente: '' });
 }
 function tocarAlarma(libres, seg, visita){              // uno por uno, para que quepan por la compuerta
   const orden = libres.slice().sort(() => Math.random() - 0.5), desde = seg + (visita ? 1.6 : 0);
-  orden.forEach((a, i) => { a.llevo = Math.floor(Math.random() * 3); a.saleT = desde + 2.4 + i * 1.2; a.avisado = false; });
+  orden.forEach((a, i) => { a.meta = CON_ESTO; a.saleT = desde + 2.4 + i * 1.2; a.avisado = false; });
   NOCTURNO.alarma = { desde, hasta: desde + 3.6 + orden.length * 1.2, visita };
 }
-const VUELTAS_CON_PILA = 6;
 function cuentaDeNoche(ahora){
   const d = inicioDelTurno(ahora); if (NOCTURNO.desde === d) return NOCTURNO.n;
   let v = null; try { v = JSON.parse(localStorage.getItem('oficina.turno') || 'null'); } catch (e) {}
@@ -3445,7 +3584,7 @@ function otraTarea(a, seg){
   const inicio = casillaInicio(a), [bx, by, w, h] = tarea.blanco, s = sitio(ALA + tarea.en[0], FILA(tarea.en[1]), tarea.mira, 'mantenimiento');
   const q = a.turno = { tarea, estado: 'va', desde: seg, hasta: 0, aPie: !enTaller2(a.x, a.y), x: OX + bx, y: PY(by), w, h };
   if (tarea.hace === 'luz'){ q.foco = LAMPARAS.find(l => Math.hypot(l.x - q.x, l.y - q.y) < 14) || null; if (q.foco) q.foco.arregla = q; }
-  a.hizo = [tarea].concat(a.hizo || []).slice(0, 3); a.llevo = (a.llevo || 0) + 1;
+  a.hizo = [tarea].concat(a.hizo || []).slice(0, 3);
   liberar(a); a.lugar = s; a.areaDestino = 'mantenimiento'; a.textoPendiente = ''; a.modo = 'oculta';
   a.ruta = construirRuta(a, inicio, s); a.fase = a.ruta.length ? 'caminando' : 'trabajando';
 }
@@ -3460,8 +3599,10 @@ function turnoDeNoche(libres, seg){
     if (a.fase !== 'trabajando') continue;
     const q = a.turno;
     if (!q){
-      if (seg >= a.saleT) otraTarea(a, seg);
-      else if (!a.avisado && enAlcoba(a) && suenaAlarma(seg) && yaDesperto(a)){ a.avisado = true; const l = AL_DESPERTAR[a.astro]; dice(a, l[Math.floor(Math.random() * l.length)]); }
+      if (seg >= a.saleT){
+        if (enAlcoba(a) && a.bateria < (a.meta || CON_ESTO)){ if (!a.avisado){ a.avisado = true; dice(a, fraseBateria(a, 'falta')); a.calla = seg + 5; } else if (seg > a.calla && a.modo === 'texto') a.modo = 'oculta'; continue; }   // primero carga
+        const lleno = a.meta === LLENA; a.meta = CON_ESTO; otraTarea(a, seg); if (lleno && a.turno) ponerTexto(a, fraseBateria(a, 'llena'), true);
+      } else if (!a.avisado && enAlcoba(a) && suenaAlarma(seg) && yaDesperto(a)){ a.avisado = true; const l = AL_DESPERTAR[a.astro]; dice(a, l[Math.floor(Math.random() * l.length)]); }
       continue;
     }
     if (q.estado === 'va'){ q.estado = 'hace'; q.desde = seg; q.hasta = seg + 11 + Math.random() * 8; q.calla = seg + 5; dice(a, q.tarea.dice); }
@@ -3470,8 +3611,9 @@ function turnoDeNoche(libres, seg){
       const l = AL_ACABAR[a.astro], n = cuentaDeNoche(Date.now()); q.estado = 'listo'; q.hasta = seg + 4; dice(a, l[Math.floor(Math.random() * l.length)]);
       n[a.astro] = (n[a.astro] || 0) + 1; if (!DEMO) try { localStorage.setItem('oficina.turno', JSON.stringify({ desde: NOCTURNO.desde, n })); } catch (e) {}
     } else if (seg >= q.hasta){
-      if (a.llevo < VUELTAS_CON_PILA) otraTarea(a, seg);
-      else { a.llevo = 0; dejarTurno(a); a.saleT = seg + 45 + Math.random() * 45; llevarDroide(a, a.casaDroide, 'A cargar batería'); }
+      const va = tocaCargar(BATERIA[a.astro], a.bateria, Math.random());
+      if (va === 'si'){ dejarTurno(a); a.meta = LLENA; a.avisado = true; a.calla = 0; a.saleT = seg; llevarDroide(a, a.casaDroide, fraseBateria(a, 'baja')); }
+      else { otraTarea(a, seg); if (va === 'terco' && a.turno) ponerTexto(a, fraseBateria(a, 'terco'), true); }
     }
   }
 }
@@ -3544,6 +3686,7 @@ const HERRAMIENTA = {
     const la = an * 0.5 % 1.2 - 0.6; for (let i = 6; i < 14; i++) R(x + Math.cos(la + 0.6) * i, y + Math.sin(la + 0.6) * i, 2, 2, i < 8 ? '#e8edf4' : '#d24040');
   },
 };
+const sinLuz = (a, t) => !!a.caido || a.droide && a.bateria < AHORRO && !enSuCarga(a) && Math.floor(t * 6 + a.semilla * 9) % 4 === 0;   // sin pila se apaga; en modo ahorro le parpadean las luces
 /* El lápiz para los dibujos de src/droides.js */
 const lapizDroide = (a, t, mas) => { const camina = a.fase === 'caminando' || a.fase === 'saliendo'; return Object.assign({ R, disco, alfa: v => { g.globalAlpha = v; }, K, x: Math.round(a.x), y: Math.round(a.y), dir: a.dir, lado: a.dir === 'izq' ? -1 : a.dir === 'der' ? 1 : 0,
   paso: camina ? Math.floor(a.recorrido / 4) % 4 : 0, camina, giro: a.recorrido, duerme: false, teclea: false, t, s: a.semilla }, mas); };
@@ -3551,23 +3694,23 @@ function dibujarAstro(a, t){
   const q = DROIDES[a.astro], x = Math.round(a.x), y = Math.round(a.y), enLugar = a.fase === 'trabajando' && !!a.lugar, nivel = nivelDe(a), f = a.droide ? 0 : auraDe(a, t);
   const pose = a.droide || !enLugar ? '' : a.lugar.tubo ? 'teclear' : a.lugar.idx >= 0 ? AREAS[a.lugar.area].pose : 'parado', duerme = enLugar && !a.paseo && (a.droide ? enAlcoba(a) && !abierta(Date.now()) && !yaDesperto(a) : a.zzz);
   if (!a.droide) esfuerzoDetras(a, x, y - q.h, y, q, nivel, t, f);
-  q.pinta(lapizDroide(a, t, { duerme, teclea: (pose === 'teclear' || !!a.turno && a.turno.estado === 'hace' && enLugar) && !duerme, y: y - (a.fase === 'aviso' && a.tAviso > AVISO * 0.45 ? 2 : 0) }));
+  q.pinta(lapizDroide(a, t, { duerme: duerme || sinLuz(a, t), teclea: (pose === 'teclear' || !!a.turno && a.turno.estado === 'hace' && enLugar) && !duerme, y: y - (a.fase === 'aviso' && a.tAviso > AVISO * 0.45 ? 2 : 0) }));
   if (pose === 'leer' && a.dir !== 'arriba') libro(x, y - 19, a.dir, t, a.semilla);
   if (f > 0.5){ if (nivel === 6) bits(x, y - q.h, y, q, t, a.semilla); else if (nivel >= 4) rayitos(x, y - q.h, q, t, a.semilla, nivel === 5 ? 4 : 2, FORMAS[nivel].c); }
   if (a.fase === 'aviso' || a.droide && enAlcoba(a) && suenaAlarma() && yaDesperto(a) && a.modo !== 'texto') admiracion(x, y - q.h - 2);
   if (duerme) zetas(x, y - q.h + 2, t, a.semilla);
 }
-const haceDroide = a => !a.droide ? 'Ayudando a ' + (a.ayuda || 'una sesión') : a.turno ? `Turno de noche · ${a.turno.tarea.cuarto}: ${a.turno.tarea.que.charAt(0).toLowerCase() + a.turno.tarea.que.slice(1)}` : enAlcoba(a) ? (abierta(Date.now()) ? 'Libre, en su alcoba' : suenaAlarma() ? 'Despertándose: sonó la alarma' : 'Cargando batería; al rato sigue su turno') : a.lugar === a.casaDroide ? 'De regreso a su alcoba' : 'Libre, dando una vuelta';
-function filasDroide(a){ const h = HOJA_DROIDES[a.astro] || { n: 0, t: 0 }; return [['Encargos en este aparato', String(h.n)], ['El último', h.t ? hace(h.t / 1000) : 'todavía ninguno']].concat(zonaDe(a.astro) ? [['De noche cuida', zonaDe(a.astro).nombre]] : [], abierta(Date.now()) ? [] : [['Arreglos de esta noche', String(cuentaDeNoche(Date.now())[a.astro] || 0)]]); }
+const haceDroide = a => !a.droide ? 'Ayudando a ' + (a.ayuda || 'una sesión') : a.caido ? 'Se quedó sin pila' : a.turno ? `Turno de noche · ${a.turno.tarea.cuarto}: ${a.turno.tarea.que.charAt(0).toLowerCase() + a.turno.tarea.que.slice(1)}` : enAlcoba(a) ? (a.bateria < LLENA && !suenaAlarma() ? 'Cargando en su alcoba' + (abierta(Date.now()) ? '' : '; al rato sigue su turno') : abierta(Date.now()) ? 'Libre, en su alcoba' : suenaAlarma() ? 'Despertándose: sonó la alarma' : 'Ya cargado: al rato sigue su turno') : a.lugar === a.casaDroide ? 'De regreso a su alcoba' : 'Libre, dando una vuelta';
+function filasDroide(a){ const h = HOJA_DROIDES[a.astro] || { n: 0, t: 0 }; return [['Su batería', BATERIA[a.astro].es], ['Encargos en este aparato', String(h.n)], ['El último', h.t ? hace(h.t / 1000) : 'todavía ninguno']].concat(zonaDe(a.astro) ? [['De noche cuida', zonaDe(a.astro).nombre]] : [], abierta(Date.now()) ? [] : [['Arreglos de esta noche', String(cuentaDeNoche(Date.now())[a.astro] || 0)]]); }
 function panelAstros(cual){
   if (cual && cual.astro){
     const q = DROIDES[cual.astro];
-    return pintarFicha(cual, { id: cual.id, casa: '' }, 'DROIDE AGENTE', q.es, '', `<p style="margin-top:14px">${esc(q.de)}</p>` + filasFicha(filasDroide(cual)) + `<p class="meta" style="margin-top:12px">Cuando una de tus sesiones use dos agentes o más, puede tocarle a él: ahí su gafete toma el color del modelo.</p>`);
+    return pintarFicha(cual, { id: cual.id, casa: '' }, 'DROIDE AGENTE', q.es, '', `<p style="margin-top:14px">${esc(q.de)}</p>` + htmlBateria(cual) + filasFicha(filasDroide(cual)) + `<p class="meta" style="margin-top:12px">Cuando una de tus sesiones use dos agentes o más, puede tocarle a él: ahí su gafete toma el color del modelo.</p>`);
   }
   const n = ASTROS.filter(a => !a.droide).length;
   abrirPanel('TALLER 2 · DROIDES AGENTES', `<p>${n ? cuantas(n, 'droide trabajando', 'droides trabajando') + ' y ' + cuantas(ASTROS.length - n, 'libre', 'libres') : 'Los ' + ASTROS.length + ' están libres'}. La mitad de los agentes de tus sesiones salen de aquí: con uno sale un agente normal, con dos uno es droide y con cuatro, dos.</p>`
-    + ASTROS.map(a => `<button class="item" data-droide="${esc(a.id)}" style="border-left:4px solid ${DROIDES[a.astro].color}">${esc(a.nombre)}<small>${esc(haceDroide(a) + (a.droide ? '' : [conQueTrabaja(a), a.actividadCruda].filter(Boolean).map(x => ' · ' + x).join('')))}</small></button>`).join('')
-    + '<h4 style="margin:16px 0 8px">Su turno de noche</h4><p>Con la oficina cerrada, los que estén libres le dan mantenimiento cada quien a su zona. Es de ambiente: solo pasa mientras la estás viendo y no gasta tokens. Si una sesión necesita a uno, suelta todo y se va con ella.</p>'
+    + ASTROS.map(a => `<button class="item" data-droide="${esc(a.id)}" style="border-left:4px solid ${DROIDES[a.astro].color}">${esc(a.nombre)} · ${Math.round(a.bateria)}%<small>${esc(haceDroide(a) + (a.droide ? '' : [conQueTrabaja(a), a.actividadCruda].filter(Boolean).map(x => ' · ' + x).join('')))}</small></button>`).join('')
+    + '<div class="botones"><button class="boton" data-todas>Ver sus baterías</button></div><h4 style="margin:16px 0 8px">Su turno de noche</h4><p>Con la oficina cerrada, los que estén libres le dan mantenimiento cada quien a su zona. Es de ambiente: solo pasa mientras la estás viendo y no gasta tokens. Cuando les baja la pila regresan a su alcoba a cargarla. Si una sesión necesita a uno, suelta todo y se va con ella.</p>'
     + ASTROS.filter(a => zonaDe(a.astro)).map(a => `<div class="fila"><span>${esc(a.nombre)}</span><span>${esc(zonaDe(a.astro).nombre)}</span></div>`).join('')
     + '<p class="meta" style="margin-top:14px">Lo de agentes es solo para las sesiones de Terrazas (la nube, la laptop y la tableta); en las de Calleros todos los agentes son normales. Quien ya empezó un encargo se queda con él hasta acabar. No gastan tokens de más: son los mismos agentes con otra pinta.</p>');
   cuerpo.querySelectorAll('[data-droide]').forEach(b => b.addEventListener('click', () => { const a = agentes.get(b.dataset.droide); if (a) fichaAgente(a); }));
@@ -5525,7 +5668,7 @@ function hacerRonda(){
 function moverAgente(a, dt){
   if (a.fase === 'aviso'){ a.tAviso -= dt; if (a.tAviso <= 0) a.fase = 'caminando'; return; }
   if (a.fase !== 'caminando' && a.fase !== 'saliendo') return;
-  let resto = VELOCIDAD * (a.vel || 1) * dt * (a.ruta[0] && a.ruta[0].tubo ? 2.4 : 1);   // por el periférico va más rápido
+  let resto = VELOCIDAD * (a.vel || 1) * (a.ahorro || 1) * dt * (a.ruta[0] && a.ruta[0].tubo ? 2.4 : 1);   // por el periférico va más rápido
   while (resto > 0 && a.ruta.length){
     const p = a.ruta[0], dx = p.x - a.x, dy = p.y - a.y, d = Math.hypot(dx, dy);
     if (d > 0.01) a.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'izq' : 'der') : (dy < 0 ? 'arriba' : 'abajo');
@@ -6854,7 +6997,7 @@ function fichaAgente(a){
   if (a.rol === 'programado') return fichaMonito(a);
   const jefe = a.rol === 'supervisor';
   const sub = a.astro ? DROIDES[a.astro].es + ' · ayudando a ' + a.ayuda : a.ayuda ? 'Ayudando a ' + a.ayuda : jefe ? '★ Supervisor' : 'Sesión de Claude' + (a.dispositivo ? ' · ' + a.dispositivo : '');
-  let html = '<div class="eq" id="fcEquipo"></div>';
+  let html = '<div class="eq" id="fcEquipo"></div>' + (a.astro ? htmlBateria(a) : '');
   if (a.tePide) html += `<div class="tarjeta" style="border-left-color:#ffd34d"><b>Te pide</b><div>${esc(a.tePide)}</div></div>`;
   if (a.loUltimo) html += `<div class="tarjeta" style="border-left-color:#79c0ff"><b>Lo último que hizo</b><div>${esc(a.loUltimo)}</div></div>`;
   if (hayTele() && (a.ojos || jefe && a.casa === 'calleros')) html += htmlVigia();   // lo que se ve ahorita en la tele
@@ -7222,7 +7365,7 @@ function dibujar(t){
   sombras();
   sables(t);
   brillosOeste(t);
-  dibujarTurnos(t); dibujarAlarma(t);
+  dibujarTurnos(t); dibujarBaterias(t); dibujarAlarma(t);
   if (nivelNoche && hayTele()){ g.save(); g.translate(OX, PY(508) - 508); pantallitaVigia(t); g.restore(); }   // a oscuras se ve prendida
   if (zonaEncima){   // marco punteado sobre lo que se puede picar
     const z = zonaEncima, c = Math.floor(t * 4) % 2 ? '#ffe066' : '#fff6c2';
@@ -7523,8 +7666,8 @@ function sombras(){
   if (vw <= 0 || vh <= 0) return;
   // Los droides traen su propia luz: se les abre un hueco a la sombra donde andan, y luego se deja como estaba
   const s = sombra.x, huecos = [];
-  for (const q of [rolo, ...LIMPIADORES, ...ASTROS.filter(a => a.turno)]){
-    if (!q || q.bajo || q.x < vx - 40 || q.x > vx + vw + 40 || q.y < vy - 40 || q.y > vy + vh + 50 || (q.limpia && q.fase === 'trabajando' && q.d.estado === 'dormido')) continue;
+  for (const q of [rolo, ...LIMPIADORES, ...ASTROS.filter(a => a.droide && (a.turno || !enAlcoba(a)))]){
+    if (!q || q.caido || q.bajo || q.x < vx - 40 || q.x > vx + vw + 40 || q.y < vy - 40 || q.y > vy + vh + 50 || (q.limpia && q.fase === 'trabajando' && q.d.estado === 'dormido')) continue;
     const luz = luzEn(q.x, q.y - 2); if (!luz || sombraDe(luz) <= 0.1) continue;
     const bx = Math.round(q.x) - 40, by = Math.round(q.y) - 48, [c, l] = LINTERNA[huecos.length];
     l.globalCompositeOperation = 'copy'; l.drawImage(sombra, bx, by, 80, 80, 0, 0, 80, 80); huecos.push([c, bx, by]);
@@ -7559,7 +7702,7 @@ function bucle(ms){
   anterior = ms;
   leerVista();
   aSalvo('los paseos', pasear); aSalvo('la ronda', hacerRonda);
-  aSalvo('BB-8', droide, dt); aSalvo('la limpieza', limpiar, dt); aSalvo('los droides', pasearDroides);
+  aSalvo('las baterías', pasarBaterias); aSalvo('BB-8', droide, dt); aSalvo('la limpieza', limpiar, dt); aSalvo('los droides', pasearDroides);
   for (const a of [...agentes.values()]) aSalvo('mover a ' + a.id, moverAgente, a, dt);
   aSalvo('la cámara', camara);
   aSalvo('las luces', iluminar, Date.now(), dt);
@@ -7586,6 +7729,7 @@ PUNTOS_PASEO = PUNTOS_PASEO.filter(p => caminable(p[0], p[1]));
 aSalvo('BB-8', crearDroide);
 aSalvo('los de limpieza', crearLimpiadores);
 aSalvo('los droides', crearAstros);
+aSalvo('las baterías', prepararBaterias);
 aSalvo('el fondo', pintarEstatica);
 aSalvo('los sables', prepararSables);
 aSalvo('las luces', prepararLuces);

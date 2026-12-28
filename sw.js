@@ -6,7 +6,7 @@
 // Cada archivo de src/ se pide con su ?v=, así nunca se juntan una página nueva y un archivo viejo.
 var V = '105';
 var CACHE = 'oficina-monitoreo-v' + V;
-var MODULOS = ['reglas', 'demo', 'sesiones', 'tunel', 'pantalla', 'droide', 'limpieza', 'droides', 'letreros', 'gafetes', 'nombres', 'servidores', 'luces', 'supervision', 'arrancones', 'organigrama', 'dragtree', 'lecturas', 'mantenimiento'];
+var MODULOS = ['reglas', 'demo', 'sesiones', 'tunel', 'pantalla', 'droide', 'limpieza', 'droides', 'letreros', 'gafetes', 'nombres', 'servidores', 'luces', 'supervision', 'arrancones', 'organigrama', 'dragtree', 'lecturas', 'mantenimiento', 'bateria'];
 var FILES = ['./config/oficina.json', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png']
   .concat(MODULOS.map(function(m){ return './src/' + m + '.js?v=' + V; }));
 var PACIENCIA = 2500;   // con mala señal, a los 2.5 s usa lo guardado en vez de seguir esperando
