@@ -371,26 +371,26 @@ if (location.protocol === 'file:') document.getElementById('aviso').style.displa
 })();
 </script>
 <script type="module">
-import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando } from './src/reglas.js?v=106';
-import { estadoDemo } from './src/demo.js?v=106';
-import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=106';
-import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=106';
-import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=106';
-import { nombreDeSesion } from './src/nombres.js?v=106';
-import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=106';
-import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=106';
-import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=106';
-import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=106';
-import { deLaTableta } from './src/dragtree.js?v=106';
-import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=106';
-import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=106';
-import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=106';
-import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=106';
-import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=106';
-import { fuentes } from './src/lecturas.js?v=106';
-import { zonaDe, escogerTarea, AL_ACABAR, AL_DESPERTAR } from './src/mantenimiento.js?v=106';
-import { BATERIA, DICE_BATERIA, BAJA, AHORRO, LLENA, CON_ESTO, SE_ENCHUFA, SE_DESENCHUFA, avanzar, faltaPara, leQueda, enPalabras, colorBateria, pasoConBateria, leAlcanza, tocaCargar, ordenParaTrabajar, mientrasNoSeVe, trasVueltas, aprende, leerGuardado } from './src/bateria.js?v=106';
-import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=106';
+import { aplicarReglas, textoPlazo, proximaRonda, textoRonda, enLaptopTrabajando, sacar, sinRetiradas, leerRetiradas } from './src/reglas.js?v=107';
+import { estadoDemo } from './src/demo.js?v=107';
+import { estadoDeSesiones, modeloDeRespuesta, esfuerzoDeRespuesta, conVisitas, areaDeTexto } from './src/sesiones.js?v=107';
+import { TRAMOS, acomodarLetrero } from './src/letreros.js?v=107';
+import { acomodarGafetes, acomodarBurbujas, cuerpoDe, numerar } from './src/gafetes.js?v=107';
+import { nombreDeSesion } from './src/nombres.js?v=107';
+import { RACKS, MINIS, CUPO, COLORES_RACK, COLOR_SUELTO, repartirSala, rutaCable, largoCable, temperatura, medirPotencia, origenDe, puntosDe, TIPOS, tipoDeTrabajo, capacidadDe, MUCHO } from './src/servidores.js?v=107';
+import { ESTACIONES, NODOS, RAMALES, ANCHOS, TRONCO, rutaTunel, largoRuta, puntoEnRuta, enviosLimpios, desplazar } from './src/tunel.js?v=107';
+import { TENUE, metaDeLuz, avanzarLuz, recintosDe, rectasDe, acomodarLamparas } from './src/luces.js?v=107';
+import { armarArbol, cuantosAbajo } from './src/organigrama.js?v=107';
+import { deLaTableta } from './src/dragtree.js?v=107';
+import { repartirSupervision, puestoParaVer } from './src/supervision.js?v=107';
+import { esDeArrancones, alPendiente, novedades } from './src/arrancones.js?v=107';
+import { CADA_PANTALLA, turnoDe, secciones, turnoSeccion } from './src/pantalla.js?v=107';
+import { protegido, PROTEGIDOS, listaProtegidos, basura, idPapelera, paraCompactar, rondas, tocaLimpiar, enMantenimiento, DIAS_PAPELERA } from './src/droide.js?v=107';
+import { deTerminales, deNoticias, vuelta, vueltasQueFaltan, cadencia, paraCerrar, vueltasMientras, ensucia, claveCopia, claveEdicion, claveNota, MAX_CARGA, HORAS_TERMINAL, DIAS_EDICION, MIGAS_POR_CUARTO, MIGAS_TOTAL } from './src/limpieza.js?v=107';
+import { fuentes } from './src/lecturas.js?v=107';
+import { zonaDe, escogerTarea, AL_ACABAR, AL_DESPERTAR } from './src/mantenimiento.js?v=107';
+import { BATERIA, DICE_BATERIA, BAJA, AHORRO, LLENA, CON_ESTO, SE_ENCHUFA, SE_DESENCHUFA, avanzar, faltaPara, leQueda, enPalabras, colorBateria, pasoConBateria, leAlcanza, tocaCargar, ordenParaTrabajar, mientrasNoSeVe, trasVueltas, aprende, leerGuardado } from './src/bateria.js?v=107';
+import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma } from './src/droides.js?v=107';
 (() => {
 'use strict';
 
@@ -400,7 +400,7 @@ import { DROIDES, esDeTerrazas, repartir, TERMINAL_DROIDES, alcobas, rieles, por
    ===================================================================== */
 
 /* ---------- Ajustes ---------- */
-const VERSION = '106';            // la misma de sw.js y de los import (node tools/version.mjs)
+const VERSION = '107';            // la misma de sw.js y de los import (node tools/version.mjs)
 const T = 16, NUCLEO = 32, ALA = 23, ALA_ESTE = 2 * ALA, COLS = ALA + NUCLEO + ALA_ESTE, OX = ALA * T;
 /* La oficina es una T invertida: el cuerpo de en medio (NUCLEO casillas de ancho) y, del pasillo 4 para abajo, un ala
    a cada lado: el oeste de ALA casillas y el este del doble (ALA_ESTE: dos tramos de cuartos, cada uno con su pasillo). Todo lo del cuerpo de en medio se escribió con su columna 0 en la orilla: se dibuja
@@ -5815,10 +5815,32 @@ function hilosAyuda(t){
     g.globalAlpha = 1;
   }
 }
+/* Sesiones que se sacaron a mano (botón de su ficha). Las reglas están en src/reglas.js: se quedan fuera, con sus agentes, hasta que
+   la sesión dé un aviso nuevo. Se guarda en cada aparato: la página solo lee, no puede borrarlas del relevo. */
+let RETIRADAS = [], CRUDAS = [];                                         // CRUDAS: las sesiones y sus agentes tal como llegaron, sin quitar a nadie
+try { RETIRADAS = leerRetiradas(localStorage.getItem('oficina.retiradas')); } catch (e) {}
+function guardarRetiradas(lista){
+  if (lista.length === RETIRADAS.length && lista.every((x, i) => x === RETIRADAS[i])) return;
+  RETIRADAS = lista; try { localStorage.setItem('oficina.retiradas', JSON.stringify(lista)); } catch (e) {}
+}
+function volverAContar(){ if (ultimosDatos) procesar(ultimosDatos); else leerEstado(); }
+function sacarDeOficina(a){
+  const nombre = a.nombre; if (SIGUIENDO === a.id) dejarDeSeguir();
+  guardarRetiradas(sacar(RETIRADAS, CRUDAS, a.sesionId, nombre)); volverAContar(); panelRetiradas(nombre);
+}
+function panelRetiradas(recien){
+  let html = recien ? `<p><b>${esc(recien)}</b> ya va de salida.</p>` : '';
+  html += '<p>Las sesiones que sacas regresan solas si las vuelves a usar. Sacarlas no las detiene ni las borra de Claude, y solo cambia este aparato.</p>';
+  html += RETIRADAS.length ? RETIRADAS.slice().reverse().map(x => `<div class="tarjeta" style="border-left-color:#6b6474"><b>${esc(x.nombre || 'Sesión')}</b><div class="botones" style="margin:8px 0 0"><button class="boton" data-regresa="${esc(x.id)}">Regresar a la oficina</button></div></div>`).join('') : '<p class="vacio">No hay nadie fuera.</p>';
+  abrirPanel('FUERA DE LA OFICINA', html);
+  cuerpo.querySelectorAll('[data-regresa]').forEach(b => b.addEventListener('click', () => { guardarRetiradas(RETIRADAS.filter(x => x.id !== b.dataset.regresa)); volverAContar(); panelRetiradas(); }));
+}
 function procesar(datos, fresco = false){               // fresco: trae el aviso de las sesiones recién llegado
   const ahora = Date.now(), deGolpe = primeraLectura || ACOMODA, regresando = ACOMODA && (ACOMODA_DESDE > 0 || DE_MEMORIA) && ahora - Math.max(ACOMODA_DESDE, performance.timeOrigin) < ACOMODA_MAX;
   if (datos && Array.isArray(datos.visitas)) VISITAS_DEMO = datos.visitas;
   const conPase = Object.assign({}, datos, { agentes: conVisitas(datos && datos.agentes, EN_CLAUDE && !DEMO ? VISITAS : VISITAS_DEMO, ahora) });   // + las que entraron con pase
+  CRUDAS = (conPase.agentes || []).filter(r => r && typeof r === 'object');
+  const quedan = sinRetiradas(CRUDAS, RETIRADAS, ahora); conPase.agentes = quedan.lista; guardarRetiradas(quedan.retiradas);   // sin las que se sacaron a mano
   const deSesion = (conPase.agentes || []).filter(esAgenteDeSesion); conPase.agentes = (conPase.agentes || []).filter(r => !esAgenteDeSesion(r));   // los agentes van con su jefe
   const lista = aplicarReglas(configActiva(), conPase, ahora).agentes;   // supervisores fijos + visitantes sin vencer
   for (const r of lista) if (r.rol === 'visitante') r.nombre = nombreDeSesion(r, configActiva().nombres);   // el tema de la conversación, no el saludo
@@ -7009,7 +7031,9 @@ function fichaAgente(a){
   let botones = '';
   if (EN_CLAUDE && !DEMO && a.sesionId) botones = `<button class="boton" id="botonSupervisor" style="min-height:40px">${PINES.some(p => p.id === a.sesionId) ? 'Quitar de supervisores' : '★ Hacer supervisor'}</button>`;
   if (a.tableta) html += '<details class="fcNota" style="margin-top:14px"><summary><span>Archivos recientes de Terrazas</span></summary><div>' + listaArchivos(archivosTableta()) + '</div></details>';
+  if (a.rol === 'visitante' && a.sesionId) html += '<div style="margin-top:18px"><button class="boton" id="botonSacar" style="width:100%;min-height:44px">Sacar de la oficina</button><p class="meta" style="margin:8px 0 0">Si vuelves a usar esta sesión, su monito regresa solo.</p></div>';
   pintarFicha(a, { id: a.id, casa: a.tableta ? 'terrazas' : '' }, jefe ? 'FICHA DE SUPERVISOR' : a.astro ? 'DROIDE AGENTE' : a.ayuda ? 'FICHA DE AYUDANTE' : 'FICHA DE SESIÓN', sub, botones, html);
+  const s = $('botonSacar'); if (s) s.addEventListener('click', () => sacarDeOficina(a));
   const b = $('botonSupervisor'); if (b) b.addEventListener('click', () => cambiarSupervisor(a));
 }
 
@@ -7201,7 +7225,9 @@ function panelTexto(){
     VISTAS.map(([k, nombre, que]) => `<button class="item" data-vista="${k}" aria-pressed="${k === VISTA}"${k === VISTA ? ' style="box-shadow:inset 4px 0 0 var(--naranja)"' : ''}>${k === VISTA ? '✓ ' : ''}${nombre}<small>${que}</small></button>`).join('') +
     '<h4 style="margin:16px 0 8px">Tipo de gafete</h4><p class="meta" style="margin:0 0 8px">El color dice el modelo: morado Opus, verde azul Sonnet, verde Haiku y dorado Fable. Las muestras van en bajo, medio, alto y máximo.</p>' +
     GAFETES.map(([k, nombre, que]) => `<button class="item" data-gafete="${k}" aria-pressed="${k === GAFETE}"${k === GAFETE ? ' style="box-shadow:inset 4px 0 0 var(--naranja)"' : ''}>${k === GAFETE ? '✓ ' : ''}${nombre}<small>${que}</small>${muestrasGafete(k)}</button>`).join('') +
-    '<h4 style="margin:16px 0 8px">Tamaño de las burbujas</h4><div class="botones">' + TEXTOS.map(([k, nombre]) => `<button class="boton${k === TEXTO ? ' principal' : ''}" data-texto="${k}">${nombre}</button>`).join('') + '</div>');
+    '<h4 style="margin:16px 0 8px">Tamaño de las burbujas</h4><div class="botones">' + TEXTOS.map(([k, nombre]) => `<button class="boton${k === TEXTO ? ' principal' : ''}" data-texto="${k}">${nombre}</button>`).join('') + '</div>' +
+    (RETIRADAS.length ? `<h4 style="margin:16px 0 8px">Sesiones que sacaste</h4><button class="item" id="verRetiradas">${cuantas(RETIRADAS.length, 'sesión fuera', 'sesiones fuera')}<small>Verlas o regresarlas</small></button>` : ''));
+  if ($('verRetiradas')) $('verRetiradas').addEventListener('click', () => panelRetiradas());
   cuerpo.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => { ponerVista(b.dataset.vista, true); if (innerWidth <= 760) cerrarPanel(); else panelTexto(); }));
   cuerpo.querySelectorAll('[data-gafete]').forEach(b => b.addEventListener('click', () => { const y = cuerpo.scrollTop; ponerGafete(b.dataset.gafete, true); panelTexto(); cuerpo.scrollTop = y; cuerpo.querySelector(`[data-gafete="${GAFETE}"]`).focus({ preventScroll: true }); }));
   cuerpo.querySelectorAll('[data-texto]').forEach(b => b.addEventListener('click', () => { ponerTamanoTexto(b.dataset.texto); panelTexto(); }));
@@ -7716,7 +7742,7 @@ function bucle(ms){
 
 /* ?depurar: deja ver por dentro desde la consola (para pruebas) */
 const DEPURAR = new URLSearchParams(location.search).has('depurar'), TIEMPOS = [];
-if (DEPURAR) window.oficinaDepurar = { droide: () => rolo, limpiadores: () => LIMPIADORES, astros: () => ASTROS, droideDe: () => DROIDE_DE, cicloCompacta, pendientesLimpieza, soltarMiga, limpio: () => LIMPIO, migas: () => MIGAS, basuraAhora, SITIOS, panelDroide, RECINTOS, luzEn, lamparas: () => LAMPARAS, sombraDe, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k],
+if (DEPURAR) window.oficinaDepurar = { fichaAgente, droide: () => rolo, limpiadores: () => LIMPIADORES, astros: () => ASTROS, droideDe: () => DROIDE_DE, cicloCompacta, pendientesLimpieza, soltarMiga, limpio: () => LIMPIO, migas: () => MIGAS, basuraAhora, SITIOS, panelDroide, RECINTOS, luzEn, lamparas: () => LAMPARAS, sombraDe, agentes, monitosTodos, ratoLibre, registroProgramado, planDeNoche, abierta, zoomEn, TIEMPOS, lienzo: () => [lienzo.width, lienzo.height, k],
   // para las revisiones de test/navegador
   fallas: () => [...FALLAS], LUGARES, OCUPA, AREAS, ESTACIONES, ENTRADA, FILA, ALA, T, caminable, buscarCamino, trabajandoEn, ocupadoLugar, enDiseno, suenaAlarma, enAlcoba, haceDroide, fichaAgente, vista: () => vista, escala: () => escala };
 

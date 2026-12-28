@@ -5,6 +5,7 @@ La oficina de siempre (misma planta, mismos monitos, mismas viñetas), copiada d
 
 - **Supervisores (★)**: los eliges tú en `config/oficina.json`. Nunca se van. Si su sesión no reporta, se quedan dormidos esperando instrucciones (los de la tableta, en la Oficina Terrazas).
 - **Visitantes**: cualquier otra sesión. Entran caminando cuando la usas, van al cuarto que toca según lo que hacen y pasan a Descanso cuando paran. A las **24 horas sin actividad** salen de la oficina. En sus últimas 3 horas el gafete dice “se va en X h”.
+- **Sacarlas a mano**: la ficha de cada sesión trae abajo «Sacar de la oficina» (para las que ya se borraron en Claude y siguen esperando). Se va con sus agentes y regresa sola cuando la sesión da un aviso nuevo; en «Vista» se ven las que están fuera. Se guarda en cada aparato (`oficina.retiradas`; reglas en `src/reglas.js`): la página no tiene la llave del relevo, así que no puede borrarlas de ahí.
 
 Solo muestra; no edita nada.
 
@@ -42,7 +43,7 @@ Un supervisor es un solo monito: si tiene varias sesiones, muestra la más recie
 
 Son permanentes, como los supervisores, pero trabajan solos: cada uno es una tarea programada de Claude que corre cuando le toca, deja su resumen en la base del Artifact y aquí se lee. Viven en un cuarto, salen a trabajar, y avisan con una viñeta cuando traen resumen nuevo. Al tocarlos sale el resumen y los anteriores. En el Artifact se leen de su base; en la página web, del archivo público `monitos.json` de la rama `datos`, que la misma tarea actualiza con `publicar.py`.
 
-El primero es **Nitro**: noticias de arrancones, diario a las 7:23 a.m. (hora de la Ciudad de México). El segundo es **Pole**: noticias de Fórmula 1 (resultados, calendario, cambios en los equipos), dos veces al día: 6:41 a.m. y 4:41 p.m. (hora de Chihuahua) Los dos viven en la Oficina Terrazas y sus noticias se turnan en la pantalla.
+El primero es **Nitro**: noticias de arrancones. El segundo es **Pole**: noticias de Fórmula 1 (resultados, calendario, cambios en los equipos), y los dos dan **una ronda al día**: salen a las 3:48 y 3:50 p.m. para que todo se actualice junto a las 4:00 p.m. (hora de Chihuahua). Los dos viven en la Oficina Terrazas y sus noticias se turnan en la pantalla.
 
 Entre tarea y tarea no se quedan quietos: cada pocos minutos cambian de plan. A veces hacen algo por su cuenta (el campo `rutina` de su ficha: lista de `{ area, actividad }`), a veces se quedan en su lugar y a veces se van a Descanso, donde también se pasean. Eso es ambiente; la tarea de verdad es la programada.
 
@@ -306,7 +307,7 @@ Tres cuartos trabajan con lo que dejan los monitos programados. Los tres se pued
 
 Para anunciar un cambio de la oficina en la pantalla, agrega un documento a `avisos` con `ArtifactData`.
 
-La página web recibe todo esto con el **mensajero**: una segunda tarea programada (7:58 a.m. y 4:58 p.m., hora de Chihuahua, después de cada ronda de Nitro y Pole) que copia la base del Artifact a `monitos.json` en la rama `datos` (monitos, resúmenes, memoria, avisos y envíos).
+La página web recibe todo esto con el **mensajero**: una segunda tarea programada (4:00 p.m., hora de Chihuahua, cuando ya acabaron Nitro y Pole) que copia la base del Artifact a `monitos.json` en la rama `datos` (monitos, resúmenes, memoria, avisos y envíos).
 
 ## Sesión maestra
 
@@ -379,6 +380,7 @@ El Artifact muestra solas las sesiones de Claude Code en la nube y las de Remote
 | `test/navegador/senal` | Mala señal, regresar de otra app y abrir con lo último que se supo: nadie desaparece |
 | `test/navegador/noche` | Quién duerme y en qué cama, la alarma y el turno de los droides, cerrar y abrir |
 | `test/navegador/bateria`, `bateria-casos` | La batería de los droides: se mueve, se guarda, van a cargar, se ayudan y aguanta una memoria dañada |
+| `test/navegador/sacar` | El botón «Sacar de la oficina»: se va con sus agentes, sigue fuera al volver a abrir y regresa al usarse |
 | `test/navegador/revoltijo` | Sesiones y agentes al azar: nadie trabaja escondido, ninguna pantalla prendida sin nadie, nadie atorado, ningún dibujo que falle |
 | `test/navegador/pantallas` | Menús, fichas y vistas en teléfono, tablet y compu; la copia de un solo archivo |
 | `test/navegador/actualizacion` | Pasar de una versión a la siguiente |

@@ -30,7 +30,7 @@ export function estadoDemo() {
       v('demo-8', 'Sesión de ayer', 'descanso', 'Esperando instrucciones', 25 * 60, { actualizado: hace(25 * 60) }),
     ],
     monitos: [{
-      id: 'nitro', nombre: 'Nitro', seccion: 'Arrancones', casa: 'terrazas', aspecto: 'gorra_roja', modelo: 'sonnet', horario: 'Diario, 7:23 a.m.',
+      id: 'nitro', nombre: 'Nitro', seccion: 'Arrancones', casa: 'terrazas', aspecto: 'gorra_roja', modelo: 'sonnet', horario: 'Diario, 4:00 p.m.',
       descripcion: 'Reportero de arrancones. Cada mañana busca las noticias y te deja el resumen aquí. (Ejemplo.)',
       frases: ['¿Ya viste los tiempos de ayer?', 'Huele a llanta quemada…', '¡Luz verde!'],
       rutina: [{ area: 'terrazas', actividad: 'Revisando el carro' }, { area: 'biblioteca', actividad: 'Leyendo el reglamento' }, { area: 'centro de pensado', actividad: 'Pensando la nota de mañana' }, { area: 'terrazas', actividad: 'Revisando el buzón del túnel' }],

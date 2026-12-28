@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aplicarReglas, HORA, horasDe, proximaRonda, textoRonda, enLaptopTrabajando } from '../src/reglas.js';
+import { aplicarReglas, HORA, horasDe, proximaRonda, textoRonda, enLaptopTrabajando, sacar, sinRetiradas, leerRetiradas } from '../src/reglas.js';
 import { resumirTranscripcion } from '../collector/recolector.mjs';
 
 const AHORA = Date.parse('2026-11-14T12:00:00Z');
@@ -129,4 +129,25 @@ test('una sesión de la lista «ocultas» no sale aunque siga avisando', () => {
   const ahora = Date.now(), actualizado = new Date(ahora).toISOString();
   const datos = { agentes: [{ id: 'ses-a', nombre: 'A', actualizado }, { id: 'ses-b', nombre: 'B', actualizado }] };
   assert.deepEqual(aplicarReglas({ ocultas: ['ses-a'] }, datos, ahora).agentes.map((x) => x.id), ['ses-b']);
+});
+
+const ids = (r) => r.lista.map((a) => a.id);
+const dice = (id, min, estado = 'esperando') => ({ id, estado, actualizado: hace(min * 60000) });
+
+test('una sesión que se saca se va con sus agentes y las demás se quedan', () => {
+  const lista = [dice('ses-A', 30, 'trabajando'), dice('ses-A~uno', 31, 'trabajando'), dice('ses-AB', 5)], q = sacar([], lista, 'ses-a', 'Vieja', AHORA);
+  const r = sinRetiradas(lista, q, AHORA); assert.deepEqual(ids(r), ['ses-AB']); assert.equal(r.retiradas.length, 1);
+});
+test('la que se sacó regresa sola cuando se vuelve a usar o a abrir', () => {
+  const q = sacar([], [dice('ses-a', 30)], 'ses-a', '', AHORA);
+  assert.deepEqual(ids(sinRetiradas([dice('ses-a', 29)], q, AHORA)), [], 'el último aviso de «esperando» no la regresa');
+  for (const nueva of [dice('ses-a', 29.9, 'trabajando'), dice('ses-a', 10), dice('ses-a~x', 1, 'trabajando')]) {
+    const r = sinRetiradas([nueva], q, AHORA); assert.equal(r.lista.length, 1); assert.deepEqual(r.retiradas, []);
+  }
+});
+test('lo que se sacó se olvida a los 3 días y aguanta una memoria dañada', () => {
+  const q = sacar(sacar([], [], 'ses-a', '', AHORA), [], 'ses-a', 'Otra vez', AHORA); assert.equal(q.length, 1);
+  assert.deepEqual(sinRetiradas([], q, AHORA + 73 * HORA).retiradas, []);
+  assert.deepEqual(leerRetiradas(JSON.stringify(q)), q);
+  for (const v of [null, '{', '{}', '[1,null,{"id":3},{"id":"a"}]']) assert.deepEqual(leerRetiradas(v), []);
 });

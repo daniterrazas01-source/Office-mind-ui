@@ -139,3 +139,31 @@ export function enLaptopTrabajando(lista, ahora = Date.now(), aguanta = 25 * 600
 export function esDeLaptop(r) {
   return /laptop/.test(plano(`${r.dispositivo ?? ''} ${r.origen ?? ''} ${r.equipo ?? ''}`));
 }
+
+// Sesiones que se sacaron a mano (botón «Sacar de la oficina»). Se apunta { id, nombre, visto, cuando }: `visto` es la hora
+// del último aviso que había al sacarla. Se queda fuera, con sus agentes, hasta que dé un aviso nuevo: si es de trabajo
+// regresa luego luego; si nada más dice que está abierta, tiene que ser de más de 2 minutos después, porque al parar
+// llega un último aviso de «esperando» ella sola.
+const CALMA_MS = 2 * 60000, GUARDA_MS = 3 * 24 * HORA;
+const deEsa = (id, r) => { const x = plano(r && r.id); return !!id && (x === id || x.startsWith(id + '~')); };
+const cuandoAviso = (r) => Math.max(fecha(r.actualizado) ?? 0, fecha(r.ultima_actividad) ?? 0);
+
+export function sacar(retiradas, lista, id, nombre, ahora = Date.now()) {
+  const k = plano(id); if (!k) return retiradas;
+  const visto = Math.max(0, ...(lista || []).filter((r) => deEsa(k, r)).map(cuandoAviso));
+  return retiradas.filter((x) => x.id !== k).concat({ id: k, nombre: String(nombre || '').slice(0, 60), visto, cuando: ahora });
+}
+
+export function sinRetiradas(lista, retiradas, ahora = Date.now()) {
+  const volvio = (x) => lista.some((r) => deEsa(x.id, r) && cuandoAviso(r) > x.visto + (plano(r.estado) === 'trabajando' ? 0 : CALMA_MS));
+  const siguen = retiradas.filter((x) => ahora - x.cuando < GUARDA_MS && !volvio(x));
+  return { lista: siguen.length ? lista.filter((r) => !siguen.some((x) => deEsa(x.id, r))) : lista, retiradas: siguen };
+}
+
+export function leerRetiradas(texto) {                       // lo guardado en el aparato puede venir dañado o de otra versión
+  try {
+    const v = JSON.parse(texto || '[]');
+    return (Array.isArray(v) ? v : []).filter((x) => x && typeof x.id === 'string' && x.id && Number.isFinite(x.visto) && Number.isFinite(x.cuando))
+      .map((x) => ({ id: x.id, nombre: String(x.nombre || ''), visto: x.visto, cuando: x.cuando }));
+  } catch { return []; }
+}
