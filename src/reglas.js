@@ -128,6 +128,12 @@ export function textoRonda(cuando, ahora = Date.now()) {
   return (d.getDate() === new Date(ahora).getDate() ? 'Hoy, ' : 'Mañana, ') + hora;
 }
 
+// ¿Ese agente ya acabó? Su sesión cerró el turno (quedó «esperando» en Descanso) después del último aviso del agente. A veces
+// el aviso de que el agente terminó no llega (en los hilos de un proyecto), y sin esto la sesión seguía «coordinándolo».
+export function agenteAcabado(sesion, ag) {
+  return plano(sesion?.estado) === 'esperando' && plano(sesion.area) === 'descanso' && fecha(ag?.actualizado) < fecha(sesion.actualizado);
+}
+
 // Las sesiones que están trabajando ahorita y le tocan a un supervisor (las que Calleros ve en la tele de la Sala de
 // Juntas). `leToca` dice cuáles son suyas: la oficina le pasa las del Área de Dibujo y Diseño; si no se da, las de la laptop.
 // `aguanta`: cuánto se le cree a un "trabajando" sin aviso nuevo (un proceso largo no avisa mientras corre).

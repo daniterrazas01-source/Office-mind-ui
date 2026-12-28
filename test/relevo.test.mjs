@@ -140,6 +140,24 @@ test('una sesión que orquesta manda a cada agente por separado y lo quita cuand
   assert.equal(de('ses-jefe1~b2').at(-1).quitar, true);
 });
 
+test('al cerrar el turno se van sus agentes, aunque no haya registro de que acabaron', { timeout: 20000 }, async (prueba) => {
+  const recibidos = [];
+  const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); res.end('{}'); }); });
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  prueba.after(() => servidor.close());
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-')), { execFile } = await import('node:child_process');
+  const correr = (evento) => new Promise((resolve) => {
+    const env = { PATH: process.env.PATH, HOME: dir, TMPDIR: dir, OFICINA_RELEVO_URL: `http://127.0.0.1:${servidor.address().port}`, OFICINA_RELEVO_LLAVE: 'x' };
+    execFile('python3', ['relevo/oficina_aviso.py'], { env }, () => resolve()).stdin.end(JSON.stringify({ session_id: 'hilo9', ...evento }));
+  });
+  const quitados = () => recibidos.filter((x) => x.quitar).map((x) => x.id);
+  await correr({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {}, agent_id: 'a1' });
+  await correr({ hook_event_name: 'Stop', background_tasks: [{ type: 'subagent', status: 'running' }] });
+  assert.deepEqual(quitados(), [], 'el que sigue en segundo plano se queda');
+  await correr({ hook_event_name: 'Stop', background_tasks: [] });
+  assert.deepEqual(quitados(), ['ses-hilo9~a1']);
+});
+
 test('un hilo de DelTrack se marca con su proyecto, por su mensaje o porque lo dice él', { timeout: 20000 }, async (prueba) => {
   const recibidos = [];
   const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); res.end('{}'); }); });

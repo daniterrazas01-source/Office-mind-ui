@@ -426,7 +426,10 @@ def main():
 
     if de_ayudante:
         avisar_agente(c, d, propio, ses, area, actividad, fija.get("privado"))
-    quitar_agentes(c, propio, ses, d.get("transcript_path"))
+    # Cerró su turno sin dejar agentes corriendo: ya todos acabaron (en los hilos de un proyecto no hay otra forma de saberlo)
+    acabaron = ev == "Stop" and not any(isinstance(x, dict) and x.get("type") == "subagent" and str(x.get("status") or "running").lower()
+                                        in ("running", "pending", "queued", "in_progress") for x in d.get("background_tasks") or [])
+    quitar_agentes(c, propio, ses, d.get("transcript_path"), todos=acabaron)
     if de_ayudante:      # también va como dato de la sesión: ella sigue "coordinando" (lo usan los equipos de DragTree y Calleros)
         g["ayudante"] = {"actividad": corto(actividad), "area": area, "visto": time.time()}
         area, actividad, archivo = g.get("area") or "sala de juntas", g.get("actividad") or "Coordinando a su ayudante", None
