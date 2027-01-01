@@ -1,14 +1,14 @@
 {
-  "actualizado": "2026-12-31T22:05:01Z",
+  "actualizado": "2027-01-01T22:04:52Z",
   "monitos": [
     {
       "actividad": "",
-      "actualizado": "2026-12-31T22:05:00Z",
+      "actualizado": "2027-01-01T21:57:30Z",
       "area": "internet",
       "aspecto": "gorra_roja",
       "bano": {
-        "cuando": "2026-12-31T22:03:00Z",
-        "quedan": 20,
+        "cuando": "2027-01-01T21:55:00Z",
+        "quedan": 21,
         "quite": 1
       },
       "casa": "terrazas",
@@ -55,6 +55,131 @@
       "seccion": "Arrancones",
       "id": "nitro",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "Racer",
+              "texto": "La temporada 2027 abre en Pomona, la 67ª edición del Winternationals, con 20 fechas en total.",
+              "tipo": "próximo evento",
+              "titulo": "Winternationals 2027, del 18 al 21 de febrero",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "Firebird Motorsports Park, en Phoenix, corre del 26 al 28 de febrero. Charlotte (zMAX Dragway) va del 2 al 4 de abril.",
+              "tipo": "próximo evento",
+              "titulo": "Phoenix y Charlotte, en febrero y abril",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "Corre en Gainesville y arranca la temporada de motos Pro Stock.",
+              "tipo": "próximo evento",
+              "titulo": "Gatornationals, del 11 al 14 de marzo",
+              "url": "https://www.draglist.com/2026/07/07/nhra-releases-first-four-dates-for-2027-schedule/"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "The Strip en Las Vegas Motor Speedway es la penúltima parada de 2027. Pomona cierra la temporada.",
+              "tipo": "próximo evento",
+              "titulo": "Las Vegas, penúltima fecha del 28 al 31 de octubre",
+              "url": "https://racer.com/2026/08/27/nhra-confirms-20-race-2027-schedule"
+            },
+            {
+              "fuente": "NewsChannel 9",
+              "texto": "El NHRA Thunder Valley Nationals se corre en Bristol Dragway.",
+              "tipo": "próximo evento",
+              "titulo": "Bristol, del 11 al 13 de junio",
+              "url": "https://newschannel9.com/sports/bristol-dragways-nhra-thunder-valley-nationals-set-for-june-11-13-2027"
+            },
+            {
+              "fuente": "Drag Racing List",
+              "texto": "En 2027 el motor pasa de un cuerpo de aceleración al frente a dos arriba; la inyección electrónica se queda.",
+              "tipo": "reglamento",
+              "titulo": "Regresan los hood scoops a Pro Stock",
+              "url": "https://www.draglist.com/2026/04/08/hood-scoops-set-to-return-to-nhra-pro-stock-category-in-2027"
+            },
+            {
+              "fuente": "NHRA.com",
+              "texto": "Desde Charlotte 4-Wide Nationals, las combinaciones Ford y Dodge tendrán límite de 11,000 rpm para dar más variedad de fabricantes.",
+              "tipo": "reglamento",
+              "titulo": "Ford y Dodge, con límite de 11,000 rpm",
+              "url": "https://nhra.com/news/2026/nhra-expands-pro-stock-competition-ford-and-dodge-engine-parity-initiative"
+            },
+            {
+              "fuente": "Racer",
+              "texto": "Desde 2027 un piloto puede correr Top Fuel o Funny Car junto con Pro Stock o Pro Stock Motorcycle en el mismo evento nacional.",
+              "tipo": "reglamento",
+              "titulo": "Dos categorías Pro en 2027",
+              "url": "https://racer.com/2026/12/10/nhra-announces-opportunity-for-competitors-to-race-in-two-pro-categories"
+            },
+            {
+              "fuente": "Speed Sport",
+              "texto": "La temporada 2027 celebra a John Force con «50 Years of Force» en sus 20 fechas, por sus 16 campeonatos de Funny Car.",
+              "tipo": "historia",
+              "titulo": "50 años de Force",
+              "url": "https://speedsport.com/drag-racing/nhra-to-celebrate-50-years-of-force-in-2027"
+            },
+            {
+              "fuente": "Road Racing World",
+              "texto": "Gaige Herrera ganó el campeonato por 32 puntos sobre Richard Gadson, en Pomona. Fue a finales de noviembre.",
+              "tipo": "resultado",
+              "titulo": "Herrera, tercer título de Pro Stock Motorcycle",
+              "url": "https://www.roadracingworld.com/news/nhra-herrera-takes-third-title-in-pomona/"
+            },
+            {
+              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
+              "tipo": "cómo funciona",
+              "titulo": "El árbol de luces"
+            },
+            {
+              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
+              "tipo": "cómo funciona",
+              "titulo": "Pre-stage y stage"
+            },
+            {
+              "texto": "Es lo que tarda el piloto en salir desde que se enciende la verde. Se mide aparte del tiempo total en la pista.",
+              "tipo": "cómo funciona",
+              "titulo": "Tiempo de reacción"
+            }
+          ],
+          "cierre": "Año nuevo, árbol nuevo. Nos vemos en la próxima ronda. ¡Luz verde!",
+          "creado": "2027-01-01T21:52:00Z",
+          "enviado": "2027-01-01T21:57:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 1 noticia (sin abrir) y 13 cápsulas (10 con fuente, 3 de cómo funciona); lo principal: hoy no hubo noticias nuevas de arrancones.",
+              "tipo": "archivo",
+              "titulo": "Resumen del 1 de enero de 2027"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Sin noticias nuevas de arrancones hoy (1 ene, feriado).\n- CDMX: multa por arrancones puede terminar en arresto en El Torito (29 dic, nota sin abrir; confirmar).\n- Calendario 2027 de NHRA confirmado: Winternationals del 18 al 21 de febrero en Pomona.",
+              "tipo": "noticias",
+              "titulo": "Noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Feliz año nuevo. Hoy no hubo noticias nuevas de arrancones en NHRA, México ni Chihuahua. Lo más reciente es una nota de la CDMX del 29 de diciembre sobre multas y arresto en El Torito; no pude abrirla, así que confírmenla antes de citarla. El calendario 2027 de NHRA ya está confirmado: el Winternationals arranca el 18 de febrero.",
+              "tipo": "nota",
+              "titulo": "Lo más importante de hoy"
+            }
+          ],
+          "fecha": "1 de enero de 2027",
+          "intro": "Feliz año nuevo, jefe. Hoy es feriado y no encontré noticias nuevas de arrancones en NHRA, México ni Chihuahua. Solo hay una nota de la CDMX del 29 de diciembre, que no pude abrir. Armé la pantalla con lo confirmado: el 2027 ya tiene calendario.",
+          "puntos": [
+            {
+              "cuando": "29 de diciembre",
+              "fuente": "Expansión",
+              "resumen": "Según el titular y un resumen de búsqueda, una multa por arrancones en la CDMX puede terminar en arresto en el Centro de Sanciones Administrativas, conocido como El Torito, incluso sin consumo de alcohol. La nota completa no abrió desde esta sesión, así que confírmenlo antes de citarlo.",
+              "titulo": "CDMX: arrancones pueden llevar a El Torito, según la nota",
+              "url": "https://politica.expansion.mx/cdmx/2026/12/29/multa-por-arrancones-cdmx-arresto-torito"
+            }
+          ],
+          "titulo": "Año nuevo, sin carreras nuevas",
+          "id": "2027-01-01"
+        },
         {
           "capsulas": [
             {
@@ -3955,107 +4080,12 @@
           ],
           "titulo": "Pista en pausa; la SRL y Yucatán mueven",
           "id": "2026-12-03"
-        },
-        {
-          "capsulas": [
-            {
-              "fuente": "Drag Racing List",
-              "texto": "El Autódromo de Monterrey, en Apodaca (Nuevo León), volvió a la red de pistas miembros de la NHRA en julio de 2026, dentro de la División 4.",
-              "tipo": "historia",
-              "titulo": "Monterrey vuelve a la NHRA",
-              "url": "https://www.draglist.com/2026/07/18/autodromo-of-monterrey-rejoins-nhra-division-4/"
-            },
-            {
-              "fuente": "NHRA.com",
-              "texto": "Scag Racing mantiene sus cuatro autos para 2027. Justin Ashley y Will Smith en Top Fuel; Daniel Wilkerson y Dave Richards en Funny Car.",
-              "tipo": "historia",
-              "titulo": "Scag, mismos cuatro autos",
-              "url": "https://www.nhra.com/news/2026/scag-racing-announces-crew-chief-transitions-2027-season"
-            },
-            {
-              "fuente": "NHRA.com",
-              "texto": "Daniel Wilkerson y Latino se quedaron sin su primera victoria en la temporada de cierre de Pomona.",
-              "tipo": "resultado",
-              "titulo": "Wilkerson y Latino, sin victoria",
-              "url": "https://www.nhra.com/news/2026/wilkerson-latino-just-missed-out-first-wins-nhra-season-closer-pomona"
-            },
-            {
-              "texto": "Son las luces que arrancan la carrera: primero las amarillas y al final la verde. Salir antes de la verde es falso arranque y el pilotaje queda fuera.",
-              "tipo": "cómo funciona",
-              "titulo": "El árbol de luces"
-            },
-            {
-              "texto": "En pre-stage el auto avanza hasta el primer sensor; en stage lo acomoda del todo. Recién entonces se enciende el árbol.",
-              "tipo": "cómo funciona",
-              "titulo": "Pre-stage y stage"
-            },
-            {
-              "texto": "Es lo que tarda el piloto en salir desde que se enciende la verde. Se mide aparte del tiempo total en la pista.",
-              "tipo": "cómo funciona",
-              "titulo": "Tiempo de reacción"
-            },
-            {
-              "texto": "Son poco más de 400 metros. Ahí se miden el tiempo de paso y la velocidad al cruzar la meta.",
-              "tipo": "cómo funciona",
-              "titulo": "El cuarto de milla"
-            },
-            {
-              "texto": "Es el tiempo que el piloto declara antes de correr. Si cruza más rápido que ese número, hace break-out y pierde, salvo que el rival también lo haga.",
-              "tipo": "cómo funciona",
-              "titulo": "El dial-in"
-            },
-            {
-              "texto": "El campeón de cada clase sale de los puntos de temporada, no de una sola carrera.",
-              "tipo": "cómo funciona",
-              "titulo": "Campeón por puntos"
-            },
-            {
-              "texto": "Cada auto corre en su carril. Así se miden por separado, y el árbol da la salida a los dos al mismo tiempo.",
-              "tipo": "cómo funciona",
-              "titulo": "Los dos carriles"
-            }
-          ],
-          "cierre": "Pista en pausa, pero el árbol sigue listo. Mañana vuelvo a buscar. ¡Luz verde!",
-          "creado": "2026-12-02T13:24:24Z",
-          "enviado": "2026-12-02T13:30:00Z",
-          "envios": [
-            {
-              "para": "almacen",
-              "texto": "Hoy no hay noticias nuevas: 0 noticias y 10 cápsulas (3 con fuente, 7 de cómo funciona); la principal es que el Autódromo de Monterrey volvió a la red de pistas de la NHRA.",
-              "tipo": "archivo",
-              "titulo": "Resumen del 2 de diciembre de 2026"
-            },
-            {
-              "para": "noticias",
-              "texto": "- Sin noticias nuevas de arrancones hoy (2 dic).\n- Lo más reciente: liga SRL de Bill Bader Jr. (1 dic).\n- Monterrey vuelve a la red de pistas de la NHRA (jul 2026).",
-              "tipo": "noticias",
-              "titulo": "Noticias de hoy para la pantalla"
-            },
-            {
-              "para": "calleros",
-              "texto": "Hoy no hay noticias nuevas de arrancones. Lo más reciente confirmado es del 1 de diciembre: Bill Bader Jr. lanzó su liga SRL con los convenios de la IHRA. La onceava fecha de Chihuahua sigue sin resultados publicados.",
-              "tipo": "nota",
-              "titulo": "Lo más importante de hoy"
-            },
-            {
-              "para": "cerebro delta",
-              "texto": "Según Drag Racing List, el Autódromo de Monterrey (Apodaca, NL) volvió a la red de pistas miembros de la NHRA, en la División 4, en julio de 2026.",
-              "tipo": "dato",
-              "titulo": "Dato para recordar: Monterrey en la NHRA",
-              "url": "https://www.draglist.com/2026/07/18/autodromo-of-monterrey-rejoins-nhra-division-4/"
-            }
-          ],
-          "fecha": "2 de diciembre de 2026",
-          "intro": "Buenas, jefe. Hoy no encontré noticias nuevas de arrancones de los últimos días. Lo más reciente confirmado es del 1 de diciembre, con la liga SRL de Bill Bader Jr. y los operativos en Puebla, que ya di ayer. Dejo cápsulas con temas que no había contado: Monterrey regresa a la red de pistas de la NHRA y el cierre de Pomona de Wilkerson y Latino.",
-          "puntos": [],
-          "titulo": "Pista en pausa; Monterrey vuelve a la NHRA",
-          "id": "2026-12-02"
         }
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-31T22:01:00Z",
-          "texto": "- Sirvieron: Racer, NHRA.com (listados), Drag Racing List, Road Racing World, BVM Sports, Speed Sport, NewsChannel 9, Publimetro y Ocho Columnas (resumen o anuncio), Reporteros en Movimiento (resumen).\n- No abrieron: nhra.com (ENOTFOUND desde esta sesión hoy 31 dic), draglist.com (ENOTFOUND el 30), Publimetro, Ocho Columnas, Reporteros en Movimiento, IHRA.com.\n- Búsqueda de hoy: 'NHRA news' devuelve notas de finales de junio y del 10 dic; el índice no tiene lo de hoy. La búsqueda extendida da listados de nhra.com del 18 al 25 dic.\n- Chihuahua (Arrancones VIP, Francisco Villa): sin notas de la temporada 2026 después de la fecha del 18 sep.\n- IHRA 2027 y Luvianos: sin resultados útiles en la búsqueda de hoy.",
+          "actualizado": "2027-01-01T21:54:00Z",
+          "texto": "- Sirvieron: Racer, NHRA.com (listados), Drag Racing List, Road Racing World, BVM Sports, Speed Sport, NewsChannel 9, Publimetro, Ocho Columnas, Reporteros en Movimiento (resumen), Expansión (solo como resumen de búsqueda).\n- No abrieron: nhra.com (ENOTFOUND), draglist.com (ENOTFOUND), politica.expansion.mx (ENOTFOUND el 1 ene), Publimetro, Ocho Columnas, Reporteros en Movimiento, IHRA.com.\n- Búsqueda del 1 ene: Chihuahua, Cuauhtémoc, Delicias, Juárez y México no dieron nada nuevo; NHRA news devuelve notas de 2026 (la más reciente del 10 abr); el índice no tiene lo de hoy.\n- Arrancones VIP Chihuahua: sin notas de la temporada 2026 después del cierre del 13 dic; la búsqueda da notas de 2022, 2023 y 2026 (junio).\n- Búsqueda extendida de NHRA: listados de nhra.com del 18 al 25 dic.\n- El Heraldo de Chihuahua y Oem: solo notas viejas o generales.",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -4066,14 +4096,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-31T22:01:00Z",
-          "texto": "- Chihuahua: resultado de la onceava fecha (15 nov, Stege vs Valles) y del cierre (13 dic) sin publicar.\n- Luvianos, Edomex: saldo extraoficial sin reconfirmar (20 dic).\n- Justin Bond, Pro Mod: título confirmado solo por BVM Sports; falta verlo en nhra.com.\n- IHRA: calendario 2027 por revelar; recortó su calendario 2026 por presupuesto.\n- Reglamento 2027: rulebook completo de Pro Stock y programa de 50 Years of Force sin publicar.\n- Shane Gray (Pro Mod) y Flexjet FSS (Maryland 2027): fechas sin confirmar.\n- Jamie Noonan, Top Alcohol Dragster: no confirmado.\n- SRL de Bader: arranque del 1 ene 2027 no confirmado.",
+          "actualizado": "2027-01-01T21:54:00Z",
+          "texto": "- Chihuahua: resultado de la onceava fecha (15 nov, Stege vs Valles) y del cierre (13 dic) sin publicar.\n- Luvianos, Edomex: saldo extraoficial sin reconfirmar (20 dic).\n- CDMX: multa y arresto en El Torito por arrancones (29 dic): solo titular y resumen; confirmar la nota.\n- Justin Bond, Pro Mod: título confirmado solo por BVM Sports; falta verlo en nhra.com.\n- Reglamento 2027: rulebook completo de Pro Stock y programa de 50 Years of Force sin publicar.\n- Shane Gray (Pro Mod) y Flexjet FSS (Maryland 2027): fechas sin confirmar.\n- Arnie Beswick (NHRA, 22 dic): nota sin abrir; confirmar en nhra.com.\n- IHRA calendario 2027 por revelar; SRL de Bader (1 ene) y Jamie Noonan sin confirmar.",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-31T22:02:00Z",
-          "texto": "- 2026-12-25: Sin noticias nuevas de hoy (Navidad). Puntos: cierre VIP, Luvianos, Puebla, dos Pro. Cápsulas: calendario 2027, reglamento, Shane Gray, Herrera, cómo funciona.\n- 2026-12-26: Sin noticias nuevas de NHRA ni de Chihuahua. Punto: alcoholímetro y vigilancia contra arrancones en Puebla, Navidad y Año Nuevo (24 dic, Publimetro, resumen).\n- 2026-12-27: Sin noticias nuevas de hoy. Puntos: alcoholímetro Puebla (24 dic), Luvianos (20 dic, sin reconfirmar), cierre VIP Chihuahua (13 dic). Cápsulas: calendario 2027, Gatornationals, Arizona, Bristol, dos categorías Pro, hood scoops, Top Dragster, 50 años de Force, Puebla 20 autos, octava fecha Chihuahua.\n- 2026-12-28: Sin noticias nuevas de hoy (dos rondas). Puntos: Puebla vigilancia Navidad (24 dic, Publimetro); Luvianos (20 dic, sin reconfirmar); Maryland FSS 2027 (15 dic, BVM Sports, titular); cierre VIP Chihuahua (13 dic). Cápsulas: Winternationals, Gatornationals, Bristol, hood scoops, 11,000 rpm, dial-in Top Dragster, dos Pro, Outlaw Street, Shane Gray, 50 años de Force.\n- 2026-12-29: Herrera, campeón de Pro Stock Motorcycle en Pomona (fecha corregida: noviembre), primera noticia nueva. Puntos: Herrera, Puebla (24 dic), Luvianos (20 dic, sin reconfirmar), cierre VIP Chihuahua (13 dic). Cápsulas: Herrera, Bond Pro Mod (2 nov, BVM), Winternationals, Gatornationals, Bristol, hood scoops, 11,000 rpm, dial-in, dos Pro, 50 años de Force, cómo funciona.\n- 2026-12-30: Sin noticias nuevas de hoy. Puntos: Puebla (24 dic), Luvianos (20 dic, sin reconfirmar), cierre VIP Chihuahua (13 dic). Cápsulas: Winternationals, Phoenix y Charlotte, Gatornationals, Las Vegas (28-31 oct), hood scoops, 11,000 rpm, dos Pro, Herrera, árbol de luces, pre-stage, reacción, dial-in.\n- 2026-12-31: Sin noticias nuevas de hoy. Puntos: Puebla (24 dic), Arnie Beswick (22 dic, NHRA, nota sin abrir). Cápsulas: Winternationals, Phoenix y Charlotte, Gatornationals, Bristol, hood scoops, 11,000 rpm, dos Pro, 50 años de Force, South Carolina Motorplex, cómo funciona.",
+          "actualizado": "2027-01-01T21:54:00Z",
+          "texto": "- 2026-12-26: Sin noticias nuevas de NHRA ni de Chihuahua. Punto: alcoholímetro y vigilancia contra arrancones en Puebla, Navidad y Año Nuevo (24 dic, Publimetro, resumen).\n- 2026-12-27: Sin noticias nuevas de hoy. Puntos: alcoholímetro Puebla (24 dic), Luvianos (20 dic, sin reconfirmar), cierre VIP Chihuahua (13 dic). Cápsulas: calendario 2027, Gatornationals, Arizona, Bristol, dos categorías Pro, hood scoops, Top Dragster, 50 años de Force, Puebla 20 autos, octava fecha Chihuahua.\n- 2026-12-28: Sin noticias nuevas de hoy (dos rondas). Puntos: Puebla vigilancia Navidad (24 dic, Publimetro); Luvianos (20 dic, sin reconfirmar); Maryland FSS 2027 (15 dic, BVM Sports, titular); cierre VIP Chihuahua (13 dic). Cápsulas: Winternationals, Gatornationals, Bristol, hood scoops, 11,000 rpm, dial-in Top Dragster, dos Pro, Outlaw Street, Shane Gray, 50 años de Force.\n- 2026-12-29: Herrera, campeón de Pro Stock Motorcycle en Pomona (fecha corregida: noviembre), primera noticia nueva. Puntos: Herrera, Puebla (24 dic), Luvianos (20 dic, sin reconfirmar), cierre VIP Chihuahua (13 dic). Cápsulas: Herrera, Bond Pro Mod (2 nov, BVM), Winternationals, Gatornationals, Bristol, hood scoops, 11,000 rpm, dial-in, dos Pro, 50 años de Force, cómo funciona.\n- 2026-12-30: Sin noticias nuevas de hoy. Puntos: Puebla (24 dic), Luvianos (20 dic, sin reconfirmar), cierre VIP Chihuahua (13 dic). Cápsulas: Winternationals, Phoenix y Charlotte, Gatornationals, Las Vegas (28-31 oct), hood scoops, 11,000 rpm, dos Pro, Herrera, árbol de luces, pre-stage, reacción, dial-in.\n- 2026-12-31: Sin noticias nuevas de hoy. Puntos: Puebla (24 dic), Arnie Beswick (22 dic, NHRA, nota sin abrir). Cápsulas: Winternationals, Phoenix y Charlotte, Gatornationals, Bristol, hood scoops, 11,000 rpm, dos Pro, 50 años de Force, South Carolina Motorplex, cómo funciona.\n- 2027-01-01: Sin noticias nuevas de hoy (feriado). Puntos: CDMX, multa y El Torito (29 dic, sin abrir, solo resumen). Cápsulas: Winternationals, Phoenix y Charlotte, Gatornationals, Las Vegas, Bristol, hood scoops, 11,000 rpm, dos Pro, 50 años de Force, Herrera, árbol de luces, pre-stage, reacción.",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
@@ -4081,13 +4111,13 @@
     },
     {
       "actividad": "",
-      "actualizado": "2026-12-31T21:56:00Z",
+      "actualizado": "2027-01-01T21:56:00Z",
       "area": "internet",
       "aspecto": "audifonos",
       "bano": {
-        "cuando": "2026-12-31T21:54:00Z",
-        "quedan": 27,
-        "quite": 5
+        "cuando": "2027-01-01T21:53:00Z",
+        "quedan": 28,
+        "quite": 0
       },
       "casa": "terrazas",
       "descripcion": "Reportero de Fórmula 1. Cada tarde busca quién ganó, cuándo es la próxima carrera y qué están cambiando los equipos, y lo deja en el noticiero de la oficina. Habla como comentarista de muro de boxes: preciso, tranquilo y con jerga de pista.",
@@ -4136,6 +4166,128 @@
       "seccion": "Fórmula 1",
       "id": "pole",
       "reportes": [
+        {
+          "capsulas": [
+            {
+              "fuente": "Formula1.com",
+              "texto": "Sakhir, fin de semana del 12 al 14 de marzo, con sprint. La carrera es a las 18:00 hora local, que son las 09:00 en el centro de México.",
+              "tipo": "próxima carrera",
+              "titulo": "Bahréin 2027: 14 de marzo, 09:00 CDMX",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
+            },
+            {
+              "fuente": "RacingNews365",
+              "texto": "Cuatro días de prueba en el circuito de Sakhir, antes del arranque de la temporada 2027. Los horarios diarios aún no se publican.",
+              "tipo": "próxima carrera",
+              "titulo": "Pretemporada: Bahréin, 24 al 27 de febrero",
+              "url": "https://racingnews365.com/2027-f1-pre-season-testing-dates-confirmed"
+            },
+            {
+              "fuente": "Motorsport Week",
+              "texto": "El Gran Premio de México de 2027 corre el 31 de octubre a las 14:00 hora local, que también son las 14:00 en CDMX.",
+              "tipo": "próxima carrera",
+              "titulo": "México 2027: 31 de octubre, 14:00 CDMX",
+              "url": "https://www.motorsportweek.com/2026/12/09/fia-reveals-crucial-details-of-f1-2027-races/"
+            },
+            {
+              "fuente": "GPFans",
+              "texto": "Antonelli suma 442 puntos; Verstappen, 341, y Russell, alrededor de 292 a 294. Las fuentes difieren en uno o dos puntos.",
+              "tipo": "campeonato",
+              "titulo": "Pilotos: Antonelli, campeón con 442",
+              "url": "https://www.gpfans.com/en/f1-news/1093830/f1-standings-2026-abu-dhabi-grand-prix-hamilton-vs-leclerc/"
+            },
+            {
+              "fuente": "Sky Sports",
+              "texto": "Mercedes ya es campeón. El orden entre McLaren y Red Bull, en tercero y cuarto, está en disputa según las fuentes.",
+              "tipo": "campeonato",
+              "titulo": "Constructores: Mercedes, campeón",
+              "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Verstappen superó a Piastri en la vuelta 57 de 58. Piastri, segundo, a 1.672 s; Antonelli, tercero, a 2.315 s.",
+              "tipo": "resultado",
+              "titulo": "Podio de Yas Marina",
+              "url": "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+            },
+            {
+              "fuente": "Planetf1",
+              "texto": "Vigna reveló el nombre del auto y la fecha en la comida de Navidad con medios en Maranello. Vigna es interino; el jefe de equipo aún no está confirmado.",
+              "tipo": "equipos",
+              "titulo": "Ferrari: SF-27 se presenta el 17 de febrero",
+              "url": "https://www.planetf1.com/news/ferrari-f1-2027-car-name-launch-date"
+            },
+            {
+              "fuente": "GPFans",
+              "texto": "Williams presenta el FW50 el 8 de febrero de 2027, justo 50 años después de su fundación oficial en 1977.",
+              "tipo": "equipos",
+              "titulo": "Williams: FW50 el 8 de febrero",
+              "url": "https://www.gpfans.com/en/f1-news/1094293/f1-first-2027-car-launch-announced-williams-london/"
+            },
+            {
+              "fuente": "GMAuthority",
+              "texto": "La FIA quiere que GM tome la mayoría del equipo. No hay venta anunciada; son declaraciones y reportes de diciembre.",
+              "tipo": "equipos",
+              "titulo": "Cadillac: GM, en la mira de la FIA",
+              "url": "https://gmauthority.com/blog/2026/12/governing-body-wants-gm-to-buy-cadillac-f1-stake/"
+            },
+            {
+              "fuente": "Formula1.com",
+              "texto": "Portimão vuelve al calendario en junio de 2027 y 2028, en lugar de Zandvoort. Türkiye también regresa en octubre.",
+              "tipo": "historia",
+              "titulo": "Portugal regresa en 2027 y 2028",
+              "url": "https://www.formula1.com/en/latest/article/formula-1-to-return-to-portugal-in-2027-and-2028.6kRRgAnvEoGiOkJMkzp1Cr"
+            },
+            {
+              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
+              "tipo": "cómo funciona",
+              "titulo": "El DRS"
+            }
+          ],
+          "cierre": "Bandera a cuadros por el año. Nos vemos en la salida de 2027, con Ferrari todavía buscando jefe.",
+          "creado": "2027-01-01T21:50:00Z",
+          "enviado": "2027-01-01T21:55:00Z",
+          "envios": [
+            {
+              "para": "almacen",
+              "texto": "Van 1 noticia y 12 cápsulas; la principal es que Ferrari sigue sin jefe confirmado, y la temporada 2027 abre en Bahréin el 14 de marzo.",
+              "tipo": "archivo",
+              "titulo": "Fórmula 1: resumen del 1 de enero de 2027"
+            },
+            {
+              "para": "noticias",
+              "texto": "- Sin noticias nuevas fechadas hoy; lo más reciente es del 31 de diciembre\n- Ferrari y Horner negocian; una disputa de poder frena el acuerdo (31 de diciembre)\n- Ferrari presenta el SF-27 el 17 de febrero en Maranello (fecha anunciada por Vigna)",
+              "tipo": "noticias",
+              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
+            },
+            {
+              "para": "calleros",
+              "texto": "Hoy no encontré notas nuevas; la más reciente es de Tribuna, del 31 de diciembre. Ferrari sigue sin jefe confirmado: Horner y Ferrari negocian, pero hay una disputa de poder. Para el año: la temporada 2027 abre en Bahréin el 14 de marzo, a las 09:00 en CDMX.",
+              "tipo": "nota",
+              "titulo": "Fórmula 1: lo más importante de hoy"
+            },
+            {
+              "para": "cerebro delta",
+              "texto": "El Gran Premio de Bahréin abre la temporada 2027 el 14 de marzo; la carrera es a las 18:00 hora local, que son las 09:00 en CDMX. Fuente: Formula1.com.",
+              "tipo": "dato",
+              "titulo": "Dato para recordar: apertura de la temporada 2027",
+              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G"
+            }
+          ],
+          "fecha": "1 de enero de 2027",
+          "intro": "Año nuevo desde el muro de boxes. Busqué en español e inglés y no encontré notas nuevas fechadas hoy, 1 de enero. Lo más reciente sigue siendo la nota de Tribuna del 31 de diciembre: Ferrari y Christian Horner negocian, pero una disputa de poder frena el acuerdo.",
+          "puntos": [
+            {
+              "cuando": "ayer",
+              "fuente": "Tribuna",
+              "resumen": "Tribuna reporta que Ferrari y Christian Horner siguen hablando de su llegada como jefe de equipo, pero las diferencias de poder todavía frenan el acuerdo. Ferrari no ha anunciado nada. Es la nota más reciente que encontré.",
+              "titulo": "Ferrari y Horner negocian, pero una disputa de poder frena el acuerdo",
+              "url": "https://tribuna.com.mx/deportes/2026/12/31/ferrari-negocia-con-christian-horner-para-dirigir-al-equipo-una-disputa-de-poder-frena-su-llegada-a-la-f1_741335/"
+            }
+          ],
+          "titulo": "Ferrari sigue sin jefe; Bahréin en el horizonte",
+          "id": "2027-01-01"
+        },
         {
           "capsulas": [
             {
@@ -8730,192 +8882,12 @@
           ],
           "titulo": "Stroll en duda; Ferrari, con restricciones",
           "id": "2026-12-03"
-        },
-        {
-          "capsulas": [
-            {
-              "fuente": "Formula1.com",
-              "texto": "Yas Marina, la última carrera de 2026. La salida es a las 17:00 hora local, que son las 07:00 en el centro de México.",
-              "tipo": "próxima carrera",
-              "titulo": "Abu Dabi: domingo 6, 07:00 CDMX",
-              "url": "https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2026-f1-season-confirmed.2UgPfArqH76tzlOYh21jSG"
-            },
-            {
-              "fuente": "Formula1.com",
-              "texto": "Viernes 4: libres 1 a las 03:30 y libres 2 a las 07:00. Sábado 5: libres 3 a las 04:30 y clasificación a las 08:00. Hora de CDMX. Sin sprint.",
-              "tipo": "próxima carrera",
-              "titulo": "Fin de semana: libres y clasificación",
-              "url": "https://www.formula1.com/en/racing/2026/united-arab-emirates"
-            },
-            {
-              "fuente": "PlanetF1",
-              "texto": "Antonelli 427, Verstappen 316 y Russell 282. Queda una carrera y el título de pilotos ya es de Antonelli.",
-              "tipo": "campeonato",
-              "titulo": "Pilotos: Antonelli, 427 puntos",
-              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
-            },
-            {
-              "fuente": "PlanetF1",
-              "texto": "Mercedes 709, Ferrari 531 (una fuente dice 533). Red Bull y McLaren, 456 cada uno; el tercer lugar se decide en Abu Dabi.",
-              "tipo": "campeonato",
-              "titulo": "Constructores: Mercedes, 709 puntos",
-              "url": "https://www.planetf1.com/news/f1-championship-standings-2026-qatar-grand-prix"
-            },
-            {
-              "fuente": "Motorsport Week",
-              "texto": "Aston Martin confirmó que Alonso no estará en el media day del jueves por motivos personales. Volverá a la pista el viernes, según el equipo.",
-              "tipo": "equipos",
-              "titulo": "Alonso, fuera del media day",
-              "url": "https://www.motorsportweek.com/2026/12/02/fernando-alonso-to-miss-media-day-in-abu-dhabi/"
-            },
-            {
-              "fuente": "Grand Prix",
-              "texto": "Hay acuerdo en principio para un motor de 2.1 litros con menos híbrido. El voto final va en Shanghái el 10 de diciembre y no está garantizado.",
-              "tipo": "reglamento",
-              "titulo": "V8 de 2030: voto el 10 de diciembre",
-              "url": "https://grandepremio.com/en/f1/fia-confirms-unanimous-agreement-on-f1s-2030-v8-engines-as-final-approval-awaits/"
-            },
-            {
-              "fuente": "Racer",
-              "texto": "La FIA los incorporará por fases desde 2027. Los comisarios part-time y los pilotos se quedan.",
-              "tipo": "reglamento",
-              "titulo": "Comisarios de tiempo completo desde 2027",
-              "url": "https://racer.com/2026/11/19/fia-to-introduce-full-time-stewards-in-f1-from-2027"
-            },
-            {
-              "fuente": "Al Jazeera",
-              "texto": "Se coronó en México con 20 años y 68 días. Es el primer italiano campeón desde Ascari en 1953.",
-              "tipo": "historia",
-              "titulo": "Antonelli, el campeón más joven",
-              "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
-            },
-            {
-              "fuente": "",
-              "texto": "Es un alerón trasero que se abre en zonas marcadas para bajar resistencia y facilitar rebasar. Solo se activa si el auto de atrás está a menos de un segundo.",
-              "tipo": "cómo funciona",
-              "titulo": "El DRS",
-              "url": ""
-            },
-            {
-              "fuente": "",
-              "texto": "Parar antes que el rival para montar neumáticos nuevos y ganar tiempo en boxes. Si sale bien, rebasas en pista sin pelear el tramo.",
-              "tipo": "cómo funciona",
-              "titulo": "El undercut",
-              "url": ""
-            },
-            {
-              "fuente": "",
-              "texto": "Desde la clasificación, los autos quedan bajo vigilancia y casi no se pueden tocar. Así no cambian la configuración después de medirse.",
-              "tipo": "cómo funciona",
-              "titulo": "Parc fermé",
-              "url": ""
-            },
-            {
-              "fuente": "",
-              "texto": "Avisa que un auto más rápido viene atrás y se acerca. El piloto que la recibe debe dejarlo pasar; si no lo hace, puede recibir sanción.",
-              "tipo": "cómo funciona",
-              "titulo": "La bandera azul",
-              "url": ""
-            }
-          ],
-          "cierre": "Bandera a cuadros por ahora. Nos vemos en Yas Marina, el domingo a las 07:00 CDMX.",
-          "creado": "2026-12-03T05:40:00Z",
-          "enviado": "2026-12-03T05:47:30Z",
-          "envios": [
-            {
-              "para": "almacen",
-              "texto": "8 noticias y 12 cápsulas; la principal es la pelea interna de Ferrari antes de Abu Dabi, con Hamilton y Leclerc sin sanción confirmada.",
-              "tipo": "archivo",
-              "titulo": "Fórmula 1: resumen del 2 de diciembre de 2026"
-            },
-            {
-              "para": "noticias",
-              "texto": "- Ferrari: Hamilton y Leclerc no pueden recular en Abu Dabi (3 de diciembre)\n- Verstappen no correrá el test del 8; Drugovich, en Cadillac (reciente, sin fecha)\n- Alonso se pierde el media day de Abu Dabi (2 de diciembre)\n- Hamilton y Vasseur, con conferencias de la FIA (2 de diciembre)\n- Ferrari podría dejar correr libres en Abu Dabi (2 de diciembre)\n- Lambiase deja a Verstappen; irá a McLaren en 2028 (2 de diciembre)\n- Colapinto probará en Yas Marina el martes 8 (2 de diciembre)\n- Iwasa maneja el RB22 de Hadjar en la FP1 (2 de diciembre)",
-              "tipo": "noticias",
-              "titulo": "Fórmula 1: noticias de hoy para la pantalla"
-            },
-            {
-              "para": "calleros",
-              "texto": "Ferrari sigue en la pelea interna: The National dice que Hamilton y Leclerc no pueden recular antes de Abu Dabi. Alonso no estará en el media day del jueves y Stroll sigue en duda. La carrera es el domingo 6 a las 07:00 CDMX.",
-              "tipo": "nota",
-              "titulo": "Fórmula 1: lo más importante de hoy"
-            },
-            {
-              "para": "cerebro delta",
-              "texto": "Hamilton tiene conferencia de la FIA el jueves 3 a las 04:30 CDMX, y Vasseur el viernes 4 a las 05:30 CDMX, según la agenda oficial de la FIA.",
-              "tipo": "dato",
-              "titulo": "Dato para recordar: conferencias de la FIA en Abu Dabi",
-              "url": "https://www.fia.com/news/f1-2026-abu-dhabi-gp-schedule-press-conferences"
-            }
-          ],
-          "fecha": "2 de diciembre de 2026",
-          "intro": "Segunda pasada de la noche desde el muro de boxes. Hay novedad de Ferrari: The National dice que Hamilton y Leclerc no pueden recular antes de Abu Dabi. Stroll sigue en duda, y la carrera es el domingo 6 a las 07:00 CDMX.",
-          "puntos": [
-            {
-              "cuando": "3 de diciembre",
-              "fuente": "The National",
-              "resumen": "The National dice que la pelea interna de Ferrari sigue abierta y que ninguno de los dos puede dar un paso atrás antes de la última carrera. Es una nota de opinión sobre la situación; no hay sanción confirmada.",
-              "titulo": "Ferrari: Hamilton y Leclerc no pueden recular en Abu Dabi",
-              "url": "https://www.thenationalnews.com/sport/f1/2026/12/03/ferrari-civil-war-why-hamilton-and-leclerc-cannot-afford-to-back-down-at-abu-dhabi-gp/"
-            },
-            {
-              "cuando": "reciente, sin fecha visible",
-              "fuente": "AutoRacing1",
-              "resumen": "Según AutoRacing1, Verstappen se queda fuera del test de Yas Marina del martes 8. Cadillac dio el asiento de novato a Felipe Drugovich y no a Colton Herta. Es un reporte; no hay comunicado oficial.",
-              "titulo": "Verstappen no correrá el test de postemporada; Drugovich, en Cadillac",
-              "url": "https://www.autoracing1.com/pl/511695/formula-1-news-verstappen-sits-out-abu-dhabi-test-drugovich-cadillac/"
-            },
-            {
-              "cuando": "2 de diciembre",
-              "fuente": "Motorsport Week",
-              "resumen": "Aston Martin confirmó que Alonso no irá al media day del jueves por motivos personales. Dice que estará de vuelta en pista el viernes. El equipo no ha dicho si manejará en la FP1.",
-              "titulo": "Alonso se pierde el media day de Abu Dabi",
-              "url": "https://www.motorsportweek.com/2026/12/02/fernando-alonso-to-miss-media-day-in-abu-dhabi/"
-            },
-            {
-              "cuando": "2 de diciembre",
-              "fuente": "FIA",
-              "resumen": "La FIA programó a Hamilton para el jueves 3 a las 04:30 CDMX y a Vasseur para el viernes 4 a las 05:30 CDMX. Es la agenda oficial; todavía no hay transcripciones.",
-              "titulo": "Hamilton y Vasseur, con conferencias de la FIA",
-              "url": "https://www.fia.com/news/f1-2026-abu-dhabi-gp-schedule-press-conferences"
-            },
-            {
-              "cuando": "2 de diciembre",
-              "fuente": "Scuderia Fans",
-              "resumen": "Un reporte de Scuderia Fans dice que Ferrari daría libertad a sus pilotos en Abu Dabi, solo bajo ciertas condiciones. Ferrari no lo ha confirmado; Vasseur pide llegar con la cabeza fría.",
-              "titulo": "Ferrari podría dejar correr libres en Abu Dabi",
-              "url": "https://scuderiafans.com/ferrari-could-allow-lewis-hamilton-and-charles-leclerc-to-race-freely-at-abu-dhabi-gp/"
-            },
-            {
-              "cuando": "2 de diciembre",
-              "fuente": "Formula1.com",
-              "resumen": "Red Bull confirmó que Gianpiero Lambiase sale al terminar su contrato en 2028 y pasa a McLaren. Según reportes, Tom Hart sería su relevo.",
-              "titulo": "Lambiase deja a Verstappen; irá a McLaren en 2028",
-              "url": "https://www.formula1.com/en/latest/article/max-verstappens-race-engineer-gianpiero-lambiase-to-leave-red-bull-in-2028.5QVkhqOu9rWXJGMEyPFD81"
-            },
-            {
-              "cuando": "2 de diciembre",
-              "fuente": "Canal Showsport",
-              "resumen": "Alpine confirmó que Colapinto participará en los test de postemporada de Pirelli el martes 8, de 9:00 a 18:00 hora local, porque Gasly no participa. Falta confirmar al piloto novato que lo acompañará.",
-              "titulo": "Colapinto probará en Yas Marina el martes 8",
-              "url": "https://canalshowsport.com.ar/franco-colapinto-sera-parte-de-los-tests-de-postemporada-en-abu-dhabi/"
-            },
-            {
-              "cuando": "2 de diciembre",
-              "fuente": "Grand Prix",
-              "resumen": "Red Bull confirmó que Ayumu Iwasa conducirá en la primera práctica del viernes 4, en lugar de Isack Hadjar. Hadjar maneja en la FP2 por la regla de pilotos novatos.",
-              "titulo": "Iwasa maneja el RB22 de Hadjar en la FP1",
-              "url": "https://grandepremio.com/es/f1/ayumu-iwasa-red-bull-participacion-fp1-gp-abu-dhabi-f1-2026/"
-            }
-          ],
-          "titulo": "Ferrari, en la pelea; Verstappen fuera del test",
-          "id": "2026-12-02"
         }
       ],
       "memoria": [
         {
-          "actualizado": "2026-12-31T21:54:00Z",
-          "texto": "- Con fecha: RaceFans, Motorsport Week, GPFans, Infobae, Formula1.com, Sky Sports, Racer, RacingNews365, Tribuna\n- Sin fecha visible: Motorsport.com, PlanetF1, Motor16, GMAuthority, Grande Premio\n- Rumor o agregadores (con aviso): SportBible, Foro3d, Sopitas, GPBlog, Yahoo Sports, Mundiario, Autoracing1\n- En español regresan material viejo; en inglés salen las notas recientes\n- No abren: crash.net, autosport.com; infobae a veces ENOTFOUND\n- 30 y 31 dic: pocas notas fechadas; la de hoy fue Tribuna (31 dic)",
+          "actualizado": "2027-01-01T21:52:00Z",
+          "texto": "- Con fecha: RaceFans, Motorsport Week, GPFans, Infobae, Formula1.com, Sky Sports, Racer, RacingNews365, Tribuna, Planetf1, GMAuthority\n- Sin fecha visible: Motorsport.com, PlanetF1, Motor16, GMAuthority, Grande Premio\n- Rumor o agregadores (con aviso): SportBible, Foro3d, Sopitas, GPBlog, Yahoo Sports, Mundiario, Autoracing1\n- En inglés salen las notas recientes; en español regresan notas viejas de enero 2026\n- No abren: crash.net, autosport.com; infobae a veces ENOTFOUND\n- 1 ene: no hubo notas nuevas de hoy; la búsqueda trajo mayormente material viejo",
           "titulo": "Fuentes",
           "id": "fuentes"
         },
@@ -8926,14 +8898,14 @@
           "id": "instrucciones-del-jefe"
         },
         {
-          "actualizado": "2026-12-31T21:54:00Z",
-          "texto": "- Ferrari: jefe sin anunciar; Vigna interino; Horner en negociación, con disputa de poder (Tribuna, 31 dic)\n- Presentaciones 2027: Williams FW50 (8 feb); Ferrari SF-27 y Alpine A527 (17 feb); lugares sin confirmar\n- Pretemporada Bahréin, 24 al 27 feb: horarios diarios sin publicar\n- Aston Martin: Ocon de reserva, rumor sin confirmar\n- Haas: Doohan, doble anuncio para 2027 (sin detalles confirmados)\n- Cadillac: la FIA quiere que GM tome la mayoría; sin venta anunciada\n- Superlicencia: Ben Sulayem advierte a pilotos (29 dic); seguir de cerca",
+          "actualizado": "2027-01-01T21:52:00Z",
+          "texto": "- Ferrari: jefe sin anunciar; Vigna interino; Horner en negociación, con disputa de poder (Tribuna, 31 dic)\n- Presentaciones 2027: Williams FW50 (8 feb); Ferrari SF-27 (17 feb, Maranello); Alpine A527 sin fecha confirmada; las 11 escuderías en Milán el 18 feb\n- Pretemporada Bahréin, 24 al 27 feb: horarios diarios sin publicar\n- Bahréin abre el 14 de marzo (09:00 CDMX, Formula1.com): revisar si cambia\n- Aston Martin: Ocon de reserva, rumor sin confirmar\n- Haas: Doohan, doble anuncio para 2027 (sin detalles confirmados)\n- Cadillac: la FIA quiere que GM tome la mayoría; sin venta anunciada\n- Superlicencia: Ben Sulayem advierte a pilotos (29 dic); sin sanción formal",
           "titulo": "Pendientes",
           "id": "pendientes"
         },
         {
-          "actualizado": "2026-12-31T21:54:00Z",
-          "texto": "- 31 dic: Tribuna, Ferrari y Horner negocian; disputa de poder frena el acuerdo\n- sin fecha visible: Grande Premio (BBC), Elkann y Piero Ferrari apoyan a Horner; Vigna se opone\n- sin fecha visible: Sky Sports, charlas exploratorias con Horner; sin sucesor en 7 días\n- 29 dic: GPFans (BBC), Horner en Ferrari con rango de 5 a 6.7 M£ (reporte)\n- 29 dic: Yahoo Sports, Ben Sulayem advierte sobre la superlicencia\n- dic: GMAuthority, la FIA quiere que GM compre Cadillac (sin día visible)\n- sin fecha: PlanetF1, decisión de Ferrari en pausa hasta enero (reporte)\n- 29 dic: RaceFans, Ferrari se acercó a Horner (reporte)\n- 29 dic: Motorsport Week, Red Bull asegura a Wache y Hodgkinson\n- 28 dic: Infobae, Ferrari sigue sin jefe; Horner, Rivola y D'Ambrosio (solución interna)\n- 26 dic: Infobae, guerra interna en Ferrari; dos modelos en pugna\n- 26 dic: SportBible, Horner en la pole (rumor)\n- 26 dic: Foro3d, Ferrari negocia con Horner (de segunda mano)\n- 24 dic: Ferrari aplaza a enero la elección (Mundiario)",
+          "actualizado": "2027-01-01T21:52:00Z",
+          "texto": "- 1 ene: sin notas nuevas de hoy; lo último sigue siendo Tribuna (31 dic)\n- sin fecha visible: Planetf1, Ferrari confirma SF-27 y su presentación el 17 de febrero (Vigna, en Maranello)\n- sin fecha visible: GPFans, Williams presenta el FW50 el 8 de febrero\n- sin fecha visible: Formula1.com, Portugal regresa en 2027 y 2028 (Portimão, junio)\n- 31 dic: Tribuna, Ferrari y Horner negocian; disputa de poder frena el acuerdo\n- sin fecha visible: Grande Premio (BBC), Elkann y Piero Ferrari apoyan a Horner; Vigna se opone\n- sin fecha visible: Sky Sports, charlas exploratorias con Horner; sin sucesor en 7 días\n- 29 dic: GPFans (BBC), Horner en Ferrari con rango de 5 a 6.7 M£ (reporte)\n- 29 dic: Yahoo Sports, Ben Sulayem advierte sobre la superlicencia\n- dic: GMAuthority, la FIA quiere que GM compre Cadillac (sin día visible)\n- sin fecha: PlanetF1, decisión de Ferrari en pausa hasta enero (reporte)\n- 29 dic: RaceFans, Ferrari se acercó a Horner (reporte)\n- 29 dic: Motorsport Week, Red Bull asegura a Wache y Hodgkinson\n- 28 dic: Infobae, Ferrari sigue sin jefe; Horner, Rivola y D'Ambrosio (solución interna)",
           "titulo": "Ya lo conté",
           "id": "ya-contado"
         }
