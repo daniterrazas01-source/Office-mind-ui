@@ -186,6 +186,16 @@ def leer_hilo(sesion):
         return None
 
 
+def hilo_del_transcript(ruta):
+    """De qué proyecto es este hilo, sacado del primer mensaje que le llegó."""
+    try:
+        with open(ruta, encoding="utf-8", errors="ignore") as f:
+            h = re.search(r'<project id=\\?"chan_\w+\\?" name=\\?"([^"\\]+)', f.read(400_000))
+        return proyecto_con_jefe(h.group(1)) if h else None
+    except Exception:
+        return None
+
+
 def archivo_tema(sesion):
     ses = re.sub(r"[^A-Za-z0-9]", "", str(sesion or ""))[:12] or "x"
     return os.path.join(tempfile.gettempdir(), "oficina_tema_%s.txt" % ses)  # aparte: el aviso reescribe el otro archivo
@@ -372,6 +382,10 @@ def main():
         if de_ayudante:
             quitar_agentes(c, propio, ses, None, solo=re.sub(r"[^A-Za-z0-9_-]", "", str(d["agent_id"])))
         return
+    if os.environ.get("CLAUDE_CODE_PROJECTS_SESSION") and not fija and not g.get("hilo"):
+        g["hilo"] = leer_hilo(d.get("session_id")) or hilo_del_transcript(d.get("transcript_path"))
+        if ev == "SessionStart" and not g["hilo"]:
+            return  # un hilo recién abierto: todavía no sabe de qué proyecto es. Avisa en cuanto le llegue su primer mensaje
     area, actividad, estado, urgente, archivo = "escritorio", "Trabajando", "trabajando", False, None
     if de_ayudante and ev != "PreToolUse":
         return

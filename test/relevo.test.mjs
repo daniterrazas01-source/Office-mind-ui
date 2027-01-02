@@ -170,11 +170,14 @@ test('un hilo de DelTrack se marca con su proyecto, por su mensaje o porque lo d
     execFile('python3', ['relevo/oficina_aviso.py'], { env: env(ses) }, (e, sale) => resolve(sale)).stdin.end(JSON.stringify({ session_id: ses, cwd: '/home/user/Office-mind-ui', ...evento }));
   });
   const despierta = (nombre) => `<wake reason="mention" current-time="x">\n  <project id="chan_01abc" name="${nombre}" type="project">\n    <thread>hola</thread>`;
+  await correr('hilo1', { hook_event_name: 'SessionStart' }); assert.equal(recibidos.length, 0, 'recién abierto no sabe de qué proyecto es: no sale un monito de más');
   await correr('hilo1', { hook_event_name: 'UserPromptSubmit', prompt: despierta('DelTrack') });
   const a = recibidos.at(-1);
   assert.deepEqual([a.proyecto, a.nombre, a.dispositivo], ['DelTrack', 'Hilo nuevo', 'nube'], 'ni el aviso del sistema de nombre ni «laptop»');
   await correr('otro1', { hook_event_name: 'UserPromptSubmit', prompt: despierta('Otro proyecto') });
   assert.equal(recibidos.at(-1).proyecto, 'Office-mind-ui', 'de otros proyectos no sale el nombre');
+  const charla = path.join(dir, 'hilo3.jsonl'); fs.writeFileSync(charla, JSON.stringify({ type: 'user', message: { content: despierta('DelTrack') } }) + '\n');
+  await correr('hilo3', { hook_event_name: 'SessionStart', transcript_path: charla }); assert.equal(recibidos.at(-1).proyecto, 'DelTrack', 'uno que se retoma lo lee de su conversación');
   const pide = await correr('hilo2', { hook_event_name: 'PreToolUse', tool_name: 'Read', tool_input: {} });
   assert.match(pide, /--proyecto/);
   await new Promise((resolve) => execFile('python3', ['relevo/oficina_aviso.py', '--tema', 'Sonda por USB', '--proyecto', 'deltrack'], { env: env('hilo2') }, () => resolve()));

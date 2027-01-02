@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DROIDES, esDeTerrazas, soloDroides, repartir, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma, TERMINAL_DROIDES } from '../src/droides.js';
+import { DROIDES, esDeTerrazas, soloDroides, relevos, repartir, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma, TERMINAL_DROIDES } from '../src/droides.js';
 
 const CLAVES = ['r2d2', 'c3po', 'k2so', 'ig11', 'bd1', 'chopper'], ids = (n) => Array.from({ length: n }, (_, i) => 'a' + (i + 1));
 const cuantos = (m) => [...m.values()].filter(Boolean).length;
@@ -40,6 +40,13 @@ test('los de un proyecto de puros droides siempre son droides y no cuentan para 
 test('si no alcanzaron los droides, el primero que se libere es para el de puros droides', () => {
   const todos = (id) => id.startsWith('d'), antes = repartir(['d1', 'd2'], new Map(), ['bd1'], todos);
   assert.equal(antes.get('d2'), ''); assert.equal(repartir(['d2'], antes, ['bd1'], todos).get('d2'), 'bd1');
+});
+test('un encargo no cambia de droide cuando el hilo se lo pasa a su agente, ni al regreso', () => {
+  assert.deepEqual(relevos(['h~a', 'h~b'], new Map([['h', 'bd1']])), [['h', 'h~a']]);
+  assert.deepEqual(relevos(['h'], new Map([['h~a', 'bd1'], ['h~b', 'c3po']])), [['h~b', 'h']]);
+  assert.deepEqual(relevos(['h'], new Map([['h', 'bd1'], ['h~a', 'c3po']])), [], 'ya tiene el suyo');
+  assert.deepEqual(relevos(['h'], new Map([['otro~a', 'bd1']])), [], 'de otro hilo no');
+  assert.deepEqual(relevos(['h', 'h~b'], new Map([['h~b', 'bd1'], ['h~a', 'bd1']])), [], 'no le quita a nadie el suyo');
 });
 test('puros droides: solo el proyecto DelTrack', () => {
   assert.equal(soloDroides({ proyecto: 'DelTrack' }), true); assert.equal(soloDroides({ proyecto: ' deltrack ' }), true);

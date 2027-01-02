@@ -271,9 +271,21 @@ export function esDeTerrazas(r, tableta = false) {
   if (tableta || r.equipo || r.rol === 'programado' || r.rol === 'supervisor') return true;
   return !/laptop/i.test(String(r.dispositivo || r.origen || ''));
 }
-/* Los proyectos donde todos los agentes son droides, ninguno normal. El aviso marca cada hilo con el suyo (`proyecto`). */
+/* Los proyectos donde todo lo que sale a trabajar son droides, ningún monito: sus hilos y sus agentes. El aviso marca cada hilo con el suyo (`proyecto`). */
 export const PUROS_DROIDES = ['deltrack'];
 export const soloDroides = (r) => !!r && PUROS_DROIDES.includes(String(r.proyecto || '').trim().toLowerCase());
+/* En esos proyectos un encargo no cambia de droide: si el hilo le pasa el trabajo a un agente (o al revés), sigue el mismo. El hilo «x» y
+   sus agentes «x~a», «x~b» son de la misma familia; quien llega toma el droide del que ya se fue. Regresa [[de, a]]. */
+export function relevos(ids, previo) {
+  const familia = (id) => String(id).split('~')[0], estan = new Set(ids), sale = [], usados = new Set(ids.map((id) => previo.get(id)).filter(Boolean));
+  const idos = [...previo].filter(([id, c]) => c && !estan.has(id)).reverse();   // primero el más reciente
+  for (const id of ids) {
+    if (previo.get(id)) continue;
+    const de = idos.find(([x, c]) => familia(x) === familia(id) && !usados.has(c));
+    if (de) { usados.add(de[1]); sale.push([de[0], id]); }
+  }
+  return sale;
+}
 /* Reparte los agentes vivos (sus ids, en el orden en que llegaron): la mitad, redondeada hacia abajo, son droides. Quien ya empezó
    se queda como empezó (previo: id -> droide, o '' si salió normal); un droide que ya nadie usa queda libre para el siguiente.
    descansados = los droides, primero el que lleva más tiempo sin trabajar. Regresa id -> droide o ''.
