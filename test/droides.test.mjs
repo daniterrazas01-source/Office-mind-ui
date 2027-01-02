@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { DROIDES, esDeTerrazas, repartir, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma, TERMINAL_DROIDES } from '../src/droides.js';
+import { DROIDES, esDeTerrazas, soloDroides, repartir, alcobas, rieles, porRiel, paseoDelHolograma, vueltaDelHolograma, TERMINAL_DROIDES } from '../src/droides.js';
 
 const CLAVES = ['r2d2', 'c3po', 'k2so', 'ig11', 'bd1', 'chopper'], ids = (n) => Array.from({ length: n }, (_, i) => 'a' + (i + 1));
 const cuantos = (m) => [...m.values()].filter(Boolean).length;
@@ -26,6 +26,24 @@ test('primero trabaja el que lleva más descansando', () => {
 test('si un droide ya no es del equipo, su agente toma a otro del equipo', () => {
   const v = repartir(ids(4), new Map([['a1', 'r2d2'], ['a2', '']]), ['bb9f', 'c3po']);
   assert.ok(![...v.values()].includes('r2d2')); assert.equal(cuantos(v), 2);
+});
+test('los de un proyecto de puros droides siempre son droides y no cuentan para la mitad de los demás', () => {
+  const todos = (id) => id.startsWith('d'), reparte = (l, antes = new Map(), libres = CLAVES) => repartir(l, antes, libres, todos);
+  assert.ok(reparte(['d1']).get('d1'), 'con uno solo también');
+  assert.equal(cuantos(reparte(['d1', 'd2', 'd3'])), 3);
+  const v = reparte(['a1', 'd1', 'a2', 'd2']);
+  assert.ok(v.get('d1') && v.get('d2')); assert.equal(cuantos(v), 3, 'de los otros dos, uno');
+  assert.equal(reparte(['a1', 'd1']).get('a1'), '', 'el de DelTrack no le presta su droide a la cuenta de los demás');
+  const pocos = reparte(['a1', 'a2', 'd1'], new Map(), ['bd1']);
+  assert.equal(pocos.get('d1'), 'bd1', 'si hay un solo droide, es para él');
+});
+test('si no alcanzaron los droides, el primero que se libere es para el de puros droides', () => {
+  const todos = (id) => id.startsWith('d'), antes = repartir(['d1', 'd2'], new Map(), ['bd1'], todos);
+  assert.equal(antes.get('d2'), ''); assert.equal(repartir(['d2'], antes, ['bd1'], todos).get('d2'), 'bd1');
+});
+test('puros droides: solo el proyecto DelTrack', () => {
+  assert.equal(soloDroides({ proyecto: 'DelTrack' }), true); assert.equal(soloDroides({ proyecto: ' deltrack ' }), true);
+  for (const r of [{ proyecto: 'Office-mind-ui' }, { nombre: 'DelTrack' }, {}, null]) assert.equal(soloDroides(r), false);
 });
 test('en la oficina nadie se repite: los agentes del Taller 2 y los de limpieza son distintos', () => {
   const pagina = readFileSync(new URL('../oficina.html', import.meta.url), 'utf8');

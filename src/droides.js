@@ -271,15 +271,25 @@ export function esDeTerrazas(r, tableta = false) {
   if (tableta || r.equipo || r.rol === 'programado' || r.rol === 'supervisor') return true;
   return !/laptop/i.test(String(r.dispositivo || r.origen || ''));
 }
+/* Los proyectos donde todos los agentes son droides, ninguno normal. El aviso marca cada hilo con el suyo (`proyecto`). */
+export const PUROS_DROIDES = ['deltrack'];
+export const soloDroides = (r) => !!r && PUROS_DROIDES.includes(String(r.proyecto || '').trim().toLowerCase());
 /* Reparte los agentes vivos (sus ids, en el orden en que llegaron): la mitad, redondeada hacia abajo, son droides. Quien ya empezó
    se queda como empezó (previo: id -> droide, o '' si salió normal); un droide que ya nadie usa queda libre para el siguiente.
-   descansados = los droides, primero el que lleva más tiempo sin trabajar. Regresa id -> droide o ''. */
-export function repartir(ids, previo, descansados) {
-  const sale = new Map(), libres = new Set(descansados), cupo = Math.floor(ids.length / 2);
+   descansados = los droides, primero el que lleva más tiempo sin trabajar. Regresa id -> droide o ''.
+   todos(id) = ese agente es de un proyecto de puros droides: escoge primero, no cuenta para la mitad de los demás y, si no alcanzó
+   droide, toma el siguiente que se libere. */
+export function repartir(ids, previo, descansados, todos = () => false) {
+  const sale = new Map(), libres = new Set(descansados), cupo = Math.floor(ids.filter((id) => !todos(id)).length / 2);
   let van = 0;
   for (const id of ids) {
     const c = previo.get(id);
-    if (c === '' || (c && libres.delete(c))) { sale.set(id, c); if (c) van++; }
+    if ((c === '' && !todos(id)) || (c && libres.delete(c))) { sale.set(id, c); if (c && !todos(id)) van++; }
+  }
+  for (const id of ids) {
+    if (sale.has(id) || !todos(id)) continue;
+    const c = descansados.find((k) => libres.has(k)) || '';
+    libres.delete(c); sale.set(id, c);
   }
   for (const id of ids) {
     if (sale.has(id)) continue;

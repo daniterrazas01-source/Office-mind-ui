@@ -8,12 +8,13 @@ test('la que terminó se sienta y su agente rezagado se va', async () => {
   let gente = [sesion('sonda', { proyecto: 'DelTrack' }), agente('sonda', 'a')];
   const o = await abrir({ relevo: () => gente }); await o.pasar(10);
   try {
-  assert.ok(await o.quien('ses-sonda~a'));
+  const ayudan = async () => (await o.lista()).filter((a) => a.astro && !a.droide).length;   // los agentes de DelTrack son droides
+  assert.equal(await ayudan(), 1);
   gente = [quieta('sonda', { proyecto: 'DelTrack', ...t(5) }), agente('sonda', 'a', t(40))]; await o.pasar(60);
-  assert.equal((await o.quien('ses-sonda')).area, 'descanso'); assert.equal(await o.quien('ses-sonda~a'), undefined, 'el agente rezagado sigue ahí');
+  assert.equal((await o.quien('ses-sonda')).area, 'descanso'); assert.equal(await ayudan(), 0, 'el agente rezagado sigue ahí');
   assert.doesNotMatch((await o.quien('sup-deltrack')).texto, /Coordinando/);
   gente = [quieta('sonda', { proyecto: 'DelTrack', ...t(5) }), agente('sonda', 'b')]; await o.pasar(20);
-  assert.ok(await o.quien('ses-sonda~b'), 'un agente que avisa después sí sigue trabajando');
+  assert.equal(await ayudan(), 1, 'un agente que avisa después sí sigue trabajando');
   assert.deepEqual(await o.fallas(), []);
   } finally { await o.cierra(); }
 });
