@@ -6,6 +6,11 @@
 export const ID_DELTRACK = 'sup-deltrack';
 const limpio = (t) => String(t ?? '').trim().toLowerCase();
 
+// ¿Es del proyecto? Porque el aviso la marcó (un hilo) o porque su nombre empieza con «DelTrack» (una sesión suelta, como las de la
+// laptop, que corren en la carpeta de Drag Tree). Solo al principio: una que nada más lo mencione no es suya.
+export const PROYECTO_DELTRACK = 'DelTrack';
+export const esDeDelTrack = (r) => !!r && (limpio(r.proyecto) === 'deltrack' || /^\W*del[\s_-]*track\b/i.test(String(r.titulo || r.nombre || '')));
+
 // Sus hilos: las sesiones visitantes de su proyecto. `ajeno` quita las que ya tienen otro jefe (las de arrancones son de DragTree).
 export function hilosDe(lista, proyecto, ajeno = () => false) {
   const p = limpio(proyecto);

@@ -63,3 +63,19 @@ test('en las demás sesiones no cambia nada: con un agente sale un monito, con d
     assert.deepEqual(await o.fallas(), []);
   } finally { await o.cierra(); }
 });
+
+test('una sesión que se llama «DelTrack: …» también es del proyecto, aunque corra en la laptop y en la carpeta de Drag Tree', async () => {
+  const lap = { dispositivo: 'laptop', origen: 'laptop', equipo: 'Laptop 2' }, yo = (o) => sesion('tablero', { nombre: 'DelTrack: tablero…', titulo: 'DelTrack: tablero de pista en vivo', proyecto: 'dragtrim', ...lap, ...o });
+  const lee = agente('tablero', 'a', { nombre: 'Leer manuales de tabler…', titulo: 'Leer manuales de tableros Holley', ...lap });
+  let gente = [yo({ ayudante_actividad: 'Trabajando', ayudante_area: 'escritorio', ayudante_visto: '2026-12-28T20:00:00Z' }), lee];
+  const o = await abrir({ relevo: () => gente });
+  try {
+    await o.pasar(20); let v = await ve(o); assert.deepEqual([v.droides.length, v.monitos], [1, []]);
+    await abreFicha(o, v.droides[0].id); assert.match(await o.p.textContent('#panelCuerpo'), /Leer manuales/); assert.equal(await o.p.locator('#fcEquipo .eqArriba [data-eq="sup-deltrack"]').count(), 1);
+    assert.match((await o.quien('sup-deltrack')).texto, /DelTrack: tablero|Coordinando/);
+    gente = [yo(), lee, agente('tablero', 'b', lap)]; await o.pasar(20); v = await ve(o); assert.deepEqual([v.droides.length, v.monitos], [2, []]);
+    gente = [sesion('tree', { nombre: 'App Drag Tree', titulo: 'App Drag Tree', proyecto: 'dragtrim', ...lap }), agente('tree', 'a', lap)]; await o.pasar(40); v = await ve(o);
+    assert.deepEqual([v.droides.length, v.monitos.sort()], [0, ['ses-tree', 'ses-tree~a']], 'las de Drag Tree siguen igual');
+    assert.deepEqual(await o.fallas(), []);
+  } finally { await o.cierra(); }
+});

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { hilosDe, planDelTrack, ID_DELTRACK, RATO_DELTRACK, TURNO_HILO } from '../src/deltrack.js';
+import { hilosDe, planDelTrack, ID_DELTRACK, RATO_DELTRACK, TURNO_HILO, esDeDelTrack } from '../src/deltrack.js';
 import { aplicarReglas } from '../src/reglas.js';
 import { esDeArrancones } from '../src/arrancones.js';
 
@@ -33,4 +33,9 @@ test('sin hilos frecuenta la Oficina Terrazas, pero no vive ahí', () => {
   assert.ok(new Set(dia).size >= 4);
   const noche = Array.from({ length: 3 }, (_, k) => planDelTrack([], k * RATO_DELTRACK, false).area);
   assert.equal(noche.filter((a) => a === 'descanso').length, 2);
+});
+
+test('es de DelTrack si el aviso la marcó o si su nombre empieza con DelTrack', () => {
+  for (const r of [{ proyecto: 'DelTrack' }, { titulo: 'DelTrack: tablero de pista en vivo', proyecto: 'dragtrim' }, { nombre: 'Del Track sonda' }, { titulo: '★ deltrack' }]) assert.equal(esDeDelTrack(r), true, JSON.stringify(r));
+  for (const r of [{ titulo: 'App Drag Tree', proyecto: 'dragtrim' }, { titulo: 'Droides para DelTrack', proyecto: 'Office-mind-ui' }, { titulo: 'Deltracker' }, {}, null]) assert.equal(esDeDelTrack(r), false, JSON.stringify(r));
 });
