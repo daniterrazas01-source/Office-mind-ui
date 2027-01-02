@@ -71,6 +71,7 @@ export function aplicarReglas(config = {}, datos = {}, ahora = Date.now()) {
     // `clave` fija el id del monito (los supervisores elegidos en la página usan el id de su sesión)
     const fijo = { id: sup.clave || idSupervisor(sup), nombre: sup.nombre, rol: 'supervisor' };
     if (sup.aspecto) fijo.aspecto = sup.aspecto;
+    if (sup.hilos) fijo.hilos = sup.hilos;                       // los hilos de ese proyecto lo tienen de jefe (src/deltrack.js)
     if (sesion) {
       agentes.push({ ...sesion, ...fijo, sesion_id: sesion.id, sesion_nombre: sesion.titulo || sesion.nombre, sesiones_extra: suyas.length - 1 });
     } else {
@@ -125,6 +126,12 @@ export function textoRonda(cuando, ahora = Date.now()) {
   const d = new Date(cuando), h = d.getHours();
   const hora = `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'a.m.' : 'p.m.'}`;
   return (d.getDate() === new Date(ahora).getDate() ? 'Hoy, ' : 'Mañana, ') + hora;
+}
+
+// ¿Ese agente ya acabó? Su sesión cerró el turno (quedó «esperando» en Descanso) después del último aviso del agente. A veces
+// el aviso de que el agente terminó no llega (en los hilos de un proyecto), y sin esto la sesión seguía «coordinándolo».
+export function agenteAcabado(sesion, ag) {
+  return plano(sesion?.estado) === 'esperando' && plano(sesion.area) === 'descanso' && fecha(ag?.actualizado) < fecha(sesion.actualizado);
 }
 
 // Las sesiones que están trabajando ahorita y le tocan a un supervisor (las que Calleros ve en la tele de la Sala de

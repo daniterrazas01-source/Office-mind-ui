@@ -140,6 +140,48 @@ test('una sesión que orquesta manda a cada agente por separado y lo quita cuand
   assert.equal(de('ses-jefe1~b2').at(-1).quitar, true);
 });
 
+test('al cerrar el turno se van sus agentes, aunque no haya registro de que acabaron', { timeout: 20000 }, async (prueba) => {
+  const recibidos = [];
+  const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); res.end('{}'); }); });
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  prueba.after(() => servidor.close());
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-')), { execFile } = await import('node:child_process');
+  const correr = (evento) => new Promise((resolve) => {
+    const env = { PATH: process.env.PATH, HOME: dir, TMPDIR: dir, OFICINA_RELEVO_URL: `http://127.0.0.1:${servidor.address().port}`, OFICINA_RELEVO_LLAVE: 'x' };
+    execFile('python3', ['relevo/oficina_aviso.py'], { env }, () => resolve()).stdin.end(JSON.stringify({ session_id: 'hilo9', ...evento }));
+  });
+  const quitados = () => recibidos.filter((x) => x.quitar).map((x) => x.id);
+  await correr({ hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: {}, agent_id: 'a1' });
+  await correr({ hook_event_name: 'Stop', background_tasks: [{ type: 'subagent', status: 'running' }] });
+  assert.deepEqual(quitados(), [], 'el que sigue en segundo plano se queda');
+  await correr({ hook_event_name: 'Stop', background_tasks: [] });
+  assert.deepEqual(quitados(), ['ses-hilo9~a1']);
+});
+
+test('un hilo de DelTrack se marca con su proyecto, por su mensaje o porque lo dice él', { timeout: 20000 }, async (prueba) => {
+  const recibidos = [];
+  const servidor = http.createServer((req, res) => { let t = ''; req.on('data', (c) => { t += c; }); req.on('end', () => { recibidos.push(JSON.parse(t)); res.end('{}'); }); });
+  await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
+  prueba.after(() => servidor.close());
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oficina-')), { execFile } = await import('node:child_process');
+  const env = (ses) => ({ PATH: process.env.PATH, HOME: dir, TMPDIR: dir, OFICINA_RELEVO_URL: `http://127.0.0.1:${servidor.address().port}`, OFICINA_RELEVO_LLAVE: 'x',
+    CLAUDE_CODE_REMOTE: 'true', CLAUDE_CODE_PROJECTS_SESSION: '1', CLAUDE_CODE_SESSION_ID: ses });
+  const correr = (ses, evento) => new Promise((resolve) => {
+    execFile('python3', ['relevo/oficina_aviso.py'], { env: env(ses) }, (e, sale) => resolve(sale)).stdin.end(JSON.stringify({ session_id: ses, cwd: '/home/user/Office-mind-ui', ...evento }));
+  });
+  const despierta = (nombre) => `<wake reason="mention" current-time="x">\n  <project id="chan_01abc" name="${nombre}" type="project">\n    <thread>hola</thread>`;
+  await correr('hilo1', { hook_event_name: 'UserPromptSubmit', prompt: despierta('DelTrack') });
+  const a = recibidos.at(-1);
+  assert.deepEqual([a.proyecto, a.nombre, a.dispositivo], ['DelTrack', 'Hilo nuevo', 'nube'], 'ni el aviso del sistema de nombre ni «laptop»');
+  await correr('otro1', { hook_event_name: 'UserPromptSubmit', prompt: despierta('Otro proyecto') });
+  assert.equal(recibidos.at(-1).proyecto, 'Office-mind-ui', 'de otros proyectos no sale el nombre');
+  const pide = await correr('hilo2', { hook_event_name: 'PreToolUse', tool_name: 'Read', tool_input: {} });
+  assert.match(pide, /--proyecto/);
+  await new Promise((resolve) => execFile('python3', ['relevo/oficina_aviso.py', '--tema', 'Sonda por USB', '--proyecto', 'deltrack'], { env: env('hilo2') }, () => resolve()));
+  await correr('hilo2', { hook_event_name: 'Stop' });
+  assert.deepEqual([recibidos.at(-1).proyecto, recibidos.at(-1).nombre], ['DelTrack', 'Sonda por USB']);
+});
+
 test('sin secreto en Cloudflare, la primera llave que llega a /llave se queda y ya no se cambia', async () => {
   const env = entornoFalso('');
   assert.equal((await aviso(env, { id: 'a' }, 'cualquier-cosa-larga')).status, 401, 'sin llave todavía nadie escribe');
